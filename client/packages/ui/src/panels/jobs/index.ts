@@ -1,2 +1,6 @@
-export type { JobOptionsValue, JobsPanelProps } from "./JobsPanel";
+export type {
+  JobOptionsValue,
+  JobsPanelProps,
+  PublicModeControl,
+} from "./JobsPanel";
 export { JobsPanel } from "./JobsPanel";

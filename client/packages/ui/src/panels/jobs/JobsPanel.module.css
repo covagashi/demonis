@@ -576,3 +576,17 @@ button.card:hover {
   font-size: calc(9 * var(--u));
   line-height: 1.1;
 }
+
+/* Modo público (sprint 48, H39; AS2 JobOptionsViewer.as). */
+.publicMode {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+  font-size: var(--fs-s);
+}
+
+.publicMode span[data-on] {
+  color: var(--c-ok-text);
+}

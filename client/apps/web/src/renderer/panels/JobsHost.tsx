@@ -78,6 +78,10 @@ export function JobsHost({
       )}
       inFight={state.fight != null}
       notice={notice}
+      publicMode={{
+        enabled: state.world.publicMode,
+        onToggle: (enabled) => void send({ type: "setPublicMode", enabled }),
+      }}
       onSaveOptions={save}
       onClose={() => setPanelOpen("jobs", false)}
     />

@@ -92,6 +92,46 @@ export type ExchangeDistantMovePacket = {
   kind: "exchange.distantMove";
 } & ExchangeDistantMove;
 
+/**
+ * `Ep<1|2>;<movimiento>` (sprint 48, H23): pago del taller con cliente, `1` pago y `2` pago si sale
+ * bien (`entity/exchange/CraftSecure.java:132-221`). Kamas `Ep1;G<total>` a los dos; objetos
+ * `Ep1;O+<guid>|<total>` al cliente (lado local) y `Ep1;O+<guid>|<total>|<plantilla>|<efectos>` al
+ * artesano (lado distante, con `templateId` y `effects`); `Ep1;O-<guid>` a los dos.
+ */
+export type ExchangePayMovePacket = {
+  kind: "exchange.payMove";
+  bar: 1 | 2;
+} & (
+  | {
+      what: "item";
+      op: "add";
+      guid: number;
+      quantity: number;
+      templateId?: number;
+      effects?: ItemEffect[];
+    }
+  | { what: "item"; op: "remove"; guid: number }
+  | { what: "kamas"; kamas: number }
+);
+
+/**
+ * `ErKO+<guid>|<cant>|<plantilla>|<efectos>` (sprint 48, H23): objeto creado en la casilla común del
+ * taller con cliente, a los dos (`job/JobAction.java:761-762`). `ErKO-<guid>` lo quita (AS2
+ * `aks/Exchange.as`, `onCoopMovement`).
+ */
+export type ExchangeCoopMovePacket = {
+  kind: "exchange.coopMove";
+} & (
+  | {
+      op: "add";
+      guid: number;
+      quantity: number;
+      templateId: number;
+      effects: ItemEffect[];
+    }
+  | { op: "remove"; guid: number }
+);
+
 /** `EK<1|0>[<idJugador>]`; sin id (otros tipos de intercambio) `playerId` es `null`. */
 export interface ExchangeReadyPacket {
   kind: "exchange.ready";
@@ -181,6 +221,8 @@ export interface ExchangeMountPodsPacket {
 }
 
 export type ExchangePacket =
+  | ExchangePayMovePacket
+  | ExchangeCoopMovePacket
   | ExchangeMerchantTaxPacket
   | ExchangeMountPodsPacket
   | ExchangeListPacket
@@ -335,6 +377,70 @@ function parseDistantMove(line: string): ExchangeDistantMovePacket {
   };
 }
 
+// entity/exchange/CraftSecure.java:132-221
+function parsePayMove(line: string): ExchangePayMovePacket {
+  const body = rest(line, "Ep");
+  const barText = body.charAt(0);
+  if ((barText !== "1" && barText !== "2") || body.charAt(1) !== ";") {
+    fail(`Ep: se esperaba «1;» o «2;» y llegó ${body.slice(0, 2)}`);
+  }
+  const bar = barText === "1" ? 1 : 2;
+  const { type, sign, parts } = moveBody(body.slice(2), "Ep");
+  if (type === "G") {
+    return {
+      kind: "exchange.payMove",
+      bar,
+      what: "kamas",
+      kamas: int(parts[0], "EpG.kamas"),
+    };
+  }
+  const guid = int(parts[0], "EpO.guid");
+  if (sign === "-") {
+    return { kind: "exchange.payMove", bar, what: "item", op: "remove", guid };
+  }
+  const quantity = int(parts[1], "EpO.quantity");
+  if (parts.length === 2) {
+    return {
+      kind: "exchange.payMove",
+      bar,
+      what: "item",
+      op: "add",
+      guid,
+      quantity,
+    };
+  }
+  if (parts.length !== 4)
+    fail(`EpO+: se esperaban 2 o 4 campos, llegaron ${parts.length}`);
+  return {
+    kind: "exchange.payMove",
+    bar,
+    what: "item",
+    op: "add",
+    guid,
+    quantity,
+    templateId: int(parts[2], "EpO.templateId"),
+    effects: parseItemEffects(parts[3] ?? "", "EpO.effects"),
+  };
+}
+
+// job/JobAction.java:761-762
+function parseCoopMove(line: string): ExchangeCoopMovePacket {
+  const { type, sign, parts } = moveBody(rest(line, "ErK"), "ErK");
+  if (type !== "O") fail("ErK: solo hay movimientos de objeto");
+  const guid = int(parts[0], "ErKO.guid");
+  if (sign === "-") return { kind: "exchange.coopMove", op: "remove", guid };
+  if (parts.length !== 4)
+    fail(`ErKO+: se esperaban 4 campos, llegaron ${parts.length}`);
+  return {
+    kind: "exchange.coopMove",
+    op: "add",
+    guid,
+    quantity: int(parts[1], "ErKO.quantity"),
+    templateId: int(parts[2], "ErKO.templateId"),
+    effects: parseItemEffects(parts[3] ?? "", "ErKO.effects"),
+  };
+}
+
 // common/SocketManager.java:1651-1661
 function parseReady(line: string): ExchangeReadyPacket {
   const body = rest(line, "EK");
@@ -485,6 +591,18 @@ export const EXCHANGE_ENTRIES: readonly FamilyEntry<ExchangePacket>[] = [
     kind: "exchange.create",
     source: "common/SocketManager.java:1426-1440,1608-1612",
     parse: parseCreate,
+  },
+  {
+    prefix: "Ep",
+    kind: "exchange.payMove",
+    source: "entity/exchange/CraftSecure.java:132-221",
+    parse: parsePayMove,
+  },
+  {
+    prefix: "ErK",
+    kind: "exchange.coopMove",
+    source: "job/JobAction.java:761-762",
+    parse: parseCoopMove,
   },
   {
     prefix: "EMK",

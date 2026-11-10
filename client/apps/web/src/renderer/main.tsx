@@ -42,6 +42,7 @@ import { countSends } from "./net/countingTransport";
 import { createProtocolStats } from "./net/protocolStats";
 import { AchievementsHost } from "./panels/AchievementsHost";
 import { CharacterPanels } from "./panels/CharacterPanels";
+import { CrafterBookHost } from "./panels/CrafterBookHost";
 import { CraftHost } from "./panels/CraftHost";
 import { DialogHost } from "./panels/DialogHost";
 import { DocumentHost } from "./panels/DocumentHost";
@@ -64,6 +65,7 @@ import { ParkHost } from "./panels/ParkHost";
 import { PointsShopHost } from "./panels/PointsShopHost";
 import { PrestigeHost } from "./panels/PrestigeHost";
 import { QuestsHost } from "./panels/QuestsHost";
+import { SecureCraftHost } from "./panels/SecureCraftHost";
 import { ShopHost } from "./panels/ShopHost";
 import { StorageHost } from "./panels/StorageHost";
 import { SupportHost } from "./panels/SupportHost";
@@ -311,6 +313,7 @@ async function start(): Promise<void> {
           />
           <HdvHost lang={lang} assetsBaseUrl={assetsBaseUrl} now={sessionNow} />
           <TradeHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
+          <SecureCraftHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <HouseHost lang={lang} />
           <FriendsHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <GuildHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
@@ -325,6 +328,7 @@ async function start(): Promise<void> {
           <MountHost lang={lang} />
           <ParkHost lang={lang} />
           <CraftHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
+          <CrafterBookHost lang={lang} />
           <FmHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <EncyclopediaHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <AchievementsHost assetsBaseUrl={assetsBaseUrl} />

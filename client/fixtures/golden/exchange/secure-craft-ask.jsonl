@@ -1,0 +1,14 @@
+{"t":0,"dir":"out","s":"h2","ch":"game","line":"ER13|38|27"}
+{"t":1,"dir":"in","s":"h1","ch":"game","line":"ERK39|38|12"}
+{"t":2,"dir":"in","s":"h2","ch":"game","line":"ERK39|38|12"}
+{"t":504,"dir":"out","s":"h1","ch":"game","line":"EV"}
+{"t":505,"dir":"in","s":"h2","ch":"game","line":"EV"}
+{"t":4122,"dir":"out","s":"h2","ch":"game","line":"ER13|38|27"}
+{"t":4125,"dir":"in","s":"h1","ch":"game","line":"ERK39|38|12"}
+{"t":4126,"dir":"in","s":"h2","ch":"game","line":"ERK39|38|12"}
+{"t":4628,"dir":"out","s":"h1","ch":"game","line":"EA"}
+{"t":4629,"dir":"in","s":"h2","ch":"game","line":"ECK13|2;27"}
+{"t":4629,"dir":"in","s":"h1","ch":"game","line":"ECK12|2;27"}
+{"t":5232,"dir":"out","s":"h2","ch":"game","line":"EV"}
+{"t":5232,"dir":"in","s":"h1","ch":"game","line":"EV"}
+{"t":5263,"dir":"in","s":"h2","ch":"game","line":"EV"}

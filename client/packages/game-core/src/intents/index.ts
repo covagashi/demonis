@@ -191,7 +191,11 @@ import {
   unequipItemIntent,
   useItemIntent,
 } from "./item";
-import { setJobOptionsIntent } from "./job";
+import {
+  findCraftersIntent,
+  setJobOptionsIntent,
+  setPublicModeIntent,
+} from "./job";
 import {
   leagueConfigureIntent,
   leagueInfoIntent,
@@ -256,6 +260,11 @@ import {
   quickSetSaveIntent,
   setQuickSetShortcutIntent,
 } from "./quickSets";
+import {
+  payItemIntent,
+  payKamasIntent,
+  requestCraftIntent,
+} from "./secureCraft";
 import {
   moveItemShortcutIntent,
   moveSpellShortcutIntent,
@@ -554,6 +563,11 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   allFollow: true,
   locateParty: true,
   setJobOptions: true,
+  findCrafters: true,
+  setPublicMode: true,
+  requestCraft: true,
+  payItem: true,
+  payKamas: true,
   say: true,
   runCommand: true,
   dualClassQuery: true,
@@ -730,6 +744,16 @@ export function handleIntent(
       return removeItemShortcutIntent(state, intent, now);
     case "setJobOptions":
       return setJobOptionsIntent(state, intent, now);
+    case "findCrafters":
+      return findCraftersIntent(state, intent, now);
+    case "setPublicMode":
+      return setPublicModeIntent(state, intent, now);
+    case "requestCraft":
+      return requestCraftIntent(state, intent, now);
+    case "payItem":
+      return payItemIntent(state, intent, now);
+    case "payKamas":
+      return payKamasIntent(state, intent, now);
     case "partyInvite":
       return partyInviteIntent(state, intent, now);
     case "acceptParty":

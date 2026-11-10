@@ -43,11 +43,21 @@ export interface JobsPanelProps {
   onClose: () => void;
   /** Hay un combate en curso: las opciones no se guardan. */
   inFight?: boolean;
+  /**
+   * Modo público (`EW+`/`EW-`, sprint 48 H39; AS2 `JobOptionsViewer.as`): estado y conmutador. Sin
+   * él la fila no sale.
+   */
+  publicMode?: PublicModeControl | undefined;
   /** Aviso bajo el botón «Guardar». */
   notice?: { kind: "info" | "error"; text: string } | null | undefined;
   /** Oficios por página en cada grupo (8 por la regla del sprint). */
   perPage?: number;
   initialPosition?: { x: number; y: number };
+}
+
+export interface PublicModeControl {
+  enabled: boolean;
+  onToggle: (enabled: boolean) => void;
 }
 
 const GROUP_SLOTS = 3;
@@ -441,11 +451,13 @@ function PublicOptions({
   inFight,
   notice,
   onSave,
+  publicMode,
 }: {
   detail: JobDetail;
   inFight: boolean;
   notice: JobsPanelProps["notice"];
   onSave: (value: JobOptionsValue) => void;
+  publicMode: PublicModeControl | undefined;
 }): ReactElement {
   const [cheap, setCheap] = useState(detail.options.cheap);
   const [freeOnFail, setFreeOnFail] = useState(detail.options.freeOnFail);
@@ -459,6 +471,36 @@ function PublicOptions({
       aria-label={t("panels.jobs.options.title")}
     >
       <h5>{t("panels.jobs.options.title")}</h5>
+      {publicMode !== undefined && (
+        <div className={styles.publicMode}>
+          <span data-on={publicMode.enabled || undefined}>
+            {t("panels.jobs.publicMode.label", {
+              state: t(
+                publicMode.enabled
+                  ? "panels.jobs.publicMode.active"
+                  : "panels.jobs.publicMode.inactive",
+              ),
+            })}
+          </span>
+          <Button
+            size="s"
+            variant={publicMode.enabled ? "secondary" : "confirm"}
+            disabled={inFight}
+            title={t(
+              publicMode.enabled
+                ? "panels.jobs.publicMode.disableHint"
+                : "panels.jobs.publicMode.enableHint",
+            )}
+            onClick={() => publicMode.onToggle(!publicMode.enabled)}
+          >
+            {t(
+              publicMode.enabled
+                ? "panels.jobs.publicMode.disable"
+                : "panels.jobs.publicMode.enable",
+            )}
+          </Button>
+        </div>
+      )}
       <div className={styles.optionRow}>
         <Checkbox
           label={t("panels.jobs.options.cheap")}
@@ -517,11 +559,13 @@ function Skills({
   inFight,
   notice,
   onSave,
+  publicMode,
 }: {
   detail: JobDetail;
   inFight: boolean;
   notice: JobsPanelProps["notice"];
   onSave: (value: JobOptionsValue) => void;
+  publicMode: PublicModeControl | undefined;
 }): ReactElement {
   const hasCraft = detail.recipeSkills.length > 0;
   return (
@@ -553,6 +597,7 @@ function Skills({
           inFight={inFight}
           notice={notice}
           onSave={onSave}
+          publicMode={publicMode}
         />
       )}
     </div>
@@ -566,6 +611,7 @@ function Sheet({
   renderMedallion,
   renderItemIcon,
   onSaveOptions,
+  publicMode,
 }: {
   detail: JobDetail;
   inFight: boolean;
@@ -573,6 +619,7 @@ function Sheet({
   renderMedallion: JobsPanelProps["renderMedallion"];
   renderItemIcon: JobsPanelProps["renderItemIcon"];
   onSaveOptions: (value: JobOptionsValue) => void;
+  publicMode: PublicModeControl | undefined;
 }): ReactElement {
   const [tab, setTab] = useState<string | null>(null);
   const hasHarvest = detail.harvest.length > 0;
@@ -624,6 +671,7 @@ function Sheet({
           inFight={inFight}
           notice={notice}
           onSave={onSaveOptions}
+          publicMode={publicMode}
         />
       ),
     },
@@ -703,6 +751,7 @@ export function JobsPanel({
   onSaveOptions,
   onClose,
   inFight = false,
+  publicMode,
   notice,
   perPage = JOBS_PER_PAGE,
   initialPosition = { x: 230, y: 18 },
@@ -762,6 +811,7 @@ export function JobsPanel({
               renderMedallion={renderMedallion}
               renderItemIcon={renderItemIcon}
               onSaveOptions={onSaveOptions}
+              publicMode={publicMode}
             />
           )}
         </div>

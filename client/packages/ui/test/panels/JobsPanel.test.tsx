@@ -81,7 +81,10 @@ const SWORDSMITH = detail({
 function mount(
   overview: JobsOverview | null,
   details: JobDetail[] = [],
-  extra: { inFight?: boolean } = {},
+  extra: {
+    inFight?: boolean;
+    publicMode?: { enabled: boolean; onToggle: (on: boolean) => void };
+  } = {},
 ) {
   const onSaveOptions = vi.fn();
   render(
@@ -157,6 +160,19 @@ describe("JobsPanel", () => {
       noResource: true,
       publicSlots: 2,
     });
+  });
+
+  it("JobsPanel toggles the public mode (sprint 48, H39)", () => {
+    const onToggle = vi.fn();
+    mount(
+      { crafts: [card(11, 58, "Forjador de Espadas")], specs: [] },
+      [SWORDSMITH],
+      { publicMode: { enabled: false, onToggle } },
+    );
+    fireEvent.click(screen.getByRole("tab", { name: /Habilidades/ }));
+    expect(screen.getByText("Modo público (inactivo)")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Activar" }));
+    expect(onToggle).toHaveBeenCalledWith(true);
   });
 
   it("JobsPanel filters recipes and keeps the workshop disabled", () => {

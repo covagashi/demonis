@@ -79,7 +79,8 @@ export function reduceWorldEntry(
       return withEntry(state, { ...current, mapCapabilities: packet.mask });
     case "job.publicCrafts": {
       const publicCrafts = new Map(current.publicCrafts);
-      if (packet.visible)
+      // `EW+<id>|` sin skills: ya no puede trabajar aquí (`Player.java:7397-7401`).
+      if (packet.visible && packet.skills.length > 0)
         publicCrafts.set(packet.actorId, packet.skills.slice());
       else publicCrafts.delete(packet.actorId);
       return withEntry(state, { ...current, publicCrafts });

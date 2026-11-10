@@ -819,6 +819,12 @@ export {
   type CraftView,
   selectCraftView,
 } from "./selectors/craft";
+export {
+  type CrafterBookView,
+  type CrafterRow,
+  jobNameOf,
+  selectCrafterBook,
+} from "./selectors/crafters";
 export { type DialogView, selectDialogView } from "./selectors/dialog";
 export {
   canAffordPoints,
@@ -1146,6 +1152,7 @@ export type {
   CraftState,
   HarvestState,
 } from "./state/craft";
+export type { CrafterEntry } from "./state/crafters";
 export {
   createDonationsState,
   type DonationsState,
@@ -1316,6 +1323,12 @@ export {
   resolveQuickSetShortcut,
   selectQuickSets,
 } from "./state/quickSets";
+export type {
+  SecureCraftResult,
+  SecureCraftState,
+  SecurePayBar,
+  SecurePayItem,
+} from "./state/secureCraft";
 export { selectCanMoveAllDirections, selectMapGrid } from "./state/selectors";
 export { type ServerTimeState, serverNow } from "./state/serverTime";
 export type {

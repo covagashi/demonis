@@ -74,6 +74,23 @@ export function pushFightChatLine(
   };
 }
 
+/** Línea informativa local (canal de información), para avisos que el Flash pinta en el chat. */
+export function pushInfoChatLine(
+  state: SessionState,
+  text: string,
+  now: number,
+): SessionState {
+  return {
+    ...state,
+    chat: push(state.chat, {
+      at: now,
+      channel: "",
+      kind: "info",
+      parts: [{ t: "text", v: text }],
+    }),
+  };
+}
+
 function push(chat: ChatState, line: Omit<ChatLine, "id">): ChatState {
   const last = chat.lines[chat.lines.length - 1];
   const next: ChatLine = { ...line, id: last === undefined ? 0 : last.id + 1 };

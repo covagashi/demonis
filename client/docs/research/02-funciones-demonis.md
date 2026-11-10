@@ -26,6 +26,7 @@ Despachador principal: `game/GameClient.java:211-331` (`parsePacket`, `switch (p
 |---|---|---|---|
 | `Y…` | C→S | Familia privada de Demonis | `GameClient.java:284-286` → `parseDemonisClientPacket` `:381-492` |
 | `YFM\|` | C↔S | Forjamagia moderna | `GameClient.java:389` → `feature/maging/ModernFmRuntime.java:42-64` |
+| `YCF\|` | C↔S | Fabricación con bolsa y banco (sprint 48, H58) | `GameClient.java:393` → `feature/craft/BankCraftRuntime.java:50-93` |
 | `YPR\|OPEN` / `YPR\|STATE` | C→S | Prestigio | `:387` → `feature/prestige/PrestigeRuntime.java:45-48` |
 | `ZPR\|S\|…` / `ZPR\|C\|…` | S→C | Prestigio (estado / catálogo) | `PrestigeRuntime.java:41-42` |
 | `YGA\|…` / `YGS\|…` | C→S / S→C | Gladiatrool | `:388` → `feature/gladiatrool/GladiaProtocol.java:18-39` |

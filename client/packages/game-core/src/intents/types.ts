@@ -207,6 +207,40 @@ export interface SetJobOptionsIntent {
   noResource: boolean;
   publicSlots: number;
 }
+/** `EJF<oficio>`: artesanos de ese oficio en el libro abierto (sprint 48, H39). */
+export interface FindCraftersIntent {
+  type: "findCrafters";
+  jobId: number;
+}
+/** `EW+`/`EW-`: modo público de los oficios (sprint 48, H39). */
+export interface SetPublicModeIntent {
+  type: "setPublicMode";
+  enabled: boolean;
+}
+/**
+ * Taller con cliente (sprint 48, H23): `invite` manda `ER12|<id>|<skill>` (el artesano invita) y
+ * `ask` manda `ER13|<id>|<skill>` (el cliente pide a un artesano del mapa).
+ */
+export interface RequestCraftIntent {
+  type: "requestCraft";
+  mode: "invite" | "ask";
+  playerId: number;
+  skillId: number;
+}
+/** `EP<1|2>O±<guid>|<cant>`: objeto del pago del taller con cliente; solo el cliente. */
+export interface PayItemIntent {
+  type: "payItem";
+  bar: 1 | 2;
+  add: boolean;
+  guid: number;
+  quantity: number;
+}
+/** `EP<1|2>G<kamas>`: kamas del pago (total, no incremento); solo el cliente. */
+export interface PayKamasIntent {
+  type: "payKamas";
+  bar: 1 | 2;
+  kamas: number;
+}
 /** `WU<mapa>`: viaja en zaap a un destino de la lista `WC` (sprint 24 T2). */
 export interface UseZaapIntent {
   type: "useZaap";
@@ -1147,6 +1181,11 @@ export type Intent =
   | AllFollowIntent
   | LocatePartyIntent
   | SetJobOptionsIntent
+  | FindCraftersIntent
+  | SetPublicModeIntent
+  | RequestCraftIntent
+  | PayItemIntent
+  | PayKamasIntent
   | LoginIntent
   | SubmitNicknameIntent
   | SelectServerIntent

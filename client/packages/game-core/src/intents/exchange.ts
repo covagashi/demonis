@@ -410,7 +410,8 @@ export function withdrawOfferIntent(
 ): IntentOutcome {
   const blocked = gate(state);
   if (blocked !== null) return refuse(state, blocked);
-  const exchange = openExchange(state, [PLAYER_TRADE, NPC_SELL]);
+  // Taller con cliente (12 y 13, sprint 48 H23): los ingredientes se quitan igual.
+  const exchange = openExchange(state, [PLAYER_TRADE, NPC_SELL, 12, 13]);
   if (exchange === null) return refuse(state, "invalid");
   const offered = exchange.local.items.get(intent.guid);
   if (offered === undefined) return refuse(state, "notFound");

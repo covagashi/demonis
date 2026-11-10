@@ -147,6 +147,7 @@ import {
 import { reduceSwitchCharacter } from "./session/switchCharacter";
 import { reduceAchievements } from "./state/achievements";
 import { reduceCraftAndHarvest } from "./state/craft";
+import { reduceCrafters } from "./state/crafters";
 import { reduceDonations } from "./state/donations";
 import { reduceDualClass } from "./state/dualClass";
 import { reduceFm } from "./state/fm";
@@ -162,6 +163,7 @@ import {
   reduceQuickSetsLegacy,
   reduceQuickSetText,
 } from "./state/quickSets";
+import { reduceSecureCraft } from "./state/secureCraft";
 import { reduceServerTime } from "./state/serverTime";
 import type { SessionState } from "./state/types";
 import { reduceWorldEntry } from "./state/worldEntry";
@@ -581,7 +583,14 @@ function reduceBase(
   return reduceLeague(
     reduceDonations(
       reduceServerTime(
-        reduceWorldEntry(reduceQuests(base, packet), packet),
+        reduceCrafters(
+          reduceWorldEntry(
+            reduceSecureCraft(reduceQuests(base, packet), packet),
+            packet,
+          ),
+          packet,
+          now,
+        ),
         packet,
         now,
       ),

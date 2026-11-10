@@ -256,6 +256,18 @@ export function mapSubarea(lang: LangData, mapId: number): number | null {
   return mapsIndex(lang).maps.get(mapId)?.subarea ?? null;
 }
 
+/** Zona y coordenadas de un mapa cualquiera del lang; `null` si no lo conoce. */
+export function mapInfoOf(lang: LangData, mapId: number): MapInfo | null {
+  const entry = mapsIndex(lang).maps.get(mapId);
+  if (entry === undefined) return null;
+  return {
+    areaName: entry.areaName,
+    subareaName: entry.subareaName,
+    x: entry.x,
+    y: entry.y,
+  };
+}
+
 /** Zona y coordenadas del mapa actual; `null` sin mapa o si el lang no lo conoce. */
 export function selectMapInfo(
   state: SessionState,

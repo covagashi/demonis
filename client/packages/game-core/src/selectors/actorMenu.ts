@@ -43,6 +43,11 @@ export interface ActorMenuContext {
     myTeam: number | null;
     teamOf(id: number): number | null;
   } | null;
+  /**
+   * Artesanos del mapa (`EW`, `SessionState.worldEntry.publicCrafts`): actor -> skills con las que
+   * puede trabajar aquí (sprint 48, H28). Sin dato, ninguno.
+   */
+  publicCrafts?: ReadonlyMap<number, readonly number[]>;
 }
 
 type Rec = Readonly<Record<string, unknown>>;
@@ -101,6 +106,37 @@ function selfMenu(ctx: ActorMenuContext): MenuItem[] {
     return { id: itemId, label, intent: { type: "useEmote", emote: id } };
   });
   return [...shop, ...emotes];
+}
+
+/** Nombre de la habilidad (`lang.skills.SK[id].d`), o `Habilidad <id>`. */
+function skillName(lang: LangData, id: number): string {
+  const d = rec(rec(rec(lang.skills)?.SK)?.[String(id)])?.d;
+  return typeof d === "string" && d !== "" ? d : `Habilidad ${id}`;
+}
+
+/**
+ * Taller con cliente (sprint 48, H28; AS2 `managers/GameManager.as:1440-1462`): si el otro es
+ * artesano en este mapa, «Preguntar a <habilidad>» (`ER13`) por cada skill suya; si no, y el propio
+ * personaje lo es, «Invitar a <habilidad>» (`ER12`). El Flash no dibuja ningún icono sobre el actor.
+ */
+function craftEntries(actor: Actor, ctx: ActorMenuContext): MenuItem[] {
+  const theirs = ctx.publicCrafts?.get(actor.id) ?? [];
+  const mine = ctx.publicCrafts?.get(ctx.selfId) ?? [];
+  const mode = theirs.length > 0 ? "ask" : "invite";
+  const skills = theirs.length > 0 ? theirs : mine;
+  const prefix = mode === "ask" ? "Preguntar a" : "Invitar a";
+  return skills.map((skillId): MenuItem => {
+    const id = `craft.${mode}.${skillId}`;
+    const label = `${prefix} ${skillName(ctx.lang, skillId)}`;
+    if (!ctx.availableIntents.has("requestCraft")) {
+      return disabled(id, label, SOON);
+    }
+    return {
+      id,
+      label,
+      intent: { type: "requestCraft", mode, playerId: actor.id, skillId },
+    };
+  });
 }
 
 /** Menú de otro jugador en pelea: mensaje privado y, en la colocación, «Expulsar». */
@@ -172,6 +208,7 @@ function playerMenu(actor: Actor, ctx: ActorMenuContext): MenuItem[] {
     invite,
     exchange,
     challenge,
+    ...craftEntries(actor, ctx),
   ];
 }
 

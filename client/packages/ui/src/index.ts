@@ -249,6 +249,8 @@ export {
 } from "./panels/achievements";
 export type { CraftWindowProps, HarvestBarProps } from "./panels/craft";
 export { CraftWindow, HARVEST_GAIN_MS, HarvestBar } from "./panels/craft";
+export type { CrafterBookProps } from "./panels/crafters";
+export { CrafterBook } from "./panels/crafters";
 export type {
   NpcDialogAnswer,
   NpcDialogProps,
@@ -383,6 +385,8 @@ export {
   quickSetIconUrl,
   useQuickSetSlots,
 } from "./panels/quick-sets";
+export type { SecureCraftPanelProps } from "./panels/secure-craft";
+export { SecureCraftPanel } from "./panels/secure-craft";
 export type { ItemPrices, NpcShopProps } from "./panels/shop";
 export { NpcShop } from "./panels/shop";
 export type { StorageWindowProps } from "./panels/storage";

@@ -35,7 +35,8 @@ describe("world entry state", () => {
 
   it("tracks public crafters per actor and clears them on map change", () => {
     let s = feed(reduce, worldState(), ["EW+38|", "EW+39|11;12"]);
-    expect(s.worldEntry.publicCrafts.get(38)).toEqual([]);
+    // `EW+<id>|` sin skills: sin herramienta o fuera del taller (Player.java:7397-7401).
+    expect(s.worldEntry.publicCrafts.has(38)).toBe(false);
     expect(s.worldEntry.publicCrafts.get(39)).toEqual([11, 12]);
     s = feed(reduce, s, ["EW-38"]);
     expect(s.worldEntry.publicCrafts.has(38)).toBe(false);

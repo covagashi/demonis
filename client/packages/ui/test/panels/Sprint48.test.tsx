@@ -1,0 +1,270 @@
+import {
+  type CrafterBookView,
+  createInitialState,
+  type ExchangeState,
+  type Intent,
+  type IntentResult,
+  type ItemInstance,
+  type LangData,
+  type SecureCraftState,
+  type SessionState,
+} from "@dc/game-core";
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
+import { ContextMenuProvider } from "../../src/components/ContextMenu";
+import { memoryStore, WindowManager } from "../../src/components/Window";
+import { CrafterBook } from "../../src/panels/crafters";
+import { SecureCraftPanel } from "../../src/panels/secure-craft";
+
+const LANG: LangData = {
+  items: {
+    I: {
+      u: {
+        "285": { n: "Harina de Trigo", t: 48, l: 1, g: 1, w: 1 },
+        "289": { n: "Trigo", t: 48, l: 1, g: 2, w: 1 },
+        "468": { n: "Pan de Amakna", t: 33, l: 1, g: 3, w: 1 },
+      },
+      t: { "48": { n: "Cereal", t: 9 }, "33": { n: "Pan", t: 6 } },
+    },
+  },
+} as unknown as LangData;
+
+const wrap = (node: React.ReactNode) =>
+  render(
+    <WindowManager store={memoryStore()}>
+      <ContextMenuProvider>{node}</ContextMenuProvider>
+    </WindowManager>,
+  );
+
+describe("CrafterBook (H39)", () => {
+  const view: CrafterBookView = {
+    jobs: [
+      { id: 25, name: "Panadero" },
+      { id: 27, name: "Sastre" },
+    ],
+    jobId: 25,
+    rows: [
+      {
+        playerId: 38,
+        name: "Dcuno",
+        jobId: 25,
+        jobName: "Panadero",
+        level: 3,
+        mapId: 900,
+        inWorkshop: true,
+        breed: 8,
+        sex: 0,
+        colors: [-1, -1, -1],
+        accessories: "",
+        notFree: true,
+        freeIfFailed: false,
+        resourcesNeeded: false,
+        minSlots: 2,
+        zone: "Amakna (Pueblo)",
+        coords: { x: 3, y: 0 },
+      },
+    ],
+  };
+
+  it("lists crafters and opens the card with whisper and locate", () => {
+    const onWhisper = vi.fn();
+    const onLocate = vi.fn();
+    const onPickJob = vi.fn();
+    wrap(
+      <CrafterBook
+        view={view}
+        onPickJob={onPickJob}
+        onWhisper={onWhisper}
+        onLocate={onLocate}
+        onClose={() => undefined}
+      />,
+    );
+    const rows = screen.getAllByTestId("crafter-row");
+    expect(rows).toHaveLength(1);
+    expect(rows[0]?.textContent).toContain("Amakna (Pueblo)");
+    fireEvent.click(rows[0] as HTMLElement);
+    const card = screen.getByTestId("crafter-card");
+    fireEvent.click(within(card).getByText("Mensaje privado"));
+    expect(onWhisper).toHaveBeenCalledWith("Dcuno");
+    fireEvent.click(within(card).getByText("Localizar"));
+    expect(onLocate).toHaveBeenCalledWith({ x: 3, y: 0 });
+    expect(onPickJob).not.toHaveBeenCalled();
+  });
+
+  it("asks for the first job when opened", () => {
+    const onPickJob = vi.fn();
+    wrap(
+      <CrafterBook
+        view={{ ...view, jobId: null, rows: [] }}
+        onPickJob={onPickJob}
+        onWhisper={() => undefined}
+        onLocate={() => undefined}
+        onClose={() => undefined}
+      />,
+    );
+    expect(onPickJob).toHaveBeenCalledWith(25);
+    expect(screen.getByRole("status").textContent).toContain(
+      "no hay ningún artesano",
+    );
+  });
+});
+
+function item(guid: number, templateId: number, quantity = 1): ItemInstance {
+  return {
+    guid,
+    templateId,
+    quantity,
+    position: -1,
+    effects: [],
+    rarity: { raw: 100, tier: 0 },
+    raw: "",
+  };
+}
+
+function secure(over: Partial<SecureCraftState> = {}): SecureCraftState {
+  return {
+    role: "client",
+    slots: 2,
+    skillId: 27,
+    pay: { items: new Map(), kamas: 0 },
+    payIfSuccess: { items: new Map(), kamas: 0 },
+    coop: null,
+    result: null,
+    results: 0,
+    ...over,
+  };
+}
+
+function makeState(ex: ExchangeState | null): SessionState {
+  const base = createInitialState("s1");
+  const items = [item(729930, 285, 5), item(729932, 289, 5)];
+  return {
+    ...base,
+    phase: "world",
+    character: {
+      id: 39,
+      name: "Dcdos",
+      level: 30,
+      classId: 8,
+      sex: 0,
+      gfx: 80,
+      colors: [-1, -1, -1],
+      itemsWire: [],
+      restrictions: 0,
+    },
+    inventory: {
+      ...base.inventory,
+      items: new Map(items.map((i) => [i.guid, i])),
+      kamas: 993,
+    },
+    exchange: ex,
+  };
+}
+
+function open(over: Partial<ExchangeState> = {}): ExchangeState {
+  return {
+    type: 13,
+    peerId: 38,
+    phase: "open",
+    local: { items: new Map(), kamas: 0 },
+    distant: { items: new Map(), kamas: 0 },
+    ready: { local: false, distant: false },
+    lastError: null,
+    secureCraft: secure(),
+    ...over,
+  };
+}
+
+function mount(
+  state: SessionState,
+  onIntent: (i: Intent) => IntentResult = () => ({ ok: true }),
+) {
+  wrap(
+    <SecureCraftPanel
+      state={state}
+      lang={LANG}
+      onIntent={onIntent}
+      onWhisper={() => undefined}
+      skillName={() => "Hacer pan"}
+    />,
+  );
+}
+
+describe("SecureCraftPanel (H23)", () => {
+  it("shows the incoming invitation of an artisan", () => {
+    const onIntent = vi.fn(() => ({ ok: true }) as IntentResult);
+    mount(
+      makeState({
+        ...open({ type: 13, phase: "requested", requestedBy: 38 }),
+      }),
+      onIntent,
+    );
+    expect(screen.getByText(/te invita a pasarte por su taller/)).toBeTruthy();
+    fireEvent.click(screen.getByText("Aceptar"));
+    expect(onIntent).toHaveBeenCalledWith({ type: "acceptTrade" });
+  });
+
+  it("client puts ingredients, pays and combines", () => {
+    const onIntent = vi.fn(() => ({ ok: true }) as IntentResult);
+    mount(
+      makeState(
+        open({
+          local: {
+            items: new Map([[729930, { qty: 1, rarity: 100 }]]),
+            kamas: 0,
+          },
+        }),
+      ),
+      onIntent,
+    );
+    expect(
+      screen.getByText("Competencia: Hacer pan · Casillas: 1 / 2"),
+    ).toBeTruthy();
+    fireEvent.click(screen.getByText("Combinar"));
+    expect(onIntent).toHaveBeenCalledWith({ type: "toggleReady" });
+    // Vista de pago: kamas del pago y un objeto de la bolsa a la barra elegida.
+    fireEvent.click(screen.getByRole("button", { name: "Pago" }));
+    const input = screen.getByLabelText("Kamas de «Pago»");
+    fireEvent.change(input, { target: { value: "100" } });
+    fireEvent.blur(input);
+    expect(onIntent).toHaveBeenCalledWith({
+      type: "payKamas",
+      bar: 1,
+      kamas: 100,
+    });
+    fireEvent.click(screen.getByTestId("secure-pay-2"));
+    const bag = screen.getByRole("group", { name: /bolsa/i });
+    fireEvent.click(within(bag).getAllByRole("button")[1] as HTMLElement);
+    fireEvent.click(screen.getByRole("button", { name: "Ofrecer" }));
+    expect(onIntent).toHaveBeenCalledWith({
+      type: "payItem",
+      bar: 2,
+      add: true,
+      guid: 729932,
+      quantity: 1,
+    });
+  });
+
+  it("artisan sees the pay read-only and the crafted result", () => {
+    mount(
+      makeState(
+        open({
+          type: 12,
+          secureCraft: secure({
+            role: "artisan",
+            pay: { items: new Map(), kamas: 100 },
+            coop: { guid: 1, templateId: 468, quantity: 1, effects: [] },
+            result: { ok: true, templateId: 468, peer: "Dcdos", reason: null },
+          }),
+        }),
+      ),
+    );
+    expect(screen.getByTestId("secure-result").textContent).toContain(
+      "¡Has creado el objeto Pan de Amakna para Dcdos!",
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Pago" }));
+    expect(screen.getByTestId("secure-pay-1-kamas").textContent).toBe("100");
+    expect(screen.queryByLabelText("Kamas de «Pago»")).toBeNull();
+  });
+});

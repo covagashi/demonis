@@ -11,6 +11,10 @@ export interface JobOut {
   craftRepeat(times: number): string;
   /** `EMr`: interrumpir la serie (`game/GameClient.java:4894-4899`). */
   stopRepeat(): string;
+  /** `EJF<oficio>`: artesanos conectados de ese oficio (sprint 48, H39; `game/GameClient.java:5887-5923`). */
+  findCrafters(jobId: number): string;
+  /** `EW+`/`EW-`: activa o desactiva el modo público (`game/GameClient.java:5925-5957`). */
+  publicMode(enabled: boolean): string;
   /** `EL`: volver a poner los ingredientes de la última receta (`game/GameClient.java:4023-4027`). */
   replay(): string;
 }
@@ -21,4 +25,6 @@ export const job: JobOut = Object.freeze({
   craftRepeat: (times: number) => `EMR${wireInt(times, "EMR.times")}`,
   stopRepeat: () => "EMr",
   replay: () => "EL",
+  findCrafters: (jobId: number) => `EJF${wireInt(jobId, "EJF.jobId")}`,
+  publicMode: (enabled: boolean) => (enabled ? "EW+" : "EW-"),
 });

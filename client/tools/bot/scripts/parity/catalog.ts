@@ -157,6 +157,7 @@ const CELL_OVERRIDES: Readonly<Record<string, readonly string[]>> = {
   "`EH*`": ["EH"],
   "`Ea` / `EA` / `Ec` / `Em` / `Ej` / `EJ` / `EW` / `EsK` / `Ew` / `Ee` / `Ef` / `Eq`":
     ["Ea", "EA", "Ec", "Em", "Ej", "EJ", "EW", "EsK", "Ew", "Ee", "Ef", "Eq"],
+  "`Ep` / `ErK`": ["Ep", "ErK"],
   "`JS` / `JX` / `JO` / `JN`": ["JS", "JX", "JO", "JN"],
   // 5.7
   "`FL` / `FA` / `FD` / `FS` / `FO`": ["FL", "FA", "FD", "FS", "FO"],

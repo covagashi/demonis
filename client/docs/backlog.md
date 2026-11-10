@@ -610,7 +610,7 @@ P1 (molesto, hay alternativa):
 - RESUELTO (9-nov-2026, sprint 47; botones en la colocación) H20 (P1), FightOptionButtons, `fN`, `fP`, `fH`, `fS`, `Go`: Bloquear la pelea, solo grupo, pedir ayuda y espectadores.
 - RESUELTO (9-nov-2026, sprint 47; probado contra el Docker: tienda propia, tasa, modo mercante y compra) H21 (P1), PlayerShop, PlayerShopModifier, `EP`, `EQ`, `Eq`: Comprar a un mercante, preparar la tienda y el modo mercante (`EL` de tipo 4 y 6 sin interpretar).
 - RESUELTO (9-nov-2026, sprint 47; sin prueba real) H22 (P1), TaxCollectorStorage: Recoger el botín de un recaudador (`ECK8`, `EL` sin interpretar).
-- H23 (P1), SecureCraft: Taller del artesano público con un cliente.
+- RESUELTO (10-nov-2026, sprint 48; probado contra el Docker con dos cuentas: invitar, ingredientes, pago, fabricar; `record-sprint48.ts secure` y `ask`) H23 (P1), SecureCraft: Taller del artesano público con un cliente.
 - RESUELTO (9-nov-2026) H24 (P1), Gestos, `eU`, sentarse: Usar gestos (sentarse duplica la regeneración); el menú de actor los tiene deshabilitados desde el sprint 16.
 - RESUELTO (9-nov-2026, sprint 47; icono del objeto o saquito, falta captura en el navegador) H25 (P1), `GDO` en el mundo: Dibujar los objetos del suelo y los del cercado (tras H13).
 - RESUELTO (ya funcionaba; comprobado con un test el 9-nov-2026, sprint 47) H26 (P1), `Oa` en el mundo: Repintar el actor con los accesorios nuevos (tras H10).
@@ -618,7 +618,7 @@ P1 (molesto, hay alternativa):
 P2 (cosmético o de uso raro):
 
 - H27 (P2), `eUK` en el mundo: Animación del gesto del actor (tras H14).
-- H28 (P2), `EW` en el mundo: Icono de artesano público sobre el actor (tras H07).
+- RESUELTO (10-nov-2026, sprint 48; el Flash no dibuja icono: menú «Preguntar a» / «Invitar a» con las skills de `EW`, `docs/decisions.md` 48-1) H28 (P2), `EW` en el mundo: Icono de artesano público sobre el actor (tras H07).
 - H29 (P2), Cinematic, `GA;2`: Cinemáticas (molino del pueblo brigandino).
 - H30 (P2), Debug, ItemSummoner, ItemSelector, MonsterAndLookSelector, `BaM`, `BW`, `BWK`, `BYA`, `BYI`: Consola y herramientas de MJ, `whois`, ausente e invisible (el canal `@` del chat cubre parte).
 - H31 (P2), MovableContainerBar: Barras de accesos móviles (`MOVABLEBAR*` sin registrar, sprint 30).
@@ -629,7 +629,7 @@ P2 (cosmético o de uso raro):
 - RESUELTO (9-nov-2026, sprint 47; los duelos ya no existen desde el sprint 40) H36 (P2), AskYesNoIgnore: Peticiones de intercambio, grupo, gremio y duelo sin «Ignorar a este jugador».
 - H37 (P2), `panels/guild`, `gA`, `gU`, `gF`, `gT`, `gf`, `gh`, `hG`, GuildHouseRights: Casas y cercados del gremio, teletransporte a ellos, defensa y retirada de recaudadores, aviso de ataque, rango y % de XP del miembro.
 - RESUELTO (9-nov-2026, sprint 47; sin prueba real ni el bloqueo `Ol`) H38 (P2), ChooseFeed, ChooseItemSkin, `Of`, `Os`, `Ox`, `Ol`, `OCK`: Objetos vivos: alimentar, apariencia, disociar, bloquear.
-- H39 (P2), CrafterList, CrafterCard, `EJ`, `Ej`, `EW` C→S: Libro de artesanos y activar el modo público desde el oficio.
+- RESUELTO (10-nov-2026, sprint 48; probado contra el Docker: `EW+`, `EW-`, libro (skill 170) y `EJF`; `record-sprint48.ts public` y `book`) H39 (P2), CrafterList, CrafterCard, `EJ`, `Ej`, `EW` C→S: Libro de artesanos y activar el modo público desde el oficio.
 - H40 (P2), MountAncestorsViewer, `Ew`, `Ro`: Árbol genealógico, pods de la montura en el intercambio, quitar objetos del cercado.
 - RESUELTO (9-nov-2026, sprint 47; la opción de ocultarla ya sale en Opciones) H41 (P2), Ventana de subida de nivel: No existe (`combat.hideLevelPopup` sin consumidor, sprint 30); el chat avisa.
 - H42 (P2), `fight/*`: Línea de turnos sin centrar la cámara, sin conmutadores de estados, ilustración e información de sprites; detalle de efectos del luchador (PlayerInfos).

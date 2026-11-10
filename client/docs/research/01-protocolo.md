@@ -971,6 +971,7 @@ Otros tipos que el AS2 conoce: `-1` criatura, `-7`/`-8` mutante, `-9` montura de
 | `EBK` / `EBE` / `ESK` / `ESE` | compra / venta OK o error | `SocketManager.java:1486-1522` |
 | `EH*` | `EHL<categoria>\|<plantillas>`, `EHl<lineas>`, `EHP<plantilla>\|<precioMedio>`, `EHm<+\|-><...>`, `EHM<+\|-><...>` | `SocketManager.java:2419-2468, 224-227` |
 | `Ea` / `EA` / `Ec` / `Em` / `Ej` / `EJ` / `EW` / `EsK` / `Ew` / `Ee` / `Ef` / `Eq` | craft, libro de artesanos, almacen, monturas, mercante | `SocketManager.java:1898-1945, 2586-2602, 642-646, 676-681, 2092-2100, 2682-2684` |
+| `Ep` / `ErK` | taller con cliente: pago `Ep<1\|2>;<G\|O>...` y casilla común `ErKO+<guid>\|<cant>\|<plantilla>\|<efectos>` (sprint 48) | `entity/exchange/CraftSecure.java:132-221`, `job/JobAction.java:761-762` |
 | `JS` / `JX` / `JO` / `JN` | oficios: skills, xp, opciones, nivel `JN<oficio>\|<nivel>` | `SocketManager.java:1774-1778, 1864-1896` |
 
 ### 5.7 Grupo, amigos, gremio, casas, conquista, zaaps, misiones

@@ -8,6 +8,18 @@ import { wireInt } from "./numbers";
 export interface ExchangeOut {
   /** `ER<tipo>|<id>` (`game/GameClient.java:3225-3279,5457-5562`); tipo 1 = jugador. */
   request(type: number, playerId: number): string;
+  /**
+   * `ER12|<cliente>|<skill>` (el artesano invita) o `ER13|<artesano>|<skill>` (el cliente pide): taller
+   * con cliente (sprint 48, H23; `game/GameClient.java:5474-5640`).
+   */
+  requestCraft(type: 12 | 13, playerId: number, skillId: number): string;
+  /**
+   * `EP<1|2>O<+|-><guid>|<cant>`: objeto del pago (`1`) o del pago si sale bien (`2`); solo el
+   * cliente (`game/GameClient.java:5153-5172`, AS2 `movementPayItem`).
+   */
+  payItem(bar: 1 | 2, add: boolean, guid: number, quantity: number): string;
+  /** `EP<1|2>G<kamas>`: kamas del pago, total (`game/GameClient.java:5153-5172`). */
+  payKamas(bar: 1 | 2, kamas: number): string;
   /** `ER15`: inventario de la montura equipada (`game/GameClient.java:5668-5679`). */
   openMountInventory(): string;
   /**
@@ -43,6 +55,12 @@ export interface ExchangeOut {
 
 export const exchange: ExchangeOut = Object.freeze({
   openMountInventory: () => "ER15",
+  requestCraft: (type: 12 | 13, playerId: number, skillId: number) =>
+    `ER${type}|${wireInt(playerId, "ER.id")}|${wireInt(skillId, "ER.skill")}`,
+  payItem: (bar: 1 | 2, add: boolean, guid: number, quantity: number) =>
+    `EP${bar}O${add ? "+" : "-"}${wireInt(guid, "EP.guid")}|${wireInt(quantity, "EP.quantity")}`,
+  payKamas: (bar: 1 | 2, kamas: number) =>
+    `EP${bar}G${wireInt(kamas, "EP.kamas")}`,
   openOwnStore: (characterId: number) =>
     `ER6|${wireInt(characterId, "ER6.characterId")}`,
   sellInStore: (guid: number, quantity: number, price: number) =>

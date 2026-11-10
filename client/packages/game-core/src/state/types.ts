@@ -47,6 +47,7 @@ import type { AutopilotState, EdgesState } from "./navigation";
 import type { PrestigeState } from "./prestige";
 import type { QuestsState } from "./quests";
 import type { QuickSet, QuickSetPending } from "./quickSets";
+import type { SecureCraftState } from "./secureCraft";
 import type { WorldSystemsState } from "./world";
 import type { WorldEntryState } from "./worldEntry";
 
@@ -553,6 +554,8 @@ export interface ExchangeState {
   merchant?: readonly MerchantEntry[];
   /** Pods del inventario de la montura (`Ew`, `ECK15`; sprint 47 H64). */
   mountPods?: { pods: number; max: number };
+  /** Taller con cliente (`ECK12` artesano, `ECK13` cliente; sprint 48, H23; `state/secureCraft.ts`). */
+  secureCraft?: SecureCraftState;
   /** Mercadillo (`ECK10` venta, `ECK11` compra; sprint 25 T5): existe mientras dure ese intercambio. */
   hdv?: HdvState;
   /** `EL` de un tipo aún sin interpretar (4, 6, 8, 15), tal cual (`docs/backlog.md`). */

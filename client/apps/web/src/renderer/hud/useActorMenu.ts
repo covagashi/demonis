@@ -116,6 +116,7 @@ export function useActorMenu(
           availableIntents: AVAILABLE_INTENTS,
           inFight: state.fight != null,
           emotes: state.worldEntry.emotes,
+          publicCrafts: state.worldEntry.publicCrafts,
           fight:
             state.fight == null
               ? null

@@ -1,5 +1,5 @@
 import type { FamilyEntry } from "../entry";
-import { at, fail, int, rest, splitExact } from "../fields";
+import { at, color, fail, flag, int, rest, splitExact } from "../fields";
 
 /**
  * Familia `job` (sprint 21 T5): oficios (`JS`, `JX`, `JO`, `JN`). Fuentes relativas a `02-game/src/`.
@@ -74,7 +74,16 @@ export interface JobLevelPacket {
 export type JobCraftResultPacket = {
   kind: "job.craftResult";
 } & (
-  | { ok: true; templateId: number }
+  | {
+      ok: true;
+      templateId: number;
+      /**
+       * Solo en el taller con cliente (sprint 48, H23): `EcK;<plantilla>;T<cliente>;<efectos>` al
+       * artesano (`target`) y `EcK;<plantilla>;B<artesano>;<efectos>` al cliente (`by`)
+       * (`job/JobAction.java:763-764`). En el resto la propiedad no existe.
+       */
+      peer?: { role: "target" | "by"; name: string };
+    }
   | { ok: false; reason: "invalid" | "failed" }
 );
 
@@ -133,8 +142,57 @@ export interface JobPublicCraftsPacket {
   skills: number[];
 }
 
+/**
+ * `EW+` / `EW-` sin id (sprint 48, H39): estado del modo público propio, respuesta a `EW+`/`EW-`
+ * (`game/GameClient.java:5925-5957`, `setPublicMode`; AS2 `aks/Exchange.as` `onCraftPublicMode`).
+ */
+export interface JobPublicModePacket {
+  kind: "job.publicMode";
+  enabled: boolean;
+}
+
+/**
+ * Fila del libro de artesanos (sprint 48, H39): `EJ+<oficio>;<id>;<nombre>;<nivel>;<mapa>;
+ * <enTaller>;<clase>;<sexo>;<c1>,<c2>,<c3>;<accesorios>;<bits>,<casillas>` (`game/GameClient.java:
+ * 5887-5923`, `bookOfArtisant`). `EJ-<oficio>;<id>` la quita (AS2 `onCrafterListChanged`; Demonis no
+ * lo manda). Colores en hex o `-1`; accesorios tal cual (`getGMStuffString`).
+ */
+export type JobCrafterPacket = {
+  kind: "job.crafter";
+  jobId: number;
+  playerId: number;
+} & (
+  | { op: "remove" }
+  | {
+      op: "add";
+      name: string;
+      level: number;
+      mapId: number;
+      inWorkshop: boolean;
+      breed: number;
+      sex: number;
+      colors: [number, number, number];
+      accessories: string;
+      notFree: boolean;
+      freeIfFailed: boolean;
+      resourcesNeeded: boolean;
+      /** Casillas mínimas tal cual (`JO`); el Flash enseña 2 si vale 0 o 1 (`JobOptions.as`). */
+      publicSlots: number;
+    }
+);
+
+/** `Ej+<oficio>` / `Ej-<oficio>`: el oficio entra en el libro de artesanos o sale (`GameClient.java:5925-5957`). */
+export interface JobCrafterReferencePacket {
+  kind: "job.crafterReference";
+  added: boolean;
+  jobId: number;
+}
+
 export type JobPacket =
   | JobPublicCraftsPacket
+  | JobPublicModePacket
+  | JobCrafterPacket
+  | JobCrafterReferencePacket
   | JobSkillsPacket
   | JobXpPacket
   | JobOptionsPacket
@@ -232,10 +290,20 @@ function parseCraftResult(line: string): JobCraftResultPacket {
     return { kind: "job.craftResult", ok: false, reason: "failed" };
   }
   if (!body.startsWith("K;")) fail(`Ec: respuesta desconocida ${body}`);
+  // Taller con cliente: `K;<plantilla>;T<nombre>;<efectos>` o `;B<nombre>;` (job/JobAction.java:763-764).
+  const [template, who, ...extra] = body.slice(2).split(";");
+  const templateId = int(template, "Ec.templateId");
+  if (who === undefined)
+    return { kind: "job.craftResult", ok: true, templateId };
+  if (extra.length !== 1)
+    fail("EcK: se esperaba <plantilla>;<T|B><nombre>;<efectos>");
+  const role = who.charAt(0);
+  if (role !== "T" && role !== "B") fail(`EcK: rol desconocido ${role}`);
   return {
     kind: "job.craftResult",
     ok: true,
-    templateId: int(body.slice(2), "Ec.templateId"),
+    templateId,
+    peer: { role: role === "T" ? "target" : "by", name: who.slice(1) },
   };
 }
 
@@ -285,19 +353,74 @@ function parseObjectSign(line: string): InfoObjectSignPacket {
 }
 
 // client/Player.java:7387-7421; common/SocketManager.java:2592-2596
-function parsePublicCrafts(line: string): JobPublicCraftsPacket {
+function parsePublicCrafts(
+  line: string,
+): JobPublicCraftsPacket | JobPublicModePacket {
   const body = rest(line, "EW");
   const sign = body.charAt(0);
   if (sign !== "+" && sign !== "-")
     fail("EW: se esperaba + o - tras el prefijo");
+  // `EW+`/`EW-` solos: modo público propio (game/GameClient.java:5940,5953).
+  if (body.length === 1)
+    return { kind: "job.publicMode", enabled: sign === "+" };
   const [idText, list, ...extra] = body.slice(1).split("|");
   if (extra.length > 0) fail("EW: demasiados campos");
   const actorId = int(idText, "EW.actorId");
   const skills: number[] = [];
   if (sign === "+" && list !== undefined && list !== "") {
-    for (const skill of list.split(";")) skills.push(int(skill, "EW.skill"));
+    // `setPublicMode` junta `JobConstant.actionMetier` de cada oficio, con huecos vacíos (`;;163;`).
+    for (const skill of list.split(";")) {
+      if (skill !== "") skills.push(int(skill, "EW.skill"));
+    }
   }
   return { kind: "job.publicCrafts", actorId, visible: sign === "+", skills };
+}
+
+// game/GameClient.java:5887-5923 (bookOfArtisant); AS2 aks/Exchange.as onCrafterListChanged
+function parseCrafter(line: string): JobCrafterPacket {
+  const body = rest(line, "EJ");
+  const sign = body.charAt(0);
+  if (sign !== "+" && sign !== "-") fail("EJ: se esperaba + o -");
+  const f = body.slice(1).split(";");
+  const jobId = int(f[0], "EJ.jobId");
+  const playerId = int(f[1], "EJ.playerId");
+  if (sign === "-")
+    return { kind: "job.crafter", jobId, playerId, op: "remove" };
+  if (f.length !== 11)
+    fail(`EJ+: se esperaban 11 campos, llegaron ${f.length}`);
+  const [c1, c2, c3] = splitExact(f[8] ?? "", ",", 3, "EJ.colors");
+  const [bits, slots] = splitExact(f[10] ?? "", ",", 2, "EJ.options");
+  const b = int(bits, "EJ.bits");
+  return {
+    kind: "job.crafter",
+    jobId,
+    playerId,
+    op: "add",
+    name: f[2] ?? "",
+    level: int(f[3], "EJ.level"),
+    mapId: int(f[4], "EJ.mapId"),
+    inWorkshop: flag(f[5], "EJ.inWorkshop"),
+    breed: int(f[6], "EJ.breed"),
+    sex: int(f[7], "EJ.sex"),
+    colors: [color(c1, "EJ.c1"), color(c2, "EJ.c2"), color(c3, "EJ.c3")],
+    accessories: f[9] ?? "",
+    notFree: (b & 1) === 1,
+    freeIfFailed: (b & 2) === 2,
+    resourcesNeeded: (b & 4) === 4,
+    publicSlots: int(slots, "EJ.slots"),
+  };
+}
+
+// game/GameClient.java:5925-5957 (setPublicMode)
+function parseCrafterReference(line: string): JobCrafterReferencePacket {
+  const body = rest(line, "Ej");
+  const sign = body.charAt(0);
+  if (sign !== "+" && sign !== "-") fail("Ej: se esperaba + o -");
+  return {
+    kind: "job.crafterReference",
+    added: sign === "+",
+    jobId: int(body.slice(1), "Ej.jobId"),
+  };
 }
 
 /** Entradas de la familia (`JS`, `JX`, `JO`, `JN`, `Ec`, `EA`, `Ea`, `IQ`, `IO`). */
@@ -305,8 +428,22 @@ export const JOB_ENTRIES: readonly FamilyEntry<JobPacket>[] = [
   {
     prefix: "EW",
     kind: "job.publicCrafts",
-    source: "client/Player.java:7387-7421; common/SocketManager.java:2592-2596",
+    also: ["job.publicMode"],
+    source:
+      "client/Player.java:7387-7421; common/SocketManager.java:2592-2596; game/GameClient.java:5925-5957",
     parse: parsePublicCrafts,
+  },
+  {
+    prefix: "EJ",
+    kind: "job.crafter",
+    source: "game/GameClient.java:5887-5923",
+    parse: parseCrafter,
+  },
+  {
+    prefix: "Ej",
+    kind: "job.crafterReference",
+    source: "game/GameClient.java:5925-5957",
+    parse: parseCrafterReference,
   },
   {
     prefix: "JS",

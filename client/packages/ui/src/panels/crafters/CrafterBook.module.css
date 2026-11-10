@@ -1,0 +1,102 @@
+/* Libro de artesanos (sprint 48, H39): pergamino de la maqueta v13, tabla de filas. */
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  height: 100%;
+  min-height: 0;
+  font-family: var(--font-ui);
+  color: var(--c-text);
+}
+
+.tableBox {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  border: var(--bw-1) solid var(--c-wood-500);
+  border-radius: var(--radius-m);
+  background: var(--c-field);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-s);
+}
+
+.table th {
+  position: sticky;
+  top: 0;
+  padding: var(--space-1) var(--space-2);
+  text-align: left;
+  font-weight: var(--fw-bold);
+  color: var(--c-parch-50);
+  background: var(--c-wood-800);
+}
+
+.table td {
+  padding: var(--space-1) var(--space-2);
+  border-bottom: var(--bw-1) solid var(--c-parch-300);
+}
+
+.table tbody tr {
+  cursor: pointer;
+}
+
+.table tbody tr:hover,
+.table tbody tr:focus-visible {
+  background: var(--c-parch-200);
+  outline: none;
+}
+
+.table tbody tr[data-selected] {
+  background: var(--c-selected);
+}
+
+.empty {
+  margin: var(--space-3);
+  font-size: var(--fs-s);
+  font-style: italic;
+  color: var(--c-text-muted);
+}
+
+.footer,
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-family: var(--font-ui);
+  font-size: var(--fs-s);
+  color: var(--c-text);
+}
+
+.card h4,
+.card h5 {
+  margin: 0;
+}
+
+.cardJob {
+  margin: 0;
+  color: var(--c-text-muted);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+}
+
+.facts dt {
+  font-weight: var(--fw-bold);
+}
+
+.facts dd {
+  margin: 0;
+}
