@@ -191,6 +191,16 @@ export {
   toggleCompanionIntent,
 } from "./frigost/companions";
 export {
+  checkGuildBoost,
+  checkGuildSpellBoost,
+  GUILD_BOOST_RULES,
+  GUILD_SPELL_BOOST_COST,
+  GUILD_SPELL_MAX_LEVEL,
+  type GuildBoostCheck,
+  type GuildBoostRule,
+  guildBoostRule,
+} from "./guild/boosts";
+export {
   can,
   GUILD_LEADER_RIGHTS,
   GUILD_RIGHTS,
@@ -454,6 +464,8 @@ export type {
   EditGuildNoteIntent,
   FreeMountIntent,
   FriendsIntent,
+  GuildBoostIntent,
+  GuildBoostSpellIntent,
   GuildIntent,
   HdvBuyIntent,
   HdvHistoryPageIntent,

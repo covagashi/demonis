@@ -480,3 +480,102 @@
   font: inherit;
   color: var(--c-text);
 }
+
+/* Mejoras (sprint 47, H61): dos columnas, características y hechizos del recaudador. */
+.boosts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+  gap: var(--space-3) var(--space-4);
+  padding-top: var(--space-2);
+}
+
+.points {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: baseline;
+  gap: var(--space-3);
+  font-size: var(--fs-m);
+  color: var(--c-wood-600);
+}
+
+.bcol {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: var(--space-1);
+  overflow-y: auto;
+}
+
+.bcol h5 {
+  margin: 0;
+  font-size: var(--fs-m);
+  color: var(--c-wood-600);
+}
+
+.brow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto calc(28 * var(--u));
+  align-items: center;
+  gap: var(--space-2);
+  min-height: calc(32 * var(--u));
+  padding: 0 var(--space-2);
+  border: var(--bw-1) solid var(--c-line);
+  border-radius: var(--radius-m);
+  background: var(--c-parch-100);
+  font-size: var(--fs-s);
+  color: var(--c-text);
+}
+
+.brow[data-off] {
+  color: var(--c-text-muted);
+}
+
+.spell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.spell i {
+  display: inline-flex;
+  flex: none;
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+  overflow: hidden;
+}
+
+.brow[data-off] .spell i {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.plus {
+  width: calc(28 * var(--u));
+  height: calc(28 * var(--u));
+  padding: 0;
+  border: var(--bw-1) solid var(--c-parch-400);
+  border-radius: var(--radius-m);
+  background: var(--c-parch-50);
+  font: inherit;
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  color: var(--c-wood-600);
+  cursor: pointer;
+}
+
+.plus:hover:not([data-disabled]) {
+  background: var(--c-selected);
+}
+
+.plus[data-disabled] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.plus:focus-visible {
+  outline: var(--bw-2) solid var(--c-accent);
+}

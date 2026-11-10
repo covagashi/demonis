@@ -2,7 +2,8 @@
  * Ventana del gremio de la sesión activa (sprint 23, T9). `@dc/ui` es presentacional; aquí se pasan
  * el estado, las intenciones (`session.do`), los rangos del lang `ranks`, el nombre de la clase
  * (lang `classes`), la cara del gfx (`artworks/faces/<gfx>.webp`) y el relleno del chat para el
- * mensaje privado. Se abre desde el botón Gremio del menú del banner o con `G` (`panelStore`).
+ * mensaje privado, y el nombre y el icono de los hechizos del recaudador (pestaña Mejoras).
+ * Se abre desde el botón Gremio del menú del banner o con `G` (`panelStore`).
  * La invitación entrante se muestra aunque la ventana esté cerrada.
  */
 
@@ -10,6 +11,7 @@ import {
   type LangData,
   modernClassById,
   type SessionState,
+  spellInfo,
 } from "@dc/game-core";
 import {
   chatPrefill,
@@ -23,6 +25,7 @@ import {
 import { type ReactElement, useCallback, useMemo } from "react";
 
 import { setPanelOpen, useOpenPanels } from "./panelStore";
+import { SpellIcon, useSpellIconAtlas } from "./spellIcons";
 
 const selectState = (s: SessionState | null): SessionState | null => s;
 
@@ -75,6 +78,20 @@ export function GuildHost({
     [assetsBaseUrl],
   );
   const ranks = useMemo(() => ranksOf(lang), [lang]);
+  const atlas = useSpellIconAtlas(assetsBaseUrl);
+  const spellName = useCallback(
+    (id: number) => spellInfo(id, lang, null).name,
+    [lang],
+  );
+  const spellIcon = useCallback(
+    (id: number) => {
+      const icon = spellInfo(id, lang, null).icon;
+      return icon?.kind === "atlas" ? (
+        <SpellIcon atlas={atlas} iconId={icon.iconId} size={24} />
+      ) : null;
+    },
+    [lang, atlas],
+  );
   if (state === null || state.phase !== "world") return null;
   return (
     <>
@@ -86,6 +103,8 @@ export function GuildHost({
           ranks={ranks}
           classNameOf={className}
           faceFor={face}
+          spellName={spellName}
+          spellIcon={spellIcon}
           onWhisper={(name) => chatPrefill(state.sessionId, `/w ${name} `)}
           initialPosition={{ x: 240, y: 24 }}
           onClose={() => setPanelOpen("guild", false)}

@@ -329,3 +329,75 @@ describe("guild intents", () => {
     ).toEqual({ ok: false, reason: "phase" });
   });
 });
+
+describe("guild boosts (H61)", () => {
+  const withBoosts = (line: string, rights = "1") =>
+    feed(reduce, guildWorld(rights), [line]);
+
+  it("sends gB and gb with the right and enough points", () => {
+    const s = withBoosts("gIB500|5|1000|100|100|1|12|451;0|452;3");
+    for (const key of ["o", "p", "x", "k"] as const) {
+      expect(run(s, { type: "guildBoost", key }).effects).toEqual([
+        { type: "send", line: `gB${key}` },
+      ]);
+    }
+    expect(run(s, { type: "guildBoostSpell", spellId: 452 }).effects).toEqual([
+      { type: "send", line: "gb452" },
+    ]);
+  });
+
+  it("charges like the server: 1 per stat, 10 per collector, 5 per spell", () => {
+    const four = withBoosts("gIB500|5|1000|100|100|1|4|451;0");
+    expect(run(four, { type: "guildBoost", key: "p" }).result).toEqual({
+      ok: true,
+    });
+    expect(run(four, { type: "guildBoost", key: "k" }).result).toEqual({
+      ok: false,
+      reason: "noCapital",
+    });
+    expect(run(four, { type: "guildBoostSpell", spellId: 451 }).result).toEqual(
+      { ok: false, reason: "noCapital" },
+    );
+    const none = withBoosts("gIB500|5|1000|100|100|1|0|451;0");
+    expect(run(none, { type: "guildBoost", key: "x" }).result).toEqual({
+      ok: false,
+      reason: "noCapital",
+    });
+  });
+
+  it("stops at the caps of the lang table", () => {
+    const capped = withBoosts("gIB500|5|5000|500|400|50|99|451;5");
+    for (const key of ["o", "p", "x", "k"] as const) {
+      expect(run(capped, { type: "guildBoost", key }).result).toEqual({
+        ok: false,
+        reason: "maxLevel",
+      });
+    }
+    expect(
+      run(capped, { type: "guildBoostSpell", spellId: 451 }).result,
+    ).toEqual({ ok: false, reason: "maxLevel" });
+    expect(
+      run(capped, { type: "guildBoostSpell", spellId: 999 }).result,
+    ).toEqual({ ok: false, reason: "notFound" });
+  });
+
+  it("needs the BOOST right and the gIB data", () => {
+    const line = "gIB500|5|1000|100|100|1|12|451;0";
+    expect(
+      run(withBoosts(line, "0"), { type: "guildBoost", key: "p" }).result,
+    ).toEqual({ ok: false, reason: "noRights" });
+    expect(
+      run(withBoosts(line, String(GUILD_RIGHTS.BOOST)), {
+        type: "guildBoost",
+        key: "p",
+      }).result,
+    ).toEqual({ ok: true });
+    expect(run(guildWorld(), { type: "guildBoost", key: "p" }).result).toEqual({
+      ok: false,
+      reason: "unavailable",
+    });
+    expect(
+      run(withBoosts(line), { type: "guildBoost", key: "w" } as never).result,
+    ).toEqual({ ok: false, reason: "invalid" });
+  });
+});

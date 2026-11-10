@@ -139,8 +139,9 @@ export interface GuildMembersPacket {
 /** `gIB`: mejoras (boosts) y hechizos del gremio. */
 export interface GuildBoostsPacket {
   kind: "guild.boosts";
-  /** Primer campo: `100 * nivel` (significado exacto sin verificar). */
+  /** Vida del recaudador, `100 * nivel` (`Guild.parseCollectorToGuild`; `GuildInfos.setBoosts` lo llama `nLP`). */
   base: number;
+  /** Nivel del gremio, que el Flash muestra como bonus de daño del recaudador (`nBonusDamage`). */
   level: number;
   pods: number;
   prospecting: number;

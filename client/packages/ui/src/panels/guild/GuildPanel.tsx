@@ -2,7 +2,7 @@
  * Ventana del gremio (sprint 23, T9). Maqueta v13 aprobada (`docs/maquetas/capturas/23-gremio.webp`,
  * `fuente/menu/menus.js` `renderG`): cabecera con emblema, nombre, nivel y barra de XP, chips
  * («N miembros · N conectados», «Tu rango», «Das el N % de tu XP»), «Mensaje del gremio» y las
- * pestañas Miembros, Recaudadores y Rangos y derechos.
+ * pestañas Miembros, Recaudadores, Mejoras y Rangos y derechos.
  *
  * Presentacional: lee `state.social.guild` y solo llama a `onIntent` (`requestGuildInfo`,
  * `kickFromGuild`, `setMemberProfile`, `editGuildAnnounce`, `editGuildNote`). Los derechos se
@@ -13,6 +13,9 @@
  *   rangos del lang `ranks` con su número de miembros y edita los derechos del miembro elegido.
  * - Los recaudadores solo traen estado, coordenadas y quién los puso (`gIT`): sin kamas, pods ni
  *   XP, y sin botón «Defender» (no hay intención de defensa todavía; `docs/backlog.md`).
+ * - Mejoras (sprint 47, H61) no está en la maqueta: sigue la «Personnalisation» del Flash
+ *   (`GuildBoostsViewer.as`): vida, daño, pods, prospección, sabiduría y recaudadores, con un botón
+ *   «+» por característica y por hechizo, visible con el derecho `BOOST`. Pide `gIB` al abrirla.
  * - Sin pestañas Casas ni Cercados (la maqueta no las tiene; `gIH`/`gIF` no se piden).
  * - Sin assets de emblema (decisión 3 del sprint): círculo con las iniciales y los colores del emblema.
  *
@@ -21,14 +24,26 @@
 
 import {
   can,
+  checkGuildBoost,
+  checkGuildSpellBoost,
+  GUILD_BOOST_RULES,
   GUILD_RIGHTS,
+  GUILD_SPELL_BOOST_COST,
+  GUILD_SPELL_MAX_LEVEL,
   type GuildMember,
   type GuildState,
   type Intent,
   type IntentResult,
   type SessionState,
 } from "@dc/game-core";
-import { type ReactElement, useEffect, useMemo, useRef, useState } from "react";
+import {
+  type ReactElement,
+  type ReactNode,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 
 import { Button } from "../../components/Button";
 import { Checkbox } from "../../components/Checkbox";
@@ -59,11 +74,15 @@ export interface GuildPanelProps {
   faceFor?: ((gfx: number) => string | null) | undefined;
   /** Mensaje privado a un jugador (rellena el chat con `/w nombre `). */
   onWhisper?: ((name: string) => void) | undefined;
+  /** Nombre de un hechizo (lang `spells`); sin él se pinta «Hechizo N». */
+  spellName?: ((spellId: number) => string) | undefined;
+  /** Icono de un hechizo; sin él no se pinta icono. */
+  spellIcon?: ((spellId: number) => ReactNode) | undefined;
   onClose: () => void;
   initialPosition?: { x: number; y: number };
 }
 
-type Tab = "members" | "collectors" | "rights";
+type Tab = "members" | "collectors" | "boosts" | "rights";
 type SortKey = "name" | "rank" | "xpGave" | "xpPercent" | "online";
 interface Sort {
   key: SortKey | null;
@@ -222,6 +241,8 @@ export function GuildPanel({
   classNameOf,
   faceFor,
   onWhisper,
+  spellName,
+  spellIcon,
   onClose,
   initialPosition,
 }: GuildPanelProps): ReactElement {
@@ -249,6 +270,9 @@ export function GuildPanel({
   useEffect(() => {
     if (tab === "collectors" && guildName !== null) {
       onIntent({ type: "requestGuildInfo", section: "T" });
+    }
+    if (tab === "boosts" && guildName !== null) {
+      onIntent({ type: "requestGuildInfo", section: "B" });
     }
   }, [tab]);
 
@@ -648,6 +672,163 @@ export function GuildPanel({
       </div>
     );
 
+  // Mejoras: el servidor contesta cada `gB`/`gb` con un `gIB` nuevo, no hace falta volver a pedirlo.
+  const boosts = guild.boosts;
+  const canBoost = can(rights, GUILD_RIGHTS.BOOST);
+  const boostsPane =
+    boosts === null ? (
+      <p className={styles.empty} role="status">
+        {t("panels.guild.loading")}
+      </p>
+    ) : (
+      <div className={styles.boosts} data-testid="guild-boosts">
+        <div className={styles.points}>
+          <b data-testid="guild-boost-points">
+            {t("panels.guild.boost.points", { n: boosts.capital })}
+          </b>
+          <span className={styles.note}>
+            {canBoost
+              ? t("panels.guild.boost.pointsHint")
+              : t("panels.guild.boost.readOnly")}
+          </span>
+        </div>
+        <section className={styles.bcol}>
+          <h5>{t("panels.guild.boost.stats")}</h5>
+          <div className={styles.brow}>
+            <span>{t("panels.guild.boost.lp")}</span>
+            <b>{fmt.format(boosts.base)}</b>
+          </div>
+          <div className={styles.brow}>
+            <span>{t("panels.guild.boost.damage")}</span>
+            <b>{fmt.format(boosts.level)}</b>
+          </div>
+          {GUILD_BOOST_RULES.map((rule) => {
+            const name = t(`panels.guild.boost.${rule.key}`);
+            const check = checkGuildBoost(boosts, rule.key);
+            const detail =
+              check === "maxLevel"
+                ? t("panels.guild.boost.maxed")
+                : t("panels.guild.boost.cost", {
+                    cost: rule.cost,
+                    step: rule.step,
+                    max: fmt.format(rule.max),
+                  });
+            return (
+              <div
+                key={rule.key}
+                className={styles.brow}
+                data-testid="guild-boost"
+                data-key={rule.key}
+              >
+                <span>{name}</span>
+                <b>{fmt.format(rule.value(boosts))}</b>
+                {canBoost && (
+                  <Tooltip
+                    side="top"
+                    content={
+                      <HudTip
+                        title={detail}
+                        {...(check === "noCapital"
+                          ? { detail: t("panels.guild.boost.noPoints") }
+                          : {})}
+                      />
+                    }
+                  >
+                    <button
+                      type="button"
+                      className={styles.plus}
+                      aria-label={t("panels.guild.boost.add", { name })}
+                      aria-disabled={check !== "ok" || undefined}
+                      data-disabled={check !== "ok" || undefined}
+                      onClick={() => {
+                        if (check === "ok") {
+                          run({ type: "guildBoost", key: rule.key });
+                        }
+                      }}
+                    >
+                      +
+                    </button>
+                  </Tooltip>
+                )}
+              </div>
+            );
+          })}
+        </section>
+        <section className={styles.bcol}>
+          <h5>{t("panels.guild.boost.spells")}</h5>
+          {boosts.spells.length === 0 ? (
+            <p className={styles.note}>{t("panels.guild.boost.noSpells")}</p>
+          ) : (
+            [...boosts.spells]
+              .sort((a, b) => a.id - b.id)
+              .map((spell) => {
+                const name =
+                  spellName?.(spell.id) ??
+                  t("panels.guild.boost.spellN", { n: spell.id });
+                const check = checkGuildSpellBoost(boosts, spell.id);
+                return (
+                  <div
+                    key={spell.id}
+                    className={styles.brow}
+                    data-testid="guild-boost-spell"
+                    data-level={spell.level}
+                    data-off={spell.level === 0 || undefined}
+                  >
+                    <span className={styles.spell}>
+                      <i aria-hidden="true">{spellIcon?.(spell.id)}</i>
+                      {name}
+                    </span>
+                    <b>
+                      {t("panels.guild.boost.spellLevel", {
+                        level: spell.level,
+                        max: GUILD_SPELL_MAX_LEVEL,
+                      })}
+                    </b>
+                    {canBoost && (
+                      <Tooltip
+                        side="top"
+                        content={
+                          <HudTip
+                            title={
+                              check === "maxLevel"
+                                ? t("panels.guild.boost.maxed")
+                                : t("panels.guild.boost.spellCost", {
+                                    cost: GUILD_SPELL_BOOST_COST,
+                                  })
+                            }
+                            {...(check === "noCapital"
+                              ? { detail: t("panels.guild.boost.noPoints") }
+                              : {})}
+                          />
+                        }
+                      >
+                        <button
+                          type="button"
+                          className={styles.plus}
+                          aria-label={t("panels.guild.boost.add", { name })}
+                          aria-disabled={check !== "ok" || undefined}
+                          data-disabled={check !== "ok" || undefined}
+                          onClick={() => {
+                            if (check === "ok") {
+                              run({
+                                type: "guildBoostSpell",
+                                spellId: spell.id,
+                              });
+                            }
+                          }}
+                        >
+                          +
+                        </button>
+                      </Tooltip>
+                    )}
+                  </div>
+                );
+              })
+          )}
+        </section>
+      </div>
+    );
+
   // Rangos y derechos: los derechos viven en cada miembro (`gP`), no en el rango.
   const rankList: GuildRankInfo[] = [
     ...(ranks ??
@@ -776,6 +957,11 @@ export function GuildPanel({
                   </>
                 ),
                 content: tab === "collectors" ? collectorsPane : null,
+              },
+              {
+                value: "boosts",
+                label: t("panels.guild.tab.boosts"),
+                content: tab === "boosts" ? boostsPane : null,
               },
               {
                 value: "rights",

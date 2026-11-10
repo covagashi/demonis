@@ -1,6 +1,12 @@
 /** Tipos de las intenciones del sprint 04 (C4). */
 
-import type { EdgeDir, HdvDays, HdvLot, HdvSource } from "@dc/protocol";
+import type {
+  EdgeDir,
+  GuildBoostKey,
+  HdvDays,
+  HdvLot,
+  HdvSource,
+} from "@dc/protocol";
 
 import type { ChatItemRef } from "../chat/types";
 import type { Effect } from "../session/autoReplies";
@@ -1084,8 +1090,20 @@ export interface CreateGuildIntent {
 export interface CloseGuildCreateIntent {
   type: "closeGuildCreate";
 }
+/** `gB<p|x|o|k>`: mejora del recaudador con el derecho `BOOST` (sprint 47, H61). */
+export interface GuildBoostIntent {
+  type: "guildBoost";
+  key: GuildBoostKey;
+}
+/** `gb<hechizo>`: sube un nivel un hechizo del recaudador con el derecho `BOOST` (H61). */
+export interface GuildBoostSpellIntent {
+  type: "guildBoostSpell";
+  spellId: number;
+}
 export type GuildIntent =
   | RequestGuildInfoIntent
+  | GuildBoostIntent
+  | GuildBoostSpellIntent
   | InviteToGuildIntent
   | AcceptGuildInviteIntent
   | RefuseGuildInviteIntent

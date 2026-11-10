@@ -8,6 +8,7 @@ import {
   type SessionState,
 } from "@dc/game-core";
 import { fireEvent, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
 import { ContextMenuProvider } from "../../src/components/ContextMenu";
@@ -257,6 +258,72 @@ describe("GuildPanel", () => {
     );
     expect(
       screen.getByText("El líder tiene siempre todos los derechos."),
+    ).toBeTruthy();
+  });
+});
+
+describe("GuildPanel boosts (H61)", () => {
+  const boosts = {
+    base: 1200,
+    level: 12,
+    pods: 1000,
+    prospecting: 500,
+    wisdom: 40,
+    collectorsMax: 2,
+    capital: 6,
+    spells: [
+      { id: 452, level: 0 },
+      { id: 451, level: 5 },
+    ],
+  };
+
+  it("GuildPanel asks gIB on the boosts tab and spends points with the right", async () => {
+    const user = userEvent.setup();
+    const onIntent = vi.fn((_i: Intent) => ({ ok: true }) as IntentResult);
+    mount(makeState({ myRights: GUILD_RIGHTS.BOOST, boosts }), onIntent);
+    await user.click(screen.getByRole("tab", { name: "Mejoras" }));
+    expect(onIntent).toHaveBeenCalledWith({
+      type: "requestGuildInfo",
+      section: "B",
+    });
+    expect(screen.getByTestId("guild-boost-points").textContent).toBe(
+      "Puntos de mejora: 6",
+    );
+    await user.click(screen.getByRole("button", { name: "Mejorar Pods" }));
+    expect(onIntent).toHaveBeenLastCalledWith({ type: "guildBoost", key: "o" });
+    // Prospección está al máximo (500) y un recaudador cuesta 10: no mandan nada.
+    onIntent.mockClear();
+    await user.click(
+      screen.getByRole("button", { name: "Mejorar Prospección" }),
+    );
+    await user.click(
+      screen.getByRole("button", { name: "Mejorar Recaudadores" }),
+    );
+    expect(onIntent).not.toHaveBeenCalled();
+    await user.click(
+      screen.getByRole("button", { name: "Mejorar Hechizo 452" }),
+    );
+    expect(onIntent).toHaveBeenLastCalledWith({
+      type: "guildBoostSpell",
+      spellId: 452,
+    });
+    const spells = screen.getAllByTestId("guild-boost-spell");
+    expect(spells.map((row) => row.getAttribute("data-level"))).toEqual([
+      "5",
+      "0",
+    ]);
+  });
+
+  it("GuildPanel shows boosts read-only without the right", async () => {
+    const user = userEvent.setup();
+    mount(makeState({ myRights: GUILD_RIGHTS.INVITE, boosts }));
+    await user.click(screen.getByRole("tab", { name: "Mejoras" }));
+    expect(screen.getAllByTestId("guild-boost")).toHaveLength(4);
+    expect(screen.queryByRole("button", { name: /^Mejorar/ })).toBeNull();
+    expect(
+      screen.getByText(
+        "Para gastar puntos hace falta el derecho «Gestionar las mejoras»",
+      ),
     ).toBeTruthy();
   });
 });

@@ -1,11 +1,12 @@
 /**
- * Intenciones de gremio (sprint 23 T5). Envían `gC`, `gV`, `gI*`, `gJ*`, `gK`, `gP` y `gE*`
+ * Intenciones de gremio (sprint 23 T5). Envían `gC`, `gV`, `gI*`, `gJ*`, `gK`, `gP`, `gE*`, `gB` y `gb`
  * (`game/GameClient.java:7643-8350`, en `02-game/src`). Los derechos se comprueban aquí con la
  * regla del servidor (`guild/rights.ts`); sin el derecho la intención se rechaza sin enviar nada.
  */
 
 import { out } from "@dc/protocol";
 
+import { checkGuildBoost, checkGuildSpellBoost } from "../guild/boosts";
 import { can, GUILD_RIGHTS } from "../guild/rights";
 import type { SessionState } from "../state/types";
 import { refuse } from "./login";
@@ -15,6 +16,8 @@ import type {
   CreateGuildIntent,
   EditGuildAnnounceIntent,
   EditGuildNoteIntent,
+  GuildBoostIntent,
+  GuildBoostSpellIntent,
   IntentOutcome,
   InviteToGuildIntent,
   KickFromGuildIntent,
@@ -62,6 +65,51 @@ export function requestGuildInfoIntent(
   if (!SECTIONS.includes(intent.section)) return refuse(state, "invalid");
   if (state.social.guild === null) return refuse(state, "noGuild");
   return send(state, out.guild.info(intent.section));
+}
+
+const BOOST_KEYS = ["p", "x", "o", "k"] as const;
+
+/**
+ * `gB<p|x|o|k>` (`GameClient.java:7690-7718`): con el derecho `BOOST`, los puntos y sin pasar el
+ * tope (`guild/boosts.ts`). Hace falta haber pedido `gIB`; el servidor contesta con otro `gIB`.
+ */
+export function guildBoostIntent(
+  state: SessionState,
+  intent: GuildBoostIntent,
+  _now: number,
+): IntentOutcome {
+  if (!inWorld(state)) return refuse(state, "phase");
+  if (!BOOST_KEYS.includes(intent.key)) return refuse(state, "invalid");
+  const guild = state.social.guild;
+  if (guild === null) return refuse(state, "noGuild");
+  if (!can(guild.myRights, GUILD_RIGHTS.BOOST)) {
+    return refuse(state, "noRights");
+  }
+  if (guild.boosts === null) return refuse(state, "unavailable");
+  const check = checkGuildBoost(guild.boosts, intent.key);
+  if (check !== "ok") return refuse(state, check);
+  return send(state, out.guild.boost(intent.key));
+}
+
+/** `gb<hechizo>` (`GameClient.java:7720-7750`): un hechizo de la lista de `gIB`, 5 puntos. */
+export function guildBoostSpellIntent(
+  state: SessionState,
+  intent: GuildBoostSpellIntent,
+  _now: number,
+): IntentOutcome {
+  if (!inWorld(state)) return refuse(state, "phase");
+  if (!isInt(intent.spellId) || intent.spellId <= 0) {
+    return refuse(state, "invalid");
+  }
+  const guild = state.social.guild;
+  if (guild === null) return refuse(state, "noGuild");
+  if (!can(guild.myRights, GUILD_RIGHTS.BOOST)) {
+    return refuse(state, "noRights");
+  }
+  if (guild.boosts === null) return refuse(state, "unavailable");
+  const check = checkGuildSpellBoost(guild.boosts, intent.spellId);
+  if (check !== "ok") return refuse(state, check);
+  return send(state, out.guild.boostSpell(intent.spellId));
 }
 
 export function inviteToGuildIntent(

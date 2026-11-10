@@ -145,6 +145,8 @@ import {
   createGuildIntent,
   editGuildAnnounceIntent,
   editGuildNoteIntent,
+  guildBoostIntent,
+  guildBoostSpellIntent,
   inviteToGuildIntent,
   kickFromGuildIntent,
   refuseGuildInviteIntent,
@@ -316,6 +318,8 @@ export type {
   FollowMemberIntent,
   FreeMountIntent,
   FriendsIntent,
+  GuildBoostIntent,
+  GuildBoostSpellIntent,
   GuildIntent,
   HdvBuyIntent,
   HdvHistoryPageIntent,
@@ -483,6 +487,8 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   hdvSalesQuery: true,
   hdvMarketQuery: true,
   requestGuildInfo: true,
+  guildBoost: true,
+  guildBoostSpell: true,
   inviteToGuild: true,
   acceptGuildInvite: true,
   refuseGuildInvite: true,
@@ -810,6 +816,10 @@ export function handleIntent(
       return hdvMarketQueryIntent(state, intent, now);
     case "requestGuildInfo":
       return requestGuildInfoIntent(state, intent, now);
+    case "guildBoost":
+      return guildBoostIntent(state, intent, now);
+    case "guildBoostSpell":
+      return guildBoostSpellIntent(state, intent, now);
     case "inviteToGuild":
       return inviteToGuildIntent(state, intent, now);
     case "acceptGuildInvite":
