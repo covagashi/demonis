@@ -101,3 +101,11 @@
     monospace;
   pointer-events: none;
 }
+
+/* Sprint 49 (H49): etiqueta del dueño sobre la puerta de una casa, centrada sobre el puntero. */
+.world-house-tag {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+  z-index: 2;
+}

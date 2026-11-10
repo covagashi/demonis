@@ -153,7 +153,13 @@ describe("guild reducer", () => {
     expect(g?.boosts?.pods).toBe(1000);
     expect(g?.farms).toEqual({ max: 0, farms: [] });
     expect(g?.houses).toEqual([]);
-    expect(g?.collectors).toEqual({ current: 0, max: 0, cost: 1010, list: [] });
+    expect(g?.collectors).toEqual({
+      current: 0,
+      max: 0,
+      cost: 1010,
+      list: [],
+      receivedAt: 0,
+    });
     expect(g?.collectorFights.get(-10000)?.attackers).toHaveLength(1);
     expect(g?.collectorFights.get(-10000)?.defenders).toHaveLength(1);
     const left = feed(reduce, s, ["gITP--10000|11"]);

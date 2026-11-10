@@ -59,21 +59,27 @@ export function reduceFightTeam(
   return withScene(state, { ...scene, fightTeams });
 }
 
-/** `GDO+` / `GDO-`: objetos por celda (un objeto por celda; el último gana). */
+/**
+ * `GDO+` / `GDO-`: objetos por celda (un objeto por celda; el último gana). `GDO+<celda>;0;0` (plantilla 0)
+ * es quitar el objeto del cercado (`Ro`, `game/GameClient.java:9986-9987`).
+ */
 export function reduceGroundObjects(
   state: SessionState,
   packet: PacketOf<"map.groundObjects">,
 ): SessionState {
   const scene = state.world.mapScene;
-  if (packet.op === "remove") {
+  const removes = (o: { templateId: number }): boolean =>
+    packet.op === "remove" || o.templateId === 0;
+  if (packet.objects.every(removes)) {
     if (!packet.objects.some((o) => scene.groundObjects.has(o.cell))) {
       return state;
     }
   }
   const groundObjects = new Map(scene.groundObjects);
   for (const object of packet.objects) {
-    if (packet.op === "add") groundObjects.set(object.cell, object);
-    else groundObjects.delete(object.cell);
+    if (packet.op === "add" && object.templateId !== 0) {
+      groundObjects.set(object.cell, object);
+    } else groundObjects.delete(object.cell);
   }
   return withScene(state, { ...scene, groundObjects });
 }

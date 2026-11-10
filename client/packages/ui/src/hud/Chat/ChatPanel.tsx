@@ -31,6 +31,8 @@ export interface ChatPanelProps {
   onPosition?: (x: number, y: number) => void;
   onInviteToParty?: (name: string) => void;
   onFightResult?: () => void;
+  /** Enlace del aviso de ataque a un recaudador (sprint 49). */
+  onGuildCollectors?: () => void;
   itemType?: (templateId: number) => string | undefined;
   /** Hora `[hh:mm]` en cada línea (ajuste local, apagado por defecto). */
   showTime?: boolean;
@@ -123,6 +125,7 @@ export function ChatPanel({
   onPosition,
   onInviteToParty,
   onFightResult,
+  onGuildCollectors,
   itemType,
   showTime,
   now = Date.now,
@@ -286,6 +289,7 @@ export function ChatPanel({
           {...(onPosition === undefined ? {} : { onPosition })}
           {...(onInviteToParty === undefined ? {} : { onInviteToParty })}
           {...(onFightResult === undefined ? {} : { onFightResult })}
+          {...(onGuildCollectors === undefined ? {} : { onGuildCollectors })}
           onWhisper={(name) => chatPrefill(sessionId, `/w ${name} `)}
         />
       )}

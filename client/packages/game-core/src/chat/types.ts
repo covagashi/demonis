@@ -32,7 +32,26 @@ export type ChatPart =
    * `v` = texto del enlace. Lo produce `fightLogLines` con el hito `end` (T2) y lo hace
    * clicable `ChatLog` (T6).
    */
-  | { t: "fightResult"; v: string };
+  | { t: "fightResult"; v: string }
+  /**
+   * Sprint 49: enlace que abre la pestaña Recaudadores del gremio (`asfunction:onHref,
+   * OpenGuildTaxCollectors` del aviso de ataque, `Guild.as:819`).
+   */
+  | { t: "guildCollectors"; v: string };
+
+/** Parámetro de un texto del lang: tal cual o el nombre de un recaudador (lang `names`). */
+export type ChatLangParam = string | number | { collector: [number, number] };
+
+/**
+ * Texto del lang de una línea local (sprint 49): `key` de `lang.lang` con sus `%1..%n`. `fallback`
+ * es la plantilla en español si el lang no la tiene; `link` convierte la línea en un enlace.
+ */
+export interface ChatLangText {
+  key: string;
+  params: readonly ChatLangParam[];
+  fallback: string;
+  link?: "guildCollectors";
+}
 
 export type ChatLineKind =
   | "message"
@@ -68,6 +87,8 @@ export interface ChatLine {
   itemsData?: string;
   /** Entrada `Im` de origen, para resolverla con el lang. */
   info?: InfoEntry;
+  /** Texto del lang de un aviso local (sprint 49), para resolverlo con el lang. */
+  langText?: ChatLangText;
 }
 
 /** Objeto enlazado en un mensaje: `[name]` en el texto, `templateId` y efectos de red. */

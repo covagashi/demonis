@@ -8,12 +8,14 @@ import { out } from "@dc/protocol";
 
 import { checkGuildBoost, checkGuildSpellBoost } from "../guild/boosts";
 import { can, GUILD_RIGHTS } from "../guild/rights";
+import { requestGuildTab } from "../reducers/guild";
 import type { SessionState } from "../state/types";
 import { refuse } from "./login";
 import type {
   AcceptGuildInviteIntent,
   CloseGuildCreateIntent,
   CreateGuildIntent,
+  DefendCollectorIntent,
   EditGuildAnnounceIntent,
   EditGuildNoteIntent,
   GuildBoostIntent,
@@ -21,9 +23,13 @@ import type {
   IntentOutcome,
   InviteToGuildIntent,
   KickFromGuildIntent,
+  OpenGuildTabIntent,
   RefuseGuildInviteIntent,
+  RemoveCollectorIntent,
   RequestGuildInfoIntent,
   SetMemberProfileIntent,
+  TeleportGuildFarmIntent,
+  TeleportGuildHouseIntent,
 } from "./types";
 
 /** Longitud máxima de un nombre de personaje. */
@@ -304,4 +310,128 @@ export function closeGuildCreateIntent(
 ): IntentOutcome {
   if (!inWorld(state)) return refuse(state, "phase");
   return send(state, out.guild.closeCreate());
+}
+
+/** Derecho de casa «teletransporte del gremio» (`kernel/Constant.java`, `H_GTELE`). */
+export const HOUSE_GUILD_TELEPORT = 128;
+const TABS = ["members", "collectors", "farms", "houses", "boosts", "rights"];
+
+function free(state: SessionState): IntentOutcome | null {
+  if (!inWorld(state)) return refuse(state, "phase");
+  if (state.fight !== null) return refuse(state, "fight");
+  if (state.social.guild === null) return refuse(state, "noGuild");
+  return null;
+}
+
+/**
+ * `gf<mapa>` (`game/GameClient.java:7847-7871`): un cercado de la lista `gIF`. El servidor gasta
+ * la poción de cercado de gremio (9035) o contesta `Im1159` si no la hay.
+ */
+export function teleportGuildFarmIntent(
+  state: SessionState,
+  intent: TeleportGuildFarmIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = free(state);
+  if (blocked !== null) return blocked;
+  if (!isInt(intent.mapId)) return refuse(state, "invalid");
+  const farms = state.social.guild?.farms?.farms ?? [];
+  if (!farms.some((f) => f.mapId === intent.mapId)) {
+    return refuse(state, "notFound");
+  }
+  return send(state, out.guild.teleportFarm(intent.mapId));
+}
+
+/**
+ * `gh<casa>` (`game/GameClient.java:7897-7924`): una casa de `gIH` con el derecho de
+ * teletransporte (`Im1136` si no) y la poción de casa de gremio (8883, `Im1137` si no).
+ */
+export function teleportGuildHouseIntent(
+  state: SessionState,
+  intent: TeleportGuildHouseIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = free(state);
+  if (blocked !== null) return blocked;
+  if (!isInt(intent.houseId)) return refuse(state, "invalid");
+  const house = state.social.guild?.houses?.find(
+    (h) => h.id === intent.houseId,
+  );
+  if (house === undefined) return refuse(state, "notFound");
+  if ((house.rights & HOUSE_GUILD_TELEPORT) === 0) {
+    return refuse(state, "noRights");
+  }
+  return send(state, out.guild.teleportHouse(intent.houseId));
+}
+
+/**
+ * `gF<id>` (`game/GameClient.java:7873-7895`): con el derecho `POSPERCO` y el recaudador fuera de
+ * pelea (`inFight > 0` no se retira).
+ */
+export function removeCollectorIntent(
+  state: SessionState,
+  intent: RemoveCollectorIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = free(state);
+  if (blocked !== null) return blocked;
+  const guild = state.social.guild;
+  if (guild === null) return refuse(state, "noGuild");
+  if (!can(guild.myRights, GUILD_RIGHTS.POSPERCO)) {
+    return refuse(state, "noRights");
+  }
+  const collector = guild.collectors?.list.find(
+    (c) => c.id === intent.collectorId,
+  );
+  if (collector === undefined) return refuse(state, "notFound");
+  if (collector.state !== 0) return refuse(state, "busy");
+  return send(state, out.guild.removeCollector(collector.id));
+}
+
+/**
+ * `gTJ<id>` / `gTV<id>` (`game/GameClient.java:8306-8340`): solo con el recaudador atacado
+ * (`state` 1, colocación; en 2 la pelea ya empezó). El servidor no pide derecho; quita al defensor
+ * si está ocupado al empezar la pelea (`FightPlacement.kt`, `startFightOnce`).
+ */
+export function defendCollectorIntent(
+  state: SessionState,
+  intent: DefendCollectorIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = free(state);
+  if (blocked !== null) return blocked;
+  const guild = state.social.guild;
+  const collector = guild?.collectors?.list.find(
+    (c) => c.id === intent.collectorId,
+  );
+  if (guild === null || collector === undefined) {
+    return refuse(state, "notFound");
+  }
+  const myId = state.character?.id;
+  const defending =
+    guild.collectorFights
+      .get(collector.id)
+      ?.defenders.some((d) => d.id === myId) === true;
+  if (intent.join) {
+    if (collector.state !== 1) return refuse(state, "unavailable");
+    if (defending) return refuse(state, "invalid");
+    return send(state, out.guild.joinDefense(collector.id));
+  }
+  if (!defending) return refuse(state, "invalid");
+  return send(state, out.guild.leaveDefense(collector.id));
+}
+
+/** Local: abre el gremio en una pestaña (enlace del aviso de ataque). No manda nada. */
+export function openGuildTabIntent(
+  state: SessionState,
+  intent: OpenGuildTabIntent,
+  _now: number,
+): IntentOutcome {
+  if (!TABS.includes(intent.tab)) return refuse(state, "invalid");
+  if (state.social.guild === null) return refuse(state, "noGuild");
+  return {
+    result: { ok: true },
+    state: requestGuildTab(state, intent.tab),
+    effects: [],
+  };
 }

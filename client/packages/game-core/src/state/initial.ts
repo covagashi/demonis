@@ -30,6 +30,7 @@ export function createSocialState(): SocialState {
     guildInvite: null,
     guildCreate: { open: false, error: null },
     guildResult: null,
+    guildTab: null,
     loaded: { friends: false, enemies: false },
     pendingRemoval: { friend: null, enemy: null },
     lastError: null,

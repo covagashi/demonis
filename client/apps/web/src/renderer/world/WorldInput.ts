@@ -33,6 +33,7 @@ import {
   selectIsMyTurn,
   selectMovePreview,
   selectObjectMenu,
+  selectParkObjectAt,
   selectPlayedFighter,
   selectPlayedId,
   selectPlayedTeam,
@@ -53,12 +54,12 @@ import {
   type WorldEventName,
   type WorldView,
 } from "@dc/world";
-
 import type {
   FightInputMode,
   FightUiCommands,
   FightUiState,
 } from "../fight/fightUi";
+import { itemName } from "../hud/langLookup";
 
 /** Menú de habilidades que hay que enseñar. */
 export interface WorldMenuRequest {
@@ -69,6 +70,11 @@ export interface WorldMenuRequest {
   /** Celda del objeto: la recibe `useObject` al elegir una entrada. */
   cell: number;
   entries: readonly ObjectMenuEntry[];
+  /**
+   * `parkObject` (sprint 49, H40): menú de un objeto de crianza del cercado del gremio; su única
+   * entrada manda `removeParkObject` (`Ro`) en vez de `useObject`.
+   */
+  kind?: "parkObject";
 }
 
 /** Puente con el estado de UI de pelea compartido (`fight/fightUi.ts`). */
@@ -487,6 +493,24 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
     // Sprint 47 (H19): las espadas de una pelea (`Gc+`) abren «Peleas del mapa» en vez de andar.
     const flags = deps.getState()?.world.mapScene.fightFlags;
     const cell = e.cellId;
+    // Sprint 49 (H40): un objeto de crianza del cercado del gremio abre «Retirar» (`Ro`).
+    const state = deps.getState();
+    const parkObject = state === null ? null : selectParkObjectAt(state, cell);
+    if (parkObject !== null) {
+      deps.openMenu({
+        x: e.screen.x,
+        y: e.screen.y,
+        title:
+          itemName(deps.getLang(), parkObject.templateId) ??
+          t("world.park.object"),
+        cell,
+        kind: "parkObject",
+        entries: [
+          { skillId: -1, label: t("world.park.remove"), enabled: true },
+        ],
+      });
+      return;
+    }
     if (
       deps.openFights !== undefined &&
       flags !== undefined &&

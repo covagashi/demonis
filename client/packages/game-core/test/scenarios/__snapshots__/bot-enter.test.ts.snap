@@ -285,6 +285,7 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
     },
     "guildInvite": null,
     "guildResult": null,
+    "guildTab": null,
     "ignored": [],
     "lastError": null,
     "loaded": {
@@ -314,6 +315,7 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
     "document": null,
     "harvest": null,
     "houseDialog": null,
+    "houseGuild": null,
     "houses": [],
     "lastSkill": null,
     "mapScene": {
@@ -331,6 +333,7 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
       "riding": false,
       "xpShare": 0,
     },
+    "ownedHouses": [],
     "park": null,
     "publicMode": false,
     "serverTime": {

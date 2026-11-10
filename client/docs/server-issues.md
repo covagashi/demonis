@@ -164,6 +164,20 @@ fallaría. No se ha aislado cuál de las dos es nula en las ejecuciones fallidas
 bien. El cliente no puede hacer nada salvo repetir el reto. No se toca el servidor sin permiso; cuando se
 aborde, valorar comprobar las dos celdas y cancelar el duelo con un aviso en lugar de lanzar.
 
+## ~~`gTJ`/`gTV` nunca encuentran el recaudador; `gITP-` lleva el id equivocado~~ RESUELTO (10-nov-2026, sprint 49)
+
+`joinOrLeaveTaxCollector` (`Demonis/02-game/src/game/GameClient.java:8306-8340`) convierte el id a base 36 y lo vuelve
+a leer en decimal: `Integer.parseInt(Integer.toString(-50, 36))` lanza con cualquier id de -10 hacia abajo, y los ids de
+recaudador empiezan en -50 (`CollectorData.getId`). Además, al dejar la defensa manda `gITP-<id>|<jugador>` con el id de
+cada miembro que lo recibe (`:8330-8331`, la variable de la lambda tapa a `this.player`). Arreglado en
+`server/game/src/game/handler/GuildPackets.kt`: el id se lee en decimal (sin el `|<defensor>` que añade el Flash) y el
+`gITP-` lleva el id de quien se va. Probado con `record-sprint49.ts collector`: `gTJ-10000` da `gITP+`, `gTV-10000` da
+`gITP--10000|12` (Dcuno) y el defensor entra en la pelea al acabar la colocación (`fixtures/golden/guild/collector-defense.jsonl`).
+
+Sin arreglar ni investigar (no bloquean el sprint): `gITp+-10000` llega sin atacantes aunque Dcdos ataca
+(`Collector.parseAttaqueToGuild` lista `getFighters(1)`; falta comprobar qué equipo es) y, si el atacante abandona, no
+llega `gAS`, solo el `cs` «Tu recaudador gana la victoria» (`FightEnd.kt:628` manda la `S` en otra rama).
+
 ## ~~`OM` de equipar y desequipar no hace nada: bloque convertido en lambda sin invocar~~ RESUELTO (23-oct-2026, con permiso del usuario)
 
 Arreglado en `server/game/src/game/GameClient.kt:1505` con `run { }` (el bloque anónimo de `GameClient.java:9077`); `server/tools/audit/lambda-blocks.py` vigila ahora los bloques sueltos (era el único del servidor). E2E `sprint21 equip ring round trip` en verde. Texto original:

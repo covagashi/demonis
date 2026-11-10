@@ -264,6 +264,9 @@ export function ActiveHudLeft({
           onPosition={onPosition}
           onInviteToParty={(name) => void send({ type: "partyInvite", name })}
           onFightResult={() => openFightResult(state.sessionId, resultMode)}
+          onGuildCollectors={() =>
+            void send({ type: "openGuildTab", tab: "collectors" })
+          }
           itemType={itemType}
         />
       </div>

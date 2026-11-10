@@ -1,0 +1,120 @@
+/* Sprint 49: tarjetas de recaudadores, cercados y casas del gremio, y la ficha del miembro. */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: var(--bw-1) solid var(--c-line);
+  border-radius: var(--radius-l);
+  background: var(--c-parch-100);
+}
+
+.card[data-attacked] {
+  border-color: var(--c-danger);
+  background: var(--c-danger-bg);
+}
+
+.cardHead {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) calc(150 * var(--u)) calc(150 * var(--u))
+    calc(150 * var(--u));
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.sides {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-3);
+  font-size: var(--fs-s);
+}
+
+.sides > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.sides em {
+  font-size: var(--fs-xs);
+  font-style: normal;
+  color: var(--c-text-muted);
+}
+
+.sides [data-me] {
+  font-weight: var(--fw-bold);
+}
+
+.herd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-s);
+}
+
+.herd small {
+  margin-left: var(--space-1);
+  color: var(--c-text-muted);
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-s);
+}
+
+.field select,
+.field input {
+  height: var(--h-control-s);
+  border: var(--bw-1) solid var(--c-parch-400);
+  border-radius: var(--radius-m);
+  background: var(--c-field);
+  font: inherit;
+  color: var(--c-text);
+}
+
+.field input {
+  width: calc(64 * var(--u));
+  padding: 0 var(--space-2);
+}
+
+.buttons {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.spellLink {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.spellLink:hover {
+  text-decoration: underline;
+}
+
+.spellLink:focus-visible {
+  outline: var(--bw-2) solid var(--c-accent);
+}

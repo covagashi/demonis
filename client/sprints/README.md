@@ -23,7 +23,7 @@ citan `sprints/...` se refieren a esas versiones.
 | [46](sprint-46-textos-espanol.md) Todo el juego en español | W9 | HECHO (5-nov) |
 | [47](sprint-47-paridad-completa.md) Paridad completa con el Flash | W11 | HECHO (10-nov; el resto, en 48 a 53) |
 | [48](sprint-48-comercio-oficios.md) Comercio y oficios | W11 | HECHO (10-nov) |
-| [49](sprint-49-gremio-casas-monturas.md) Gremio, casas y monturas | W11 | PENDIENTE |
+| [49](sprint-49-gremio-casas-monturas.md) Gremio, casas y monturas | W11 | HECHO (10-nov) |
 | [50](sprint-50-combate.md) Combate | W11 | PENDIENTE |
 | [51](sprint-51-hud-chat.md) HUD y chat | W11 | PENDIENTE |
 | [52](sprint-52-mundo-contenido.md) Mundo y contenido | W11 | PENDIENTE |

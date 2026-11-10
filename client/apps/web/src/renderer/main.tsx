@@ -317,7 +317,11 @@ async function start(): Promise<void> {
           <SecureCraftHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <HouseHost lang={lang} />
           <FriendsHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
-          <GuildHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
+          <GuildHost
+            lang={lang}
+            assetsBaseUrl={assetsBaseUrl}
+            now={sessionNow}
+          />
           <DocumentHost assetsBaseUrl={assetsBaseUrl} />
           <FightsHost lang={lang} />
           <LevelUpHost />

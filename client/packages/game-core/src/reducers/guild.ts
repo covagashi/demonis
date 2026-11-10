@@ -8,14 +8,20 @@
  * - `gKK<expulsor>` sin segundo campo le llega al expulsado: pierde el gremio. `gKK<yo>|<yo>`
  *   (salir) también.
  * - `gS` llega al entrar en el mundo, al crear o unirse y tras un `gP` (derechos nuevos).
+ * - Avisos de recaudador (sprint 49): `gA` (atacado, superviviente, muerto) y `gT` (colocado,
+ *   retirado, recolectado) van al chat del gremio con el texto del lang del Flash
+ *   (`Guild.as:806-874`); el de ataque es un enlace a la pestaña Recaudadores. `gUT`/`gUF` piden
+ *   abrir el gremio en Casas o Cercados.
  */
 
 import type { PacketOf } from "@dc/protocol";
 
+import { pushGuildLangLine } from "../chat/reducer";
 import type {
   GuildCollectorFight,
   GuildMember,
   GuildState,
+  GuildTabName,
   SessionState,
   SocialState,
 } from "../state/types";
@@ -35,6 +41,8 @@ export type GuildReducerPacket = PacketOf<
   | "guild.collectorAttack"
   | "guild.collectorDefense"
   | "guild.collectorEvent"
+  | "guild.collectorAlert"
+  | "guild.openTab"
   | "guild.inviteResult"
   | "guild.invited"
   | "guild.joined"
@@ -136,6 +144,126 @@ function reduceKick(
   });
 }
 
+/** Pide abrir el gremio en `tab` (`gU` o el enlace del chat). */
+export function requestGuildTab(
+  state: SessionState,
+  tab: GuildTabName,
+): SessionState {
+  const seq = (state.social.guildTab?.seq ?? 0) + 1;
+  return setSocial(state, { guildTab: { tab, seq } });
+}
+
+const ALERT_KEYS = {
+  attacked: {
+    key: "TAX_ATTACKED",
+    fallback: "El recaudador %1 está siendo atacado en %2",
+  },
+  survived: {
+    key: "TAX_ATTACKED_SUVIVED",
+    fallback: "¡El recaudador %1 atacado en %2 ha sobrevivido!",
+  },
+  died: {
+    key: "TAX_ATTACKED_DIED",
+    fallback: "¡El recaudador %1 atacado en %2 no ha sobrevivido!",
+  },
+} as const;
+
+// `Guild.as:806-830` (onTaxCollectorAttacked).
+function reduceAlert(
+  state: SessionState,
+  packet: PacketOf<"guild.collectorAlert">,
+  now: number,
+): SessionState {
+  const { key, fallback } = ALERT_KEYS[packet.result];
+  return pushGuildLangLine(
+    packet.result === "attacked" ? state : withoutFight(state, packet.nameIds),
+    {
+      key,
+      fallback,
+      params: [{ collector: packet.nameIds }, `(${packet.x}, ${packet.y})`],
+      ...(packet.result === "attacked"
+        ? { link: "guildCollectors" as const }
+        : {}),
+    },
+    now,
+  );
+}
+
+// `Guild.as:831-874` (onTaxCollectorInfo): `S` colocado, `R` retirado, `G` recolectado.
+function reduceEvent(
+  state: SessionState,
+  packet: PacketOf<"guild.collectorEvent">,
+  now: number,
+): SessionState {
+  if (packet.nameIds === null || packet.x === null || packet.y === null) {
+    return state;
+  }
+  const where = `(${packet.x}, ${packet.y})`;
+  const who = packet.by ?? "?";
+  const name = { collector: packet.nameIds };
+  switch (packet.type) {
+    case "S":
+      return pushGuildLangLine(
+        state,
+        {
+          key: "TAXCOLLECTOR_ADDED",
+          fallback: "El recaudador %1 ha sido posicionado en %2 por %3.",
+          params: [name, where, who],
+        },
+        now,
+      );
+    case "R":
+      return pushGuildLangLine(
+        state,
+        {
+          key: "TAXCOLLECTOR_REMOVED",
+          fallback: "El recaudador %1 en %2 ha sido retirado por %3.",
+          params: [name, where, who],
+        },
+        now,
+      );
+    case "G": {
+      // El Flash pone el nombre de cada objeto (`getItemUnicText`); sin lang aquí, la plantilla.
+      const loot = packet.harvest ?? { xp: 0, items: [] };
+      const items = loot.items.map((i) => `${i.quantity} x #${i.templateId}`);
+      const what = [`${loot.xp} puntos de experiencia`, ...items].join(", ");
+      return pushGuildLangLine(
+        state,
+        {
+          key: "TAXCOLLECTOR_RECOLTED",
+          fallback:
+            "%3 ha cobrado el impuesto sobre el recaudador %1 en %2 y ha conseguido: %4",
+          params: [name, where, who, `${what}.`],
+        },
+        now,
+      );
+    }
+    default:
+      return state;
+  }
+}
+
+/** Al acabar la pelea (`gAS`/`gAD`) se olvidan atacantes y defensores de ese recaudador. */
+function withoutFight(
+  state: SessionState,
+  nameIds: readonly [number, number],
+): SessionState {
+  const guild = state.social.guild;
+  const collector = guild?.collectors?.list.find(
+    (c) => c.nameId1 === nameIds[0] && c.nameId2 === nameIds[1],
+  );
+  if (
+    guild === null ||
+    collector === undefined ||
+    !guild.collectorFights.has(collector.id)
+  ) {
+    return state;
+  }
+  const collectorFights = new Map(guild.collectorFights);
+  collectorFights.delete(collector.id);
+  return setSocial(state, { guild: { ...guild, collectorFights } });
+}
+
 function fightOf(
   state: SessionState,
   collectorId: number,
@@ -165,6 +293,7 @@ function withFight(
 export function reduceGuild(
   state: SessionState,
   packet: GuildReducerPacket,
+  now = 0,
 ): SessionState {
   switch (packet.kind) {
     case "guild.createOpen":
@@ -218,6 +347,7 @@ export function reduceGuild(
           max: packet.max,
           cost: packet.cost,
           list: packet.collectors,
+          receivedAt: now,
         },
       });
     case "guild.collectorAttack":
@@ -239,8 +369,12 @@ export function reduceGuild(
       });
     }
     case "guild.collectorEvent":
-      // Avisos de colocar, retirar y atacar: la UI de T9 los pide de nuevo con `gIT`.
-      return state;
+      // El servidor manda un `gITM` nuevo antes de cada `gT`: la lista ya está al día.
+      return reduceEvent(state, packet, now);
+    case "guild.collectorAlert":
+      return reduceAlert(state, packet, now);
+    case "guild.openTab":
+      return requestGuildTab(state, packet.tab);
     case "guild.inviteResult":
       return setSocial(state, {
         guildResult: {

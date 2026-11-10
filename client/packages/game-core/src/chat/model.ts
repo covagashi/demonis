@@ -6,8 +6,10 @@
  */
 
 import type { LangData } from "../lang/types";
+import { actorLangOf } from "../selectors/fightNames";
 import type { SessionState } from "../state/types";
 import { resolveInfo, splitMessage } from "./inline";
+import { fillLangText } from "./reducer";
 import type { ChatLine } from "./types";
 
 /**
@@ -46,6 +48,19 @@ const cache = new WeakMap<LangData, WeakMap<ChatLine, ChatLine>>();
 function resolveLine(line: ChatLine, lang: LangData): ChatLine {
   if (line.info !== undefined) {
     return { ...line, parts: resolveInfo(line.info, lang) };
+  }
+  if (line.langText !== undefined) {
+    const text = actorLangOf(lang);
+    const lt = line.langText;
+    const v = fillLangText(
+      (text.text(lt.key) ?? "") || lt.fallback,
+      lt,
+      (first, last) => text.collectorName(first, last),
+    );
+    return {
+      ...line,
+      parts: [lt.link === undefined ? { t: "text", v } : { t: lt.link, v }],
+    };
   }
   if (line.text !== undefined && line.itemsData !== undefined) {
     return { ...line, parts: splitMessage(line.text, line.itemsData, lang) };

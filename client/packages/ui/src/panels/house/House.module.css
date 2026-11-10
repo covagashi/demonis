@@ -184,3 +184,67 @@
     transform: translateX(calc(4 * var(--u)));
   }
 }
+
+/* Sprint 49: casa de gremio (`GuildHouseRights.as`) y su icono dentro de la casa. */
+.guildRights {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.guildGroups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.guildGroups[data-disabled] {
+  opacity: 0.55;
+}
+
+.guildGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: var(--bw-1) solid var(--c-line);
+  border-radius: var(--radius-m);
+}
+
+.guildGroup legend {
+  padding: 0 var(--space-1);
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  color: var(--c-wood-600);
+}
+
+.guildButtons {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.indoor {
+  position: absolute;
+  top: calc(56 * var(--u));
+  left: calc(12 * var(--u));
+  width: calc(40 * var(--u));
+  height: calc(40 * var(--u));
+  padding: 0;
+  border: var(--bw-1) solid var(--c-wood-600);
+  border-radius: var(--radius-m);
+  background: var(--c-parch-100);
+  font-size: var(--fs-xl);
+  line-height: 1;
+  color: var(--c-wood-600);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.indoor:hover {
+  background: var(--c-selected);
+}
+
+.indoor:focus-visible {
+  outline: var(--bw-2) solid var(--c-accent);
+}

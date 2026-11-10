@@ -2,7 +2,7 @@
  * Ventana del gremio (sprint 23, T9). Maqueta v13 aprobada (`docs/maquetas/capturas/23-gremio.webp`,
  * `fuente/menu/menus.js` `renderG`): cabecera con emblema, nombre, nivel y barra de XP, chips
  * («N miembros · N conectados», «Tu rango», «Das el N % de tu XP»), «Mensaje del gremio» y las
- * pestañas Miembros, Recaudadores, Mejoras y Rangos y derechos.
+ * pestañas Miembros, Recaudadores, Cercados, Casas, Mejoras y Rangos y derechos.
  *
  * Presentacional: lee `state.social.guild` y solo llama a `onIntent` (`requestGuildInfo`,
  * `kickFromGuild`, `setMemberProfile`, `editGuildAnnounce`, `editGuildNote`). Los derechos se
@@ -12,11 +12,16 @@
  * - Los derechos son por miembro (`gP`), no por rango; la pestaña Rangos y derechos lista los
  *   rangos del lang `ranks` con su número de miembros y edita los derechos del miembro elegido.
  * - Los recaudadores solo traen estado, coordenadas y quién los puso (`gIT`): sin kamas, pods ni
- *   XP, y sin botón «Defender» (no hay intención de defensa todavía; `docs/backlog.md`).
+ *   XP. Defensa, retirada y cuenta atrás en `GuildCollectorsPane` (sprint 49).
  * - Mejoras (sprint 47, H61) no está en la maqueta: sigue la «Personnalisation» del Flash
  *   (`GuildBoostsViewer.as`): vida, daño, pods, prospección, sabiduría y recaudadores, con un botón
  *   «+» por característica y por hechizo, visible con el derecho `BOOST`. Pide `gIB` al abrirla.
- * - Sin pestañas Casas ni Cercados (la maqueta no las tiene; `gIH`/`gIF` no se piden).
+ * - Cercados y Casas (sprint 49, H37) no están en la maqueta: siguen `GuildMountParkViewer.as` y
+ *   `GuildHousesViewer.as` (`GuildEstatePane`). Se piden con `gIF` y `gIH` al abrirlas.
+ * - Rangos y derechos edita la ficha del miembro elegido como `GuildMemberInfos.as`
+ *   (`GuildMemberSheet`, sprint 49): rango, % de XP y derechos con «Guardar».
+ * - Un hechizo del recaudador abre su ficha (`SpellSheetWindow`, sprint 49). El «+» sin puntos
+ *   sale gris con el motivo (decisión 49-1; el Flash lo esconde).
  * - Sin assets de emblema (decisión 3 del sprint): círculo con las iniciales y los colores del emblema.
  *
  * El servidor no manda `gIM-` (reducer de gremio): tras `gP` o expulsar se vuelve a pedir `gIM`.
@@ -32,9 +37,12 @@ import {
   GUILD_SPELL_MAX_LEVEL,
   type GuildMember,
   type GuildState,
+  type GuildTabName,
+  type GuildTabRequest,
   type Intent,
   type IntentResult,
   type SessionState,
+  type SpellDetail,
 } from "@dc/game-core";
 import {
   type ReactElement,
@@ -46,7 +54,6 @@ import {
 } from "react";
 
 import { Button } from "../../components/Button";
-import { Checkbox } from "../../components/Checkbox";
 import { type MenuEntry, useContextMenu } from "../../components/ContextMenu";
 import { Dialog } from "../../components/Dialog";
 import { Tabs } from "../../components/Tabs";
@@ -54,6 +61,11 @@ import { Tooltip } from "../../components/Tooltip";
 import { Window } from "../../components/Window";
 import { HudTip } from "../../hud/HudTip";
 import { t } from "../../i18n";
+import { SpellSheetWindow } from "../spells/SpellSheetWindow";
+import { GuildCollectorsPane } from "./GuildCollectorsPane";
+import estate from "./GuildEstate.module.css";
+import { GuildEstatePane } from "./GuildEstatePane";
+import { GuildMemberSheet } from "./GuildMemberSheet";
 import styles from "./GuildPanel.module.css";
 
 /** Rango del lang `ranks` (`R[id] = { n, o }`: nombre y orden de aparición). */
@@ -78,22 +90,45 @@ export interface GuildPanelProps {
   spellName?: ((spellId: number) => string) | undefined;
   /** Icono de un hechizo; sin él no se pinta icono. */
   spellIcon?: ((spellId: number) => ReactNode) | undefined;
+  /** Detalle de un nivel de hechizo (`selectSpellDetail`), para la ficha; sin él no se abre. */
+  spellDetail?:
+    | ((spellId: number, level: number) => SpellDetail | null)
+    | undefined;
+  /** Nombre de un recaudador (lang `names`). */
+  collectorName?: ((first: number, last: number) => string | null) | undefined;
+  /** Zona y coordenadas de un mapa (lang `maps`). */
+  mapInfo?:
+    | ((mapId: number) => { zone: string; x: number; y: number } | null)
+    | undefined;
+  /** Nombre de una casa (lang `houses`). */
+  houseName?: ((houseId: number) => string | null) | undefined;
+  /** Nombre del modelo de montura (lang `mounts`). */
+  mountModelName?: ((model: number) => string | null) | undefined;
+  /** `social.guildTab`: abre la pestaña pedida cuando cambia `seq`. */
+  tabRequest?: GuildTabRequest | null | undefined;
+  /** Reloj de la sesión para la cuenta atrás de los recaudadores; por defecto `Date.now`. */
+  now?: (() => number) | undefined;
   onClose: () => void;
   initialPosition?: { x: number; y: number };
 }
 
-type Tab = "members" | "collectors" | "boosts" | "rights";
+type Tab = GuildTabName;
 type SortKey = "name" | "rank" | "xpGave" | "xpPercent" | "online";
 interface Sort {
   key: SortKey | null;
   dir: "asc" | "desc";
 }
 
-/** Derechos que se muestran, en el orden de `GUILD_RIGHTS`. */
-const RIGHT_NAMES = Object.keys(GUILD_RIGHTS) as (keyof typeof GUILD_RIGHTS)[];
 /** Columnas que empiezan en descendente al primer clic. */
 const DESC_FIRST: readonly SortKey[] = ["xpGave", "xpPercent", "online"];
 const TEXT_MAX = 2048;
+/** Sección de `gI` que pide cada pestaña al abrirse (`Guild.as:49-60`). */
+const SECTION_OF: Partial<Record<Tab, "T" | "B" | "F" | "H">> = {
+  collectors: "T",
+  boosts: "B",
+  farms: "F",
+  houses: "H",
+};
 const fmt = new Intl.NumberFormat("es-ES");
 
 function hex(color: number): string {
@@ -243,13 +278,26 @@ export function GuildPanel({
   onWhisper,
   spellName,
   spellIcon,
+  spellDetail,
+  collectorName,
+  mapInfo,
+  houseName,
+  mountModelName,
+  tabRequest,
+  now = Date.now,
   onClose,
   initialPosition,
 }: GuildPanelProps): ReactElement {
   const social = state.social;
   const guild = social.guild;
   const menu = useContextMenu();
-  const [tab, setTab] = useState<Tab>("members");
+  const [tab, setTab] = useState<Tab>(tabRequest?.tab ?? "members");
+  const [spellSheet, setSpellSheet] = useState<{
+    id: number;
+    name: string;
+    level: number;
+  } | null>(null);
+  const seenRequest = useRef(tabRequest?.seq ?? 0);
   const [sort, setSort] = useState<Sort>({ key: null, dir: "asc" });
   const [notice, setNotice] = useState<string | null>(null);
   const [kickTarget, setKickTarget] = useState<string | null>(null);
@@ -266,14 +314,16 @@ export function GuildPanel({
     onIntent({ type: "requestGuildInfo", section: "M" });
     onIntent({ type: "requestGuildInfo", section: "I" });
   }, [guildName]);
+  // `gUT`/`gUF` o el enlace del chat: cambia de pestaña cuando llega una petición nueva.
+  if (tabRequest != null && tabRequest.seq !== seenRequest.current) {
+    seenRequest.current = tabRequest.seq;
+    if (tabRequest.tab !== tab) setTab(tabRequest.tab);
+  }
   // biome-ignore lint/correctness/useExhaustiveDependencies: solo al cambiar de pestaña
   useEffect(() => {
-    if (tab === "collectors" && guildName !== null) {
-      onIntent({ type: "requestGuildInfo", section: "T" });
-    }
-    if (tab === "boosts" && guildName !== null) {
-      onIntent({ type: "requestGuildInfo", section: "B" });
-    }
+    if (guildName === null) return;
+    const section = SECTION_OF[tab];
+    if (section !== undefined) onIntent({ type: "requestGuildInfo", section });
   }, [tab]);
 
   const rankById = useMemo(
@@ -292,7 +342,6 @@ export function GuildPanel({
   const myName = state.character?.name ?? null;
   const rights = guild?.myRights ?? 0;
   const canBan = can(rights, GUILD_RIGHTS.BAN);
-  const canRights = can(rights, GUILD_RIGHTS.RIGHT);
 
   const sorted = useMemo(() => {
     const order = (id: number): number => rankById.get(id)?.order ?? id;
@@ -623,54 +672,26 @@ export function GuildPanel({
   );
 
   const collectors = guild.collectors;
-  const countLine =
-    collectors === null
-      ? ""
-      : t("panels.guild.collector.count", {
-          current: collectors.current,
-          max: collectors.max,
-          cost: fmt.format(collectors.cost),
-        });
-  const collectorsPane =
-    collectors === null ? (
-      <p className={styles.empty} role="status">
-        {t("panels.guild.loading")}
-      </p>
-    ) : collectors.list.length === 0 ? (
-      <div className={styles.empty}>
-        <b>{t("panels.guild.collector.empty")}</b>
-        <span>{countLine}</span>
-      </div>
-    ) : (
-      <div className={styles.perc}>
-        {collectors.list.map((c, i) => (
-          <div
-            key={c.id}
-            className={styles.pc}
-            data-testid="guild-collector"
-            data-attacked={c.state === 2 || undefined}
-          >
-            <span className={styles.name}>
-              <b>{t("panels.guild.collector.name", { n: i + 1 })}</b>
-              <small>
-                {t("panels.guild.collector.where", { x: c.x, y: c.y })}
-              </small>
-            </span>
-            <span className={styles.kv}>
-              <em>{t("panels.guild.collector.stateLabel")}</em>
-              {t(
-                `panels.guild.collector.state.${c.state === 1 || c.state === 2 ? c.state : 0}`,
-              )}
-            </span>
-            <span className={styles.kv}>
-              <em>{t("panels.guild.collector.placedBy")}</em>
-              {c.placedBy}
-            </span>
-          </div>
-        ))}
-        <p className={styles.note}>{countLine}</p>
-      </div>
-    );
+  const collectorsPane = (
+    <GuildCollectorsPane
+      guild={guild}
+      myId={myId}
+      now={now}
+      collectorName={collectorName}
+      zoneOf={(mapId) => mapInfo?.(mapId)?.zone ?? null}
+      run={run}
+    />
+  );
+  const estatePane = (view: "farms" | "houses"): ReactElement => (
+    <GuildEstatePane
+      guild={guild}
+      view={view}
+      mapInfo={mapInfo}
+      houseName={houseName}
+      mountModelName={mountModelName}
+      run={run}
+    />
+  );
 
   // Mejoras: el servidor contesta cada `gB`/`gb` con un `gIB` nuevo, no hace falta volver a pedirlo.
   const boosts = guild.boosts;
@@ -776,7 +797,24 @@ export function GuildPanel({
                   >
                     <span className={styles.spell}>
                       <i aria-hidden="true">{spellIcon?.(spell.id)}</i>
-                      {name}
+                      {spellDetail === undefined ? (
+                        name
+                      ) : (
+                        <button
+                          type="button"
+                          className={estate.spellLink}
+                          data-testid="guild-boost-spell-sheet"
+                          onClick={() =>
+                            setSpellSheet({
+                              id: spell.id,
+                              name,
+                              level: spell.level,
+                            })
+                          }
+                        >
+                          {name}
+                        </button>
+                      )}
                     </span>
                     <b>
                       {t("panels.guild.boost.spellLevel", {
@@ -841,8 +879,6 @@ export function GuildPanel({
   const selRank = rankSel ?? me?.rank ?? rankList[0]?.id ?? 1;
   const holders = members.filter((m) => m.rank === selRank);
   const target = holders.find((m) => m.id === memberSel) ?? holders[0];
-  const targetIsLeader = target?.rights === 1 || target?.rank === 1;
-  const canEditRights = target !== undefined && canRights && !targetIsLeader;
   const rightsPane = (
     <div className={styles.rights}>
       <div
@@ -885,36 +921,22 @@ export function GuildPanel({
                 ))}
               </select>
             </label>
-            {RIGHT_NAMES.map((name) => {
-              const flag = GUILD_RIGHTS[name];
-              return (
-                <Checkbox
-                  key={name}
-                  label={t(`panels.guild.right.${name}`)}
-                  checked={can(target.rights, flag)}
-                  disabled={!canEditRights}
-                  onCheckedChange={(on) => {
-                    const next = on
-                      ? target.rights | flag
-                      : target.rights & ~flag;
-                    const result = run({
-                      type: "setMemberProfile",
-                      id: target.id,
-                      rank: target.rank,
-                      xpPercent: target.xpPercent,
-                      rights: next,
-                    });
-                    if (result.ok) refreshMembers();
-                  }}
-                />
-              );
-            })}
-            {targetIsLeader && (
-              <p className={styles.note}>{t("panels.guild.leaderAll")}</p>
-            )}
-            {!targetIsLeader && !canRights && (
-              <p className={styles.note}>{t("panels.guild.noRightHint")}</p>
-            )}
+            <GuildMemberSheet
+              key={`${target.id}:${target.rank}:${target.xpPercent}:${target.rights}`}
+              target={target}
+              myId={myId}
+              myRights={rights}
+              myRank={me?.rank ?? null}
+              ranks={rankList}
+              rankName={rankName}
+              run={run}
+              onSaved={() => {
+                refreshMembers();
+                // Tras un cambio de rango el miembro sale de la lista del rango elegido.
+                setRankSel(null);
+                setMemberSel(target.id);
+              }}
+            />
           </>
         )}
       </div>
@@ -959,6 +981,26 @@ export function GuildPanel({
                 content: tab === "collectors" ? collectorsPane : null,
               },
               {
+                value: "farms",
+                label: (
+                  <>
+                    {t("panels.guild.tab.farms")}{" "}
+                    <small>{guild.farms?.farms.length ?? 0}</small>
+                  </>
+                ),
+                content: tab === "farms" ? estatePane("farms") : null,
+              },
+              {
+                value: "houses",
+                label: (
+                  <>
+                    {t("panels.guild.tab.houses")}{" "}
+                    <small>{guild.houses?.length ?? 0}</small>
+                  </>
+                ),
+                content: tab === "houses" ? estatePane("houses") : null,
+              },
+              {
                 value: "boosts",
                 label: t("panels.guild.tab.boosts"),
                 content: tab === "boosts" ? boostsPane : null,
@@ -988,6 +1030,19 @@ export function GuildPanel({
         )}
         tone="danger"
       />
+      {spellSheet !== null && spellDetail !== undefined && (
+        <SpellSheetWindow
+          key={spellSheet.id}
+          spellId={spellSheet.id}
+          name={spellSheet.name}
+          level={spellSheet.level}
+          maxLevel={GUILD_SPELL_MAX_LEVEL}
+          detailOf={spellDetail}
+          icon={spellIcon?.(spellSheet.id)}
+          initialPosition={{ x: 560, y: 80 }}
+          onClose={() => setSpellSheet(null)}
+        />
+      )}
     </>
   );
 }

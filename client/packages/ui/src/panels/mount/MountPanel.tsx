@@ -1,7 +1,8 @@
 /**
  * Ventana de montura (sprint 24, T9; tecla D). Presentacional: recibe `selectMountView` y llama a
  * las intenciones por callbacks (`toggleRide`, `setMountXpShare`, `renameMount`, `castrateMount`,
- * `freeMount`). El retrato es un marcador con los colores de la raza (`RaceSwatch`).
+ * `freeMount`). El retrato es un marcador con los colores de la raza (`RaceSwatch`). La lupa bajo el
+ * retrato abre el árbol genealógico (sprint 49, H40; `MountAncestorsWindow`).
  */
 
 import type { MountBar, MountView, MountWindowView } from "@dc/game-core";
@@ -13,6 +14,7 @@ import { Tooltip } from "../../components/Tooltip";
 import { Window } from "../../components/Window";
 import { formatNumber } from "../../format";
 import { t } from "../../i18n";
+import { MountAncestorsWindow } from "./MountAncestorsWindow";
 import styles from "./MountPanel.module.css";
 import { RaceSwatch } from "./RaceSwatch";
 
@@ -270,6 +272,7 @@ export function MountPanel({
   readOnly = false,
 }: MountPanelProps): ReactElement {
   const [confirm, setConfirm] = useState<"free" | "castrate" | null>(null);
+  const [tree, setTree] = useState(false);
   const { mount } = view;
   const locked = inFight || readOnly;
   return (
@@ -304,6 +307,15 @@ export function MountPanel({
             <div className={styles.cols}>
               <div className={styles.left}>
                 <RaceSwatch colors={mount.raceColors} size="portrait" />
+                <Button
+                  size="s"
+                  variant="ghost"
+                  className={styles.lens}
+                  data-testid="mount-ancestors-open"
+                  onClick={() => setTree((open) => !open)}
+                >
+                  {t("mount.ancestors.open")}
+                </Button>
                 <NameEditor
                   key={mount.id}
                   name={mount.name}
@@ -502,6 +514,13 @@ export function MountPanel({
               }}
               popupProps={{ "data-testid": "mount-castrate-dialog" }}
             />
+            {tree && (
+              <MountAncestorsWindow
+                key={mount.id}
+                mount={mount}
+                onClose={() => setTree(false)}
+              />
+            )}
           </>
         )}
       </div>

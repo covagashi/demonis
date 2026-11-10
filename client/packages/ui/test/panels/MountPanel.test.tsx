@@ -44,6 +44,11 @@ export const MOUNT: MountView = {
   wild: false,
   fecund: true,
   fecundHours: null,
+  ancestors: Array.from({ length: 14 }, (_, i) =>
+    i < 2
+      ? { model: 10, raceName: "Dragopavo almendrado", raceColors: [1, 2, 3] }
+      : { model: null, raceName: null, raceColors: null },
+  ),
 };
 
 function view(over: Partial<MountWindowView> = {}): MountWindowView {

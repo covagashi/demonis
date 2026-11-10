@@ -19,6 +19,7 @@ import type {
   IntentOutcome,
   MoveParkMountIntent,
   MoveStableMountIntent,
+  RemoveParkObjectIntent,
   RenameMountIntent,
   SellParkIntent,
   SetMountXpShareIntent,
@@ -262,4 +263,38 @@ export function closeParkDialogIntent(
     },
     out.mount.closePark(),
   );
+}
+
+/** Derecho de gremio «acondicionar los cercados» (`G_AMENCLOS`, `GameClient.java:9966`). */
+const PARK_FITTING_RIGHT = 8192;
+
+/**
+ * `Ro<celda>` (`game/GameClient.java:9955-9988`): quitar un objeto de crianza del cercado del gremio
+ * propio (`DofusBattlefield.as:2386-2394`, solo si `MountPark.isMine`). Hace falta el derecho
+ * `AMENCLOS` y que en la celda haya un objeto con durabilidad (`GDO` con cinco campos).
+ */
+export function removeParkObjectIntent(
+  state: SessionState,
+  intent: RemoveParkObjectIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = gate(state);
+  if (blocked !== null) return blocked;
+  if (!Number.isSafeInteger(intent.cell)) return refuse(state, "invalid");
+  const guild = state.social.guild;
+  if (guild === null) return refuse(state, "noGuild");
+  const park = state.world.park;
+  if (
+    park === null ||
+    park.mapId !== state.map?.id ||
+    park.guild?.name !== guild.name
+  ) {
+    return refuse(state, "notFound");
+  }
+  if (guild.myRights !== 1 && (guild.myRights & PARK_FITTING_RIGHT) === 0) {
+    return refuse(state, "noRights");
+  }
+  const obj = state.world.mapScene.groundObjects.get(intent.cell);
+  if (obj?.durability === undefined) return refuse(state, "notFound");
+  return send(state, out.mount.removeParkObject(intent.cell));
 }

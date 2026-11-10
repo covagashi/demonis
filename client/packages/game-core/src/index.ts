@@ -862,6 +862,7 @@ export {
 } from "./selectors/fight";
 export { fightFxCommands } from "./selectors/fightFx";
 export { type FightLogLine, fightLogLines } from "./selectors/fightLog";
+export { actorLangOf } from "./selectors/fightNames";
 export {
   type FightResultBar,
   type FightResultDrop,
@@ -929,7 +930,10 @@ export {
   type HouseDialogView,
   type HouseRow,
   type HouseView,
+  type IndoorHouseView,
+  selectHouseAtDoor,
   selectHouseView,
+  selectIndoorHouse,
 } from "./selectors/house";
 export {
   type BannerSheet,
@@ -942,6 +946,7 @@ export {
   type MinimapCell,
   type MinimapMarker,
   type MinimapMarkerKind,
+  mapInfoOf,
   mapSubarea,
   mapZoneTitle,
   PRESTIGE_LEVEL,
@@ -995,6 +1000,7 @@ export {
 } from "./selectors/league";
 export {
   buildMountView,
+  type MountAncestor,
   type MountBar,
   type MountBonus,
   type MountCapacityView,
@@ -1005,6 +1011,7 @@ export {
   type ParkView,
   type SerenityZone,
   selectMountView,
+  selectParkObjectAt,
   selectParkView,
   serenityZone,
 } from "./selectors/mount";
@@ -1367,6 +1374,8 @@ export type {
   GuildMember,
   GuildResult,
   GuildState,
+  GuildTabName,
+  GuildTabRequest,
   GuildText,
   InventoryState,
   ItemEffect,

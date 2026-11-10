@@ -406,11 +406,13 @@ function reducePacket(
     case "guild.collectorAttack":
     case "guild.collectorDefense":
     case "guild.collectorEvent":
+    case "guild.collectorAlert":
+    case "guild.openTab":
     case "guild.inviteResult":
     case "guild.invited":
     case "guild.joined":
     case "guild.kick":
-      return reduceGuild(state, packet);
+      return reduceGuild(state, packet, now);
     case "house.properties":
     case "house.owned":
     case "house.saleDialog":

@@ -360,3 +360,75 @@
   font-weight: var(--fw-bold);
   color: inherit;
 }
+
+/* Sprint 49 (H40): árbol genealógico (`MountAncestorsViewer.as`) y su lupa en el retrato. */
+.tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.tree section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  width: 100%;
+}
+
+.tree h5 {
+  margin: 0;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  color: var(--c-text-muted);
+}
+
+.treeName {
+  font-size: var(--fs-l);
+  color: var(--c-wood-600);
+}
+
+.treeRow {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ancestor {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  width: calc(68 * var(--u));
+  text-align: center;
+}
+
+.ancestor small {
+  font-size: var(--fs-xs);
+  line-height: 1.2;
+  color: var(--c-text);
+}
+
+.ancestor:not([data-known]) small {
+  color: var(--c-text-muted);
+}
+
+.ancestorUnknown {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(36 * var(--u));
+  height: calc(36 * var(--u));
+  border: var(--bw-1) dashed var(--c-parch-400);
+  border-radius: var(--radius-m);
+  font-weight: var(--fw-bold);
+  color: var(--c-text-muted);
+}
+
+.lens {
+  align-self: center;
+}

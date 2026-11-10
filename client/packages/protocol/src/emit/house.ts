@@ -21,6 +21,13 @@ export interface HouseOut {
   closeDialog(): string;
   /** `hQ<id jugador>`: salir o expulsar de la casa (`game/GameClient.java:8363-8366`). */
   leave(playerId: number): string;
+  /**
+   * `hG`: pedir el estado de la casa para el gremio; `hG+` compartirla, `hG-` dejar de compartirla
+   * y `hG<derechos>` cambiar los derechos en decimal (`game/world/HouseManager.java:245-279`,
+   * `Houses.as:25-40`). Solo con la casa elegida en el servidor (`getInHouse`).
+   */
+  guild(op: "state" | "share" | "unshare"): string;
+  guildRights(rights: number): string;
 }
 
 export const house: HouseOut = Object.freeze({
@@ -35,4 +42,7 @@ export const house: HouseOut = Object.freeze({
   sell: (price: number) => `hS${wireInt(price, "hS.price")}`,
   closeDialog: () => "hV",
   leave: (playerId: number) => `hQ${wireInt(playerId, "hQ.id")}`,
+  guild: (op: "state" | "share" | "unshare") =>
+    op === "share" ? "hG+" : op === "unshare" ? "hG-" : "hG",
+  guildRights: (rights: number) => `hG${wireInt(rights, "hG.rights")}`,
 });

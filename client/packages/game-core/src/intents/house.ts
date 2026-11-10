@@ -14,6 +14,7 @@ import type {
   BuyHouseIntent,
   CloseCodeIntent,
   CloseHouseDialogIntent,
+  HouseGuildIntent,
   IntentOutcome,
   LeaveHouseIntent,
   SellHouseIntent,
@@ -128,4 +129,47 @@ export function leaveHouseIntent(
     return refuse(state, "invalid");
   }
   return send(state, out.house.leave(intent.id));
+}
+
+/** Suma de los derechos de casa para el gremio (`kernel/Constant.java`, `H_GBLASON` a `H_GREPOS`). */
+export const HOUSE_GUILD_RIGHTS_ALL = 2 | 4 | 8 | 16 | 32 | 64 | 128 | 256;
+
+/**
+ * `hG`, `hG+`, `hG-` y `hG<derechos>` (`game/world/HouseManager.java:245-279`): solo con gremio. El
+ * servidor actúa sobre la casa en la que entró el personaje (`getInHouse`); compartir, dejar de
+ * compartir y los derechos piden antes el estado (`hG`), como `GuildHouseRights.as`.
+ */
+export function houseGuildIntent(
+  state: SessionState,
+  intent: HouseGuildIntent,
+  _now: number,
+): IntentOutcome {
+  if (!inWorld(state)) return refuse(state, "phase");
+  if (state.fight !== null) return refuse(state, "fight");
+  if (state.social.guild === null) return refuse(state, "noGuild");
+  if (intent.op === "state") return send(state, out.house.guild("state"));
+  const known = state.world.houseGuild;
+  if (known === null) return refuse(state, "unavailable");
+  switch (intent.op) {
+    case "share":
+      return send(state, out.house.guild("share"));
+    case "unshare":
+      if (known.guild === null) return refuse(state, "invalid");
+      return send(state, out.house.guild("unshare"));
+    case "rights": {
+      const r = intent.rights;
+      if (
+        r === undefined ||
+        !Number.isSafeInteger(r) ||
+        r < 0 ||
+        (r & ~HOUSE_GUILD_RIGHTS_ALL) !== 0
+      ) {
+        return refuse(state, "invalid");
+      }
+      if (known.guild === null) return refuse(state, "unavailable");
+      return send(state, out.house.guildRights(r));
+    }
+    default:
+      return refuse(state, "invalid");
+  }
 }

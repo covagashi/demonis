@@ -691,14 +691,10 @@ class GuildPackets(private val client: GameClient) {
     }
 
     private fun joinOrLeaveTaxCollector(packet: String) {
-        var id = -1
-        val CollectorID = java.lang.Integer.toString((packet.substring(1)).toInt(), 36)
-        try {
-            id = (CollectorID).toInt()
-        } catch (e: Exception) {
-            log.error("Error en joinOrLeaveTaxCollector", e)
-            return
-        }
+        // El Java pasa el id a base 36 y lo vuelve a leer en decimal (`GameClient.java:8308-8310`):
+        // con los ids reales (desde -50, `CollectorData.getId`) falla y nadie puede defender. Se lee
+        // el id en decimal y se ignora el `|<defensor>` que añade el Flash (sprint 49 del cliente).
+        val id = packet.substring(1).substringBefore('|').toIntOrNull() ?: return
 
         val collector = World.world.getCollector(id)
         val player = this.player!!
@@ -715,8 +711,9 @@ class GuildPackets(private val client: GameClient) {
                 'V' -> {
                     fail = collector.delDefenseFight(player)
                     if(fail) {
-                        World.world.getGuild(collector.guildId).getPlayers().stream().filter { player -> player != null && player.isOnline() }.forEach { player -> 
-                            player!!.send("gITP-" + collector.id + "|" + java.lang.Integer.toString(player.getId(), 36)) }
+                        // El Java manda el id de quien recibe, no el de quien se va (`GameClient.java:8330-8331`).
+                        World.world.getGuild(collector.guildId).getPlayers().stream().filter { member -> member != null && member.isOnline() }.forEach { member ->
+                            member!!.send("gITP-" + collector.id + "|" + java.lang.Integer.toString(player.getId(), 36)) }
                     }
                 }
             }

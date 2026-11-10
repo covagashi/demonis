@@ -777,3 +777,23 @@ async function startGame(uptimeBefore: string): Promise<void> {
   }
   await wait(1500);
 }
+
+/**
+ * Sprint 49: aplica `statements` con el game parado y lo vuelve a arrancar (subir el nivel y el
+ * capital de un gremio de test, que el game carga al arrancar y reescribe al guardar). Devuelve lo que
+ * leyó `read` antes de escribir, para dejarlo luego como estaba con otra llamada.
+ */
+export async function withGameStopped(
+  statements: readonly string[],
+  read?: string,
+): Promise<string> {
+  const before = read === undefined ? "" : await sql(read);
+  const uptimeBefore = await sql("SELECT uptime FROM servers WHERE id=2");
+  const stopped = await run("docker", ["stop", "-t", "60", GAME_CONTAINER]);
+  if (stopped.code !== 0) {
+    throw new Error(`docker stop ${GAME_CONTAINER} falló: ${stopped.output}`);
+  }
+  if (statements.length > 0) await sql(statements.join("\n"));
+  await startGame(uptimeBefore);
+  return before;
+}

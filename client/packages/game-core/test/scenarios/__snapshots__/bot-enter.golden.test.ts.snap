@@ -13850,6 +13850,7 @@ exports[`scenario bot-enter-dctest1 > scenario bot-enter-dctest1 matches snapsho
     },
     "guildInvite": null,
     "guildResult": null,
+    "guildTab": null,
     "ignored": [],
     "lastError": null,
     "loaded": {
@@ -14244,6 +14245,7 @@ exports[`scenario bot-enter-dctest1 > scenario bot-enter-dctest1 matches snapsho
     "document": null,
     "harvest": null,
     "houseDialog": null,
+    "houseGuild": null,
     "houses": [],
     "lastSkill": null,
     "mapScene": {
@@ -14261,6 +14263,7 @@ exports[`scenario bot-enter-dctest1 > scenario bot-enter-dctest1 matches snapsho
       "riding": false,
       "xpShare": 0,
     },
+    "ownedHouses": [],
     "park": null,
     "publicMode": false,
     "serverTime": {

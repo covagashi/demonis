@@ -34,12 +34,23 @@ export interface GuildMemberWire {
   hoursSinceLastLogin: number;
 }
 
+/** Montura criando en un cercado del gremio (`gIF`, tríos `<modelo>,<nombre>,<dueño>`). */
+export interface GuildFarmMountWire {
+  /** Modelo (raza) de la montura (`Mount.getColor`). */
+  model: number;
+  name: string;
+  /** Nombre del dueño; `Sin maestro` si no está conectado (`World.parseMPtoGuild`). */
+  owner: string;
+}
+
 /** Cercado de `gIF`. `mounts` es el texto tal cual de las monturas criando (`""` si no hay). */
 export interface GuildFarmWire {
   mapId: number;
   size: number;
   maxObjects: number;
   mounts: string;
+  /** `mounts` troceado; el Kotlin no manda el sexo que lee el Flash (`Guild.as:300-346`). */
+  herd: GuildFarmMountWire[];
 }
 
 /** Casa de `gIH`. `x`/`y` son las coordenadas del mapa de la casa. */
@@ -195,11 +206,47 @@ export type GuildCollectorDefensePacket =
       playerId: number;
     };
 
-/** `gT<letra><resto>`: notificación de recaudador (colocado `S`, retirado `R`, ataque...). */
+/**
+ * `gT<letra><resto>`: notificación de recaudador. `S` colocado y `R` retirado
+ * (`<n1>,<n2>|<mapa>|<x>|<y>|<quién>`), `G` recolectado (`<n1>,<n2>|.|<x>|<y>|<quién>|<xp>;<objetos>`,
+ * objetos `<plantilla>,<n>` separados por `;`). `nameIds`, `x`, `y` y `by` salen de esos campos
+ * (`null` si no se pueden leer).
+ */
 export interface GuildCollectorEventPacket {
   kind: "guild.collectorEvent";
   type: string;
   fields: string[];
+  nameIds: [number, number] | null;
+  x: number | null;
+  y: number | null;
+  by: string | null;
+  /** Solo en `G`: XP recogida y objetos. */
+  harvest?: {
+    xp: number;
+    items: { templateId: number; quantity: number }[];
+  };
+}
+
+/**
+ * `gA<A|S|D><n1>,<n2>|<.|-1>|<x>|<y>`: recaudador atacado (`A`, al pasar a colocación,
+ * `fight/Fight.java:1329`), superviviente (`S`) o muerto (`D`) al acabar la pelea
+ * (`GAME_SEND_PERCO_INFOS_PACKET`). Lo recibe todo el gremio conectado.
+ */
+export interface GuildCollectorAlertPacket {
+  kind: "guild.collectorAlert";
+  result: "attacked" | "survived" | "died";
+  nameIds: [number, number];
+  x: number;
+  y: number;
+}
+
+/**
+ * `gUT` (casas) o `gUF` (cercados): un objeto pide abrir el gremio en esa pestaña
+ * (`other/Action.java`, pociones de casa y de cercado de gremio; `Guild.as:875-900`).
+ */
+export interface GuildOpenTabPacket {
+  kind: "guild.openTab";
+  tab: "houses" | "farms";
 }
 
 /** `gJ` al invitador: `R` enviada, `Eu`, `Eo`, `Ea`, `Ed`, `Ec` y `Ka<nombre>`. */
@@ -255,6 +302,8 @@ export type GuildPacket =
   | GuildCollectorAttackPacket
   | GuildCollectorDefensePacket
   | GuildCollectorEventPacket
+  | GuildCollectorAlertPacket
+  | GuildOpenTabPacket
   | GuildInviteResultPacket
   | GuildInvitedPacket
   | GuildJoinedPacket
@@ -415,11 +464,22 @@ function parseFarms(line: string): GuildFarmsPacket {
     farms: f.slice(1).map((entry, i) => {
       const p = entry.split(";");
       if (p.length < 3) fail(`gIF[${i}]: se esperaban 3 campos o más`);
+      const mounts = p.slice(3).join(";");
+      const words = mounts === "" ? [] : mounts.split(",");
+      const herd: GuildFarmMountWire[] = [];
+      for (let k = 0; k + 2 < words.length; k += 3) {
+        herd.push({
+          model: int(words[k], "gIF.model"),
+          name: words[k + 1] ?? "",
+          owner: words[k + 2] ?? "",
+        });
+      }
       return {
         mapId: int(p[0], "gIF.mapId"),
         size: int(p[1], "gIF.size"),
         maxObjects: int(p[2], "gIF.maxObjects"),
-        mounts: p.slice(3).join(";"),
+        mounts,
+        herd,
       };
     }),
   };
@@ -534,15 +594,76 @@ function parseCollectorDefense(line: string): GuildCollectorDefensePacket {
   };
 }
 
-// common/SocketManager.java:2398; game/GameClient.java:7892,8006
+/** `<n1>,<n2>` en base 36 (`Collector.getFullName`), o `null`. */
+function nameIdsOf(text: string | undefined): [number, number] | null {
+  const m = /^(-?[0-9a-z]+),(-?[0-9a-z]+)$/i.exec(text ?? "");
+  if (m === null) return null;
+  return [Number.parseInt(m[1] ?? "", 36), Number.parseInt(m[2] ?? "", 36)];
+}
+
+function optInt(text: string | undefined): number | null {
+  return text !== undefined && /^-?\d+$/.test(text) ? Number(text) : null;
+}
+
+// common/SocketManager.java:2398; game/GameClient.java:7892,8006; client/Player.java (DialogTimer)
 function parseCollectorEvent(line: string): GuildCollectorEventPacket {
   const body = rest(line, "gT");
   if (body.length < 1) fail("gT: falta el tipo");
-  return {
+  const type = body.charAt(0);
+  const fields = body.slice(1).split("|");
+  const packet: GuildCollectorEventPacket = {
     kind: "guild.collectorEvent",
-    type: body.charAt(0),
-    fields: body.slice(1).split("|"),
+    type,
+    fields,
+    nameIds: nameIdsOf(fields[0]),
+    x: optInt(fields[2]),
+    y: optInt(fields[3]),
+    by: fields[4] ?? null,
   };
+  if (type === "G") {
+    // `<xp>;<plantilla>,<n>;...`; una variante del Kotlin pega los objetos sin `;` tras la XP.
+    const loot = (fields[5] ?? "").split(";").filter((p) => p !== "");
+    const xp = optInt(loot[0]) ?? 0;
+    const items = loot.slice(1).flatMap((p) => {
+      const [tpl, n] = p.split(",");
+      const templateId = optInt(tpl);
+      const quantity = optInt(n);
+      return templateId === null || quantity === null
+        ? []
+        : [{ templateId, quantity }];
+    });
+    packet.harvest = { xp, items };
+  }
+  return packet;
+}
+
+const ALERTS: Readonly<
+  Record<string, GuildCollectorAlertPacket["result"] | undefined>
+> = { A: "attacked", S: "survived", D: "died" };
+
+// fight/Fight.java:1329 (`A`); common/SocketManager.java (GAME_SEND_PERCO_INFOS_PACKET, `S`/`D`)
+function parseCollectorAlert(line: string): GuildCollectorAlertPacket {
+  const body = rest(line, "gA");
+  const result = ALERTS[body.charAt(0)];
+  if (result === undefined) return fail("gA: tipo desconocido");
+  const f = splitExact(body.slice(1), "|", 4, "gA");
+  const nameIds = nameIdsOf(f[0]);
+  if (nameIds === null) return fail("gA: nombre del recaudador ilegible");
+  return {
+    kind: "guild.collectorAlert",
+    result,
+    nameIds,
+    x: int(f[2], "gA.x"),
+    y: int(f[3], "gA.y"),
+  };
+}
+
+// other/Action.java (GAME_SEND_GUILDHOUSE_PACKET `gUT`, GAME_SEND_GUILDENCLO_PACKET `gUF`)
+function parseOpenTab(line: string): GuildOpenTabPacket {
+  const code = rest(line, "gU");
+  if (code === "T") return { kind: "guild.openTab", tab: "houses" };
+  if (code === "F") return { kind: "guild.openTab", tab: "farms" };
+  return fail(`gU: pestaña desconocida ${JSON.stringify(code)}`);
 }
 
 // common/SocketManager.java:2205; game/GameClient.java:8080-8148
@@ -702,6 +823,20 @@ export const GUILD_ENTRIES: readonly FamilyEntry<GuildPacket>[] = [
     kind: "guild.collectorEvent",
     source: "common/SocketManager.java:2398; game/GameClient.java:7892,8006",
     parse: parseCollectorEvent,
+  },
+  {
+    prefix: "gA",
+    kind: "guild.collectorAlert",
+    source:
+      "fight/Fight.java:1329; common/SocketManager.java (GAME_SEND_PERCO_INFOS_PACKET)",
+    parse: parseCollectorAlert,
+  },
+  {
+    prefix: "gU",
+    kind: "guild.openTab",
+    source:
+      "common/SocketManager.java (GAME_SEND_GUILDHOUSE_PACKET, GAME_SEND_GUILDENCLO_PACKET); other/Action.java",
+    parse: parseOpenTab,
   },
   {
     prefix: "gJR",

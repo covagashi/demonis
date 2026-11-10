@@ -12,7 +12,7 @@ import { connectLineText, isConnectInfo } from "./friendConnect";
 import { resolveInfo, splitMessage } from "./inline";
 import { sanitizeServerHtml } from "./sanitize";
 import { findPrivateKey, privateTab, tabForChannel } from "./tabs";
-import type { ChatLine, ChatLineKind } from "./types";
+import type { ChatLangText, ChatLine, ChatLineKind } from "./types";
 
 /** Máximo de líneas guardadas (solo memoria, sprint 23); las más antiguas se descartan. */
 export const MAX_CHAT_LINES = 1000;
@@ -89,6 +89,51 @@ export function pushInfoChatLine(
       parts: [{ t: "text", v: text }],
     }),
   };
+}
+
+/**
+ * Línea del gremio con un texto del lang (sprint 49: avisos de recaudador). Las partes guardadas
+ * usan `fallback`; `selectChatLines` las rehace con el lang.
+ */
+export function pushGuildLangLine(
+  state: SessionState,
+  langText: ChatLangText,
+  now: number,
+): SessionState {
+  const v = fillLangText(langText.fallback, langText, () => null);
+  return {
+    ...state,
+    chat: push(state.chat, {
+      at: now,
+      channel: "%",
+      kind: "guild",
+      parts: [
+        langText.link === undefined
+          ? { t: "text", v }
+          : { t: langText.link, v },
+      ],
+      langText,
+    }),
+  };
+}
+
+/** Rellena `%1..%n` de `template`; los recaudadores se nombran con `collectorName` o sus ids. */
+export function fillLangText(
+  template: string,
+  langText: ChatLangText,
+  collectorName: (first: number, last: number) => string | null,
+): string {
+  return template
+    .replace(/%(\d+)/g, (whole, n: string) => {
+      const p = langText.params[Number(n) - 1];
+      if (p === undefined) return whole;
+      if (typeof p === "object") {
+        const [first, last] = p.collector;
+        return collectorName(first, last) ?? `${first},${last}`;
+      }
+      return String(p);
+    })
+    .replace(/<[^>]*>/g, "");
 }
 
 function push(chat: ChatState, line: Omit<ChatLine, "id">): ChatState {

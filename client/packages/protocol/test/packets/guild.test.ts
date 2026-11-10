@@ -113,8 +113,14 @@ describe("guild packets", () => {
       kind: "guild.farms",
       max: 2,
       farms: [
-        { mapId: 7411, size: 5, maxObjects: 10, mounts: "" },
-        { mapId: 7412, size: 6, maxObjects: 20, mounts: "1,Pony,Dcuno" },
+        { mapId: 7411, size: 5, maxObjects: 10, mounts: "", herd: [] },
+        {
+          mapId: 7412,
+          size: 6,
+          maxObjects: 20,
+          mounts: "1,Pony,Dcuno",
+          herd: [{ model: 1, name: "Pony", owner: "Dcuno" }],
+        },
       ],
     });
     expect(parse("gIH+")).toEqual({ kind: "guild.houses", houses: [] });
@@ -177,6 +183,10 @@ describe("guild packets", () => {
       kind: "guild.collectorEvent",
       type: "S",
       fields: ["e,q", "10298", "-1", "2", "Dcuno"],
+      nameIds: [14, 26],
+      x: -1,
+      y: 2,
+      by: "Dcuno",
     });
   });
 

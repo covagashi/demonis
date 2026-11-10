@@ -19,6 +19,16 @@ import styles from "./ParkWindow.module.css";
 export interface ParkCertificate {
   guid: number;
   name: string;
+  /**
+   * Montura del certificado ya descrita con `Rd` (sprint 49, H67): nivel, sexo y colores. Sin ella
+   * la fila solo lleva el nombre del objeto.
+   */
+  mount?: {
+    level: number;
+    sex: "male" | "female";
+    raceName: string | null;
+    raceColors: readonly [number, number, number] | null;
+  };
 }
 
 export type StableMove =
@@ -38,6 +48,8 @@ export interface ParkWindowProps {
   error?: string | null;
   onMoveStable: (move: StableMove, id: number) => void;
   onMovePark: (move: ParkMove, id: number) => void;
+  /** Al elegir un certificado: la app pide su montura (`Rd`) para el nivel y el sexo. */
+  onPickCertificate?: (guid: number) => void;
   /** «Cerrar», «x» y Esc: la app manda `leaveExchange` (`EV`). */
   onClose: () => void;
 }
@@ -125,6 +137,7 @@ export function ParkWindow({
   error = null,
   onMoveStable,
   onMovePark,
+  onPickCertificate,
   onClose,
 }: ParkWindowProps): ReactElement {
   const [picked, setPicked] = useState<Picked | null>(null);
@@ -300,13 +313,23 @@ export function ParkWindow({
                     aria-pressed={
                       picked?.place === "certificate" && picked.id === cert.guid
                     }
-                    onClick={() =>
-                      setPicked({ place: "certificate", id: cert.guid })
-                    }
+                    onClick={() => {
+                      setPicked({ place: "certificate", id: cert.guid });
+                      onPickCertificate?.(cert.guid);
+                    }}
                   >
-                    <RaceSwatch colors={null} size="icon" />
+                    <RaceSwatch
+                      colors={cert.mount?.raceColors ?? null}
+                      size="icon"
+                    />
                     <span className={styles.rowText}>
                       <b className={styles.rowName}>{cert.name}</b>
+                      {cert.mount !== undefined && (
+                        <small data-testid="park-certificate-mount">
+                          {SEX_SIGN[cert.mount.sex]} ·{" "}
+                          {t("park.level", { level: cert.mount.level })}
+                        </small>
+                      )}
                     </span>
                   </button>
                 </li>
@@ -326,6 +349,13 @@ export function ParkWindow({
                 {t(`mount.sex.${detail.sex}`)} ·{" "}
                 {t("park.level", { level: detail.level })}
                 {detail.fecund ? ` · ${t("park.fecundBadge")}` : ""}
+              </small>
+            )}
+            {detail === null && certRow?.mount !== undefined && (
+              <small>
+                {certRow.mount.raceName ?? t("mount.unknownRace")} ·{" "}
+                {t(`mount.sex.${certRow.mount.sex}`)} ·{" "}
+                {t("park.level", { level: certRow.mount.level })}
               </small>
             )}
             {detail !== null && detail.capacities.length > 0 && (

@@ -6,7 +6,7 @@
  */
 
 import type { LangData } from "../lang/types";
-import type { CodePadState } from "../state/house";
+import type { CodePadState, HouseGuildShareState } from "../state/house";
 import type { SessionState } from "../state/types";
 
 export interface HouseRow {
@@ -102,4 +102,56 @@ export function selectHouseView(
     codePad: w.codePad,
     codeWrongCount: w.codeWrongCount,
   };
+}
+
+/** Casa en la que está el personaje (sprint 49): interior del lang y si es suya. */
+export interface IndoorHouseView {
+  houseId: number;
+  name: string | null;
+  /** Vista con `hL+` en esta sesión (`world.ownedHouses`). */
+  own: boolean;
+  /** Última respuesta `hG` de esta casa, o `null` si aún no se pidió. */
+  share: HouseGuildShareState | null;
+}
+
+/**
+ * Casa del mapa interior actual (`H.m[mapa]`, el mismo id que la base y que `hP`; el Flash lo
+ * compara así en `HouseIndoor.as`, `mapLoaded`). `null` fuera de una casa.
+ */
+export function selectIndoorHouse(
+  state: SessionState,
+  lang: LangData,
+): IndoorHouseView | null {
+  const mapId = state.map?.id;
+  if (mapId === undefined) return null;
+  const fam = housesOf(lang);
+  const houseId = fam?.m?.[String(mapId)];
+  if (typeof houseId !== "number") return null;
+  const share = state.world.houseGuild;
+  return {
+    houseId,
+    name: fam?.h?.[String(houseId)]?.n ?? null,
+    own: state.world.ownedHouses.has(houseId),
+    share: share !== null && share.houseId === houseId ? share : null,
+  };
+}
+
+/**
+ * Casa de la puerta de `cell` en el mapa actual (`H.d[mapa].c<celda>`), con lo que dijo `hP`
+ * (sprint 49, H49: la etiqueta del dueño al pasar el ratón). `null` si no es una puerta conocida.
+ */
+export function selectHouseAtDoor(
+  state: SessionState,
+  lang: LangData,
+  cell: number,
+): HouseRow | null {
+  const mapId = state.map?.id;
+  if (mapId === undefined) return null;
+  const doors = (
+    housesOf(lang) as { d?: Record<string, Record<string, number>> } | undefined
+  )?.d?.[String(mapId)];
+  const houseId = doors?.[`c${cell}`];
+  if (typeof houseId !== "number") return null;
+  const view = selectHouseView(state, lang);
+  return view?.houses.find((h) => h.houseId === houseId) ?? null;
 }

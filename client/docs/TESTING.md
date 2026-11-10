@@ -60,6 +60,9 @@ docker compose logs -f game   # esperar a que el game se registre en el login
     -e 'update `world.entity.guilds` set capital=20 where id=2;'
   docker compose restart game
   ```
+- Desde el sprint 49 `tools/bot/scripts/record-sprint49.ts` hace eso solo: sube el gremio 2 a nivel 10 y 20 puntos con
+  el game parado (`withGameStopped` de `tools/bot/src/flows/worldSnapshot.ts`), graba y al acabar devuelve la fila, borra
+  sus recaudadores y restaura casas y cercados.
 - Los e2e se ejecutan **en serie** (`--pool=forks --poolOptions.forks.singleFork`): el
   servidor es un recurso compartido.
 

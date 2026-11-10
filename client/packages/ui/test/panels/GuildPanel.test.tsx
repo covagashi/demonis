@@ -250,7 +250,11 @@ describe("GuildPanel", () => {
   it("GuildPanel locks the rights of the leader", () => {
     mount(makeState({ myRights: 1 }));
     fireEvent.click(screen.getByRole("tab", { name: "Rangos y derechos" }));
-    fireEvent.click(screen.getByRole("option", { name: /Líder/ }));
+    fireEvent.click(
+      within(screen.getByRole("listbox")).getByRole("option", {
+        name: /Líder/,
+      }),
+    );
     const boxes = screen.getAllByRole("checkbox");
     expect(boxes.length).toBe(16);
     expect(boxes.every((b) => b.getAttribute("aria-checked") === "true")).toBe(

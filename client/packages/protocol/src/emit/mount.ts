@@ -42,6 +42,11 @@ export interface MountOut {
   sellPark(price: number): string;
   /** `Rv`: cerrar el diálogo de compra o venta. */
   closePark(): string;
+  /**
+   * `Ro<celda>`: quitar un objeto de crianza del cercado (`game/GameClient.java:9955-9988`, derecho
+   * de gremio 8192 `AMENCLOS`; `Mount.as:32-35`).
+   */
+  removeParkObject(cell: number): string;
 }
 
 const STABLE_CODES: Readonly<Record<StableMoveOp, string>> = {
@@ -67,4 +72,5 @@ export const mount: MountOut = Object.freeze({
   buyPark: () => "Rb",
   sellPark: (price: number) => `Rs${wireInt(price, "Rs.price")}`,
   closePark: () => "Rv",
+  removeParkObject: (cell: number) => `Ro${wireInt(cell, "Ro.cell")}`,
 });

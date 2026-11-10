@@ -47,6 +47,26 @@ export interface GuildOut {
   boostSpell(spellId: number): string;
   /** `gH`: colocar un recaudador (`game/GameClient.java:7926`). */
   placeCollector(): string;
+  /**
+   * `gf<mapa>`: ir al cercado del gremio con una poción de cercado (9035)
+   * (`game/GameClient.java:7847-7871`, `teleportToGuildFarm`).
+   */
+  teleportFarm(mapId: number): string;
+  /**
+   * `gh<casa>`: ir a una casa del gremio con una poción de casa (8883). El Flash añade
+   * `|<instancia>` (`Guild.as:102-105`), pero el servidor hace `parseInt` del resto y fallaría
+   * (`game/GameClient.java:7897-7924`): se manda solo el id.
+   */
+  teleportHouse(houseId: number): string;
+  /** `gF<id>`: retirar un recaudador (`game/GameClient.java:7873-7895`, derecho `POSPERCO`). */
+  removeCollector(collectorId: number): string;
+  /**
+   * `gTJ<id>`: apuntarse a defender un recaudador atacado. El Flash añade `|<defensor>`
+   * (`Guild.as:90-93`); el servidor no lo lee (`game/GameClient.java:8306-8340`).
+   */
+  joinDefense(collectorId: number): string;
+  /** `gTV<id>`: dejar la defensa (`game/GameClient.java:8328-8333`). */
+  leaveDefense(collectorId: number): string;
 }
 
 export const guild: GuildOut = Object.freeze({
@@ -65,4 +85,10 @@ export const guild: GuildOut = Object.freeze({
   boost: (key: GuildBoostKey) => `gB${key}`,
   boostSpell: (spellId: number) => `gb${wireInt(spellId, "gb.spellId")}`,
   placeCollector: () => "gH",
+  teleportFarm: (mapId: number) => `gf${wireInt(mapId, "gf.mapId")}`,
+  teleportHouse: (houseId: number) => `gh${wireInt(houseId, "gh.houseId")}`,
+  removeCollector: (collectorId: number) =>
+    `gF${wireInt(collectorId, "gF.id")}`,
+  joinDefense: (collectorId: number) => `gTJ${wireInt(collectorId, "gTJ.id")}`,
+  leaveDefense: (collectorId: number) => `gTV${wireInt(collectorId, "gTV.id")}`,
 });

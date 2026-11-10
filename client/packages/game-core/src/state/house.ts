@@ -51,9 +51,30 @@ export interface CodePadState {
   target: "house" | "trunk";
 }
 
+/**
+ * Última respuesta `hG` (sprint 49, `GuildHouseRights`): la casa en la que está el personaje y, si la
+ * comparte con su gremio, nombre, emblema y derechos. Dentro de la casa no llega `hP` (la puerta está
+ * en otro mapa), así que vive aparte de `houses`.
+ */
+export interface HouseGuildShareState {
+  houseId: number;
+  guild: {
+    name: string;
+    emblem: GuildEmblemWire | null;
+    rights: number;
+  } | null;
+}
+
 /** Parte de `WorldSystemsState` que pertenece a T5; T2, T3 y T4 añaden el resto. */
 export interface HouseSystemsState {
   houses: ReadonlyMap<number, HouseInfo>;
+  /** `hG` de la casa actual; `null` hasta pedirlo y al cambiar de mapa. */
+  houseGuild: HouseGuildShareState | null;
+  /**
+   * Casas del personaje vistas con `hL+` en esta sesión (sprint 49). No se vacía al cambiar de mapa:
+   * dentro de la casa no llega `hL+` y hace falta para ofrecer la configuración de gremio.
+   */
+  ownedHouses: ReadonlySet<number>;
   houseDialog: HouseDialogState | null;
   codePad: CodePadState | null;
   /** Veces que el servidor dijo `KKE`; la UI lo observa porque `KKE` y `KV` llegan juntos. */
@@ -75,6 +96,8 @@ export type HouseReducerPacket = PacketOf<
 export function createHouseSystemsState(): HouseSystemsState {
   return {
     houses: new Map(),
+    houseGuild: null,
+    ownedHouses: new Set(),
     houseDialog: null,
     codePad: null,
     codeWrongCount: 0,
@@ -108,6 +131,12 @@ function patchHouse(
   return setWorld(state, { houses });
 }
 
+function withOwned(state: SessionState, houseId: number): SessionState {
+  const owned = state.world.ownedHouses;
+  if (owned.has(houseId)) return state;
+  return setWorld(state, { ownedHouses: new Set(owned).add(houseId) });
+}
+
 /** Guarda la skill de un `GA500` enviado (la usa `useObjectIntent`). */
 export function noteSkillSent(
   state: SessionState,
@@ -123,6 +152,7 @@ export function clearHousesOnNewMap(state: SessionState): SessionState {
   const w = state.world;
   if (
     w.houses.size === 0 &&
+    w.houseGuild === null &&
     w.houseDialog === null &&
     w.codePad === null &&
     w.lastSkill === null
@@ -131,6 +161,7 @@ export function clearHousesOnNewMap(state: SessionState): SessionState {
   }
   return setWorld(state, {
     houses: new Map(),
+    houseGuild: null,
     houseDialog: null,
     codePad: null,
     lastSkill: null,
@@ -155,14 +186,18 @@ export function reduceHouse(
       return setWorld(state, { houses });
     }
     case "house.owned":
-      return patchHouse(state, packet.houseId, (h) => ({
-        ...h,
-        owned: {
-          access: packet.access,
-          forSale: packet.forSale,
-          price: packet.price,
-        },
-      }));
+      return patchHouse(
+        withOwned(state, packet.houseId),
+        packet.houseId,
+        (h) => ({
+          ...h,
+          owned: {
+            access: packet.access,
+            forSale: packet.forSale,
+            price: packet.price,
+          },
+        }),
+      );
     case "house.saleDialog":
       // `hCK` responde a la skill de compra o venta: la consume, como el `KCK` (ver `reduceCode`).
       return setWorld(state, {
@@ -184,14 +219,20 @@ export function reduceHouse(
         ? state
         : setWorld(state, { houseDialog: null });
     case "house.guild":
-      return patchHouse(state, packet.houseId, (h) => ({
-        ...h,
-        guild:
-          packet.guild === null
-            ? null
-            : { name: packet.guild.name, emblem: packet.guild.emblem },
-        guildRights: packet.guild === null ? null : packet.guild.rights,
-      }));
+      return patchHouse(
+        setWorld(state, {
+          houseGuild: { houseId: packet.houseId, guild: packet.guild },
+        }),
+        packet.houseId,
+        (h) => ({
+          ...h,
+          guild:
+            packet.guild === null
+              ? null
+              : { name: packet.guild.name, emblem: packet.guild.emblem },
+          guildRights: packet.guild === null ? null : packet.guild.rights,
+        }),
+      );
     case "house.code":
       return reduceCode(state, packet);
   }

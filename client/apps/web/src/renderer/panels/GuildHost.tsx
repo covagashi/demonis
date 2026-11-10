@@ -3,14 +3,19 @@
  * el estado, las intenciones (`session.do`), los rangos del lang `ranks`, el nombre de la clase
  * (lang `classes`), la cara del gfx (`artworks/faces/<gfx>.webp`) y el relleno del chat para el
  * mensaje privado, y el nombre y el icono de los hechizos del recaudador (pestaña Mejoras).
- * Se abre desde el botón Gremio del menú del banner o con `G` (`panelStore`).
+ * Se abre desde el botón Gremio del menú del banner o con `G` (`panelStore`), y también con una
+ * petición de pestaña (`social.guildTab`: `gUT`/`gUF` o el enlace del aviso de ataque, sprint 49).
  * La invitación entrante se muestra aunque la ventana esté cerrada.
  */
 
 import {
+  actorLangOf,
   type LangData,
+  mapInfoOf,
+  mapZoneTitle,
   modernClassById,
   type SessionState,
+  selectSpellDetail,
   spellInfo,
 } from "@dc/game-core";
 import {
@@ -22,7 +27,7 @@ import {
   useActiveSession,
   useActiveSessionDo,
 } from "@dc/ui";
-import { type ReactElement, useCallback, useMemo } from "react";
+import { type ReactElement, useCallback, useEffect, useMemo } from "react";
 
 import { setPanelOpen, useOpenPanels } from "./panelStore";
 import { SpellIcon, useSpellIconAtlas } from "./spellIcons";
@@ -59,16 +64,55 @@ function ranksOf(lang: LangData): readonly GuildRankInfo[] | undefined {
   return ranks;
 }
 
+/** Nombre de la casa en el lang `houses` (`H.h[id].n`). */
+function houseNameOf(lang: LangData, houseId: number): string | null {
+  const n = (
+    lang as { houses?: { H?: { h?: Record<string, { n?: unknown }> } } }
+  ).houses?.H?.h?.[String(houseId)]?.n;
+  return typeof n === "string" && n !== "" ? n : null;
+}
+
+/** Nombre del modelo de montura en el lang `rides` (`RI[id].n`). */
+function mountModelOf(lang: LangData, model: number): string | null {
+  const n = (lang as { rides?: { RI?: Record<string, { n?: unknown }> } }).rides
+    ?.RI?.[String(model)]?.n;
+  return typeof n === "string" && n !== "" ? n : null;
+}
+
 export function GuildHost({
   lang,
   assetsBaseUrl,
+  now,
 }: {
   lang: LangData;
   assetsBaseUrl: string;
+  now: () => number;
 }): ReactElement | null {
   const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   const open = useOpenPanels().includes("guild");
+  const request = state?.social.guildTab ?? null;
+  const requestSeq = request?.seq ?? 0;
+  useEffect(() => {
+    if (requestSeq > 0) setPanelOpen("guild", true);
+  }, [requestSeq]);
+  const lookups = useMemo(
+    () => ({
+      collectorName: (first: number, last: number) =>
+        actorLangOf(lang).collectorName(first, last),
+      mapInfo: (mapId: number) => {
+        const info = mapInfoOf(lang, mapId);
+        return info === null
+          ? null
+          : { zone: mapZoneTitle(info), x: info.x, y: info.y };
+      },
+      houseName: (houseId: number) => houseNameOf(lang, houseId),
+      mountModelName: (model: number) => mountModelOf(lang, model),
+      spellDetail: (spellId: number, level: number) =>
+        selectSpellDetail(lang, spellId, level),
+    }),
+    [lang],
+  );
   const className = useCallback(
     (classId: number) => classNameOf(lang, classId),
     [lang],
@@ -105,6 +149,13 @@ export function GuildHost({
           faceFor={face}
           spellName={spellName}
           spellIcon={spellIcon}
+          spellDetail={lookups.spellDetail}
+          collectorName={lookups.collectorName}
+          mapInfo={lookups.mapInfo}
+          houseName={lookups.houseName}
+          mountModelName={lookups.mountModelName}
+          tabRequest={request}
+          now={now}
           onWhisper={(name) => chatPrefill(state.sessionId, `/w ${name} `)}
           initialPosition={{ x: 240, y: 24 }}
           onClose={() => setPanelOpen("guild", false)}

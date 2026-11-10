@@ -1,6 +1,6 @@
 # Sprint 49: gremio, casas y monturas
 
-**Estado:** PENDIENTE (redactado el 10-nov-2026). Fase W11. **Depende de:** nada (sale del sprint 47,
+**Estado:** HECHO (10-nov-2026; informe en `reports/sprint-49.md`). Redactado el 10-nov-2026. Fase W11. **Depende de:** nada (sale del sprint 47,
 tareas T3 y T7).
 **Ejecutor:** OPUS para la defensa de recaudadores (T2), que cruza gremio y combate; SONNET para el
 resto.

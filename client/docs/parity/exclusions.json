@@ -528,12 +528,6 @@
     "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
-    "prefix": "Ew",
-    "dir": "in",
-    "reason": "Diferido (P2, H40): árbol de monturas y cercado; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
     "prefix": "GP",
     "dir": "out",
     "reason": "Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
@@ -555,48 +549,6 @@
     "prefix": "FJ",
     "dir": "out",
     "reason": "Diferido (P2, H50): ir junto a la pareja; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "gA",
-    "dir": "in",
-    "reason": "Diferido (P2, H37): casas, cercados y recaudadores del gremio; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "gF",
-    "dir": "out",
-    "reason": "Diferido (P2, H37): casas, cercados y recaudadores del gremio; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "gT",
-    "dir": "out",
-    "reason": "Diferido (P2, H37): casas, cercados y recaudadores del gremio; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "gU",
-    "dir": "in",
-    "reason": "Diferido (P2, H37): casas, cercados y recaudadores del gremio; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "gf",
-    "dir": "out",
-    "reason": "Diferido (P2, H37): casas, cercados y recaudadores del gremio; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "gh",
-    "dir": "out",
-    "reason": "Diferido (P2, H37): casas, cercados y recaudadores del gremio; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "hG",
-    "dir": "out",
-    "reason": "Diferido (P2, H37): casas, cercados y recaudadores del gremio; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
     "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
@@ -675,12 +627,6 @@
     "prefix": "GF",
     "dir": "out",
     "reason": "Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "Ro",
-    "dir": "out",
-    "reason": "Diferido (P2, H40): árbol de monturas y cercado; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
     "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   }
 ]

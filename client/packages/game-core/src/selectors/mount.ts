@@ -71,6 +71,21 @@ export interface MountView {
   wild: boolean;
   fecund: boolean;
   fecundHours: number | null;
+  /**
+   * Los 14 antepasados de la cadena (`Mount.kt:121-128`): padre y madre (0 y 1), abuelos (2 a 5) y
+   * bisabuelos (6 a 13), cada nivel con la rama del padre delante.
+   */
+  ancestors: readonly MountAncestor[];
+}
+
+/**
+ * Antepasado de una montura (sprint 49, H40; `MountAncestorsViewer.as`). `model` es el color (raza)
+ * del antepasado; `null` si se desconoce (`?` en la cadena, o `0` en el Flash).
+ */
+export interface MountAncestor {
+  model: number | null;
+  raceName: string | null;
+  raceColors: readonly [number, number, number] | null;
 }
 
 export interface MountWindowView {
@@ -138,6 +153,29 @@ function bonusesOf(
 }
 
 /** Vista de una montura con los nombres del lang. */
+/** Número de antepasados que guarda el servidor (`Mount.kt:69`). */
+const MOUNT_ANCESTOR_COUNT = 14;
+
+function ancestorsOf(
+  wire: readonly string[],
+  rides: RidesFamily,
+): MountAncestor[] {
+  return Array.from({ length: MOUNT_ANCESTOR_COUNT }, (_, i) => {
+    const model = colorNumber(wire[i]);
+    const known = model !== null && model !== 0;
+    const race = known ? rides.RI?.[String(model)] : undefined;
+    const c1 = colorNumber(race?.c1);
+    const c2 = colorNumber(race?.c2);
+    const c3 = colorNumber(race?.c3);
+    return {
+      model: known ? model : null,
+      raceName: race?.n ?? null,
+      raceColors:
+        c1 === null || c2 === null || c3 === null ? null : [c1, c2, c3],
+    };
+  });
+}
+
 export function buildMountView(mount: Mount, lang: LangData): MountView {
   const rides = ridesOf(lang);
   const race = rides.RI?.[String(mount.color)];
@@ -197,6 +235,7 @@ export function buildMountView(mount: Mount, lang: LangData): MountView {
     wild: mount.wild,
     fecund: mount.fecund,
     fecundHours: mount.fecundHours < 0 ? null : mount.fecundHours,
+    ancestors: ancestorsOf(mount.ancestors, rides),
   };
 }
 
@@ -290,4 +329,33 @@ export function selectParkView(
     saleDialog: park.saleDialog,
     open: state.exchange?.type === 16,
   };
+}
+
+/**
+ * Objeto de crianza en `cell` del cercado del gremio propio (sprint 49, H40): el Flash solo ofrece
+ * «Retirar» (`Ro`) si el objeto trae durabilidad y el cercado es del gremio
+ * (`DofusBattlefield.as:2386-2394`, `MountPark.isMine`). `null` en cualquier otro caso.
+ */
+export function selectParkObjectAt(
+  state: SessionState,
+  cell: number,
+): {
+  cell: number;
+  templateId: number;
+  durability: readonly [number, number];
+} | null {
+  if (state.fight !== null) return null;
+  const park = state.world.park;
+  const guild = state.social.guild;
+  if (
+    park === null ||
+    guild === null ||
+    park.mapId !== state.map?.id ||
+    park.guild?.name !== guild.name
+  ) {
+    return null;
+  }
+  const obj = state.world.mapScene.groundObjects.get(cell);
+  if (obj?.durability === undefined) return null;
+  return { cell, templateId: obj.templateId, durability: obj.durability };
 }

@@ -12,7 +12,7 @@ import type { ChatItemRef } from "../chat/types";
 import type { Effect } from "../session/autoReplies";
 import type { FmStopReason } from "../state/fm";
 import type { HeroTeamAction } from "../state/heroTeam";
-import type { Language, SessionState } from "../state/types";
+import type { GuildTabName, Language, SessionState } from "../state/types";
 
 export interface LoginIntent {
   type: "login";
@@ -1145,7 +1145,38 @@ export interface GuildBoostSpellIntent {
   type: "guildBoostSpell";
   spellId: number;
 }
+/** `gf<mapa>`: ir a un cercado del gremio (sprint 49, H37). */
+export interface TeleportGuildFarmIntent {
+  type: "teleportGuildFarm";
+  mapId: number;
+}
+/** `gh<casa>`: ir a una casa del gremio con derecho de teletransporte (H37). */
+export interface TeleportGuildHouseIntent {
+  type: "teleportGuildHouse";
+  houseId: number;
+}
+/** `gF<id>`: retirar un recaudador con el derecho `POSPERCO` (H37). */
+export interface RemoveCollectorIntent {
+  type: "removeCollector";
+  collectorId: number;
+}
+/** `gTJ<id>` (`join: true`) o `gTV<id>`: apuntarse o dejar la defensa de un recaudador (H37). */
+export interface DefendCollectorIntent {
+  type: "defendCollector";
+  collectorId: number;
+  join: boolean;
+}
+/** Local: pide que la ventana del gremio se abra en una pestaña (enlace del chat). */
+export interface OpenGuildTabIntent {
+  type: "openGuildTab";
+  tab: GuildTabName;
+}
 export type GuildIntent =
+  | TeleportGuildFarmIntent
+  | TeleportGuildHouseIntent
+  | RemoveCollectorIntent
+  | DefendCollectorIntent
+  | OpenGuildTabIntent
   | RequestGuildInfoIntent
   | GuildBoostIntent
   | GuildBoostSpellIntent
@@ -1397,7 +1428,17 @@ export type FmIntent =
   | FmReadResendIntent
   | FmTimeoutIntent;
 
+/**
+ * `hG`, `hG+`, `hG-` o `hG<derechos>`: casa compartida con el gremio (sprint 49, H37). Solo dentro
+ * de la casa propia; `rights` solo con `op: "rights"`.
+ */
+export interface HouseGuildIntent {
+  type: "houseGuild";
+  op: "state" | "share" | "unshare" | "rights";
+  rights?: number;
+}
 export type HouseIntent =
+  | HouseGuildIntent
   | SubmitCodeIntent
   | CloseCodeIntent
   | BuyHouseIntent
@@ -1458,7 +1499,13 @@ export interface SellParkIntent {
 export interface CloseParkDialogIntent {
   type: "closeParkDialog";
 }
+/** `Ro<celda>`: quitar un objeto de crianza del cercado del gremio (sprint 49, H40). */
+export interface RemoveParkObjectIntent {
+  type: "removeParkObject";
+  cell: number;
+}
 export type MountIntent =
+  | RemoveParkObjectIntent
   | ToggleRideIntent
   | SetMountXpShareIntent
   | RenameMountIntent

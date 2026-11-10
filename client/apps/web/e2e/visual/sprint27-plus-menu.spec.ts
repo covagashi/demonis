@@ -72,7 +72,7 @@ test("sprint27: plus menu open with claimable badge", async () => {
     await plus.click();
     const menu = page.getByRole("menu", { name: "Más funciones" });
     await expect(menu).toBeVisible();
-    await expect(menu.getByRole("menuitem")).toHaveCount(6);
+    await expect(menu.getByRole("menuitem")).toHaveCount(7);
     await expect(menu.locator('[data-part="claimable"]')).toHaveText("11");
     await menu.getByRole("menuitem", { name: "Comandos" }).hover();
     await expect(page.getByText("Pendiente (backlog)")).toBeVisible();

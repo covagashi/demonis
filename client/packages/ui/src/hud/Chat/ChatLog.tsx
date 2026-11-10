@@ -41,6 +41,8 @@ export interface ChatLogProps {
   onInviteToParty?: (name: string) => void;
   /** Enlace «Combate terminado» (sprint 18, T6): reabre el último resultado de pelea. */
   onFightResult?: () => void;
+  /** Enlace del aviso de ataque a un recaudador (sprint 49): abre la pestaña Recaudadores. */
+  onGuildCollectors?: () => void;
 }
 
 /** Margen en unidades lógicas dentro del cual se considera que el registro está abajo. */
@@ -53,6 +55,7 @@ function partText(part: ChatPart): string {
     case "emote":
     case "think":
     case "fightResult":
+    case "guildCollectors":
       return part.v;
     case "item":
       return `[${part.name}]`;
@@ -85,6 +88,7 @@ export function ChatLog({
   onWhisper,
   onInviteToParty,
   onFightResult,
+  onGuildCollectors,
 }: ChatLogProps): ReactElement {
   const scale = useUiScale();
   const menu = useContextMenu();
@@ -216,6 +220,20 @@ export function ChatLog({
             className={styles.pos}
             title={t("hud.chat.fightResult")}
             onClick={onFightResult}
+          >
+            {part.v}
+          </button>
+        );
+      case "guildCollectors":
+        return onGuildCollectors === undefined ? (
+          <span key={key}>{part.v}</span>
+        ) : (
+          <button
+            key={key}
+            type="button"
+            className={styles.pos}
+            title={t("hud.chat.guildCollectors")}
+            onClick={onGuildCollectors}
           >
             {part.v}
           </button>

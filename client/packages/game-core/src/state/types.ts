@@ -420,9 +420,27 @@ export interface GuildState {
     max: number;
     cost: number;
     list: readonly GuildCollectorWire[];
+    /** Reloj de la sesión al llegar el `gITM`: la cuenta atrás de `timer` empieza ahí. */
+    receivedAt: number;
   } | null;
   /** Combates de recaudadores por id de recaudador. */
   collectorFights: ReadonlyMap<number, GuildCollectorFight>;
+}
+/** Pestañas de la ventana del gremio. */
+export type GuildTabName =
+  | "members"
+  | "collectors"
+  | "farms"
+  | "houses"
+  | "boosts"
+  | "rights";
+/**
+ * Petición de abrir la ventana del gremio en una pestaña (sprint 49): `gUT`/`gUF` del servidor o el
+ * enlace del aviso de ataque en el chat. `seq` crece en cada petición.
+ */
+export interface GuildTabRequest {
+  tab: GuildTabName;
+  seq: number;
 }
 /** Invitación de gremio recibida (`gJr`); `fromId` es el que se manda en `gJK`/`gJE`. */
 export interface GuildInvite {
@@ -483,6 +501,8 @@ export interface SocialState {
   guildInvite: GuildInvite | null;
   guildCreate: GuildCreateState;
   guildResult: GuildResult | null;
+  /** Última petición de abrir el gremio en una pestaña (sprint 49). */
+  guildTab: GuildTabRequest | null;
   loaded: { friends: boolean; enemies: boolean };
   pendingRemoval: { friend: string | null; enemy: string | null };
   lastError: SocialError | null;

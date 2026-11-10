@@ -145,15 +145,20 @@ import {
   acceptGuildInviteIntent,
   closeGuildCreateIntent,
   createGuildIntent,
+  defendCollectorIntent,
   editGuildAnnounceIntent,
   editGuildNoteIntent,
   guildBoostIntent,
   guildBoostSpellIntent,
   inviteToGuildIntent,
   kickFromGuildIntent,
+  openGuildTabIntent,
   refuseGuildInviteIntent,
+  removeCollectorIntent,
   requestGuildInfoIntent,
   setMemberProfileIntent,
+  teleportGuildFarmIntent,
+  teleportGuildHouseIntent,
 } from "./guild";
 import {
   hdvBuyIntent,
@@ -180,6 +185,7 @@ import {
   buyHouseIntent,
   closeCodeIntent,
   closeHouseDialogIntent,
+  houseGuildIntent,
   leaveHouseIntent,
   sellHouseIntent,
   submitCodeIntent,
@@ -220,6 +226,7 @@ import {
   freeMountIntent,
   moveParkMountIntent,
   moveStableMountIntent,
+  removeParkObjectIntent,
   renameMountIntent,
   sellParkIntent,
   setMountXpShareIntent,
@@ -309,6 +316,7 @@ export type {
   CraftRepeatIntent,
   CreateCharacterIntent,
   CreateGuildIntent,
+  DefendCollectorIntent,
   DeleteCharacterIntent,
   DescribeMountIntent,
   DestroyItemIntent,
@@ -350,6 +358,7 @@ export type {
   HeroTeamQueryIntent,
   HeroTeamQuestsIntent,
   HeroTeamReadIntent,
+  HouseGuildIntent,
   HouseIntent,
   Intent,
   IntentFailure,
@@ -376,6 +385,7 @@ export type {
   MoveToIntent,
   OfferItemIntent,
   OfferKamasIntent,
+  OpenGuildTabIntent,
   OpenNpcShopIntent,
   PartyInviteIntent,
   PassTurnIntent,
@@ -391,10 +401,12 @@ export type {
   RefuseChallengeIntent,
   RefuseGuildInviteIntent,
   RefusePartyIntent,
+  RemoveCollectorIntent,
   RemoveEnemyIntent,
   RemoveFriendIntent,
   RemoveIngredientIntent,
   RemoveItemShortcutIntent,
+  RemoveParkObjectIntent,
   RemoveSpellShortcutIntent,
   RenameMountIntent,
   ReplayLastCraftIntent,
@@ -425,6 +437,8 @@ export type {
   TakeItemIntent,
   TalkToIntent,
   TeamCommandIntent,
+  TeleportGuildFarmIntent,
+  TeleportGuildHouseIntent,
   ToggleChannelIntent,
   ToggleReadyIntent,
   ToggleRideIntent,
@@ -498,6 +512,13 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   hdvSalesQuery: true,
   hdvMarketQuery: true,
   requestGuildInfo: true,
+  teleportGuildFarm: true,
+  teleportGuildHouse: true,
+  removeCollector: true,
+  defendCollector: true,
+  openGuildTab: true,
+  houseGuild: true,
+  removeParkObject: true,
   guildBoost: true,
   guildBoostSpell: true,
   inviteToGuild: true,
@@ -851,6 +872,20 @@ export function handleIntent(
       return hdvMarketQueryIntent(state, intent, now);
     case "requestGuildInfo":
       return requestGuildInfoIntent(state, intent, now);
+    case "teleportGuildFarm":
+      return teleportGuildFarmIntent(state, intent, now);
+    case "teleportGuildHouse":
+      return teleportGuildHouseIntent(state, intent, now);
+    case "removeCollector":
+      return removeCollectorIntent(state, intent, now);
+    case "defendCollector":
+      return defendCollectorIntent(state, intent, now);
+    case "openGuildTab":
+      return openGuildTabIntent(state, intent, now);
+    case "houseGuild":
+      return houseGuildIntent(state, intent, now);
+    case "removeParkObject":
+      return removeParkObjectIntent(state, intent, now);
     case "guildBoost":
       return guildBoostIntent(state, intent, now);
     case "guildBoostSpell":

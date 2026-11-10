@@ -52,6 +52,7 @@ import { itemIconLibrary } from "../panels/itemIcons";
 import { openWindow } from "../panels/windowStore";
 import { useFightSettings } from "../settings/useFightSettings";
 import { HarvestLayer } from "./HarvestLayer";
+import { HouseDoorLayer } from "./HouseDoorLayer";
 import { recordSceneReady, recordShowSession } from "./showStats";
 import { installWorldTestHooks } from "./testHooks";
 import { useDaylight } from "./useDaylight";
@@ -594,16 +595,17 @@ export function WorldHost({
           bounds={menu.bounds}
           onClose={closeMenu}
           onSelect={(skillId) => {
-            live.current.onIntent?.({
-              type: "useObject",
-              cell: menu.request.cell,
-              skillId,
-            });
+            live.current.onIntent?.(
+              menu.request.kind === "parkObject"
+                ? { type: "removeParkObject", cell: menu.request.cell }
+                : { type: "useObject", cell: menu.request.cell, skillId },
+            );
             setMenu(null);
           }}
         />
       )}
       <HarvestLayer state={state} view={view} lang={lang} now={clock} />
+      <HouseDoorLayer state={state} view={view} lang={lang} />
       {showPerf ? <PerfBadge stats={stats} /> : null}
       <SoftwareRenderNotice software={software} />
     </div>
