@@ -241,6 +241,17 @@ export interface PayKamasIntent {
   bar: 1 | 2;
   kamas: number;
 }
+/** `YCF|S`: estado de la fabricación con bolsa y banco (sprint 48, H58). */
+export interface BankCraftReadIntent {
+  type: "bankCraftRead";
+}
+/** `YCF|C`: fabrica `count` veces la receta con ingredientes de la bolsa y el banco. */
+export interface BankCraftMakeIntent {
+  type: "bankCraftMake";
+  template: number;
+  count: number;
+  signed: boolean;
+}
 /** `WU<mapa>`: viaja en zaap a un destino de la lista `WC` (sprint 24 T2). */
 export interface UseZaapIntent {
   type: "useZaap";
@@ -1186,6 +1197,8 @@ export type Intent =
   | RequestCraftIntent
   | PayItemIntent
   | PayKamasIntent
+  | BankCraftReadIntent
+  | BankCraftMakeIntent
   | LoginIntent
   | SubmitNicknameIntent
   | SelectServerIntent

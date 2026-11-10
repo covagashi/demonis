@@ -10,6 +10,7 @@
 import { out } from "@dc/protocol";
 
 import type { SessionState } from "../state/types";
+import { bankCraftCloseLine } from "./bankCraft";
 import { refuse } from "./login";
 import type {
   AcceptTradeIntent,
@@ -322,6 +323,11 @@ export function leaveExchangeIntent(
   const exchange = state.exchange;
   if (exchange === null) return refuse(state, "invalid");
   const outcome = send(state, out.exchange.leave());
+  // Fabricación con el banco abierta (sprint 48, H58): `YCF|X` antes del `EV`, como el Flash.
+  const closeBank = bankCraftCloseLine(state);
+  if (closeBank !== null) {
+    outcome.effects.unshift({ type: "send", line: closeBank });
+  }
   // Petición aún sin aceptar: el servidor manda `EV` solo al otro y a quien la deja no le contesta
   // nada (game/GameClient.java:5963-5970), así que se limpia aquí.
   if (exchange.phase === "requested" && exchange.result === undefined) {

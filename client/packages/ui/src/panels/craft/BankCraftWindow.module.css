@@ -1,0 +1,166 @@
+/* Fabricación con bolsa y banco (sprint 48, H58): dos columnas como el Flash de Demonis. */
+.root {
+  display: grid;
+  grid-template-columns: calc(230 * var(--u)) 1fr;
+  gap: var(--space-3);
+  height: 100%;
+  min-height: 0;
+  font-family: var(--font-ui);
+  color: var(--c-text);
+}
+
+.list,
+.work {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 0;
+  padding: var(--space-2);
+  border: var(--bw-2) solid var(--c-line);
+  border-radius: var(--radius-l);
+  background: var(--c-parch-100);
+}
+
+.list h3,
+.work h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--fs-m);
+}
+
+.search {
+  height: calc(28 * var(--u));
+  padding: 0 var(--space-2);
+  border: var(--bw-1) solid var(--c-wood-500);
+  border-radius: calc(7 * var(--u));
+  background: var(--c-field);
+  font: inherit;
+  font-size: var(--fs-s);
+  color: var(--c-text);
+}
+
+.recipes {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.recipes button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-1);
+  border: 0;
+  border-radius: var(--radius-m);
+  background: transparent;
+  font: inherit;
+  font-size: var(--fs-s);
+  text-align: left;
+  color: var(--c-text);
+  cursor: pointer;
+}
+
+.recipes button:hover,
+.recipes button:focus-visible {
+  background: var(--c-parch-200);
+  outline: none;
+}
+
+.recipes button[data-selected] {
+  background: var(--c-selected);
+  font-weight: var(--fw-bold);
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: calc(28 * var(--u));
+  height: calc(28 * var(--u));
+  margin-right: var(--space-1);
+  vertical-align: middle;
+}
+
+.icon img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.output {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-s);
+}
+
+.output p {
+  margin: 0;
+}
+
+.controls {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-s);
+}
+
+.table th {
+  padding: var(--space-1);
+  text-align: left;
+  color: var(--c-parch-50);
+  background: var(--c-wood-800);
+}
+
+.table td {
+  padding: var(--space-1);
+  border-bottom: var(--bw-1) solid var(--c-parch-300);
+}
+
+.table tr[data-missing] td:nth-child(2) {
+  font-weight: var(--fw-bold);
+  color: var(--c-danger);
+}
+
+.bankTitle {
+  margin: var(--space-2) 0 0;
+  font-size: var(--fs-s);
+}
+
+.bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  max-height: calc(100 * var(--u));
+  overflow-y: auto;
+}
+
+.empty {
+  margin: 0;
+  font-size: var(--fs-s);
+  font-style: italic;
+  color: var(--c-text-muted);
+}
+
+.notice {
+  flex: 1;
+  align-self: center;
+  font-size: var(--fs-s);
+  color: var(--c-text-muted);
+}
+
+.notice[data-blocked] {
+  color: var(--c-danger);
+}

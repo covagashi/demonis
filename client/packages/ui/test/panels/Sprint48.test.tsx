@@ -268,3 +268,77 @@ describe("SecureCraftPanel (H23)", () => {
     expect(screen.queryByLabelText("Kamas de «Pago»")).toBeNull();
   });
 });
+
+describe("BankCraftWindow (H58)", () => {
+  const view = {
+    available: true,
+    pending: false,
+    blocked: false,
+    notice: null,
+    level: 3,
+    slots: 2,
+    recipes: [
+      { template: 468, name: "Pan de Amakna", supported: true, cases: 2 },
+      { template: 743, name: "Pan raro", supported: false, cases: 5 },
+    ],
+    bankStock: [{ template: 289, name: "Trigo", quantity: 7 }],
+    result: null,
+  };
+  const ingredientsOf = (_t: number, count: number) => [
+    {
+      template: 285,
+      name: "Harina de Trigo",
+      need: count,
+      bag: 23,
+      bank: 0,
+      enough: count <= 23,
+    },
+    {
+      template: 311,
+      name: "Agua",
+      need: count,
+      bag: 12,
+      bank: 0,
+      enough: count <= 12,
+    },
+  ];
+
+  it("picks a recipe, sets the quantity and makes it", async () => {
+    const { BankCraftWindow } = await import("../../src/panels/craft");
+    const onMake = vi.fn();
+    const onClassic = vi.fn();
+    wrap(
+      <BankCraftWindow
+        view={view}
+        title="Horno"
+        ingredientsOf={ingredientsOf}
+        onMake={onMake}
+        onClassic={onClassic}
+        onClose={() => undefined}
+      />,
+    );
+    fireEvent.click(screen.getAllByTestId("bank-recipe")[0] as HTMLElement);
+    expect(screen.getAllByTestId("bank-ingredient")).toHaveLength(2);
+    fireEvent.change(screen.getByLabelText("Cantidad"), {
+      target: { value: "2" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Fabricar" }));
+    expect(onMake).toHaveBeenCalledWith({
+      template: 468,
+      count: 2,
+      signed: false,
+    });
+    // «Firmar» solo a nivel 100; receta no soportada: sin «Fabricar».
+    expect(
+      screen
+        .getByRole("button", { name: "Firmar (niv. 100)" })
+        .getAttribute("aria-disabled"),
+    ).toBe("true");
+    fireEvent.click(screen.getAllByTestId("bank-recipe")[1] as HTMLElement);
+    expect(screen.getByRole("status").textContent).toContain(
+      "usa el taller clásico",
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Taller clásico" }));
+    expect(onClassic).toHaveBeenCalled();
+  });
+});

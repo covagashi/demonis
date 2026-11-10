@@ -3,175 +3,175 @@
     "prefix": "AA",
     "dir": "out",
     "family": "char",
-    "java": "game/GameClient.java:1885",
+    "java": "game/GameClient.java:1872",
     "note": "AA<nombre>|<clase>|<sexo>|<c1>|<c2>|<c3>"
   },
   {
     "prefix": "AB",
     "dir": "out",
     "family": "account",
-    "java": "game/GameClient.java:1974",
+    "java": "game/GameClient.java:1961",
     "note": "AB<idStat>|<cantidad> (1.43.7; stat 10 fuerza, 11 vita, 12 sabiduria, 13 suerte, 14 agilidad, 15 inteligencia; INFERIDO ids Dofus)"
   },
   {
     "prefix": "AD",
     "dir": "out",
     "family": "char",
-    "java": "game/GameClient.java:1991",
+    "java": "game/GameClient.java:1978",
     "note": "AD<id>|<respuestaSecreta>"
   },
   {
     "prefix": "AEc",
     "dir": "out",
     "family": "account",
-    "java": "game/GameClient.java:1782-1787",
+    "java": "game/GameClient.java:1769-1774",
     "note": "AEc<c1>|<c2>|<c3> (cambio de colores de pago)"
   },
   {
     "prefix": "AEi",
     "dir": "out",
     "family": "account",
-    "java": "game/GameClient.java:872",
+    "java": "game/GameClient.java:859",
     "note": "AEi1|<idObjeto>|<idApariencia> / AEi0|<id> (mimibiote)"
   },
   {
     "prefix": "AG",
     "dir": "out",
     "family": "char",
-    "java": "game/GameClient.java:2037",
+    "java": "game/GameClient.java:2024",
     "note": "AG<plantilla>|<idPersonaje>"
   },
   {
     "prefix": "AL",
     "dir": "out",
     "family": "char",
-    "java": "game/GameClient.java:2103",
+    "java": "game/GameClient.java:2090",
     "note": "AL"
   },
   {
     "prefix": "ALf",
     "dir": "out",
     "family": "char",
-    "java": "game/GameClient.java:2103",
+    "java": "game/GameClient.java:2090",
     "note": "AL"
   },
   {
     "prefix": "AP",
     "dir": "out",
     "family": "char",
-    "java": "game/GameClient.java:1875-1881",
+    "java": "game/GameClient.java:1862-1868",
     "note": "AP"
   },
   {
     "prefix": "AR",
     "dir": "out",
     "family": "char",
-    "java": "game/GameClient.java:2117",
+    "java": "game/GameClient.java:2104",
     "note": "AR<idPersonaje> (revivir, heroico)"
   },
   {
     "prefix": "AS",
     "dir": "out",
     "family": "char",
-    "java": "game/GameClient.java:2128",
+    "java": "game/GameClient.java:2115",
     "note": "AS<idPersonaje>"
   },
   {
     "prefix": "AT",
     "dir": "out",
     "family": "char",
-    "java": "game/GameClient.java:2145",
+    "java": "game/GameClient.java:2132",
     "note": "AT<ticket>"
   },
   {
     "prefix": "AV",
     "dir": "out",
     "family": "char",
-    "java": "game/GameClient.java:2183",
+    "java": "game/GameClient.java:2170",
     "note": "AV"
   },
   {
     "prefix": "Af",
     "dir": "out",
     "family": "login",
-    "java": "game/GameClient.java:2007",
+    "java": "game/GameClient.java:1994",
     "note": "Af"
   },
   {
     "prefix": "Ag",
     "dir": "out",
     "family": "char",
-    "java": "game/GameClient.java:2012",
+    "java": "game/GameClient.java:1999",
     "note": "Ag<idioma>"
   },
   {
     "prefix": "Ai",
     "dir": "out",
     "family": "account",
-    "java": "game/GameClient.java:2101",
+    "java": "game/GameClient.java:2088",
     "note": "Ai<identidad>"
   },
   {
     "prefix": "Ak",
     "dir": "out",
     "family": "account",
-    "java": "game/GameClient.java:1811",
+    "java": "game/GameClient.java:1798",
     "note": "Ak<hex>"
   },
   {
     "prefix": "Apc",
     "dir": "out",
     "family": "account",
-    "java": "game/GameClient.java:1820-1865",
+    "java": "game/GameClient.java:1807-1852",
     "note": "reinicio de stats con/sin parchotage, bajar nivel de hechizo (Demonis)"
   },
   {
     "prefix": "Apk",
     "dir": "out",
     "family": "account",
-    "java": "game/GameClient.java:1820-1865",
+    "java": "game/GameClient.java:1807-1852",
     "note": "reinicio de stats con/sin parchotage, bajar nivel de hechizo (Demonis)"
   },
   {
     "prefix": "Aps",
     "dir": "out",
     "family": "account",
-    "java": "game/GameClient.java:1820-1865",
+    "java": "game/GameClient.java:1807-1852",
     "note": "reinicio de stats con/sin parchotage, bajar nivel de hechizo (Demonis)"
   },
   {
     "prefix": "BA",
     "dir": "out",
     "family": "basic",
-    "java": "game/GameClient.java:2224",
+    "java": "game/GameClient.java:2210",
     "note": "BA<comando consola admin>"
   },
   {
     "prefix": "BD",
     "dir": "out",
     "family": "basic",
-    "java": "game/GameClient.java:2239",
+    "java": "game/GameClient.java:2225",
     "note": "BD"
   },
   {
     "prefix": "BK",
     "dir": "out",
     "family": "basic",
-    "java": "game/GameClient.java:2199-2201",
+    "java": "game/GameClient.java:2186-2188",
     "note": "BK<sancion>|<palabra>"
   },
   {
     "prefix": "BM",
     "dir": "out",
     "family": "basic",
-    "java": "game/GameClient.java:2250",
+    "java": "game/GameClient.java:2236",
     "note": "BM<canal o nombre>|<mensaje>|<objetos>"
   },
   {
     "prefix": "BR",
     "dir": "out",
     "family": "basic",
-    "java": "game/GameClient.java:2205",
+    "java": "game/GameClient.java:2192",
     "note": "BR<id>|<msg>|<uid>|<motivo> (reporte)"
   },
   {
@@ -185,161 +185,161 @@
     "prefix": "BW",
     "dir": "out",
     "family": "basic",
-    "java": "game/GameClient.java:2531",
+    "java": "game/GameClient.java:2517",
     "note": "BW<nombre> (o vacio = yo)"
   },
   {
     "prefix": "BYA",
     "dir": "out",
     "family": "basic",
-    "java": "game/GameClient.java:2567",
+    "java": "game/GameClient.java:2553",
     "note": "ausente / invisible"
   },
   {
     "prefix": "BYI",
     "dir": "out",
     "family": "basic",
-    "java": "game/GameClient.java:2567",
+    "java": "game/GameClient.java:2553",
     "note": "ausente / invisible"
   },
   {
     "prefix": "BaM",
     "dir": "out",
     "family": "basic",
-    "java": "game/GameClient.java:2591",
+    "java": "game/GameClient.java:2577",
     "note": "BaM<x>,<y> teletransporte MJ por coordenadas"
   },
   {
     "prefix": "CB",
     "dir": "out",
     "family": "conquest",
-    "java": "game/GameClient.java:2698",
+    "java": "game/GameClient.java:2684",
     "note": "bonus"
   },
   {
     "prefix": "CF",
     "dir": "out",
     "family": "conquest",
-    "java": "game/GameClient.java:2733",
+    "java": "game/GameClient.java:2719",
     "note": "combate de prisma"
   },
   {
     "prefix": "CI",
     "dir": "out",
     "family": "conquest",
-    "java": "game/GameClient.java:2718",
+    "java": "game/GameClient.java:2704",
     "note": "info prisma"
   },
   {
     "prefix": "CW",
     "dir": "out",
     "family": "conquest",
-    "java": "game/GameClient.java:2706",
+    "java": "game/GameClient.java:2692",
     "note": "mundo conquista"
   },
   {
     "prefix": "Cb",
     "dir": "out",
     "family": "conquest",
-    "java": "game/GameClient.java:2686",
+    "java": "game/GameClient.java:2672",
     "note": "balance"
   },
   {
     "prefix": "DC",
     "dir": "out",
     "family": "dialog",
-    "java": "game/GameClient.java:2914",
+    "java": "game/GameClient.java:2898",
     "note": "DC<idPnj> (id negativo del PNJ en el mapa)"
   },
   {
     "prefix": "DR",
     "dir": "out",
     "family": "dialog",
-    "java": "game/GameClient.java:3018",
+    "java": "game/GameClient.java:3001",
     "note": "DR<idPregunta>|<idRespuesta>"
   },
   {
     "prefix": "DV",
     "dir": "out",
     "family": "dialog",
-    "java": "game/GameClient.java:3163",
+    "java": "game/GameClient.java:3146",
     "note": "DV"
   },
   {
     "prefix": "EA",
     "dir": "out",
     "family": "exchange",
-    "java": "game/GameClient.java:3245",
+    "java": "game/GameClient.java:3228",
     "note": "aceptar intercambio propuesto"
   },
   {
     "prefix": "EB",
     "dir": "out",
     "family": "exchange",
-    "java": "game/GameClient.java:3289",
+    "java": "game/GameClient.java:3272",
     "note": "EB<idObjeto>|<cantidad> comprar a PNJ"
   },
   {
     "prefix": "EH",
     "dir": "out",
     "family": "exchange",
-    "java": "game/GameClient.java:3547",
+    "java": "game/GameClient.java:3530",
     "note": "EHT<tipo>, EHl<plantilla>, EHB<linea>|<cant>|<precio>, EHP<plantilla>, EHS<tipo>|<plantilla>, EHM<...> HDV"
   },
   {
     "prefix": "EJ",
     "dir": "out",
     "family": "job",
-    "java": "game/GameClient.java:5835",
+    "java": "game/GameClient.java:5818",
     "note": "EJF<oficio> libro de artesanos"
   },
   {
     "prefix": "EK",
     "dir": "out",
     "family": "exchange",
-    "java": "game/GameClient.java:3725",
+    "java": "game/GameClient.java:3708",
     "note": "listo / validar"
   },
   {
     "prefix": "EL",
     "dir": "out",
     "family": "exchange",
-    "java": "game/GameClient.java:3983",
+    "java": "game/GameClient.java:3966",
     "note": "repetir craft anterior"
   },
   {
     "prefix": "EM",
     "dir": "out",
     "family": "exchange",
-    "java": "game/GameClient.java:3989",
+    "java": "game/GameClient.java:3972",
     "note": "EMO+<guid>|<cant>[|<precio>], EMO-..., EMG<kamas> mover objeto/kamas"
   },
   {
     "prefix": "EP",
     "dir": "out",
     "family": "exchange",
-    "java": "game/GameClient.java:5101",
+    "java": "game/GameClient.java:5084",
     "note": "EP<n>O+<id>|<cant>... (dones/pago)"
   },
   {
     "prefix": "EQ",
     "dir": "out",
     "family": "exchange",
-    "java": "game/GameClient.java:5125",
+    "java": "game/GameClient.java:5108",
     "note": "modo mercante (pedir tasa / confirmar)"
   },
   {
     "prefix": "ER",
     "dir": "out",
     "family": "exchange",
-    "java": "game/GameClient.java:5413",
+    "java": "game/GameClient.java:5396",
     "note": "ER<tipo>|<id>[|<celda>]"
   },
   {
     "prefix": "ES",
     "dir": "out",
     "family": "exchange",
-    "java": "game/GameClient.java:5817",
+    "java": "game/GameClient.java:5800",
     "note": "ES<guid>|<cantidad> vender a PNJ"
   },
   {
@@ -353,210 +353,210 @@
     "prefix": "EW",
     "dir": "out",
     "family": "job",
-    "java": "game/GameClient.java:5873",
+    "java": "game/GameClient.java:5856",
     "note": "EW+ / EW- oficio publico"
   },
   {
     "prefix": "Ef",
     "dir": "out",
     "family": "mount",
-    "java": "game/GameClient.java:5343",
+    "java": "game/GameClient.java:5326",
     "note": "Efp<id>, Efg<id>, Eff<id> cercado"
   },
   {
     "prefix": "Eq",
     "dir": "out",
     "family": "mount",
-    "java": "game/GameClient.java:5125",
+    "java": "game/GameClient.java:5108",
     "note": "modo mercante (pedir tasa / confirmar)"
   },
   {
     "prefix": "Er",
     "dir": "out",
     "family": "mount",
-    "java": "game/GameClient.java:5196",
+    "java": "game/GameClient.java:5179",
     "note": "Erp<id>, Erg<id>, Erc<id>, ErC<cert>, Erf<id> monturas/establo"
   },
   {
     "prefix": "FA",
     "dir": "out",
     "family": "friends",
-    "java": "game/GameClient.java:6145",
+    "java": "game/GameClient.java:6128",
     "note": "FA<nombre o *cuenta>"
   },
   {
     "prefix": "FD",
     "dir": "out",
     "family": "friends",
-    "java": "game/GameClient.java:6187",
+    "java": "game/GameClient.java:6170",
     "note": "FD<nombre>"
   },
   {
     "prefix": "FJ",
     "dir": "out",
     "family": "friends",
-    "java": "game/GameClient.java:6229",
+    "java": "game/GameClient.java:6212",
     "note": "unirse al conyuge"
   },
   {
     "prefix": "FL",
     "dir": "out",
     "family": "friends",
-    "java": "game/GameClient.java:6124",
+    "java": "game/GameClient.java:6107",
     "note": "FL"
   },
   {
     "prefix": "FO",
     "dir": "out",
     "family": "friends",
-    "java": "game/GameClient.java:6127-6137",
+    "java": "game/GameClient.java:6110-6120",
     "note": "avisar conexion de amigos"
   },
   {
     "prefix": "GA001",
     "dir": "out",
     "family": "map",
-    "java": "game/GameClient.java:6653",
+    "java": "game/GameClient.java:6636",
     "note": "GA001<camino>; camino = bloques de 3 chars <dir><celda 2 chars> (ank/battlefield/utils/Compressor.as:135-157), solo puntos de cambio de direccion, el ultimo es el destino"
   },
   {
     "prefix": "GA034",
     "dir": "out",
     "family": "map",
-    "java": "game/GameClient.java:6817",
+    "java": "game/GameClient.java:6800",
     "note": "GA034<idQuest> (cartel de mision)"
   },
   {
     "prefix": "GA300",
     "dir": "out",
     "family": "map",
-    "java": "game/GameClient.java:6826",
+    "java": "game/GameClient.java:6809",
     "note": "GA300<idHechizo>;<celda>"
   },
   {
     "prefix": "GA303",
     "dir": "out",
     "family": "map",
-    "java": "game/GameClient.java:6876",
+    "java": "game/GameClient.java:6859",
     "note": "GA303<celda>"
   },
   {
     "prefix": "GA500",
     "dir": "out",
     "family": "map",
-    "java": "game/GameClient.java:6896",
+    "java": "game/GameClient.java:6879",
     "note": "GA500<celda>;<skill>"
   },
   {
     "prefix": "GA507",
     "dir": "out",
     "family": "map",
-    "java": "game/GameClient.java:6923",
+    "java": "game/GameClient.java:6906",
     "note": "GA507<accion> (81 cerrar, 97 comprar, 98/108 vender)"
   },
   {
     "prefix": "GA512",
     "dir": "out",
     "family": "map",
-    "java": "game/GameClient.java:6491-6495",
+    "java": "game/GameClient.java:6474-6478",
     "note": "prisma (menu)"
   },
   {
     "prefix": "GA618",
     "dir": "out",
     "family": "map",
-    "java": "game/GameClient.java:6497-6514",
+    "java": "game/GameClient.java:6480-6497",
     "note": "boda si / no"
   },
   {
     "prefix": "GA619",
     "dir": "out",
     "family": "map",
-    "java": "game/GameClient.java:6497-6514",
+    "java": "game/GameClient.java:6480-6497",
     "note": "boda si / no"
   },
   {
     "prefix": "GA900",
     "dir": "out",
     "family": "map",
-    "java": "game/GameClient.java:6942",
+    "java": "game/GameClient.java:6925",
     "note": "GA900<idJugador> desafio"
   },
   {
     "prefix": "GA901",
     "dir": "out",
     "family": "map",
-    "java": "game/GameClient.java:6985",
+    "java": "game/GameClient.java:6968",
     "note": "GA901<id> aceptar"
   },
   {
     "prefix": "GA902",
     "dir": "out",
     "family": "map",
-    "java": "game/GameClient.java:7007",
+    "java": "game/GameClient.java:6990",
     "note": "GA902<id> rechazar"
   },
   {
     "prefix": "GA903",
     "dir": "out",
     "family": "map",
-    "java": "game/GameClient.java:7022",
+    "java": "game/GameClient.java:7005",
     "note": "GA903<idCombate> espectar, GA903<idCombate>;<idJugador> unirse"
   },
   {
     "prefix": "GA906",
     "dir": "out",
     "family": "map",
-    "java": "game/GameClient.java:7113",
+    "java": "game/GameClient.java:7096",
     "note": "GA906<idJugador> agresion PvP"
   },
   {
     "prefix": "GA909",
     "dir": "out",
     "family": "map",
-    "java": "game/GameClient.java:7177",
+    "java": "game/GameClient.java:7160",
     "note": "GA909<idRecaudador>"
   },
   {
     "prefix": "GA912",
     "dir": "out",
     "family": "map",
-    "java": "game/GameClient.java:7205",
+    "java": "game/GameClient.java:7188",
     "note": "GA912<idPrisma>"
   },
   {
     "prefix": "GC",
     "dir": "out",
     "family": "map",
-    "java": "game/GameClient.java:6336-6339",
+    "java": "game/GameClient.java:6319-6322",
     "note": "GC1"
   },
   {
     "prefix": "GD",
     "dir": "out",
     "family": "map",
-    "java": "game/GameClient.java:6343-6345",
+    "java": "game/GameClient.java:6326-6328",
     "note": "GD (pide mapa completo)"
   },
   {
     "prefix": "GF",
     "dir": "out",
     "family": "map",
-    "java": "game/GameClient.java:6349-6350",
+    "java": "game/GameClient.java:6332-6333",
     "note": "liberar alma (fantasma)"
   },
   {
     "prefix": "GI",
     "dir": "out",
     "family": "map",
-    "java": "game/GameClient.java:6359-6383",
+    "java": "game/GameClient.java:6342-6366",
     "note": "GI"
   },
   {
     "prefix": "GK",
     "dir": "out",
     "family": "map",
-    "java": "game/GameClient.java:7322",
+    "java": "game/GameClient.java:7305",
     "note": "GKK<idAccion> fin OK / GKE<idAccion>|<celdaParada> fin interrumpido"
   },
   {
@@ -570,70 +570,70 @@
     "prefix": "GQ",
     "dir": "out",
     "family": "fight",
-    "java": "game/GameClient.java:7463",
+    "java": "game/GameClient.java:7443",
     "note": "GQ abandonar / GQ<id> expulsar"
   },
   {
     "prefix": "GR",
     "dir": "out",
     "family": "fight",
-    "java": "game/GameClient.java:7526",
+    "java": "game/GameClient.java:7506",
     "note": "GR1 listo / GR0"
   },
   {
     "prefix": "Gd",
     "dir": "out",
     "family": "fight",
-    "java": "game/GameClient.java:7229",
+    "java": "game/GameClient.java:7212",
     "note": "Gdi<idReto> mostrar objetivo de reto"
   },
   {
     "prefix": "Gf",
     "dir": "out",
     "family": "fight",
-    "java": "game/GameClient.java:7239",
+    "java": "game/GameClient.java:7222",
     "note": "Gf<celda> marcar celda al equipo"
   },
   {
     "prefix": "Gm",
     "dir": "out",
     "family": "fight",
-    "java": "game/GameClient.java:6420",
+    "java": "game/GameClient.java:6403",
     "note": "Gm<celda> o Gm<idLuchador>;<celda> (intercambio de sitio / mover controlado, Demonis)"
   },
   {
     "prefix": "Gp",
     "dir": "out",
     "family": "fight",
-    "java": "game/GameClient.java:7452",
+    "java": "game/GameClient.java:7432",
     "note": "Gp<celda> colocacion en combate"
   },
   {
     "prefix": "Gt",
     "dir": "out",
     "family": "fight",
-    "java": "game/GameClient.java:6399-6408",
+    "java": "game/GameClient.java:6382-6391",
     "note": "pasar turno"
   },
   {
     "prefix": "HS",
     "dir": "out",
     "family": "heroes",
-    "java": "game/GameClient.java:580",
+    "java": "game/GameClient.java:567",
     "note": "cambio de personaje"
   },
   {
     "prefix": "I",
     "dir": "out",
     "family": "info",
-    "java": "game/GameClient.java:303-310",
+    "java": "game/GameClient.java:300-307",
     "note": "no-op (Ir, Kolizeum, encuestas/almanax, rpong)"
   },
   {
     "prefix": "JO",
     "dir": "out",
     "family": "job",
-    "java": "game/GameClient.java:8420",
+    "java": "game/GameClient.java:8400",
     "note": "JO<idxOficio>|<opciones>|<slotsMin>"
   },
   {
@@ -654,469 +654,476 @@
     "prefix": "OD",
     "dir": "out",
     "family": "item",
-    "java": "game/GameClient.java:8642",
+    "java": "game/GameClient.java:8622",
     "note": "OD<guid>|<cantidad> tirar al suelo"
   },
   {
     "prefix": "OM",
     "dir": "out",
     "family": "item",
-    "java": "game/GameClient.java:8701",
+    "java": "game/GameClient.java:8681",
     "note": "OM<guid>|<posicion>[|<cantidad>] (posicion -1 = mochila)"
   },
   {
     "prefix": "OS",
     "dir": "out",
     "family": "item",
-    "java": "game/GameClient.java:9186",
+    "java": "game/GameClient.java:9166",
     "note": "envio rapido de objeto (Demonis)"
   },
   {
     "prefix": "OU",
     "dir": "out",
     "family": "item",
-    "java": "game/GameClient.java:9262",
+    "java": "game/GameClient.java:9242",
     "note": "OU<guid>|<idObjetivo o vacio>|<celda o vacio>|<cantidad> usar objeto (Ou = confirmado)"
   },
   {
     "prefix": "Od",
     "dir": "out",
     "family": "item",
-    "java": "game/GameClient.java:8601",
+    "java": "game/GameClient.java:8581",
     "note": "Od<guid>|<cantidad> destruir"
   },
   {
     "prefix": "Of",
     "dir": "out",
     "family": "item",
-    "java": "game/GameClient.java:9330",
+    "java": "game/GameClient.java:9310",
     "note": "Ox<id>|<pos> disociar obvijevan, Of<id>|<pos>|<comida> alimentar, Os<id>|<pos>|<skin>"
   },
   {
     "prefix": "Ol",
     "dir": "out",
     "family": "item",
-    "java": "game/GameClient.java:822",
+    "java": "game/GameClient.java:809",
     "note": "mimibiote quitar / vincular objeto (Demonis)"
   },
   {
     "prefix": "Om",
     "dir": "out",
     "family": "item",
-    "java": "game/GameClient.java:822",
+    "java": "game/GameClient.java:809",
     "note": "mimibiote quitar / vincular objeto (Demonis)"
   },
   {
     "prefix": "OrA",
     "dir": "out",
     "family": "item",
-    "java": "game/GameClient.java:8532",
+    "java": "game/GameClient.java:8512",
     "note": "OrA<pos>;<guid>, OrM<pos>;<nuevaPos>, OrR<pos> atajos de inventario 1-30"
   },
   {
     "prefix": "OrM",
     "dir": "out",
     "family": "item",
-    "java": "game/GameClient.java:8532",
+    "java": "game/GameClient.java:8512",
     "note": "OrA<pos>;<guid>, OrM<pos>;<nuevaPos>, OrR<pos> atajos de inventario 1-30"
   },
   {
     "prefix": "OrR",
     "dir": "out",
     "family": "item",
-    "java": "game/GameClient.java:8532",
+    "java": "game/GameClient.java:8512",
     "note": "OrA<pos>;<guid>, OrM<pos>;<nuevaPos>, OrR<pos> atajos de inventario 1-30"
   },
   {
     "prefix": "Os",
     "dir": "out",
     "family": "item",
-    "java": "game/GameClient.java:9330",
+    "java": "game/GameClient.java:9310",
     "note": "Ox<id>|<pos> disociar obvijevan, Of<id>|<pos>|<comida> alimentar, Os<id>|<pos>|<skin>"
   },
   {
     "prefix": "Ou",
     "dir": "out",
     "family": "item",
-    "java": "game/GameClient.java:9262",
+    "java": "game/GameClient.java:9242",
     "note": "OU<guid>|<idObjetivo o vacio>|<celda o vacio>|<cantidad> usar objeto (Ou = confirmado)"
   },
   {
     "prefix": "Ox",
     "dir": "out",
     "family": "item",
-    "java": "game/GameClient.java:9330",
+    "java": "game/GameClient.java:9310",
     "note": "Ox<id>|<pos> disociar obvijevan, Of<id>|<pos>|<comida> alimentar, Os<id>|<pos>|<skin>"
   },
   {
     "prefix": "PA",
     "dir": "out",
     "family": "party",
-    "java": "game/GameClient.java:9480",
+    "java": "game/GameClient.java:9458",
     "note": "aceptar / rechazar"
   },
   {
     "prefix": "PF",
     "dir": "out",
     "family": "party",
-    "java": "game/GameClient.java:9511",
+    "java": "game/GameClient.java:9489",
     "note": "PF+<id>/PF-<id> seguir, PG+<id> que todos sigan"
   },
   {
     "prefix": "PG",
     "dir": "out",
     "family": "party",
-    "java": "game/GameClient.java:9511",
+    "java": "game/GameClient.java:9489",
     "note": "PF+<id>/PF-<id> seguir, PG+<id> que todos sigan"
   },
   {
     "prefix": "PI",
     "dir": "out",
     "family": "party",
-    "java": "game/GameClient.java:9590",
+    "java": "game/GameClient.java:9568",
     "note": "PI<nombre> invitar"
   },
   {
     "prefix": "PR",
     "dir": "out",
     "family": "party",
-    "java": "game/GameClient.java:9480",
+    "java": "game/GameClient.java:9458",
     "note": "aceptar / rechazar"
   },
   {
     "prefix": "PV",
     "dir": "out",
     "family": "party",
-    "java": "game/GameClient.java:9636",
+    "java": "game/GameClient.java:9614",
     "note": "PV salir / PV<id> expulsar"
   },
   {
     "prefix": "PW",
     "dir": "out",
     "family": "party",
-    "java": "game/GameClient.java:9667",
+    "java": "game/GameClient.java:9645",
     "note": "localizar grupo"
   },
   {
     "prefix": "QL",
     "dir": "out",
     "family": "quest",
-    "java": "game/GameClient.java:9919",
+    "java": "game/GameClient.java:9897",
     "note": "QL lista; QS<idQuest> detalle"
   },
   {
     "prefix": "QS",
     "dir": "out",
     "family": "quest",
-    "java": "game/GameClient.java:9919",
+    "java": "game/GameClient.java:9897",
     "note": "QL lista; QS<idQuest> detalle"
   },
   {
     "prefix": "Rb",
     "dir": "out",
     "family": "mount",
-    "java": "game/GameClient.java:9729",
+    "java": "game/GameClient.java:9707",
     "note": "comprar / vender cercado / cerrar"
   },
   {
     "prefix": "Rc",
     "dir": "out",
     "family": "mount",
-    "java": "game/GameClient.java:9793-9878",
+    "java": "game/GameClient.java:9771-9856",
     "note": "liberar / renombrar / montar-desmontar / xp donada / castrar / retirar objeto del establo"
   },
   {
     "prefix": "Rd",
     "dir": "out",
     "family": "mount",
-    "java": "game/GameClient.java:9784",
+    "java": "game/GameClient.java:9762",
     "note": "Rd<idMontura>|<tiempo> descripcion (objeto) / Rp<id> (cercado)"
   },
   {
     "prefix": "Rf",
     "dir": "out",
     "family": "mount",
-    "java": "game/GameClient.java:9793-9878",
+    "java": "game/GameClient.java:9771-9856",
     "note": "liberar / renombrar / montar-desmontar / xp donada / castrar / retirar objeto del establo"
   },
   {
     "prefix": "Rn",
     "dir": "out",
     "family": "mount",
-    "java": "game/GameClient.java:9793-9878",
+    "java": "game/GameClient.java:9771-9856",
     "note": "liberar / renombrar / montar-desmontar / xp donada / castrar / retirar objeto del establo"
   },
   {
     "prefix": "Ro",
     "dir": "out",
     "family": "mount",
-    "java": "game/GameClient.java:9793-9878",
+    "java": "game/GameClient.java:9771-9856",
     "note": "liberar / renombrar / montar-desmontar / xp donada / castrar / retirar objeto del establo"
   },
   {
     "prefix": "Rp",
     "dir": "out",
     "family": "mount",
-    "java": "game/GameClient.java:9784",
+    "java": "game/GameClient.java:9762",
     "note": "Rd<idMontura>|<tiempo> descripcion (objeto) / Rp<id> (cercado)"
   },
   {
     "prefix": "Rr",
     "dir": "out",
     "family": "mount",
-    "java": "game/GameClient.java:9793-9878",
+    "java": "game/GameClient.java:9771-9856",
     "note": "liberar / renombrar / montar-desmontar / xp donada / castrar / retirar objeto del establo"
   },
   {
     "prefix": "Rs",
     "dir": "out",
     "family": "mount",
-    "java": "game/GameClient.java:9729",
+    "java": "game/GameClient.java:9707",
     "note": "comprar / vender cercado / cerrar"
   },
   {
     "prefix": "Rv",
     "dir": "out",
     "family": "mount",
-    "java": "game/GameClient.java:9729",
+    "java": "game/GameClient.java:9707",
     "note": "comprar / vender cercado / cerrar"
   },
   {
     "prefix": "Rx",
     "dir": "out",
     "family": "mount",
-    "java": "game/GameClient.java:9793-9878",
+    "java": "game/GameClient.java:9771-9856",
     "note": "liberar / renombrar / montar-desmontar / xp donada / castrar / retirar objeto del establo"
   },
   {
     "prefix": "SB",
     "dir": "out",
     "family": "spell",
-    "java": "game/GameClient.java:9958",
+    "java": "game/GameClient.java:9936",
     "note": "SB<id> subir, SD<id> bajar, SF<id> olvidar hechizo"
   },
   {
     "prefix": "SD",
     "dir": "out",
     "family": "spell",
-    "java": "game/GameClient.java:9958",
+    "java": "game/GameClient.java:9936",
     "note": "SB<id> subir, SD<id> bajar, SF<id> olvidar hechizo"
   },
   {
     "prefix": "SF",
     "dir": "out",
     "family": "spell",
-    "java": "game/GameClient.java:9958",
+    "java": "game/GameClient.java:9936",
     "note": "SB<id> subir, SD<id> bajar, SF<id> olvidar hechizo"
   },
   {
     "prefix": "SM",
     "dir": "out",
     "family": "spell",
-    "java": "game/GameClient.java:10005",
+    "java": "game/GameClient.java:9983",
     "note": "SM<id>|<posicion> colocar en barra, SR<posicion> quitar"
   },
   {
     "prefix": "SR",
     "dir": "out",
     "family": "spell",
-    "java": "game/GameClient.java:10005",
+    "java": "game/GameClient.java:9983",
     "note": "SM<id>|<posicion> colocar en barra, SR<posicion> quitar"
   },
   {
     "prefix": "TV",
     "dir": "out",
     "family": "basic",
-    "java": "game/GameClient.java:10133",
+    "java": "game/GameClient.java:10111",
     "note": "fin de tutorial (solo si IN_TUTORIAL)"
   },
   {
     "prefix": "WU",
     "dir": "out",
     "family": "zaap",
-    "java": "game/GameClient.java:10073",
+    "java": "game/GameClient.java:10051",
     "note": "WU<idMapaZaap> usar zaap, WV cerrar"
   },
   {
     "prefix": "WV",
     "dir": "out",
     "family": "zaap",
-    "java": "game/GameClient.java:10073",
+    "java": "game/GameClient.java:10051",
     "note": "WU<idMapaZaap> usar zaap, WV cerrar"
   },
   {
     "prefix": "Wp",
     "dir": "out",
     "family": "zaap",
-    "java": "game/GameClient.java:10108",
+    "java": "game/GameClient.java:10086",
     "note": "Wp<idMapa> prisma, Ww cerrar"
   },
   {
     "prefix": "Wu",
     "dir": "out",
     "family": "zaap",
-    "java": "game/GameClient.java:10091",
+    "java": "game/GameClient.java:10069",
     "note": "Wu<idMapa> zaapi, Wv cerrar"
   },
   {
     "prefix": "Wv",
     "dir": "out",
     "family": "zaap",
-    "java": "game/GameClient.java:10091",
+    "java": "game/GameClient.java:10069",
     "note": "Wu<idMapa> zaapi, Wv cerrar"
   },
   {
     "prefix": "Ww",
     "dir": "out",
     "family": "zaap",
-    "java": "game/GameClient.java:10108",
+    "java": "game/GameClient.java:10086",
     "note": "Wp<idMapa> prisma, Ww cerrar"
   },
   {
     "prefix": "XC",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:10290",
+    "java": "game/GameClient.java:10268",
     "note": "mostrar/ocultar posiciones de combate"
   },
   {
     "prefix": "XE",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:1507",
+    "java": "game/GameClient.java:1494",
     "note": "info / localizacion de monstruo (bestiario)"
   },
   {
     "prefix": "XM",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:1027",
+    "java": "game/GameClient.java:1014",
     "note": "mercader"
   },
   {
     "prefix": "XN",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:1669",
+    "java": "game/GameClient.java:1656",
     "note": "bestiario del mapa"
   },
   {
     "prefix": "XS",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:1465",
+    "java": "game/GameClient.java:1452",
     "note": "renombrar, crear/usar/borrar equipo rapido"
   },
   {
     "prefix": "XT",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:1015-1022",
+    "java": "game/GameClient.java:1002-1009",
     "note": "cerrar prisma, lista de titulos, poner titulo"
   },
   {
     "prefix": "XV",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:1688",
+    "java": "game/GameClient.java:1675",
     "note": "buscar por monstruo / por drop"
   },
   {
     "prefix": "Xc",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:10290",
+    "java": "game/GameClient.java:10268",
     "note": "mostrar/ocultar posiciones de combate"
   },
   {
     "prefix": "Xe",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:1507",
+    "java": "game/GameClient.java:1494",
     "note": "info / localizacion de monstruo (bestiario)"
   },
   {
     "prefix": "Xs",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:1465",
+    "java": "game/GameClient.java:1452",
     "note": "renombrar, crear/usar/borrar equipo rapido"
   },
   {
     "prefix": "Xt",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:1015-1022",
+    "java": "game/GameClient.java:1002-1009",
     "note": "cerrar prisma, lista de titulos, poner titulo"
   },
   {
     "prefix": "Xv",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:1688",
+    "java": "game/GameClient.java:1675",
     "note": "buscar por monstruo / por drop"
   },
   {
     "prefix": "Xw",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:1015-1022",
+    "java": "game/GameClient.java:1002-1009",
     "note": "cerrar prisma, lista de titulos, poner titulo"
   },
   {
     "prefix": "YAC",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:401-417",
+    "java": "game/GameClient.java:396-412",
     "note": "cancelar Autopilot"
   },
   {
     "prefix": "YAM",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:419-440",
+    "java": "game/GameClient.java:414-435",
     "note": "apuntar un grupo de monstruos para atacarlo al llegar"
   },
   {
     "prefix": "YAP",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:442-458",
+    "java": "game/GameClient.java:437-453",
     "note": "Autopilot hacia coordenadas"
+  },
+  {
+    "prefix": "YCF",
+    "dir": "out",
+    "family": "demonis",
+    "java": "game/GameClient.java:393",
+    "note": "Fabricación con bolsa y banco (sprint 48, H58)"
   },
   {
     "prefix": "YDQ",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:473-504",
+    "java": "game/GameClient.java:468-491",
     "note": "estado / elegir / quitar clase secundaria"
   },
   {
     "prefix": "YDR",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:473-504",
+    "java": "game/GameClient.java:468-491",
     "note": "estado / elegir / quitar clase secundaria"
   },
   {
     "prefix": "YDS",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:473-504",
+    "java": "game/GameClient.java:468-491",
     "note": "estado / elegir / quitar clase secundaria"
   },
   {
     "prefix": "YED",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:460-466",
+    "java": "game/GameClient.java:455-461",
     "note": "navegar por el borde del mapa"
   },
   {
     "prefix": "YEQ",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:468-471",
+    "java": "game/GameClient.java:463-466",
     "note": "salidas de borde accesibles"
   },
   {
@@ -1151,7 +1158,7 @@
     "prefix": "YHQE1",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:397",
+    "java": "game/GameClient.java:392",
     "note": "el cliente declara que gestiona las misiones de heroes (desactiva la replica de dialogos a esclavos)"
   },
   {
@@ -1186,182 +1193,182 @@
     "prefix": "cC",
     "dir": "out",
     "family": "chat",
-    "java": "game/GameClient.java:2798",
+    "java": "game/GameClient.java:2784",
     "note": "cC+<letra> / cC-<letra> activar/desactivar canal"
   },
   {
     "prefix": "dV",
     "dir": "out",
     "family": "info",
-    "java": "game/GameClient.java:3176",
+    "java": "game/GameClient.java:3159",
     "note": "cerrar documento"
   },
   {
     "prefix": "eD",
     "dir": "out",
     "family": "basic",
-    "java": "game/GameClient.java:6033",
+    "java": "game/GameClient.java:6016",
     "note": "eD<dir 0-7>"
   },
   {
     "prefix": "eU",
     "dir": "out",
     "family": "basic",
-    "java": "game/GameClient.java:6047",
+    "java": "game/GameClient.java:6030",
     "note": "eU<idEmote>"
   },
   {
     "prefix": "fD",
     "dir": "out",
     "family": "fight",
-    "java": "game/GameClient.java:6282-6292",
+    "java": "game/GameClient.java:6265-6275",
     "note": "fD<idCombate>"
   },
   {
     "prefix": "fH",
     "dir": "out",
     "family": "fight",
-    "java": "game/GameClient.java:6295-6319",
+    "java": "game/GameClient.java:6278-6302",
     "note": "pedir ayuda / bloquear / solo grupo / bloquear espectadores"
   },
   {
     "prefix": "fL",
     "dir": "out",
     "family": "fight",
-    "java": "game/GameClient.java:6293",
+    "java": "game/GameClient.java:6276",
     "note": "lista de combates del mapa"
   },
   {
     "prefix": "fN",
     "dir": "out",
     "family": "fight",
-    "java": "game/GameClient.java:6295-6319",
+    "java": "game/GameClient.java:6278-6302",
     "note": "pedir ayuda / bloquear / solo grupo / bloquear espectadores"
   },
   {
     "prefix": "fP",
     "dir": "out",
     "family": "fight",
-    "java": "game/GameClient.java:6295-6319",
+    "java": "game/GameClient.java:6278-6302",
     "note": "pedir ayuda / bloquear / solo grupo / bloquear espectadores"
   },
   {
     "prefix": "fS",
     "dir": "out",
     "family": "fight",
-    "java": "game/GameClient.java:6295-6319",
+    "java": "game/GameClient.java:6278-6302",
     "note": "pedir ayuda / bloquear / solo grupo / bloquear espectadores"
   },
   {
     "prefix": "gB",
     "dir": "out",
     "family": "guild",
-    "java": "game/GameClient.java:7627",
+    "java": "game/GameClient.java:7607",
     "note": "boost de recaudador"
   },
   {
     "prefix": "gC",
     "dir": "out",
     "family": "guild",
-    "java": "game/GameClient.java:7690",
+    "java": "game/GameClient.java:7670",
     "note": "gC<fondo>|<colorFondo>|<simbolo>|<colorSimbolo>|<nombre>"
   },
   {
     "prefix": "gE",
     "dir": "out",
     "family": "guild",
-    "java": "game/GameClient.java:7948",
+    "java": "game/GameClient.java:7928",
     "note": "notas, info, rangos"
   },
   {
     "prefix": "gF",
     "dir": "out",
     "family": "guild",
-    "java": "game/GameClient.java:7806",
+    "java": "game/GameClient.java:7786",
     "note": "retirar recaudador"
   },
   {
     "prefix": "gH",
     "dir": "out",
     "family": "guild",
-    "java": "game/GameClient.java:7863",
+    "java": "game/GameClient.java:7843",
     "note": "poner recaudador"
   },
   {
     "prefix": "gI",
     "dir": "out",
     "family": "guild",
-    "java": "game/GameClient.java:7982",
+    "java": "game/GameClient.java:7962",
     "note": "info general/miembros/boosts/cercados/casas/recaudadores"
   },
   {
     "prefix": "gJE",
     "dir": "out",
     "family": "guild",
-    "java": "game/GameClient.java:8017",
+    "java": "game/GameClient.java:7997",
     "note": "invitar / aceptar / rechazar"
   },
   {
     "prefix": "gJK",
     "dir": "out",
     "family": "guild",
-    "java": "game/GameClient.java:8017",
+    "java": "game/GameClient.java:7997",
     "note": "invitar / aceptar / rechazar"
   },
   {
     "prefix": "gJR",
     "dir": "out",
     "family": "guild",
-    "java": "game/GameClient.java:8017",
+    "java": "game/GameClient.java:7997",
     "note": "invitar / aceptar / rechazar"
   },
   {
     "prefix": "gK",
     "dir": "out",
     "family": "guild",
-    "java": "game/GameClient.java:8087",
+    "java": "game/GameClient.java:8067",
     "note": "expulsar"
   },
   {
     "prefix": "gP",
     "dir": "out",
     "family": "guild",
-    "java": "game/GameClient.java:8160",
+    "java": "game/GameClient.java:8140",
     "note": "cambiar perfil"
   },
   {
     "prefix": "gT",
     "dir": "out",
     "family": "guild",
-    "java": "game/GameClient.java:8243",
+    "java": "game/GameClient.java:8223",
     "note": "defender recaudador"
   },
   {
     "prefix": "gV",
     "dir": "out",
     "family": "guild",
-    "java": "game/GameClient.java:8279",
+    "java": "game/GameClient.java:8259",
     "note": "cerrar panel de creacion"
   },
   {
     "prefix": "gb",
     "dir": "out",
     "family": "guild",
-    "java": "game/GameClient.java:7627",
+    "java": "game/GameClient.java:7607",
     "note": "boost de recaudador"
   },
   {
     "prefix": "gf",
     "dir": "out",
     "family": "guild",
-    "java": "game/GameClient.java:7783",
+    "java": "game/GameClient.java:7763",
     "note": "teleport a cercado / casa de gremio"
   },
   {
     "prefix": "gh",
     "dir": "out",
     "family": "guild",
-    "java": "game/GameClient.java:7783",
+    "java": "game/GameClient.java:7763",
     "note": "teleport a cercado / casa de gremio"
   },
   {
@@ -1403,133 +1410,133 @@
     "prefix": "iA",
     "dir": "out",
     "family": "friends",
-    "java": "game/GameClient.java:8333",
+    "java": "game/GameClient.java:8313",
     "note": "anadir/borrar/listar enemigo"
   },
   {
     "prefix": "iD",
     "dir": "out",
     "family": "friends",
-    "java": "game/GameClient.java:8333",
+    "java": "game/GameClient.java:8313",
     "note": "anadir/borrar/listar enemigo"
   },
   {
     "prefix": "iL",
     "dir": "out",
     "family": "friends",
-    "java": "game/GameClient.java:8333",
+    "java": "game/GameClient.java:8313",
     "note": "anadir/borrar/listar enemigo"
   },
   {
     "prefix": "k",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:303-310",
+    "java": "game/GameClient.java:300-307",
     "note": "no-op (Ir, Kolizeum, encuestas/almanax, rpong)"
   },
   {
     "prefix": "r",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:303-310",
+    "java": "game/GameClient.java:300-307",
     "note": "no-op (Ir, Kolizeum, encuestas/almanax, rpong)"
   },
   {
     "prefix": "wC",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:601",
+    "java": "game/GameClient.java:588",
     "note": "tienda/paneles Demonis (tonico, cambio de clase, anuncio de gremio, morph)"
   },
   {
     "prefix": "wG",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:601",
+    "java": "game/GameClient.java:588",
     "note": "tienda/paneles Demonis (tonico, cambio de clase, anuncio de gremio, morph)"
   },
   {
     "prefix": "wL",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:601",
+    "java": "game/GameClient.java:588",
     "note": "tienda/paneles Demonis (tonico, cambio de clase, anuncio de gremio, morph)"
   },
   {
     "prefix": "wa",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:601",
+    "java": "game/GameClient.java:588",
     "note": "tienda/paneles Demonis (tonico, cambio de clase, anuncio de gremio, morph)"
   },
   {
     "prefix": "wc",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:601",
+    "java": "game/GameClient.java:588",
     "note": "tienda/paneles Demonis (tonico, cambio de clase, anuncio de gremio, morph)"
   },
   {
     "prefix": "wg",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:601",
+    "java": "game/GameClient.java:588",
     "note": "tienda/paneles Demonis (tonico, cambio de clase, anuncio de gremio, morph)"
   },
   {
     "prefix": "wl",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:601",
+    "java": "game/GameClient.java:588",
     "note": "tienda/paneles Demonis (tonico, cambio de clase, anuncio de gremio, morph)"
   },
   {
     "prefix": "wmm",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:601",
+    "java": "game/GameClient.java:588",
     "note": "tienda/paneles Demonis (tonico, cambio de clase, anuncio de gremio, morph)"
   },
   {
     "prefix": "wn",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:601",
+    "java": "game/GameClient.java:588",
     "note": "tienda/paneles Demonis (tonico, cambio de clase, anuncio de gremio, morph)"
   },
   {
     "prefix": "xD",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:1375",
+    "java": "game/GameClient.java:1362",
     "note": "equipos rapidos nativos 1.43.7 (guardar, sobrescribir, cargar, borrar), n 0-9, icono 1-30, nombre 3-20"
   },
   {
     "prefix": "xE",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:1375",
+    "java": "game/GameClient.java:1362",
     "note": "equipos rapidos nativos 1.43.7 (guardar, sobrescribir, cargar, borrar), n 0-9, icono 1-30, nombre 3-20"
   },
   {
     "prefix": "xL",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:1375",
+    "java": "game/GameClient.java:1362",
     "note": "equipos rapidos nativos 1.43.7 (guardar, sobrescribir, cargar, borrar), n 0-9, icono 1-30, nombre 3-20"
   },
   {
     "prefix": "xS",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:1375",
+    "java": "game/GameClient.java:1362",
     "note": "equipos rapidos nativos 1.43.7 (guardar, sobrescribir, cargar, borrar), n 0-9, icono 1-30, nombre 3-20"
   },
   {
     "prefix": "z",
     "dir": "out",
     "family": "demonis",
-    "java": "game/GameClient.java:303-310",
+    "java": "game/GameClient.java:300-307",
     "note": "no-op (Ir, Kolizeum, encuestas/almanax, rpong)"
   }
 ]

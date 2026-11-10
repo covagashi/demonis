@@ -90313,8 +90313,17 @@ exports[`job/bank-craft.jsonl > matches snapshot 1`] = `
     "kind": "map.objectFrames",
   },
   {
-    "kind": "unknown",
-    "raw": "YCF|%7B%22owner%22%3A38%2C%22status%22%3A%22refused%22%2C%22notice%22%3A%22El%20crafteo%20con%20mochila%20y%20banco%20est%C3%A1%20desactivado%3B%20usa%20el%20crafteo%20cl%C3%A1sico.%22%7D",
+    "kind": "demonis.bankCraft",
+    "level": null,
+    "notice": "El crafteo con mochila y banco está desactivado; usa el crafteo clásico.",
+    "owner": 38,
+    "recipes": null,
+    "result": null,
+    "seq": null,
+    "session": null,
+    "skill": null,
+    "status": "refused",
+    "stock": null,
   },
   {
     "done": false,
@@ -90340,18 +90349,817 @@ exports[`job/bank-craft.jsonl > matches snapshot 1`] = `
     "kind": "map.objectFrames",
   },
   {
-    "kind": "unknown",
-    "raw": "YCF|%7B%22schema%22%3A1%2C%22owner%22%3A38%2C%22session%22%3A%22de01fa06-2c44-40b6-aef3-560e1071a9d5%22%2C%22seq%22%3A0%2C%22status%22%3A%22ready%22%2C%22skill%22%3A27%2C%22level%22%3A3%2C%22stock%22%3A%5B%7B%22template%22%3A285%2C%22bag%22%3A23%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A287%2C%22bag%22%3A4%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A311%2C%22bag%22%3A12%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A362%2C%22bag%22%3A119%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A468%2C%22bag%22%3A61%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A519%2C%22bag%22%3A150%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A643%2C%22bag%22%3A2%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A727%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A937%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A1575%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A1688%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A1898%2C%22bag%22%3A12%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A1990%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A2474%2C%22bag%22%3A3%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A2475%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6547%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6553%2C%22bag%22%3A2%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6556%2C%22bag%22%3A2%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6562%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6571%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6582%2C%22bag%22%3A2%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6589%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6592%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6598%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6897%2C%22bag%22%3A3%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6903%2C%22bag%22%3A3%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6913%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6918%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A7110%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A7423%2C%22bag%22%3A4%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8214%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8218%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8220%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8224%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8226%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8230%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8232%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8235%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8238%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8242%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8244%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8248%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A10207%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A10669%2C%22bag%22%3A2%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A17197%2C%22bag%22%3A7%2C%22bank%22%3A0%7D%5D%2C%22recipes%22%3A%5B%7B%22template%22%3A743%2C%22ingredients%22%3A%5B%7B%22template%22%3A586%2C%22need%22%3A10%7D%2C%7B%22template%22%3A529%2C%22need%22%3A10%7D%2C%7B%22template%22%3A285%2C%22need%22%3A10%7D%2C%7B%22template%22%3A583%2C%22need%22%3A10%7D%2C%7B%22template%22%3A367%2C%22need%22%3A10%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A5%7D%2C%7B%22template%22%3A468%2C%22ingredients%22%3A%5B%7B%22template%22%3A285%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A2%7D%2C%7B%22template%22%3A520%2C%22ingredients%22%3A%5B%7B%22template%22%3A285%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A300%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A4%7D%2C%7B%22template%22%3A521%2C%22ingredients%22%3A%5B%7B%22template%22%3A287%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%2C%7B%22template%22%3A582%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A4%7D%2C%7B%22template%22%3A522%2C%22ingredients%22%3A%5B%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A285%2C%22need%22%3A1%7D%2C%7B%22template%22%3A422%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A4%7D%2C%7B%22template%22%3A524%2C%22ingredients%22%3A%5B%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A285%2C%22need%22%3A1%7D%2C%7B%22template%22%3A394%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A4%7D%2C%7B%22template%22%3A526%2C%22ingredients%22%3A%5B%7B%22template%22%3A531%2C%22need%22%3A1%7D%2C%7B%22template%22%3A285%2C%22need%22%3A1%7D%2C%7B%22template%22%3A530%2C%22need%22%3A1%7D%2C%7B%22template%22%3A529%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A6%7D%2C%7B%22template%22%3A527%2C%22ingredients%22%3A%5B%7B%22template%22%3A286%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A285%2C%22need%22%3A1%7D%2C%7B%22template%22%3A391%2C%22need%22%3A1%7D%2C%7B%22template%22%3A392%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A5%7D%2C%7B%22template%22%3A528%2C%22ingredients%22%3A%5B%7B%22template%22%3A286%2C%22need%22%3A1%7D%2C%7B%22template%22%3A289%2C%22need%22%3A1%7D%2C%7B%22template%22%3A285%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A4%7D%2C%7B%22template%22%3A536%2C%22ingredients%22%3A%5B%7B%22template%22%3A531%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A3%7D%2C%7B%22template%22%3A539%2C%22ingredients%22%3A%5B%7B%22template%22%3A286%2C%22need%22%3A1%7D%2C%7B%22template%22%3A532%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A530%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A4%7D%2C%7B%22template%22%3A692%2C%22ingredients%22%3A%5B%7B%22template%22%3A690%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A2%7D%2C%7B%22template%22%3A1737%2C%22ingredients%22%3A%5B%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%2C%7B%22template%22%3A690%2C%22need%22%3A1%7D%2C%7B%22template%22%3A285%2C%22need%22%3A1%7D%2C%7B%22template%22%3A534%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A5%7D%2C%7B%22template%22%3A1738%2C%22ingredients%22%3A%5B%7B%22template%22%3A405%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A534%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A3%7D%2C%7B%22template%22%3A2020%2C%22ingredients%22%3A%5B%7B%22template%22%3A2019%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A3%7D%2C%7B%22template%22%3A2024%2C%22ingredients%22%3A%5B%7B%22template%22%3A535%2C%22need%22%3A1%7D%2C%7B%22template%22%3A367%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A4%7D%2C%7B%22template%22%3A2025%2C%22ingredients%22%3A%5B%7B%22template%22%3A2022%2C%22need%22%3A1%7D%2C%7B%22template%22%3A367%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A4%7D%2C%7B%22template%22%3A2028%2C%22ingredients%22%3A%5B%7B%22template%22%3A2027%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A2%7D%2C%7B%22template%22%3A2031%2C%22ingredients%22%3A%5B%7B%22template%22%3A2030%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A3%7D%2C%7B%22template%22%3A2038%2C%22ingredients%22%3A%5B%7B%22template%22%3A2037%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A3%7D%2C%7B%22template%22%3A2635%2C%22ingredients%22%3A%5B%7B%22template%22%3A583%2C%22need%22%3A1%7D%2C%7B%22template%22%3A582%2C%22need%22%3A1%7D%2C%7B%22template%22%3A531%2C%22need%22%3A1%7D%2C%7B%22template%22%3A529%2C%22need%22%3A1%7D%2C%7B%22template%22%3A586%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A7%7D%2C%7B%22template%22%3A2636%2C%22ingredients%22%3A%5B%7B%22template%22%3A1896%2C%22need%22%3A1%7D%2C%7B%22template%22%3A583%2C%22need%22%3A1%7D%2C%7B%22template%22%3A587%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%2C%7B%22template%22%3A582%2C%22need%22%3A1%7D%2C%7B%22template%22%3A531%2C%22need%22%3A1%7D%2C%7B%22template%22%3A285%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A8%7D%2C%7B%22template%22%3A10079%2C%22ingredients%22%3A%5B%7B%22template%22%3A286%2C%22need%22%3A1%7D%2C%7B%22template%22%3A534%2C%22need%22%3A1%7D%2C%7B%22template%22%3A6672%2C%22need%22%3A1%7D%2C%7B%22template%22%3A7046%2C%22need%22%3A1%7D%2C%7B%22template%22%3A8500%2C%22need%22%3A1%7D%2C%7B%22template%22%3A535%2C%22need%22%3A1%7D%2C%7B%22template%22%3A399%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A7%7D%2C%7B%22template%22%3A10833%2C%22ingredients%22%3A%5B%7B%22template%22%3A1730%2C%22need%22%3A1%7D%2C%7B%22template%22%3A1978%2C%22need%22%3A1%7D%2C%7B%22template%22%3A1728%2C%22need%22%3A1%7D%2C%7B%22template%22%3A2024%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A4%7D%5D%7D",
+    "kind": "demonis.bankCraft",
+    "level": 3,
+    "notice": null,
+    "owner": 38,
+    "recipes": [
+      {
+        "cases": 5,
+        "ingredients": [
+          {
+            "need": 10,
+            "template": 586,
+          },
+          {
+            "need": 10,
+            "template": 529,
+          },
+          {
+            "need": 10,
+            "template": 285,
+          },
+          {
+            "need": 10,
+            "template": 583,
+          },
+          {
+            "need": 10,
+            "template": 367,
+          },
+        ],
+        "supported": true,
+        "template": 743,
+      },
+      {
+        "cases": 2,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 285,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+        ],
+        "supported": true,
+        "template": 468,
+      },
+      {
+        "cases": 4,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 285,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 300,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+        ],
+        "supported": true,
+        "template": 520,
+      },
+      {
+        "cases": 4,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 287,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+          {
+            "need": 1,
+            "template": 582,
+          },
+        ],
+        "supported": true,
+        "template": 521,
+      },
+      {
+        "cases": 4,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 285,
+          },
+          {
+            "need": 1,
+            "template": 422,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+        ],
+        "supported": true,
+        "template": 522,
+      },
+      {
+        "cases": 4,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 285,
+          },
+          {
+            "need": 1,
+            "template": 394,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+        ],
+        "supported": true,
+        "template": 524,
+      },
+      {
+        "cases": 6,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 531,
+          },
+          {
+            "need": 1,
+            "template": 285,
+          },
+          {
+            "need": 1,
+            "template": 530,
+          },
+          {
+            "need": 1,
+            "template": 529,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+        ],
+        "supported": true,
+        "template": 526,
+      },
+      {
+        "cases": 5,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 286,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 285,
+          },
+          {
+            "need": 1,
+            "template": 391,
+          },
+          {
+            "need": 1,
+            "template": 392,
+          },
+        ],
+        "supported": true,
+        "template": 527,
+      },
+      {
+        "cases": 4,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 286,
+          },
+          {
+            "need": 1,
+            "template": 289,
+          },
+          {
+            "need": 1,
+            "template": 285,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+        ],
+        "supported": true,
+        "template": 528,
+      },
+      {
+        "cases": 3,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 531,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+        ],
+        "supported": true,
+        "template": 536,
+      },
+      {
+        "cases": 4,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 286,
+          },
+          {
+            "need": 1,
+            "template": 532,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 530,
+          },
+        ],
+        "supported": true,
+        "template": 539,
+      },
+      {
+        "cases": 2,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 690,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+        ],
+        "supported": true,
+        "template": 692,
+      },
+      {
+        "cases": 5,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+          {
+            "need": 1,
+            "template": 690,
+          },
+          {
+            "need": 1,
+            "template": 285,
+          },
+          {
+            "need": 1,
+            "template": 534,
+          },
+        ],
+        "supported": true,
+        "template": 1737,
+      },
+      {
+        "cases": 3,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 405,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 534,
+          },
+        ],
+        "supported": true,
+        "template": 1738,
+      },
+      {
+        "cases": 3,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 2019,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+        ],
+        "supported": true,
+        "template": 2020,
+      },
+      {
+        "cases": 4,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 535,
+          },
+          {
+            "need": 1,
+            "template": 367,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+        ],
+        "supported": true,
+        "template": 2024,
+      },
+      {
+        "cases": 4,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 2022,
+          },
+          {
+            "need": 1,
+            "template": 367,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+        ],
+        "supported": true,
+        "template": 2025,
+      },
+      {
+        "cases": 2,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 2027,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+        ],
+        "supported": true,
+        "template": 2028,
+      },
+      {
+        "cases": 3,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 2030,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+        ],
+        "supported": true,
+        "template": 2031,
+      },
+      {
+        "cases": 3,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 2037,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+        ],
+        "supported": true,
+        "template": 2038,
+      },
+      {
+        "cases": 7,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 583,
+          },
+          {
+            "need": 1,
+            "template": 582,
+          },
+          {
+            "need": 1,
+            "template": 531,
+          },
+          {
+            "need": 1,
+            "template": 529,
+          },
+          {
+            "need": 1,
+            "template": 586,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+        ],
+        "supported": true,
+        "template": 2635,
+      },
+      {
+        "cases": 8,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 1896,
+          },
+          {
+            "need": 1,
+            "template": 583,
+          },
+          {
+            "need": 1,
+            "template": 587,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+          {
+            "need": 1,
+            "template": 582,
+          },
+          {
+            "need": 1,
+            "template": 531,
+          },
+          {
+            "need": 1,
+            "template": 285,
+          },
+        ],
+        "supported": true,
+        "template": 2636,
+      },
+      {
+        "cases": 7,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 286,
+          },
+          {
+            "need": 1,
+            "template": 534,
+          },
+          {
+            "need": 1,
+            "template": 6672,
+          },
+          {
+            "need": 1,
+            "template": 7046,
+          },
+          {
+            "need": 1,
+            "template": 8500,
+          },
+          {
+            "need": 1,
+            "template": 535,
+          },
+          {
+            "need": 1,
+            "template": 399,
+          },
+        ],
+        "supported": true,
+        "template": 10079,
+      },
+      {
+        "cases": 4,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 1730,
+          },
+          {
+            "need": 1,
+            "template": 1978,
+          },
+          {
+            "need": 1,
+            "template": 1728,
+          },
+          {
+            "need": 1,
+            "template": 2024,
+          },
+        ],
+        "supported": true,
+        "template": 10833,
+      },
+    ],
+    "result": null,
+    "seq": 0,
+    "session": "e86d41de-4bed-4606-b4c5-9a279646c1be",
+    "skill": 27,
+    "status": "ready",
+    "stock": [
+      {
+        "bag": 23,
+        "bank": 0,
+        "template": 285,
+      },
+      {
+        "bag": 4,
+        "bank": 0,
+        "template": 287,
+      },
+      {
+        "bag": 0,
+        "bank": 12,
+        "template": 311,
+      },
+      {
+        "bag": 119,
+        "bank": 0,
+        "template": 362,
+      },
+      {
+        "bag": 61,
+        "bank": 0,
+        "template": 468,
+      },
+      {
+        "bag": 150,
+        "bank": 0,
+        "template": 519,
+      },
+      {
+        "bag": 2,
+        "bank": 0,
+        "template": 643,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 727,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 937,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 1575,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 1688,
+      },
+      {
+        "bag": 12,
+        "bank": 0,
+        "template": 1898,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 1990,
+      },
+      {
+        "bag": 3,
+        "bank": 0,
+        "template": 2474,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 2475,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 6547,
+      },
+      {
+        "bag": 2,
+        "bank": 0,
+        "template": 6553,
+      },
+      {
+        "bag": 2,
+        "bank": 0,
+        "template": 6556,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 6562,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 6571,
+      },
+      {
+        "bag": 2,
+        "bank": 0,
+        "template": 6582,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 6589,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 6592,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 6598,
+      },
+      {
+        "bag": 3,
+        "bank": 0,
+        "template": 6897,
+      },
+      {
+        "bag": 3,
+        "bank": 0,
+        "template": 6903,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 6913,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 6918,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 7110,
+      },
+      {
+        "bag": 4,
+        "bank": 0,
+        "template": 7423,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8214,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8218,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8220,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8224,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8226,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8230,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8232,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8235,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8238,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8242,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8244,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8248,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 10207,
+      },
+      {
+        "bag": 2,
+        "bank": 0,
+        "template": 10669,
+      },
+      {
+        "bag": 7,
+        "bank": 0,
+        "template": 17197,
+      },
+    ],
   },
   {
     "guid": 517694,
     "kind": "item.quantity",
     "quantity": 63,
-  },
-  {
-    "guid": 699870,
-    "kind": "item.quantity",
-    "quantity": 10,
   },
   {
     "guid": 699869,
@@ -90361,7 +91169,7 @@ exports[`job/bank-craft.jsonl > matches snapshot 1`] = `
   {
     "kind": "inventory.pods",
     "max": 10885,
-    "used": 586,
+    "used": 576,
   },
   {
     "jobs": [
@@ -90376,12 +91184,1639 @@ exports[`job/bank-craft.jsonl > matches snapshot 1`] = `
     "kind": "job.xp",
   },
   {
-    "kind": "unknown",
-    "raw": "YCF|%7B%22schema%22%3A1%2C%22owner%22%3A38%2C%22session%22%3A%22de01fa06-2c44-40b6-aef3-560e1071a9d5%22%2C%22seq%22%3A1%2C%22status%22%3A%22confirmed%22%2C%22skill%22%3A27%2C%22level%22%3A3%2C%22notice%22%3A%22Fabrication%20r%C3%A9ussie.%22%2C%22stock%22%3A%5B%7B%22template%22%3A285%2C%22bag%22%3A21%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A287%2C%22bag%22%3A4%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A311%2C%22bag%22%3A10%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A362%2C%22bag%22%3A119%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A468%2C%22bag%22%3A63%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A519%2C%22bag%22%3A150%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A643%2C%22bag%22%3A2%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A727%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A937%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A1575%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A1688%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A1898%2C%22bag%22%3A12%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A1990%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A2474%2C%22bag%22%3A3%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A2475%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6547%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6553%2C%22bag%22%3A2%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6556%2C%22bag%22%3A2%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6562%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6571%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6582%2C%22bag%22%3A2%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6589%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6592%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6598%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6897%2C%22bag%22%3A3%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6903%2C%22bag%22%3A3%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6913%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6918%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A7110%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A7423%2C%22bag%22%3A4%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8214%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8218%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8220%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8224%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8226%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8230%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8232%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8235%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8238%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8242%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8244%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8248%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A10207%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A10669%2C%22bag%22%3A2%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A17197%2C%22bag%22%3A7%2C%22bank%22%3A0%7D%5D%2C%22recipes%22%3A%5B%7B%22template%22%3A743%2C%22ingredients%22%3A%5B%7B%22template%22%3A586%2C%22need%22%3A10%7D%2C%7B%22template%22%3A529%2C%22need%22%3A10%7D%2C%7B%22template%22%3A285%2C%22need%22%3A10%7D%2C%7B%22template%22%3A583%2C%22need%22%3A10%7D%2C%7B%22template%22%3A367%2C%22need%22%3A10%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A5%7D%2C%7B%22template%22%3A468%2C%22ingredients%22%3A%5B%7B%22template%22%3A285%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A2%7D%2C%7B%22template%22%3A520%2C%22ingredients%22%3A%5B%7B%22template%22%3A285%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A300%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A4%7D%2C%7B%22template%22%3A521%2C%22ingredients%22%3A%5B%7B%22template%22%3A287%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%2C%7B%22template%22%3A582%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A4%7D%2C%7B%22template%22%3A522%2C%22ingredients%22%3A%5B%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A285%2C%22need%22%3A1%7D%2C%7B%22template%22%3A422%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A4%7D%2C%7B%22template%22%3A524%2C%22ingredients%22%3A%5B%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A285%2C%22need%22%3A1%7D%2C%7B%22template%22%3A394%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A4%7D%2C%7B%22template%22%3A526%2C%22ingredients%22%3A%5B%7B%22template%22%3A531%2C%22need%22%3A1%7D%2C%7B%22template%22%3A285%2C%22need%22%3A1%7D%2C%7B%22template%22%3A530%2C%22need%22%3A1%7D%2C%7B%22template%22%3A529%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A6%7D%2C%7B%22template%22%3A527%2C%22ingredients%22%3A%5B%7B%22template%22%3A286%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A285%2C%22need%22%3A1%7D%2C%7B%22template%22%3A391%2C%22need%22%3A1%7D%2C%7B%22template%22%3A392%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A5%7D%2C%7B%22template%22%3A528%2C%22ingredients%22%3A%5B%7B%22template%22%3A286%2C%22need%22%3A1%7D%2C%7B%22template%22%3A289%2C%22need%22%3A1%7D%2C%7B%22template%22%3A285%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A4%7D%2C%7B%22template%22%3A536%2C%22ingredients%22%3A%5B%7B%22template%22%3A531%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A3%7D%2C%7B%22template%22%3A539%2C%22ingredients%22%3A%5B%7B%22template%22%3A286%2C%22need%22%3A1%7D%2C%7B%22template%22%3A532%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A530%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A4%7D%2C%7B%22template%22%3A692%2C%22ingredients%22%3A%5B%7B%22template%22%3A690%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A2%7D%2C%7B%22template%22%3A1737%2C%22ingredients%22%3A%5B%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%2C%7B%22template%22%3A690%2C%22need%22%3A1%7D%2C%7B%22template%22%3A285%2C%22need%22%3A1%7D%2C%7B%22template%22%3A534%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A5%7D%2C%7B%22template%22%3A1738%2C%22ingredients%22%3A%5B%7B%22template%22%3A405%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A534%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A3%7D%2C%7B%22template%22%3A2020%2C%22ingredients%22%3A%5B%7B%22template%22%3A2019%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A3%7D%2C%7B%22template%22%3A2024%2C%22ingredients%22%3A%5B%7B%22template%22%3A535%2C%22need%22%3A1%7D%2C%7B%22template%22%3A367%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A4%7D%2C%7B%22template%22%3A2025%2C%22ingredients%22%3A%5B%7B%22template%22%3A2022%2C%22need%22%3A1%7D%2C%7B%22template%22%3A367%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A4%7D%2C%7B%22template%22%3A2028%2C%22ingredients%22%3A%5B%7B%22template%22%3A2027%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A2%7D%2C%7B%22template%22%3A2031%2C%22ingredients%22%3A%5B%7B%22template%22%3A2030%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A3%7D%2C%7B%22template%22%3A2038%2C%22ingredients%22%3A%5B%7B%22template%22%3A2037%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A3%7D%2C%7B%22template%22%3A2635%2C%22ingredients%22%3A%5B%7B%22template%22%3A583%2C%22need%22%3A1%7D%2C%7B%22template%22%3A582%2C%22need%22%3A1%7D%2C%7B%22template%22%3A531%2C%22need%22%3A1%7D%2C%7B%22template%22%3A529%2C%22need%22%3A1%7D%2C%7B%22template%22%3A586%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A7%7D%2C%7B%22template%22%3A2636%2C%22ingredients%22%3A%5B%7B%22template%22%3A1896%2C%22need%22%3A1%7D%2C%7B%22template%22%3A583%2C%22need%22%3A1%7D%2C%7B%22template%22%3A587%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%2C%7B%22template%22%3A582%2C%22need%22%3A1%7D%2C%7B%22template%22%3A531%2C%22need%22%3A1%7D%2C%7B%22template%22%3A285%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A8%7D%2C%7B%22template%22%3A10079%2C%22ingredients%22%3A%5B%7B%22template%22%3A286%2C%22need%22%3A1%7D%2C%7B%22template%22%3A534%2C%22need%22%3A1%7D%2C%7B%22template%22%3A6672%2C%22need%22%3A1%7D%2C%7B%22template%22%3A7046%2C%22need%22%3A1%7D%2C%7B%22template%22%3A8500%2C%22need%22%3A1%7D%2C%7B%22template%22%3A535%2C%22need%22%3A1%7D%2C%7B%22template%22%3A399%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A7%7D%2C%7B%22template%22%3A10833%2C%22ingredients%22%3A%5B%7B%22template%22%3A1730%2C%22need%22%3A1%7D%2C%7B%22template%22%3A1978%2C%22need%22%3A1%7D%2C%7B%22template%22%3A1728%2C%22need%22%3A1%7D%2C%7B%22template%22%3A2024%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A4%7D%5D%2C%22success%22%3Atrue%2C%22count%22%3A2%2C%22template%22%3A468%2C%22xp%22%3A60%2C%22object%22%3A%7B%22guid%22%3A%22517694%22%2C%22template%22%3A468%2C%22quantity%22%3A63%2C%22stats%22%3A%226e%23a%230%230%230d0%2B10%22%7D%7D",
+    "kind": "demonis.bankCraft",
+    "level": 3,
+    "notice": "Fabrication réussie.",
+    "owner": 38,
+    "recipes": [
+      {
+        "cases": 5,
+        "ingredients": [
+          {
+            "need": 10,
+            "template": 586,
+          },
+          {
+            "need": 10,
+            "template": 529,
+          },
+          {
+            "need": 10,
+            "template": 285,
+          },
+          {
+            "need": 10,
+            "template": 583,
+          },
+          {
+            "need": 10,
+            "template": 367,
+          },
+        ],
+        "supported": true,
+        "template": 743,
+      },
+      {
+        "cases": 2,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 285,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+        ],
+        "supported": true,
+        "template": 468,
+      },
+      {
+        "cases": 4,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 285,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 300,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+        ],
+        "supported": true,
+        "template": 520,
+      },
+      {
+        "cases": 4,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 287,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+          {
+            "need": 1,
+            "template": 582,
+          },
+        ],
+        "supported": true,
+        "template": 521,
+      },
+      {
+        "cases": 4,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 285,
+          },
+          {
+            "need": 1,
+            "template": 422,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+        ],
+        "supported": true,
+        "template": 522,
+      },
+      {
+        "cases": 4,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 285,
+          },
+          {
+            "need": 1,
+            "template": 394,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+        ],
+        "supported": true,
+        "template": 524,
+      },
+      {
+        "cases": 6,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 531,
+          },
+          {
+            "need": 1,
+            "template": 285,
+          },
+          {
+            "need": 1,
+            "template": 530,
+          },
+          {
+            "need": 1,
+            "template": 529,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+        ],
+        "supported": true,
+        "template": 526,
+      },
+      {
+        "cases": 5,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 286,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 285,
+          },
+          {
+            "need": 1,
+            "template": 391,
+          },
+          {
+            "need": 1,
+            "template": 392,
+          },
+        ],
+        "supported": true,
+        "template": 527,
+      },
+      {
+        "cases": 4,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 286,
+          },
+          {
+            "need": 1,
+            "template": 289,
+          },
+          {
+            "need": 1,
+            "template": 285,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+        ],
+        "supported": true,
+        "template": 528,
+      },
+      {
+        "cases": 3,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 531,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+        ],
+        "supported": true,
+        "template": 536,
+      },
+      {
+        "cases": 4,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 286,
+          },
+          {
+            "need": 1,
+            "template": 532,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 530,
+          },
+        ],
+        "supported": true,
+        "template": 539,
+      },
+      {
+        "cases": 2,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 690,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+        ],
+        "supported": true,
+        "template": 692,
+      },
+      {
+        "cases": 5,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+          {
+            "need": 1,
+            "template": 690,
+          },
+          {
+            "need": 1,
+            "template": 285,
+          },
+          {
+            "need": 1,
+            "template": 534,
+          },
+        ],
+        "supported": true,
+        "template": 1737,
+      },
+      {
+        "cases": 3,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 405,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 534,
+          },
+        ],
+        "supported": true,
+        "template": 1738,
+      },
+      {
+        "cases": 3,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 2019,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+        ],
+        "supported": true,
+        "template": 2020,
+      },
+      {
+        "cases": 4,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 535,
+          },
+          {
+            "need": 1,
+            "template": 367,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+        ],
+        "supported": true,
+        "template": 2024,
+      },
+      {
+        "cases": 4,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 2022,
+          },
+          {
+            "need": 1,
+            "template": 367,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+        ],
+        "supported": true,
+        "template": 2025,
+      },
+      {
+        "cases": 2,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 2027,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+        ],
+        "supported": true,
+        "template": 2028,
+      },
+      {
+        "cases": 3,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 2030,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+        ],
+        "supported": true,
+        "template": 2031,
+      },
+      {
+        "cases": 3,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 2037,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+        ],
+        "supported": true,
+        "template": 2038,
+      },
+      {
+        "cases": 7,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 583,
+          },
+          {
+            "need": 1,
+            "template": 582,
+          },
+          {
+            "need": 1,
+            "template": 531,
+          },
+          {
+            "need": 1,
+            "template": 529,
+          },
+          {
+            "need": 1,
+            "template": 586,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+        ],
+        "supported": true,
+        "template": 2635,
+      },
+      {
+        "cases": 8,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 1896,
+          },
+          {
+            "need": 1,
+            "template": 583,
+          },
+          {
+            "need": 1,
+            "template": 587,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+          {
+            "need": 1,
+            "template": 582,
+          },
+          {
+            "need": 1,
+            "template": 531,
+          },
+          {
+            "need": 1,
+            "template": 285,
+          },
+        ],
+        "supported": true,
+        "template": 2636,
+      },
+      {
+        "cases": 7,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 286,
+          },
+          {
+            "need": 1,
+            "template": 534,
+          },
+          {
+            "need": 1,
+            "template": 6672,
+          },
+          {
+            "need": 1,
+            "template": 7046,
+          },
+          {
+            "need": 1,
+            "template": 8500,
+          },
+          {
+            "need": 1,
+            "template": 535,
+          },
+          {
+            "need": 1,
+            "template": 399,
+          },
+        ],
+        "supported": true,
+        "template": 10079,
+      },
+      {
+        "cases": 4,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 1730,
+          },
+          {
+            "need": 1,
+            "template": 1978,
+          },
+          {
+            "need": 1,
+            "template": 1728,
+          },
+          {
+            "need": 1,
+            "template": 2024,
+          },
+        ],
+        "supported": true,
+        "template": 10833,
+      },
+    ],
+    "result": {
+      "count": 2,
+      "object": {
+        "effects": [
+          {
+            "dice": "0d0+10",
+            "id": 110,
+            "p1": 10,
+            "p2": 0,
+            "p3": 0,
+          },
+        ],
+        "guid": 517694,
+        "quantity": 63,
+        "template": 468,
+      },
+      "success": true,
+      "template": 468,
+      "xp": 60,
+    },
+    "seq": 1,
+    "session": "e86d41de-4bed-4606-b4c5-9a279646c1be",
+    "skill": 27,
+    "status": "confirmed",
+    "stock": [
+      {
+        "bag": 21,
+        "bank": 0,
+        "template": 285,
+      },
+      {
+        "bag": 4,
+        "bank": 0,
+        "template": 287,
+      },
+      {
+        "bag": 0,
+        "bank": 10,
+        "template": 311,
+      },
+      {
+        "bag": 119,
+        "bank": 0,
+        "template": 362,
+      },
+      {
+        "bag": 63,
+        "bank": 0,
+        "template": 468,
+      },
+      {
+        "bag": 150,
+        "bank": 0,
+        "template": 519,
+      },
+      {
+        "bag": 2,
+        "bank": 0,
+        "template": 643,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 727,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 937,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 1575,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 1688,
+      },
+      {
+        "bag": 12,
+        "bank": 0,
+        "template": 1898,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 1990,
+      },
+      {
+        "bag": 3,
+        "bank": 0,
+        "template": 2474,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 2475,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 6547,
+      },
+      {
+        "bag": 2,
+        "bank": 0,
+        "template": 6553,
+      },
+      {
+        "bag": 2,
+        "bank": 0,
+        "template": 6556,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 6562,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 6571,
+      },
+      {
+        "bag": 2,
+        "bank": 0,
+        "template": 6582,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 6589,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 6592,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 6598,
+      },
+      {
+        "bag": 3,
+        "bank": 0,
+        "template": 6897,
+      },
+      {
+        "bag": 3,
+        "bank": 0,
+        "template": 6903,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 6913,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 6918,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 7110,
+      },
+      {
+        "bag": 4,
+        "bank": 0,
+        "template": 7423,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8214,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8218,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8220,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8224,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8226,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8230,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8232,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8235,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8238,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8242,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8244,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8248,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 10207,
+      },
+      {
+        "bag": 2,
+        "bank": 0,
+        "template": 10669,
+      },
+      {
+        "bag": 7,
+        "bank": 0,
+        "template": 17197,
+      },
+    ],
   },
   {
-    "kind": "unknown",
-    "raw": "YCF|%7B%22schema%22%3A1%2C%22owner%22%3A38%2C%22session%22%3A%22de01fa06-2c44-40b6-aef3-560e1071a9d5%22%2C%22seq%22%3A2%2C%22status%22%3A%22refused%22%2C%22skill%22%3A27%2C%22level%22%3A3%2C%22notice%22%3A%22Cantidad%3A%20de%201%20a%20100%20por%20confirmaci%C3%B3n.%22%2C%22stock%22%3A%5B%7B%22template%22%3A285%2C%22bag%22%3A21%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A287%2C%22bag%22%3A4%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A311%2C%22bag%22%3A10%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A362%2C%22bag%22%3A119%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A468%2C%22bag%22%3A63%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A519%2C%22bag%22%3A150%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A643%2C%22bag%22%3A2%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A727%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A937%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A1575%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A1688%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A1898%2C%22bag%22%3A12%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A1990%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A2474%2C%22bag%22%3A3%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A2475%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6547%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6553%2C%22bag%22%3A2%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6556%2C%22bag%22%3A2%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6562%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6571%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6582%2C%22bag%22%3A2%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6589%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6592%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6598%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6897%2C%22bag%22%3A3%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6903%2C%22bag%22%3A3%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6913%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A6918%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A7110%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A7423%2C%22bag%22%3A4%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8214%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8218%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8220%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8224%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8226%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8230%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8232%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8235%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8238%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8242%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8244%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A8248%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A10207%2C%22bag%22%3A1%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A10669%2C%22bag%22%3A2%2C%22bank%22%3A0%7D%2C%7B%22template%22%3A17197%2C%22bag%22%3A7%2C%22bank%22%3A0%7D%5D%2C%22recipes%22%3A%5B%7B%22template%22%3A743%2C%22ingredients%22%3A%5B%7B%22template%22%3A586%2C%22need%22%3A10%7D%2C%7B%22template%22%3A529%2C%22need%22%3A10%7D%2C%7B%22template%22%3A285%2C%22need%22%3A10%7D%2C%7B%22template%22%3A583%2C%22need%22%3A10%7D%2C%7B%22template%22%3A367%2C%22need%22%3A10%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A5%7D%2C%7B%22template%22%3A468%2C%22ingredients%22%3A%5B%7B%22template%22%3A285%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A2%7D%2C%7B%22template%22%3A520%2C%22ingredients%22%3A%5B%7B%22template%22%3A285%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A300%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A4%7D%2C%7B%22template%22%3A521%2C%22ingredients%22%3A%5B%7B%22template%22%3A287%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%2C%7B%22template%22%3A582%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A4%7D%2C%7B%22template%22%3A522%2C%22ingredients%22%3A%5B%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A285%2C%22need%22%3A1%7D%2C%7B%22template%22%3A422%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A4%7D%2C%7B%22template%22%3A524%2C%22ingredients%22%3A%5B%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A285%2C%22need%22%3A1%7D%2C%7B%22template%22%3A394%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A4%7D%2C%7B%22template%22%3A526%2C%22ingredients%22%3A%5B%7B%22template%22%3A531%2C%22need%22%3A1%7D%2C%7B%22template%22%3A285%2C%22need%22%3A1%7D%2C%7B%22template%22%3A530%2C%22need%22%3A1%7D%2C%7B%22template%22%3A529%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A6%7D%2C%7B%22template%22%3A527%2C%22ingredients%22%3A%5B%7B%22template%22%3A286%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A285%2C%22need%22%3A1%7D%2C%7B%22template%22%3A391%2C%22need%22%3A1%7D%2C%7B%22template%22%3A392%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A5%7D%2C%7B%22template%22%3A528%2C%22ingredients%22%3A%5B%7B%22template%22%3A286%2C%22need%22%3A1%7D%2C%7B%22template%22%3A289%2C%22need%22%3A1%7D%2C%7B%22template%22%3A285%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A4%7D%2C%7B%22template%22%3A536%2C%22ingredients%22%3A%5B%7B%22template%22%3A531%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A3%7D%2C%7B%22template%22%3A539%2C%22ingredients%22%3A%5B%7B%22template%22%3A286%2C%22need%22%3A1%7D%2C%7B%22template%22%3A532%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A530%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A4%7D%2C%7B%22template%22%3A692%2C%22ingredients%22%3A%5B%7B%22template%22%3A690%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A2%7D%2C%7B%22template%22%3A1737%2C%22ingredients%22%3A%5B%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%2C%7B%22template%22%3A690%2C%22need%22%3A1%7D%2C%7B%22template%22%3A285%2C%22need%22%3A1%7D%2C%7B%22template%22%3A534%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A5%7D%2C%7B%22template%22%3A1738%2C%22ingredients%22%3A%5B%7B%22template%22%3A405%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A534%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A3%7D%2C%7B%22template%22%3A2020%2C%22ingredients%22%3A%5B%7B%22template%22%3A2019%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A3%7D%2C%7B%22template%22%3A2024%2C%22ingredients%22%3A%5B%7B%22template%22%3A535%2C%22need%22%3A1%7D%2C%7B%22template%22%3A367%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A4%7D%2C%7B%22template%22%3A2025%2C%22ingredients%22%3A%5B%7B%22template%22%3A2022%2C%22need%22%3A1%7D%2C%7B%22template%22%3A367%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A4%7D%2C%7B%22template%22%3A2028%2C%22ingredients%22%3A%5B%7B%22template%22%3A2027%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A2%7D%2C%7B%22template%22%3A2031%2C%22ingredients%22%3A%5B%7B%22template%22%3A2030%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A3%7D%2C%7B%22template%22%3A2038%2C%22ingredients%22%3A%5B%7B%22template%22%3A2037%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A3%7D%2C%7B%22template%22%3A2635%2C%22ingredients%22%3A%5B%7B%22template%22%3A583%2C%22need%22%3A1%7D%2C%7B%22template%22%3A582%2C%22need%22%3A1%7D%2C%7B%22template%22%3A531%2C%22need%22%3A1%7D%2C%7B%22template%22%3A529%2C%22need%22%3A1%7D%2C%7B%22template%22%3A586%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A7%7D%2C%7B%22template%22%3A2636%2C%22ingredients%22%3A%5B%7B%22template%22%3A1896%2C%22need%22%3A1%7D%2C%7B%22template%22%3A583%2C%22need%22%3A1%7D%2C%7B%22template%22%3A587%2C%22need%22%3A1%7D%2C%7B%22template%22%3A311%2C%22need%22%3A1%7D%2C%7B%22template%22%3A286%2C%22need%22%3A1%7D%2C%7B%22template%22%3A582%2C%22need%22%3A1%7D%2C%7B%22template%22%3A531%2C%22need%22%3A1%7D%2C%7B%22template%22%3A285%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A8%7D%2C%7B%22template%22%3A10079%2C%22ingredients%22%3A%5B%7B%22template%22%3A286%2C%22need%22%3A1%7D%2C%7B%22template%22%3A534%2C%22need%22%3A1%7D%2C%7B%22template%22%3A6672%2C%22need%22%3A1%7D%2C%7B%22template%22%3A7046%2C%22need%22%3A1%7D%2C%7B%22template%22%3A8500%2C%22need%22%3A1%7D%2C%7B%22template%22%3A535%2C%22need%22%3A1%7D%2C%7B%22template%22%3A399%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A7%7D%2C%7B%22template%22%3A10833%2C%22ingredients%22%3A%5B%7B%22template%22%3A1730%2C%22need%22%3A1%7D%2C%7B%22template%22%3A1978%2C%22need%22%3A1%7D%2C%7B%22template%22%3A1728%2C%22need%22%3A1%7D%2C%7B%22template%22%3A2024%2C%22need%22%3A1%7D%5D%2C%22supported%22%3Atrue%2C%22cases%22%3A4%7D%5D%7D",
+    "kind": "demonis.bankCraft",
+    "level": 3,
+    "notice": "Cantidad: de 1 a 100 por confirmación.",
+    "owner": 38,
+    "recipes": [
+      {
+        "cases": 5,
+        "ingredients": [
+          {
+            "need": 10,
+            "template": 586,
+          },
+          {
+            "need": 10,
+            "template": 529,
+          },
+          {
+            "need": 10,
+            "template": 285,
+          },
+          {
+            "need": 10,
+            "template": 583,
+          },
+          {
+            "need": 10,
+            "template": 367,
+          },
+        ],
+        "supported": true,
+        "template": 743,
+      },
+      {
+        "cases": 2,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 285,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+        ],
+        "supported": true,
+        "template": 468,
+      },
+      {
+        "cases": 4,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 285,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 300,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+        ],
+        "supported": true,
+        "template": 520,
+      },
+      {
+        "cases": 4,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 287,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+          {
+            "need": 1,
+            "template": 582,
+          },
+        ],
+        "supported": true,
+        "template": 521,
+      },
+      {
+        "cases": 4,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 285,
+          },
+          {
+            "need": 1,
+            "template": 422,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+        ],
+        "supported": true,
+        "template": 522,
+      },
+      {
+        "cases": 4,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 285,
+          },
+          {
+            "need": 1,
+            "template": 394,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+        ],
+        "supported": true,
+        "template": 524,
+      },
+      {
+        "cases": 6,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 531,
+          },
+          {
+            "need": 1,
+            "template": 285,
+          },
+          {
+            "need": 1,
+            "template": 530,
+          },
+          {
+            "need": 1,
+            "template": 529,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+        ],
+        "supported": true,
+        "template": 526,
+      },
+      {
+        "cases": 5,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 286,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 285,
+          },
+          {
+            "need": 1,
+            "template": 391,
+          },
+          {
+            "need": 1,
+            "template": 392,
+          },
+        ],
+        "supported": true,
+        "template": 527,
+      },
+      {
+        "cases": 4,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 286,
+          },
+          {
+            "need": 1,
+            "template": 289,
+          },
+          {
+            "need": 1,
+            "template": 285,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+        ],
+        "supported": true,
+        "template": 528,
+      },
+      {
+        "cases": 3,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 531,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+        ],
+        "supported": true,
+        "template": 536,
+      },
+      {
+        "cases": 4,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 286,
+          },
+          {
+            "need": 1,
+            "template": 532,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 530,
+          },
+        ],
+        "supported": true,
+        "template": 539,
+      },
+      {
+        "cases": 2,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 690,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+        ],
+        "supported": true,
+        "template": 692,
+      },
+      {
+        "cases": 5,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+          {
+            "need": 1,
+            "template": 690,
+          },
+          {
+            "need": 1,
+            "template": 285,
+          },
+          {
+            "need": 1,
+            "template": 534,
+          },
+        ],
+        "supported": true,
+        "template": 1737,
+      },
+      {
+        "cases": 3,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 405,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 534,
+          },
+        ],
+        "supported": true,
+        "template": 1738,
+      },
+      {
+        "cases": 3,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 2019,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+        ],
+        "supported": true,
+        "template": 2020,
+      },
+      {
+        "cases": 4,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 535,
+          },
+          {
+            "need": 1,
+            "template": 367,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+        ],
+        "supported": true,
+        "template": 2024,
+      },
+      {
+        "cases": 4,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 2022,
+          },
+          {
+            "need": 1,
+            "template": 367,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+        ],
+        "supported": true,
+        "template": 2025,
+      },
+      {
+        "cases": 2,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 2027,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+        ],
+        "supported": true,
+        "template": 2028,
+      },
+      {
+        "cases": 3,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 2030,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+        ],
+        "supported": true,
+        "template": 2031,
+      },
+      {
+        "cases": 3,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 2037,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+        ],
+        "supported": true,
+        "template": 2038,
+      },
+      {
+        "cases": 7,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 583,
+          },
+          {
+            "need": 1,
+            "template": 582,
+          },
+          {
+            "need": 1,
+            "template": 531,
+          },
+          {
+            "need": 1,
+            "template": 529,
+          },
+          {
+            "need": 1,
+            "template": 586,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+        ],
+        "supported": true,
+        "template": 2635,
+      },
+      {
+        "cases": 8,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 1896,
+          },
+          {
+            "need": 1,
+            "template": 583,
+          },
+          {
+            "need": 1,
+            "template": 587,
+          },
+          {
+            "need": 1,
+            "template": 311,
+          },
+          {
+            "need": 1,
+            "template": 286,
+          },
+          {
+            "need": 1,
+            "template": 582,
+          },
+          {
+            "need": 1,
+            "template": 531,
+          },
+          {
+            "need": 1,
+            "template": 285,
+          },
+        ],
+        "supported": true,
+        "template": 2636,
+      },
+      {
+        "cases": 7,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 286,
+          },
+          {
+            "need": 1,
+            "template": 534,
+          },
+          {
+            "need": 1,
+            "template": 6672,
+          },
+          {
+            "need": 1,
+            "template": 7046,
+          },
+          {
+            "need": 1,
+            "template": 8500,
+          },
+          {
+            "need": 1,
+            "template": 535,
+          },
+          {
+            "need": 1,
+            "template": 399,
+          },
+        ],
+        "supported": true,
+        "template": 10079,
+      },
+      {
+        "cases": 4,
+        "ingredients": [
+          {
+            "need": 1,
+            "template": 1730,
+          },
+          {
+            "need": 1,
+            "template": 1978,
+          },
+          {
+            "need": 1,
+            "template": 1728,
+          },
+          {
+            "need": 1,
+            "template": 2024,
+          },
+        ],
+        "supported": true,
+        "template": 10833,
+      },
+    ],
+    "result": null,
+    "seq": 2,
+    "session": "e86d41de-4bed-4606-b4c5-9a279646c1be",
+    "skill": 27,
+    "status": "refused",
+    "stock": [
+      {
+        "bag": 21,
+        "bank": 0,
+        "template": 285,
+      },
+      {
+        "bag": 4,
+        "bank": 0,
+        "template": 287,
+      },
+      {
+        "bag": 0,
+        "bank": 10,
+        "template": 311,
+      },
+      {
+        "bag": 119,
+        "bank": 0,
+        "template": 362,
+      },
+      {
+        "bag": 63,
+        "bank": 0,
+        "template": 468,
+      },
+      {
+        "bag": 150,
+        "bank": 0,
+        "template": 519,
+      },
+      {
+        "bag": 2,
+        "bank": 0,
+        "template": 643,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 727,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 937,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 1575,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 1688,
+      },
+      {
+        "bag": 12,
+        "bank": 0,
+        "template": 1898,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 1990,
+      },
+      {
+        "bag": 3,
+        "bank": 0,
+        "template": 2474,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 2475,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 6547,
+      },
+      {
+        "bag": 2,
+        "bank": 0,
+        "template": 6553,
+      },
+      {
+        "bag": 2,
+        "bank": 0,
+        "template": 6556,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 6562,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 6571,
+      },
+      {
+        "bag": 2,
+        "bank": 0,
+        "template": 6582,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 6589,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 6592,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 6598,
+      },
+      {
+        "bag": 3,
+        "bank": 0,
+        "template": 6897,
+      },
+      {
+        "bag": 3,
+        "bank": 0,
+        "template": 6903,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 6913,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 6918,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 7110,
+      },
+      {
+        "bag": 4,
+        "bank": 0,
+        "template": 7423,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8214,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8218,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8220,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8224,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8226,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8230,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8232,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8235,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8238,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8242,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8244,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 8248,
+      },
+      {
+        "bag": 1,
+        "bank": 0,
+        "template": 10207,
+      },
+      {
+        "bag": 2,
+        "bank": 0,
+        "template": 10669,
+      },
+      {
+        "bag": 7,
+        "bank": 0,
+        "template": 17197,
+      },
+    ],
   },
   {
     "done": false,

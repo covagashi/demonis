@@ -7,6 +7,16 @@ import { selectCrafterBook } from "../../src/selectors/crafters";
 import type { SessionState } from "../../src/state/types";
 import { feed, worldState } from "../helpers";
 
+const BANK_CRAFT = String(
+  Object.values(
+    import.meta.glob("../../../../fixtures/golden/job/bank-craft.jsonl", {
+      query: "?raw",
+      import: "default",
+      eager: true,
+    }),
+  )[0] ?? "",
+);
+
 const lines = (effects: { type: string; line?: string }[]) =>
   effects.filter((e) => e.type === "send").map((e) => e.line);
 
@@ -223,5 +233,82 @@ describe("sprint 48: taller con cliente (H23)", () => {
     ]);
     expect(s.exchange?.secureCraft?.result?.reason).toBe("invalid");
     expect(s.exchange?.distant.items.size).toBe(0);
+  });
+});
+
+// fixtures/golden/job/bank-craft.jsonl (Dcuno, id 38, horno del mapa 900).
+describe("sprint 48: fabricación con bolsa y banco (H58)", () => {
+  const ycf = (): string[] =>
+    BANK_CRAFT.split("\n")
+      .filter(Boolean)
+      .map((row) => JSON.parse(row) as { dir: string; line: string })
+      .filter((r) => r.dir === "in" && r.line.startsWith("YCF|"))
+      .map((r) => r.line);
+
+  it("marks the mode unavailable after a refused without session", () => {
+    const [off] = ycf();
+    const s = feed(reduce, worldState(), ["ECK3|2;27", off ?? ""]);
+    expect(s.world.craft?.bank?.available).toBe(false);
+    expect(
+      handleIntent(
+        s,
+        { type: "bankCraftMake", template: 468, count: 1, signed: false },
+        0,
+      ).result,
+    ).toEqual({ ok: false, reason: "invalid" });
+  });
+
+  it("reads, crafts with seq + 1, confirms and closes with YCF|X before EV", () => {
+    const [, ready, confirmed, refused] = ycf();
+    let s = feed(reduce, worldState(), ["ECK3|2;27"]);
+    expect(
+      lines(handleIntent(s, { type: "bankCraftRead" }, 0).effects),
+    ).toEqual(["YCF|S"]);
+    s = feed(reduce, s, [ready ?? ""]);
+    const bank = s.world.craft?.bank;
+    expect(bank?.available).toBe(true);
+    expect(bank?.session).toBe("e86d41de-4bed-4606-b4c5-9a279646c1be");
+    expect(bank?.stock.get(285)?.bag).toBe(23);
+    // Sin existencias suficientes o más de 100: rechazo local.
+    expect(
+      handleIntent(
+        s,
+        { type: "bankCraftMake", template: 468, count: 100, signed: false },
+        0,
+      ).result,
+    ).toEqual({ ok: false, reason: "invalid" });
+    const made = handleIntent(
+      s,
+      { type: "bankCraftMake", template: 468, count: 2, signed: false },
+      0,
+    );
+    expect(lines(made.effects)).toEqual([
+      "YCF|C|e86d41de-4bed-4606-b4c5-9a279646c1be|1|468|2|0",
+    ]);
+    expect(made.state.world.craft?.bank?.pending).toBe(true);
+    s = feed(reduce, made.state, [confirmed ?? ""]);
+    expect(s.world.craft?.bank).toMatchObject({
+      pending: false,
+      seq: 1,
+      notice: "Fabrication réussie.",
+      result: { success: true, count: 2, template: 468, xp: 60 },
+    });
+    expect(s.world.craft?.bank?.stock.get(285)?.bag).toBe(21);
+    // Una respuesta con otro seq no cambia nada.
+    expect(feed(reduce, s, [refused ?? ""]).world.craft?.bank).toEqual(
+      s.world.craft?.bank,
+    );
+    expect(
+      lines(handleIntent(s, { type: "leaveExchange" }, 0).effects),
+    ).toEqual(["YCF|X|e86d41de-4bed-4606-b4c5-9a279646c1be", "EV"]);
+  });
+
+  it("FM workshops and the crusher have no bank mode", () => {
+    expect(
+      feed(reduce, worldState(), ["ECK3|8;181"]).world.craft?.bank,
+    ).toBeNull();
+    expect(
+      feed(reduce, worldState(), ["ECK3|3;163"]).world.craft?.bank,
+    ).toBeNull();
   });
 });

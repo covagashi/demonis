@@ -343,11 +343,25 @@
     "note": "EMK<O|G><+|-><datos> movimiento local / del otro"
   },
   {
+    "prefix": "Ep",
+    "dir": "in",
+    "family": "exchange",
+    "java": "entity/exchange/CraftSecure.java:132-221",
+    "note": "taller con cliente: pago Ep<1|2>;<G|O>... y casilla común ErKO+<guid>|<cant>|<plantilla>|<efectos> (sprint 48)"
+  },
+  {
     "prefix": "Eq",
     "dir": "in",
     "family": "mount",
     "java": "common/SocketManager.java:1898-1945",
     "note": "craft, libro de artesanos, almacen, monturas, mercante"
+  },
+  {
+    "prefix": "ErK",
+    "dir": "in",
+    "family": "mount",
+    "java": "entity/exchange/CraftSecure.java:132-221",
+    "note": "taller con cliente: pago Ep<1|2>;<G|O>... y casilla común ErKO+<guid>|<cant>|<plantilla>|<efectos> (sprint 48)"
   },
   {
     "prefix": "EsK",
@@ -1104,6 +1118,13 @@
     "family": "demonis",
     "java": "game/GameClient.java:541-562",
     "note": "YEM|<mapId>|<dir>:<celda>,... / YAM|..."
+  },
+  {
+    "prefix": "YCF",
+    "dir": "in",
+    "family": "demonis",
+    "java": "game/GameClient.java:393",
+    "note": "Fabricación con bolsa y banco (sprint 48, H58)"
   },
   {
     "prefix": "YDC",

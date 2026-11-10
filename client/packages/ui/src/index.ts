@@ -247,8 +247,18 @@ export {
   AchievementsWindow,
   PinnedAchievements,
 } from "./panels/achievements";
-export type { CraftWindowProps, HarvestBarProps } from "./panels/craft";
-export { CraftWindow, HARVEST_GAIN_MS, HarvestBar } from "./panels/craft";
+export type {
+  BankCraftWindowProps,
+  CraftWindowProps,
+  HarvestBarProps,
+} from "./panels/craft";
+export {
+  BANK_CRAFT_TIMEOUT_MS,
+  BankCraftWindow,
+  CraftWindow,
+  HARVEST_GAIN_MS,
+  HarvestBar,
+} from "./panels/craft";
 export type { CrafterBookProps } from "./panels/crafters";
 export { CrafterBook } from "./panels/crafters";
 export type {

@@ -57,6 +57,7 @@ function withCraft(s: SessionState, noRecipe: boolean): SessionState {
         noRecipe,
         crafted: 0,
         lastRecipe: null,
+        bank: null,
       },
     },
   };

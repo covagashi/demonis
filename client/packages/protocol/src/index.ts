@@ -112,6 +112,13 @@ export type {
   PrismActorWire,
 } from "./packets/actor";
 export type {
+  BankCraftPacket,
+  BankCraftRecipe,
+  BankCraftResult,
+  BankCraftStatus,
+  BankCraftStock,
+} from "./packets/bankCraft";
+export type {
   BasicConsolePacket,
   BasicNoopPacket,
   BasicPacket,

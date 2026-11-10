@@ -3,6 +3,12 @@ import { describe, expect, it } from "vitest";
 import { DEFAULT_PARSE_CONTEXT } from "../../src/context";
 import { out } from "../../src/emit/index";
 import { parseServer, type ServerPacket } from "../../src/registry";
+import { goldenFiles } from "../golden/files";
+
+const BANK_CRAFT =
+  Object.entries(goldenFiles).find(([path]) =>
+    path.endsWith("job/bank-craft.jsonl"),
+  )?.[1] ?? "";
 
 const parse = (line: string): ServerPacket =>
   parseServer(line, DEFAULT_PARSE_CONTEXT);
@@ -150,5 +156,82 @@ describe("sprint 48: taller con cliente", () => {
     expect(out.exchange.payKamas(1, 100)).toBe("EP1G100");
     expect(out.exchange.payItem(1, true, 729932, 2)).toBe("EP1O+729932|2");
     expect(out.exchange.payItem(2, false, 729932, 1)).toBe("EP2O-729932|1");
+  });
+});
+
+describe("sprint 48: fabricación con bolsa y banco (H58)", () => {
+  const golden = (): string[] =>
+    BANK_CRAFT.split("\n")
+      .filter(Boolean)
+      .map((row) => JSON.parse(row) as { dir: string; line: string })
+      .filter((r) => r.dir === "in" && r.line.startsWith("YCF|"))
+      .map((r) => r.line);
+
+  it("parses the four YCF answers of the capture", () => {
+    const [off, ready, confirmed, refused] = golden().map(parse);
+    expect(off).toEqual({
+      kind: "demonis.bankCraft",
+      owner: 38,
+      session: null,
+      seq: null,
+      status: "refused",
+      notice:
+        "El crafteo con mochila y banco está desactivado; usa el crafteo clásico.",
+      skill: null,
+      level: null,
+      stock: null,
+      recipes: null,
+      result: null,
+    });
+    expect(ready).toMatchObject({
+      status: "ready",
+      session: "e86d41de-4bed-4606-b4c5-9a279646c1be",
+      seq: 0,
+      skill: 27,
+      level: 3,
+    });
+    if (ready?.kind !== "demonis.bankCraft") throw new Error("kind");
+    expect(ready.stock?.find((s) => s.template === 285)).toEqual({
+      template: 285,
+      bag: 23,
+      bank: 0,
+    });
+    expect(ready.recipes?.find((r) => r.template === 468)).toEqual({
+      template: 468,
+      ingredients: [
+        { template: 285, need: 1 },
+        { template: 311, need: 1 },
+      ],
+      supported: true,
+      cases: 2,
+    });
+    expect(confirmed).toMatchObject({
+      status: "confirmed",
+      seq: 1,
+      result: {
+        success: true,
+        count: 2,
+        template: 468,
+        xp: 60,
+        object: { guid: 517694, template: 468, quantity: 63 },
+      },
+    });
+    expect(refused).toMatchObject({ status: "refused", seq: 2, result: null });
+    expect(parse("YCF|%7Bmal").kind).toBe("malformed");
+  });
+
+  it("emits YCF S, C and X", () => {
+    const s = "e86d41de-4bed-4606-b4c5-9a279646c1be";
+    expect(out.demonis.bankCraftRead()).toBe("YCF|S");
+    expect(out.demonis.bankCraftMake(s, 1, 468, 2, false)).toBe(
+      `YCF|C|${s}|1|468|2|0`,
+    );
+    expect(out.demonis.bankCraftMake(s, 2, 468, 1, true)).toBe(
+      `YCF|C|${s}|2|468|1|1`,
+    );
+    expect(out.demonis.bankCraftClose(s)).toBe(`YCF|X|${s}`);
+    expect(() => out.demonis.bankCraftMake("x", 1, 1, 1, false)).toThrow(
+      RangeError,
+    );
   });
 });

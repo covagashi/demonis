@@ -21,6 +21,12 @@
 
 import type { PacketOf, ServerPacket } from "@dc/protocol";
 
+import {
+  type BankCraftState,
+  bankCraftSkill,
+  createBankCraftState,
+  reduceBankCraft,
+} from "./bankCraft";
 import type { SessionState } from "./types";
 
 /** Objeto creado en la casilla de resultado (`EmKO+`). */
@@ -57,6 +63,11 @@ export interface CraftState {
   crafted: number;
   /** Receta (plantilla -> cantidad) del último `EcK`; la usa `EL`. */
   lastRecipe: ReadonlyMap<number, number> | null;
+  /**
+   * Fabricación con bolsa y banco (sprint 48, H58; `state/bankCraft.ts`); `null` en los talleres que
+   * no la admiten (forjamagia y rotura).
+   */
+  bank: BankCraftState | null;
 }
 
 /** Recolección propia en curso o recién terminada. */
@@ -263,12 +274,15 @@ function reduceCraft(state: SessionState, packet: ServerPacket): SessionState {
       noRecipe: true,
       crafted: 0,
       lastRecipe: null,
+      bank: bankCraftSkill(open.skillId) ? createBankCraftState() : null,
     });
   }
   const craft = state.world.craft;
   if (craft === null) return state;
   if (isModernFmNoise(state, packet)) return state;
   switch (packet.kind) {
+    case "demonis.bankCraft":
+      return reduceBankCraft(state, packet);
     case "exchange.leave":
       return withCraft(state, null);
     case "exchange.localMove":

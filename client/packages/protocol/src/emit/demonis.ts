@@ -45,6 +45,22 @@ export interface DemonisOut {
   ): string;
   /** `YFM|X|<session>`: cierra la sesión moderna, sin respuesta (`ModernFmRuntime.java:55`). */
   fmClose(session: string): string;
+  /** `YCF|S`: abre o relee la fabricación con bolsa y banco (sprint 48, H58; `BankCraftRuntime.java:50-93`). */
+  bankCraftRead(): string;
+  /**
+   * `YCF|C|<session>|<seq>|<plantilla>|<cantidad>|<0|1 firma>` (7 campos). Lanza `RangeError` con un
+   * número fuera de `^[0-9]{1,12}$`, un token que no es un UUID o una línea de más de 220 caracteres
+   * (el servidor la ignora).
+   */
+  bankCraftMake(
+    session: string,
+    seq: number,
+    template: number,
+    count: number,
+    signed: boolean,
+  ): string;
+  /** `YCF|X|<session>`: cierra la sesión, sin respuesta. */
+  bankCraftClose(session: string): string;
   /**
    * Texto del comando `.succes ...` (sin `BM*|` ni `|` final: la cola de comandos arma la línea).
    * `AchievementRuntime.java:202-220`.
@@ -134,6 +150,51 @@ function fmAttempt(
 // ModernFmRuntime.java:55
 function fmClose(session: string): string {
   return fmBounded(`YFM|X|${fmSession(session)}`);
+}
+
+const BANK_CRAFT_MAX_LINE = 220;
+
+// feature/craft/BankCraftRuntime.kt (`number`: [0-9]{1,12}; `packet.length > 220` se ignora)
+function bankCraftBounded(line: string): string {
+  if (line.length > BANK_CRAFT_MAX_LINE) {
+    throw new RangeError(`YCF: linea de ${line.length} caracteres`);
+  }
+  return line;
+}
+
+function bankCraftNumber(value: number, what: string): string {
+  const text = String(value);
+  if (!Number.isSafeInteger(value) || !/^[0-9]{1,12}$/.test(text)) {
+    throw new RangeError(`${what}: numero invalido ${text}`);
+  }
+  return text;
+}
+
+function bankCraftSession(session: string): string {
+  if (!/^[0-9a-f-]{36}$/.test(session)) {
+    throw new RangeError(`YCF.session: token invalido ${session}`);
+  }
+  return session;
+}
+
+function bankCraftRead(): string {
+  return "YCF|S";
+}
+
+function bankCraftMake(
+  session: string,
+  seq: number,
+  template: number,
+  count: number,
+  signed: boolean,
+): string {
+  return bankCraftBounded(
+    `YCF|C|${bankCraftSession(session)}|${bankCraftNumber(seq, "YCF.seq")}|${bankCraftNumber(template, "YCF.template")}|${bankCraftNumber(count, "YCF.count")}|${signed ? 1 : 0}`,
+  );
+}
+
+function bankCraftClose(session: string): string {
+  return bankCraftBounded(`YCF|X|${bankCraftSession(session)}`);
 }
 
 // game/GameClient.java:415-431 (comparación exacta con "YAC")
@@ -247,6 +308,9 @@ export const demonis: DemonisOut = Object.freeze({
   fmRead,
   fmAttempt,
   fmClose,
+  bankCraftRead,
+  bankCraftMake,
+  bankCraftClose,
   achievementCommand,
   dualClassQuery,
   dualClassChoose,

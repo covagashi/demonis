@@ -59,6 +59,8 @@ const NAMES = ["Dcuno", "Dcdos"] as const;
 const OVEN = { map: 900, obj: 205, stand: 192, skill: 27 } as const;
 const BOOK = { map: 900, obj: 279 } as const;
 const BREAK = { map: 2051, obj: 257, skill: 181 } as const;
+/** Banco de Amakna [2,-2] (`record-sprint22.ts`): banquero 100, pregunta 318, respuesta 259. */
+const BANK = { map: 1674, banker: 100, question: 318, open: 259 } as const;
 /** Panadero (`lang.jobs`, skills 27 y 109). */
 const BAKER = 25;
 const FLOUR = 285;
@@ -168,6 +170,18 @@ async function giveItem(
     bagStack(target, template);
   if (stack === null) throw new Error(`ITEM ${template}: sin pila`);
   return stack;
+}
+
+function npcOnMap(bs: BotSession, template: number): number {
+  for (const a of bs.state.actors.values()) {
+    const x = a as unknown as {
+      kind: string;
+      id: number;
+      wire: { templateId?: number };
+    };
+    if (x.kind === "npc" && x.wire.templateId === template) return x.id;
+  }
+  throw new Error(`el PNJ ${template} no está en el mapa`);
 }
 
 async function giveKamas(
@@ -303,12 +317,24 @@ async function stepAsk(): Promise<void> {
 async function stepBank(): Promise<void> {
   const marker = resolve(CRAFT_BANK_DIR, "enabled");
   const existed = existsSync(marker);
+  const dirExisted = existsSync(CRAFT_BANK_DIR);
   const t = await openTeam({ accounts: 1, heroes: false });
   try {
+    await giveItem(t, t.a, FLOUR, 4);
+    const water = await giveItem(t, t.a, WATER, 4);
+    // Toda el agua al banco (banquero del mapa 1674, `record-sprint22.ts`), para que la receta
+    // saque la harina de la bolsa y el agua del banco.
+    await giveKamas(t, t.a, 20000);
+    await tp(t, t.a, BANK.map, -1);
+    await settle(t, 600);
+    const banker = npcOnMap(t.a, BANK.banker);
+    await exchange(t, t.a, `DC${banker}`, /^DQ/, 300);
+    await exchange(t, t.a, `DR${BANK.question}|${BANK.open}`, /^EL/, 500);
+    const inBag = bagStack(t.a, WATER)?.quantity ?? water.quantity;
+    await exchange(t, t.a, `EMO+${water.guid}|${inBag}`, /^EsKO/, 500);
+    await exchange(t, t.a, "EV", /^EV/);
     await tp(t, t.a, OVEN.map, OVEN.stand);
     await settle(t, 800);
-    await giveItem(t, t.a, FLOUR, 4);
-    await giveItem(t, t.a, WATER, 4);
     // Apagado: la respuesta es «refused» sin sesión.
     if (existed) rmSync(marker);
     const mark = t.h.log.mark();
@@ -357,6 +383,8 @@ async function stepBank(): Promise<void> {
     saved(dump(t, mark, [t.a], "golden/job/bank-craft.jsonl"));
   } finally {
     if (!existed && existsSync(marker)) rmSync(marker);
+    if (!dirExisted && existsSync(CRAFT_BANK_DIR))
+      rmSync(CRAFT_BANK_DIR, { recursive: true });
     if (existed && !existsSync(marker)) writeFileSync(marker, "");
     await closeTeam(t);
   }

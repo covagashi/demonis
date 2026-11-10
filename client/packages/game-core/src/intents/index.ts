@@ -22,6 +22,7 @@ import {
   achievementsListIntent,
   achievementsOpenIntent,
 } from "./achievements";
+import { bankCraftMakeIntent, bankCraftReadIntent } from "./bankCraft";
 import {
   adminCommandIntent,
   closeDocumentIntent,
@@ -568,6 +569,8 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   requestCraft: true,
   payItem: true,
   payKamas: true,
+  bankCraftRead: true,
+  bankCraftMake: true,
   say: true,
   runCommand: true,
   dualClassQuery: true,
@@ -754,6 +757,10 @@ export function handleIntent(
       return payItemIntent(state, intent, now);
     case "payKamas":
       return payKamasIntent(state, intent, now);
+    case "bankCraftRead":
+      return bankCraftReadIntent(state, intent, now);
+    case "bankCraftMake":
+      return bankCraftMakeIntent(state, intent, now);
     case "partyInvite":
       return partyInviteIntent(state, intent, now);
     case "acceptParty":

@@ -21,6 +21,17 @@ const MANUAL_SAMPLES: Readonly<Record<string, () => string>> = {
   "friends.followSpouse": () => out.friends.followSpouse(true),
   "exchange.openMountInventory": () => out.exchange.openMountInventory(),
   "exchange.requestCraft": () => out.exchange.requestCraft(12, 39, 27),
+  "demonis.bankCraftRead": () => out.demonis.bankCraftRead(),
+  "demonis.bankCraftMake": () =>
+    out.demonis.bankCraftMake(
+      "de01fa06-2c44-40b6-aef3-560e1071a9d5",
+      1,
+      468,
+      2,
+      false,
+    ),
+  "demonis.bankCraftClose": () =>
+    out.demonis.bankCraftClose("de01fa06-2c44-40b6-aef3-560e1071a9d5"),
   "exchange.payItem": () => out.exchange.payItem(1, true, 729932, 2),
   "exchange.payKamas": () => out.exchange.payKamas(2, 50),
   "job.findCrafters": () => out.job.findCrafters(25),

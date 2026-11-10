@@ -69,6 +69,11 @@ export interface CraftWindowProps {
   modern?: { enabled: boolean } | null;
   /** «Taller moderno»: la app envía `fmToModern`. */
   onModern?: () => void;
+  /**
+   * «Bolsa y banco» (sprint 48, H58): vuelve a la fabricación con el banco. Solo si el servidor la
+   * ofrece; con la mesa ocupada no se puede (el servidor exige la mesa vacía).
+   */
+  onBankMode?: (() => void) | undefined;
 }
 
 interface Placement {
@@ -97,6 +102,7 @@ export function CraftWindow({
   medallion,
   modern = null,
   onModern,
+  onBankMode,
 }: CraftWindowProps): ReactElement {
   const [times, setTimes] = useState(1);
   const [query, setQuery] = useState("");
@@ -621,6 +627,11 @@ export function CraftWindow({
                   onClick={() => onIntent({ type: "replayLastCraft" })}
                 >
                   {t("craft.replay")}
+                </Button>
+              )}
+              {onBankMode !== undefined && (
+                <Button disabled={busy || !empty || serie} onClick={onBankMode}>
+                  {t("craft.bank.mode")}
                 </Button>
               )}
               {modern !== null && (

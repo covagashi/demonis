@@ -45,6 +45,7 @@ import {
   type AchievementPacket,
 } from "./packets/achievements";
 import { ACTOR_ENTRIES, type ActorPacket } from "./packets/actor";
+import { BANK_CRAFT_ENTRIES, type BankCraftPacket } from "./packets/bankCraft";
 import { BASIC_ENTRIES, type BasicPacket } from "./packets/basic";
 import { CHAR_ENTRIES, type CharPacket } from "./packets/char";
 import { CHAT_ENTRIES, type ChatPacket } from "./packets/chat";
@@ -144,6 +145,7 @@ export type ServerPacket =
   | ZaapPacket
   | HdvPacket
   | FmPacket
+  | BankCraftPacket
   | AchievementPacket
   | DualClassPacket
   | PrestigePacket
@@ -212,6 +214,7 @@ export const PACKET_TABLE: readonly PacketEntry[] = Object.freeze([
   ...ZAAP_ENTRIES,
   ...HDV_ENTRIES,
   ...FM_ENTRIES,
+  ...BANK_CRAFT_ENTRIES,
   ...ACHIEVEMENT_ENTRIES,
   ...DUAL_CLASS_ENTRIES,
   ...PRESTIGE_ENTRIES,

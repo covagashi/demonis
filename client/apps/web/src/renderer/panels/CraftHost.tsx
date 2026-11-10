@@ -7,11 +7,18 @@
 import {
   type LangData,
   type SessionState,
+  selectBankCraftIngredients,
+  selectBankCraftView,
   selectCraftView,
   selectFmView,
 } from "@dc/game-core";
-import { CraftWindow, useActiveSession, useActiveSessionDo } from "@dc/ui";
-import type { ReactElement } from "react";
+import {
+  BankCraftWindow,
+  CraftWindow,
+  useActiveSession,
+  useActiveSessionDo,
+} from "@dc/ui";
+import { type ReactElement, useEffect, useState } from "react";
 
 import { closeFmWorkshop, useFmClosing } from "./fmClosing";
 import { useItemIconResolver } from "./itemIcons";
@@ -52,6 +59,18 @@ export function CraftHost({
   const send = useActiveSessionDo();
   const iconFor = useItemIconResolver(lang, assetsBaseUrl);
   const closing = useFmClosing();
+  // Fabricación con bolsa y banco (sprint 48, H58): al abrir un taller que la admite se pide
+  // `YCF|S` (como el Flash de Demonis) y, si el servidor la da, es la vista por defecto.
+  const bank = state?.phase === "world" ? state.world.craft?.bank : undefined;
+  const craftKey =
+    state?.phase === "world" && state.world.craft !== null
+      ? `${state.sessionId}:${state.world.craft.skillId}`
+      : null;
+  const [classic, setClassic] = useState<string | null>(null);
+  const needsRead = bank != null && bank.available === null && !bank.pending;
+  useEffect(() => {
+    if (needsRead && craftKey !== null) void send({ type: "bankCraftRead" });
+  }, [needsRead, craftKey, send]);
   if (state === null || state.phase !== "world") return null;
   // Taller de forjamagia de Demonis (sprint 26, T7): mientras exista `FmState`, la fase decide qué
   // ventana se ve. El nativo solo con `native`, con el botón «Taller moderno» en su pie, y su cierre
@@ -63,6 +82,27 @@ export function CraftHost({
   const view = selectCraftView(state, lang);
   if (view === null) return null;
   const gfx = jobGfxOf(lang, view.jobId);
+  const medallion =
+    gfx === null ? null : <JobMedallion baseUrl={assetsBaseUrl} gfx={gfx} />;
+  const bankView = selectBankCraftView(state, lang);
+  const leave = () => void send({ type: "leaveExchange" });
+  if (bankView?.available === true && classic !== craftKey) {
+    return (
+      <BankCraftWindow
+        key={state.sessionId}
+        view={bankView}
+        title={objectNameOf(lang, view.skillId) ?? view.skillName ?? ""}
+        ingredientsOf={(template, count, signed) =>
+          selectBankCraftIngredients(state, lang, template, count, signed)
+        }
+        iconFor={iconFor}
+        medallion={medallion}
+        onMake={(order) => void send({ type: "bankCraftMake", ...order })}
+        onClassic={() => setClassic(craftKey)}
+        onClose={leave}
+      />
+    );
+  }
   const modern =
     fm === null
       ? null
@@ -75,8 +115,9 @@ export function CraftHost({
       lang={lang}
       objectName={objectNameOf(lang, view.skillId)}
       iconFor={iconFor}
-      medallion={
-        gfx === null ? null : <JobMedallion baseUrl={assetsBaseUrl} gfx={gfx} />
+      medallion={medallion}
+      onBankMode={
+        bankView?.available === true ? () => setClassic(null) : undefined
       }
       onIntent={send}
       modern={modern}
