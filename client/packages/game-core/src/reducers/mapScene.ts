@@ -145,19 +145,18 @@ export function reduceActorAccessories(
   return { ...state, actors };
 }
 
-/** `eUK`: guarda el último gesto del actor (`0` lo borra). */
+/**
+ * `eUK`: guarda el último gesto del actor. El `0` se guarda (no se borra) para que tape el gesto
+ * con el que llegó en el `GM` (sprint 51, `selectWorldActors`).
+ */
 export function reduceActorEmote(
   state: SessionState,
   packet: PacketOf<"actor.emote">,
 ): SessionState {
   const actor = state.actors.get(packet.id);
-  if (actor === undefined || (actor.emote ?? 0) === packet.emote) return state;
-  const { emote: _previous, ...base } = actor;
+  if (actor === undefined || actor.emote === packet.emote) return state;
   const actors = new Map(state.actors);
-  actors.set(
-    packet.id,
-    packet.emote === 0 ? base : { ...base, emote: packet.emote },
-  );
+  actors.set(packet.id, { ...actor, emote: packet.emote });
   return { ...state, actors };
 }
 

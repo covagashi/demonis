@@ -105,7 +105,7 @@ Generado por `pnpm pipeline panels-map` desde `docs/parity/panels-map.json`; no 
 | MountParkSale | panels/park | 24 | hecho | - | Compra y venta de cercado. |
 | MountStorage | panels/park | 24 | hecho | - | Establo y cercado (`sprint24-park`). |
 | MountViewer | panels/mount | 24 | hecho | - | Vista de una montura ajena o de certificado. |
-| MovableContainerBar | - | - | falta | - | Barras de accesos móviles (`MOVABLEBAR*` sin registrar, P2). |
+| MovableContainerBar | `hud/MovableBar` | - | hecho | - | Barra móvil de accesos rápidos (sprint 51, H31). |
 | NpcDialog | panels/dialog | 22 | parcial | - | Sin etiquetas de respuesta (Fin, Oficio, Boda) porque el servidor no las manda (P2). |
 | NpcShop | panels/shop | 22 | hecho | - | Tienda de PNJ (`sprint22-shop`). |
 | Options | panels/options | 30 | parcial | - | Cuatro opciones ocultas sin consumidor (P2, backlog del sprint 30). |
@@ -135,7 +135,7 @@ Generado por `pnpm pipeline panels-map` desde `docs/parity/panels-map.json`; no 
 | SpellsCollection | - | - | noAplica | - | Mazos de hechizos de Temporis (`Temporis.episodeTwo`). |
 | StatsJob | panels/characteristics | 21 | hecho | - | Ficha y oficios (`sprint21-characteristics`, `sprint21-jobs`); reinicio `Apc`/`Apk` sin botón (P2). |
 | Storage | panels/storage | 22 | hecho | - | Banco y cofres (`sprint22-bank`). |
-| StringCourse | - | - | falta | - | Nombre del actor al pasar el ratón (P2). |
+| StringCourse | `fight/TurnIllustration` | - | hecho | - | Ilustración de quien empieza turno (sprint 51, resto de H50). |
 | Subway | panels/zaap | 24 | hecho | - | Zaapis (`Wc`, `Wu`, `Wv`). |
 | Survey | - | - | noAplica | - | Encuestas de Ankama (`z` no-op). |
 | SurveyNotification | - | - | noAplica | - | Encuestas de Ankama. |

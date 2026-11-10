@@ -39,7 +39,10 @@ export interface Actor {
   movement: ActorMovement | null;
   /** Animación forzada por una acción (`GA...;501`, sprint 14); `null` = ninguna. */
   anim: ActorAnim | null;
-  /** Último gesto difundido por `eUK` (sprint 32, T4.2); no existe si no hay o terminó (`0`). */
+  /**
+   * Último gesto difundido por `eUK` (sprint 32, T4.2); `0` si terminó (sprint 51) y ausente si no
+   * hubo ninguno desde el alta o desde el último movimiento.
+   */
   emote?: number;
 }
 

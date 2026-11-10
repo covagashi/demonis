@@ -37,3 +37,7 @@ export const MENU_ICONS: Record<PanelId, IconFn> = {
 export function HeroesIcon(): ReactElement {
   return <Art src={HUD_ART.heroes} />;
 }
+
+export function MountIcon(): ReactElement {
+  return <Art src={HUD_ART.mount} />;
+}

@@ -450,12 +450,6 @@
     "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
-    "prefix": "BS",
-    "dir": "out",
-    "reason": "Diferido (P2, H34): caritas; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
     "prefix": "BW",
     "dir": "out",
     "reason": "Diferido (P2, H30): herramientas de MJ; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
@@ -504,12 +498,6 @@
     "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
-    "prefix": "eU",
-    "dir": "out",
-    "reason": "Diferido (P1, H24): gestos; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
     "prefix": "eUE",
     "dir": "in",
     "reason": "Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
@@ -522,22 +510,10 @@
     "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
-    "prefix": "cS",
-    "dir": "in",
-    "reason": "Diferido (P2, H34): caritas; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
     "prefix": "GP",
     "dir": "out",
     "reason": "Quitado a propósito (sprint 50, pregunta 1; decisión 50-1): sin agresiones (sprint 40, decisión del usuario del 4-nov-2026) el modo JcJ solo cambia las alas y el honor, que la liga del sprint 45 sustituye por la división.",
     "signedBy": "davian (por delegación, decisión por heurística de Claude), 10-nov-2026"
-  },
-  {
-    "prefix": "FJ",
-    "dir": "out",
-    "reason": "Diferido (P2, H50): ir junto a la pareja; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "OCK",

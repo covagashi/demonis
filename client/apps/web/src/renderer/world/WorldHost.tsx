@@ -47,6 +47,7 @@ import {
 import { useTacticMode } from "../fight/tacticStore";
 import { applyTacticMode } from "../fight/tacticView";
 import { registerWorldContainer } from "../heroes/focus";
+import { useCensor } from "../hud/censor";
 import { pushFightNotice } from "../hud/fightLog";
 import { itemIconLibrary } from "../panels/itemIcons";
 import { openWindow } from "../panels/windowStore";
@@ -56,6 +57,7 @@ import { HouseDoorLayer } from "./HouseDoorLayer";
 import { recordSceneReady, recordShowSession } from "./showStats";
 import { installWorldTestHooks } from "./testHooks";
 import { useDaylight } from "./useDaylight";
+import { useOverheads } from "./useOverheads";
 import "./world.css";
 import { PerfBadge } from "./PerfBadge";
 import { useQualityProbe } from "./qualityProbe";
@@ -220,6 +222,9 @@ export function WorldHost({
   const decorAnimations = useSetting("display.decorAnimations");
   const spellEffects = useSetting("combat.spellEffects");
   const textureMemory = useSetting("display.textureMemory");
+  // Sprint 51 (H46): transparencia de jugadores y animaciones de pelea.
+  const transparentPlayers = useSetting("display.transparentPlayers");
+  const fightAnimations = useSetting("combat.fightAnimations");
   const libraries = useRef<{
     tiles: TileLibrary;
     sprites: SpriteLibrary | undefined;
@@ -301,6 +306,8 @@ export function WorldHost({
           },
           // Sprint 50 (T5): espadas de las peleas del mapa con el clip del Flash.
           fightClipUrl: (clip) => `${assetsBaseUrl}icons/fights/${clip}.svg`,
+          // Sprint 51 (H34): caritas del chat sobre la cabeza.
+          smileyUrl: (smiley) => `${assetsBaseUrl}icons/smileys/${smiley}.svg`,
           ...(now === undefined ? {} : { now }),
           ...(sprites === undefined ? {} : { sprites }),
           ...(modernDecor === undefined ? {} : { modernDecor }),
@@ -350,6 +357,9 @@ export function WorldHost({
   useEffect(() => {
     view?.setSpellEffects(spellEffects);
   }, [view, spellEffects]);
+  useEffect(() => {
+    view?.setFightAnimations(fightAnimations);
+  }, [view, fightAnimations]);
   // Sprint 38 (T5): techo de la caché de texturas (también con cada vista nueva y sus bibliotecas).
   // biome-ignore lint/correctness/useExhaustiveDependencies: `view` es el disparador de las bibliotecas nuevas
   useEffect(() => {
@@ -561,6 +571,25 @@ export function WorldHost({
   useEffect(() => {
     view?.setActorOptions({ viewAllMonstersInGroup: showAllMonsters });
   }, [view, showAllMonsters]);
+  useEffect(() => {
+    view?.setActorOptions({ ghostView: transparentPlayers });
+  }, [view, transparentPlayers]);
+
+  // Sprint 51 (H34, H57): bocadillos del canal del mapa y caritas, con el filtro de palabras.
+  const censor = useCensor(lang);
+  useOverheads(view, state, lang, censor);
+
+  // `toggleTransparency` (`Mayús+2`, `KeyManager.as:605`): cambia `display.transparentPlayers`.
+  useShortcut(
+    "toggleTransparency",
+    () => {
+      setSetting(
+        "display.transparentPlayers",
+        !getSettings().display.transparentPlayers,
+      );
+    },
+    { context: "world" },
+  );
 
   // Atajos configurables `toggleGrid` (`Mayús+5`) y `toggleCoords` (`Mayús+7`): escriben el ajuste.
   useShortcut(

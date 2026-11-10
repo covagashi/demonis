@@ -81,6 +81,8 @@ const FOLLOWER_DELAY_MS = 200;
 const FOLLOWER_DELAY_SAME_CELL_MS = 400;
 /** Holgura tras el final del padre en que una escena reconstruida aún recrea a los seguidores. */
 const FOLLOWER_REBUILD_SLACK_MS = 3000;
+/** Opacidad de la vista fantasma (`GHOSTVIEW_SPRITE_ALPHA = 60`, `ank/battlefield/Constants.as:28`). */
+const GHOST_ALPHA = 0.6;
 
 interface Entry {
   model: WorldActorModel;
@@ -278,6 +280,17 @@ export class ActorLayer {
     if (before.showAllNames !== next.showAllNames) {
       for (const e of this.entries.values()) this.syncLabel(e);
     }
+    if ((before.ghostView ?? false) !== (next.ghostView ?? false)) {
+      const alpha = this.ghostAlpha();
+      for (const e of this.entries.values()) {
+        for (const p of [e.main, ...e.linked]) p.view.root.alpha = alpha;
+      }
+    }
+  }
+
+  /** Opacidad de las vistas: 0,6 con la vista fantasma (`GHOSTVIEW_SPRITE_ALPHA`), 1 sin ella. */
+  private ghostAlpha(): number {
+    return this.options.ghostView === true ? GHOST_ALPHA : 1;
   }
 
   // ---- Movimiento y animaciones (sprint 14, T5) ----
@@ -592,6 +605,7 @@ export class ActorLayer {
       motion: null,
     };
     this.position(placed);
+    view.root.alpha = this.ghostAlpha();
     this.opts.object2.addChild(view.root);
     this.pending.push(view.ready);
     return placed;

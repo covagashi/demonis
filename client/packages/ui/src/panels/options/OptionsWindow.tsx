@@ -278,6 +278,7 @@ function graphicsRows(fullscreen: OptionsFullscreen | undefined): RowDef[] {
         ["transparentPlayers", "options.row.display.transparentPlayers"],
         ["showAllMonsters", "options.row.display.showAllMonsters"],
         ["dayNight", "options.row.display.dayNight"],
+        ["movableBar", "options.row.display.movableBar"],
       ] as const
     ).map(
       ([key, label]): RowDef => ({
@@ -288,6 +289,19 @@ function graphicsRows(fullscreen: OptionsFullscreen | undefined): RowDef[] {
         ),
       }),
     ),
+    {
+      // Sprint 51 (H31): huecos de la barra móvil (`OPTION_MOVABLEBARSIZE`, de 0 a 16).
+      id: "movableBarSize",
+      render: (d) => (
+        <NumberRow
+          path="display.movableBarSize"
+          label="options.row.display.movableBarSize"
+          min={0}
+          max={16}
+          disabled={d}
+        />
+      ),
+    },
   ];
 }
 
@@ -339,8 +353,18 @@ function chatRows(): RowDef[] {
       ),
     },
     {
+      // Sprint 51 (H57): bocadillos sobre quien habla en el canal del mapa (maqueta v13).
+      id: "bubbles",
+      render: (d) => (
+        <SwitchRow
+          path="chat.bubbles"
+          label="options.row.chat.bubbles"
+          disabled={d}
+        />
+      ),
+    },
+    {
       id: "censorship",
-      // Sin filtro de palabras en el chat (T6a, `HIDDEN_SETTINGS`): la fila no se pinta.
       hidden: isHidden("chat.censorship"),
       render: (d) => (
         <SwitchRow
@@ -377,6 +401,7 @@ function combatRows(): RowDef[] {
     ["highlightTargets", "options.row.combat.highlightTargets"],
     ["turnStartSound", "options.row.combat.turnStartSound"],
     ["chatFightInfo", "options.row.combat.chatFightInfo"],
+    ["turnIllustration", "options.row.combat.turnIllustration"],
   ] as const;
   const switchRow = ([key, label]: (typeof switches)[number]): RowDef => ({
     id: key,

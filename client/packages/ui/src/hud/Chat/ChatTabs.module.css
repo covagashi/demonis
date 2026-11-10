@@ -124,7 +124,13 @@
   border-radius: calc(6 * var(--u));
 }
 
+/* Sprint 51 (H33): «Agrandar el chat», a la izquierda del engranaje. */
+.maximize {
+  right: calc(var(--space-2) + 26 * var(--u));
+}
+
 .gear:hover,
+.gear[aria-pressed="true"],
 .gear[aria-expanded="true"] {
   background: var(--c-parch-100);
 }

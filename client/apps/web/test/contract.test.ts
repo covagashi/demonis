@@ -39,6 +39,7 @@ describe("contrato del puente (C2)", () => {
       "heroes.preferences": true,
       "ui.layout": true,
       "demonis.achievements": true,
+      "ui.movableBar": true,
     };
     expect([...STORE_KEYS].sort()).toEqual(Object.keys(all).sort());
     for (const k of STORE_KEYS) expect(isStoreKey(k)).toBe(true);

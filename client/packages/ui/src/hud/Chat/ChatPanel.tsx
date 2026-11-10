@@ -9,9 +9,10 @@ import {
 import { type ReactElement, useEffect, useMemo, useRef, useState } from "react";
 
 import { t } from "../../i18n";
+import { useShortcut } from "../../shortcuts/useShortcut";
 import { chatPrefill } from "./bus";
 import { ChatFilters, isGroupChecked } from "./ChatFilters";
-import { ChatInput, type SayRequest } from "./ChatInput";
+import { ChatInput, type ChatSmileys, type SayRequest } from "./ChatInput";
 import { ChatLog } from "./ChatLog";
 import styles from "./ChatPanel.module.css";
 import { ChatTabs } from "./ChatTabs";
@@ -41,6 +42,8 @@ export interface ChatPanelProps {
   /** Ofrece el canal de administración (`/q`). */
   isAdmin?: boolean;
   defaultCollapsed?: boolean;
+  /** Tamaño al montar (historias y pruebas); `defaultCollapsed` manda sobre él. */
+  defaultSize?: ChatSize;
   /** Búsqueda abierta al montar (historias y pruebas). */
   defaultSearch?: string;
   /** Grupos locales (errores, eventos) ocultos al montar (historias). */
@@ -60,9 +63,15 @@ export interface ChatPanelProps {
   onClosePrivate?: (name: string) => void;
   /** Pestaña inicial (historias y pruebas). */
   defaultTab?: ChatTab;
+  /** Sprint 51: nombres del autocompletado y selector de caritas (`ChatInput`). */
+  names?: () => Iterable<string>;
+  smileys?: ChatSmileys;
 }
 
 const NO_UNREAD: ReadonlyMap<string, number> = new Map();
+
+/** Tamaños del chat flotante: plegado, normal (390 por 320) y grande (390 por 560). */
+export type ChatSize = "min" | "normal" | "max";
 
 /** ¿Pertenece la línea a la pestaña? Las locales (errores de envío) salen en todas. */
 function inTab(line: ChatLine, tab: ChatTab): boolean {
@@ -131,6 +140,7 @@ export function ChatPanel({
   now = Date.now,
   isAdmin = false,
   defaultCollapsed = false,
+  defaultSize = "normal",
   defaultSearch,
   defaultLocalHidden,
   generalWarned,
@@ -142,8 +152,24 @@ export function ChatPanel({
   onReadTab,
   onClosePrivate,
   defaultTab = "general",
+  names,
+  smileys,
 }: ChatPanelProps): ReactElement {
-  const [collapsed, setCollapsed] = useState(defaultCollapsed);
+  // Sprint 51 (H33): plegado, normal o grande (`MINI` y `MAXI`, `Banner.as:2870-2883`).
+  const [size, setSize] = useState<ChatSize>(
+    defaultCollapsed ? "min" : defaultSize,
+  );
+  const collapsed = size === "min";
+  useShortcut(
+    "chatMinimize",
+    () => setSize((s) => (s === "max" ? "normal" : "min")),
+    { context: "world" },
+  );
+  useShortcut(
+    "chatMaximize",
+    () => setSize((s) => (s === "min" ? "normal" : "max")),
+    { context: "world" },
+  );
   const [searchOpen, setSearchOpen] = useState(defaultSearch !== undefined);
   const [query, setQuery] = useState(defaultSearch ?? "");
   const [localHidden, setLocalHidden] = useState<ReadonlySet<ChatGroupId>>(
@@ -226,6 +252,7 @@ export function ChatPanel({
       className={styles.panel}
       aria-label={t("hud.chat")}
       data-collapsed={collapsed}
+      data-size={size}
     >
       <ChatTabs
         privates={privates}
@@ -239,6 +266,10 @@ export function ChatPanel({
         }}
         channels={channels}
         onSetChannel={onSetChannel}
+        maximize={{
+          on: size === "max",
+          onToggle: () => setSize((s) => (s === "max" ? "normal" : "max")),
+        }}
       />
       <ChatFilters
         channels={channels}
@@ -258,7 +289,9 @@ export function ChatPanel({
           setQuery("");
         }}
         collapsed={collapsed}
-        onToggleCollapsed={() => setCollapsed((c) => !c)}
+        onToggleCollapsed={() =>
+          setSize((s) => (s === "min" ? "normal" : "min"))
+        }
         onClear={() => {
           setClearedBefore(lastId);
           setLocals([]);
@@ -316,6 +349,8 @@ export function ChatPanel({
         connected={connected}
         isAdmin={isAdmin}
         {...(onEscape === undefined ? {} : { onEscape })}
+        {...(names === undefined ? {} : { names })}
+        {...(smileys === undefined ? {} : { smileys })}
       />
     </aside>
   );

@@ -109,3 +109,80 @@
   color: var(--c-danger);
   opacity: 1;
 }
+
+/* Sprint 51 (H34): caritas (`Smileys.as`, 5 por fila). */
+.smileyButton {
+  display: grid;
+  place-items: center;
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
+  padding: 0;
+  cursor: pointer;
+  background: var(--c-parch-100);
+  border: var(--bw-1) solid var(--c-wood-500);
+  border-radius: calc(7 * var(--u));
+}
+
+.smileyButton:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.smileys {
+  position: absolute;
+  right: var(--space-2);
+  bottom: calc(44 * var(--u));
+  z-index: var(--z-popover);
+  display: grid;
+  grid-template-columns: repeat(5, calc(30 * var(--u)));
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background: var(--c-parch-50);
+  border: var(--bw-2) solid var(--c-wood-600);
+  border-radius: calc(10 * var(--u));
+  box-shadow: var(--shadow-popover);
+}
+
+.smiley {
+  display: grid;
+  place-items: center;
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: calc(6 * var(--u));
+}
+
+.smiley:hover,
+.smiley:focus-visible {
+  background: var(--c-accent-soft);
+}
+
+.smileyIcon {
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+}
+
+.smileyFallback {
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  color: var(--c-wood-600);
+}
+
+/* Sprint 51 (H33): nombres posibles del autocompletado. */
+.hint {
+  position: absolute;
+  bottom: calc(44 * var(--u));
+  left: calc(48 * var(--u));
+  z-index: var(--z-popover);
+  max-width: calc(320 * var(--u));
+  padding: calc(4 * var(--u)) var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--c-text);
+  background: var(--c-parch-50);
+  border: var(--bw-1) solid var(--c-wood-500);
+  border-radius: calc(7 * var(--u));
+  box-shadow: var(--shadow-popover);
+}

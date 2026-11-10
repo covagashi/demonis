@@ -18,6 +18,7 @@ import type {
   SpouseIntent,
   SwitchCharacterIntent,
   UseEmoteIntent,
+  UseSmileyIntent,
 } from "./types";
 
 export function adminCommandIntent(
@@ -109,6 +110,31 @@ export function useEmoteIntent(
     result: { ok: true },
     state,
     effects: [{ type: "send", line: out.basic.emote(intent.emote) }],
+  };
+}
+
+/** Caritas del selector del chat (`Smileys.as:45-56`: de la 1 a la 15). */
+export const SMILEY_COUNT = 15;
+
+/** Intención `useSmiley`: manda `BS<id>` en el mundo, también en pelea (`Chat.as:133-141`). */
+export function useSmileyIntent(
+  state: SessionState,
+  intent: UseSmileyIntent,
+): IntentOutcome {
+  if (state.phase !== "world" || state.character === null) {
+    return refuse(state, "phase");
+  }
+  if (
+    !Number.isInteger(intent.smiley) ||
+    intent.smiley < 1 ||
+    intent.smiley > SMILEY_COUNT
+  ) {
+    return refuse(state, "invalid");
+  }
+  return {
+    result: { ok: true },
+    state,
+    effects: [{ type: "send", line: out.chat.smiley(intent.smiley) }],
   };
 }
 

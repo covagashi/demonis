@@ -111,6 +111,23 @@ sprite(
   star(24, 23, 5, 8, 3.6, { fill: "o" }),
 );
 
+// Montura: herradura con clavos (sprint 51)
+sprite(
+  "mount",
+  S,
+  path(
+    "M12 40 L10 22 Q10 7 24 7 Q38 7 38 22 L36 40 L29 40 L31 22 Q31 14 24 14 Q17 14 17 22 L19 40 Z",
+    {
+      fill: lin(["w", "p", "P"], 90),
+    },
+  ),
+  circle(14, 24, 1.6, { fill: "O" }),
+  circle(15, 32, 1.6, { fill: "O" }),
+  circle(34, 24, 1.6, { fill: "O" }),
+  circle(33, 32, 1.6, { fill: "O" }),
+  circle(18, 12, 2, hi),
+);
+
 // Opciones: engranaje
 sprite(
   "options",
@@ -145,6 +162,7 @@ sheet(
     "worldMap",
     "friends",
     "guild",
+    "mount",
     "options",
     "heroes",
   ],
@@ -161,12 +179,13 @@ const NAMES = [
   "worldMap",
   "friends",
   "guild",
+  "mount",
   "options",
   "heroes",
 ];
 scene(
   "preview_bar",
-  { w: 10 * 60 + 20, h: 80, bg: "#e8dcc0" },
+  { w: 11 * 60 + 20, h: 80, bg: "#e8dcc0" },
   ...NAMES.map((n, i) =>
     tf(
       { x: 10 + i * 60, y: 10 },

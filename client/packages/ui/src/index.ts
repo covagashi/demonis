@@ -76,6 +76,7 @@ export type {
   FightResultWindowProps,
   PlacementBarProps,
   TurnControlsProps,
+  TurnIllustrationProps,
   TurnTimelineProps,
 } from "./fight";
 export {
@@ -86,7 +87,9 @@ export {
   FightResultCompact,
   FightResultWindow,
   PlacementBar,
+  TURN_ILLUSTRATION_MS,
   TurnControls,
+  TurnIllustration,
   TurnTimeline,
 } from "./fight";
 export { toRoman } from "./format";
@@ -167,8 +170,11 @@ export type {
   MapInfoProps,
   MenuButtonsProps,
   MenuHeroesButton,
+  MenuMountButton,
   MenuPanel,
   MinimapProps,
+  MovableBarPlace,
+  MovableBarProps,
   PanelId,
   PlusMenuProps,
   PlusWindowId,
@@ -202,8 +208,10 @@ export {
   MENU_PANELS,
   MenuButtons,
   Minimap,
+  MovableBar,
   PLUS_ENTRIES,
   PlusMenu,
+  placeBar,
   QUICK_BAR_PENDING_MS,
   QUICK_ITEM_DRAG_TYPE,
   QUICK_SET_DRAG_TYPE,

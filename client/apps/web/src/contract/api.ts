@@ -105,4 +105,5 @@ export type StoreKey =
   | "heroes.controls"
   | "heroes.preferences"
   | "ui.layout"
-  | "demonis.achievements";
+  | "demonis.achievements"
+  | "ui.movableBar";

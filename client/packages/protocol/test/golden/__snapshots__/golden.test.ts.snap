@@ -5547,6 +5547,68 @@ exports[`chat/items-general.jsonl > matches snapshot 1`] = `
 ]
 `;
 
+exports[`chat/overheads.jsonl > matches snapshot 1`] = `
+[
+  {
+    "channel": "",
+    "itemsData": "",
+    "kind": "chat.message",
+    "senderId": 38,
+    "senderName": "Dcuno",
+    "text": "Hola, sprint 51",
+  },
+  {
+    "channel": "",
+    "itemsData": "",
+    "kind": "chat.message",
+    "senderId": 38,
+    "senderName": "Dcuno",
+    "text": "Hola, sprint 51",
+  },
+  {
+    "channel": "",
+    "itemsData": "",
+    "kind": "chat.message",
+    "senderId": 38,
+    "senderName": "Dcuno",
+    "text": "!THINK!Tengo hambre",
+  },
+  {
+    "channel": "",
+    "itemsData": "",
+    "kind": "chat.message",
+    "senderId": 38,
+    "senderName": "Dcuno",
+    "text": "!THINK!Tengo hambre",
+  },
+  {
+    "actorId": 38,
+    "kind": "chat.smiley",
+    "smiley": 5,
+  },
+  {
+    "actorId": 38,
+    "kind": "chat.smiley",
+    "smiley": 5,
+  },
+  {
+    "emote": 1,
+    "id": 38,
+    "kind": "actor.emote",
+  },
+  {
+    "emote": 1,
+    "id": 38,
+    "kind": "actor.emote",
+  },
+  {
+    "emote": 0,
+    "id": 38,
+    "kind": "actor.emote",
+  },
+]
+`;
+
 exports[`chat/think.jsonl > matches snapshot 1`] = `
 [
   {

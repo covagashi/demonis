@@ -36,6 +36,10 @@ export interface DisplaySettings {
   textureMemory: 128 | 256 | 512;
   /** Aviso de WebGL por software ya cerrado (sin control en la UI). */
   softwareWarned: boolean;
+  /** Barra móvil de accesos rápidos (`MovableBar` del Flash, sprint 51). */
+  movableBar: boolean;
+  /** Huecos de la barra móvil, 0 a 16 (`MovableBarSize`; el Flash empieza con 5). */
+  movableBarSize: number;
 }
 
 export interface CombatSettings {
@@ -54,6 +58,8 @@ export interface CombatSettings {
   turnStartSound: boolean;
   chatFightInfo: boolean;
   selfCastKey: SelfCastKey;
+  /** Ilustración de quien empieza turno (`StringCourse` del Flash, sprint 51). */
+  turnIllustration: boolean;
 }
 
 export interface ChatSettings {
@@ -63,6 +69,8 @@ export interface ChatSettings {
   opacity: number;
   /** Aviso de «el general sigue visible» ya enseñado (sin control en la UI). */
   generalWarned: boolean;
+  /** Bocadillos sobre quien habla en el canal del mapa (sprint 51, maqueta v13). */
+  bubbles: boolean;
 }
 
 export interface AudioSettings {
@@ -109,6 +117,8 @@ export const DEFAULT_SETTINGS: SettingsV1 = Object.freeze({
     decorAnimations: true,
     textureMemory: 256,
     softwareWarned: false,
+    movableBar: false,
+    movableBarSize: 5,
   }),
   combat: Object.freeze({
     fightAnimations: true,
@@ -123,12 +133,15 @@ export const DEFAULT_SETTINGS: SettingsV1 = Object.freeze({
     turnStartSound: true,
     chatFightInfo: true,
     selfCastKey: "Alt",
+    turnIllustration: true,
   }),
   chat: Object.freeze({
     timestamps: false,
-    censorship: false,
+    // `CensorshipFilter: true` en los defectos del Flash (`OptionsManager.as:6`).
+    censorship: true,
     opacity: 70,
     generalWarned: false,
+    bubbles: true,
   }),
   audio: Object.freeze({
     master: 80,
@@ -195,6 +208,8 @@ export const SCALAR_CHECKS: Readonly<
     decorAnimations: bool,
     textureMemory: oneOf(128, 256, 512),
     softwareWarned: bool,
+    movableBar: bool,
+    movableBarSize: intIn(0, 16),
   },
   combat: {
     fightAnimations: bool,
@@ -209,12 +224,14 @@ export const SCALAR_CHECKS: Readonly<
     turnStartSound: bool,
     chatFightInfo: bool,
     selfCastKey: oneOf("Alt", "Control", "Shift"),
+    turnIllustration: bool,
   },
   chat: {
     timestamps: bool,
     censorship: bool,
     opacity: intIn(20, 100),
     generalWarned: bool,
+    bubbles: bool,
   },
   audio: {
     master: intIn(0, 100),

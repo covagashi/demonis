@@ -19,6 +19,7 @@ const NAMES = [
   "worldMap",
   "friends",
   "guild",
+  "mount",
   "options",
   "apBadge",
   "mpBadge",

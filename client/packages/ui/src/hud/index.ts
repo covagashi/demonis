@@ -41,12 +41,21 @@ export { MapInfo } from "./MapInfo";
 export type {
   MenuButtonsProps,
   MenuHeroesButton,
+  MenuMountButton,
   MenuPanel,
   PanelId,
 } from "./MenuButtons";
 export { MENU_PANELS, MenuButtons } from "./MenuButtons";
 export type { MinimapProps } from "./Minimap";
 export { Minimap } from "./Minimap";
+export {
+  MOVABLE_BAR_FORCE_ROW,
+  MOVABLE_BAR_SNAP,
+  MovableBar,
+  type MovableBarPlace,
+  type MovableBarProps,
+  placeBar,
+} from "./MovableBar";
 export type { PlusMenuProps, PlusWindowId } from "./PlusMenu";
 export { PLUS_ENTRIES, PlusMenu } from "./PlusMenu";
 export type {

@@ -14,6 +14,11 @@ export interface ChatOut {
    * (`game/GameClient.java:2834-2844`); si no es una letra, `RangeError`.
    */
   channel(letter: string, on: boolean): string;
+  /**
+   * `BS<carita>` (sprint 51, H34): el servidor lee el número tras las dos letras y difunde `cS`
+   * (`game/GameClient.java:2227-2228`, `client/Player.java:3192-3203`).
+   */
+  smiley(id: number): string;
 }
 
 // game/GameClient.java:2266-2544
@@ -31,4 +36,12 @@ function channel(letter: string, on: boolean): string {
   return `cC${on ? "+" : "-"}${letter}`;
 }
 
-export const chat: ChatOut = Object.freeze({ say, channel });
+// game/GameClient.java:2227-2228; dofus/aks/Chat.as:133-141
+function smiley(id: number): string {
+  if (!Number.isSafeInteger(id) || id < 1) {
+    throw new RangeError(`BS.id: se esperaba un entero positivo, llego ${id}`);
+  }
+  return `BS${id}`;
+}
+
+export const chat: ChatOut = Object.freeze({ say, channel, smiley });

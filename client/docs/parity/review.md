@@ -59,8 +59,8 @@ datos del lang `es` completado con el francés hasta la T8 de este sprint. **Hé
 | `screens/QueueScreen`, `LoadingScreen` | WaitingQueue, Waiting, WaitingMessage | hecho | pendiente | N | - | - | sí | - | H52 |
 | `screens/CharacterSelectScreen`, `DeleteDialog` | ChooseCharacter, AskSecretAnswer | hecho | `flash/characters.png` | V N E | sí | sí | sí | - | H12 |
 | `screens/CharacterCreateScreen` | CreateCharacter, HistoryViewerOnCreate | parcial | `classes-modernes.png` | N E | sí | sí | sí | - | H44 |
-| `hud/Banner`, `hud/MapInfo` | Banner, BannerGauge, BannerCircleXtra, MapInfos | parcial | `flash/hud.png` | V N D | sí | sí | sí | sí | H31, H32, H41 |
-| `hud/Chat` | ChatReplacementPanelsManager, AskPrivateChat | parcial | `flash/chat.png` | V N | sí | sí | sí | sí | H33, H34 |
+| `hud/Banner`, `hud/MapInfo` | Banner, BannerGauge, BannerCircleXtra, MapInfos, MovableContainerBar | hecho | `flash/hud.png` | V N D | sí | sí | sí | sí | H31, H32, H41 |
+| `hud/Chat` | ChatReplacementPanelsManager, AskPrivateChat, Smileys | hecho | `flash/chat.png` | V N | sí | sí | sí | sí | H33, H34 |
 | `components/Dialog`, `NumberInput` | AskYesNo, AskOk, AskOkWait, AskCancel, AskYesNoIgnore, PopupQuantity* | hecho (AskYesNoIgnore parcial) | `flash/dialogs.png` | N C D | sí | - | sí | sí | H36 |
 | `panels/characteristics` | StatsJob | hecho | `flash/characteristics.png` | N | sí | sí | sí | sí | H47 |
 | `panels/jobs` | StatsJob | hecho | `flash/jobs.png` | V N | sí | sí | sí | sí | H39 |
@@ -82,7 +82,7 @@ datos del lang `es` completado con el francés hasta la T8 de este sprint. **Hé
 | `panels/fm` | ForgemagusCraft | hecho | `forgemagie-moderne.png` | V N E D | sí | sí | sí | sí | - |
 | `panels/encyclopedia` | KnownledgeBase, ItemViewer, ItemUtility | hecho (ItemViewer e ItemUtility parcial) | `encyclopedie.png` | V C N | sí | sí | sí | global | H48 |
 | `panels/quests` | Quests, quests.* | hecho | `flash/quests.png` | V N | sí | sí | sí | sí | - |
-| `panels/options` | Options, Shortcuts, AskCustomShortcut | parcial | `flash/options.png` | N E | sí | sí | sí | global | H46 |
+| `panels/options` | Options, Shortcuts, AskCustomShortcut | hecho | `flash/options.png` | N E | sí | sí | sí | global | H46 |
 | `fight/PlacementBar` | ChallengeMenu, FightChallenge | hecho (sprint 50: ficha del reto y «Ver el objetivo») | `flash/fight-placement.png` | N D | sí | sí | sí | sí | H43 |
 | `fight/FightHud`, `TurnTimeline`, `FighterTooltip`, `FighterInfoWindow` | Timeline, Buff, BuffInfos, CenterText, PlayerInfos | hecho (sprint 50) | `flash/fight-turn.png` | N D | sí | sí | sí | sí | H42 |
 | `fight/FightResultWindow`, `FightResultCompact` | GameResult, GameResultLight, gameresult.* | hecho | `flash/fight-result.png` | N | sí | sí | sí | sí | - |
@@ -122,7 +122,7 @@ con su gravedad, paso de T4).
 | H54 | `OC\|` S→C | Actualización de un objeto del inventario (`OC\|<objeto>`, `SocketManager.java:113-118`) sin parser; lo halló la prueba de resistencia de T6 (8 `unknown`) | P0 | T4.3 |
 | H55 | `Gf` S→C | Casilla marcada en la pelea (`Gf<id>\|<celda>`, `SocketManager.java:1904-1921`) sin parser; lo halló la prueba de resistencia de T6 (3 `unknown`) | P0 | T4.3 |
 | H56 | servers, characters | El Flash enseña el apodo de la cuenta (`Ad<apodo>`, `01-login/.../login/packet/AccountQueue.java:131`; `Basics.dofusPseudo` en `ChooseServer.as:76` y en la pestaña de `ChooseCharacter`). Nosotros lo parseamos (`packages/protocol/src/packets/account.ts:80`) y lo guardamos (`packages/game-core/src/reducers/account.ts:163-166`, `AccountState.nickname`), pero `ServerSelectScreen.tsx:168` enseña el nombre de cuenta tecleado y `CharacterSelectScreen.tsx` ninguno | P2 | backlog |
-| H57 | chat, hud | Bocadillo con el texto sobre el personaje que habla en el canal del mapa (`dofus/aks/Chat.as:354-384`, `api.gfx.addSpriteBubble`, también el de «pensar»). `cMK` trae el id del emisor (`packages/protocol/src/packets/chat.ts:11,81`), y el mundo ya sabe dibujar bocadillos (`packages/world/src/WorldView.ts:299`, `fight/Bubbles.ts`), pero solo se generan para fallos críticos (`packages/game-core/src/selectors/fightFx.ts:149`). La maqueta v13 tiene la opción «Bocadillos sobre los personajes» activada | P2 | backlog |
+| H57 | chat, hud | Bocadillo con el texto sobre el personaje que habla en el canal del mapa (`dofus/aks/Chat.as:354-384`, `api.gfx.addSpriteBubble`, también el de «pensar»). `cMK` trae el id del emisor (`packages/protocol/src/packets/chat.ts:11,81`), y el mundo ya sabe dibujar bocadillos (`packages/world/src/WorldView.ts:299`, `fight/Bubbles.ts`), pero solo se generan para fallos críticos (`packages/game-core/src/selectors/fightFx.ts:149`). La maqueta v13 tiene la opción «Bocadillos sobre los personajes» activada | P2 | RESUELTO (10-nov-2026, sprint 51) |
 | H58 | craft | El Flash de Demonis abre por defecto la fabricación por recetas con ingredientes de bolsa y banco, cantidad y firma (`YCF\|S` pide el estado, `YCF\|C\|<sesión>\|<seq>\|<plantilla>\|<n>\|<firma>` fabrica, `YCF\|X\|<sesión>` cierra; S→C `YCF\|<json>`). Falta en `protocol.md` y en el cliente. Java: `Demonis/02-game/src/feature/craft/BankCraftRuntime.java:50-93`, `game/GameClient.java:393`. Solo activo con `craft-bank/enabled`; el craft clásico sigue funcionando | P2 | backlog |
 | H59 | shop | El Flash enseña la ficha del artículo de la tienda (peso, categoría, descripción, Efectos, Condiciones). El servidor manda los efectos en `EL` (`NpcTemplate.java:273-279`; parser `packages/protocol/src/packets/exchange.ts:329-345`), pero `packages/ui/src/panels/shop/NpcShop.tsx` no los enseña | P2 | backlog |
 | H60 | trade | Trueque con PNJ (`ER2\|<id>`): acción 2 del lang `npc` deshabilitada. `npcTrade` está en `packages/game-core/src/selectors/npcActions.ts:21-28, 48` sin intención en `AVAILABLE_INTENTS` (`intents/index.ts:589`). Servidor: `GameClient.java:5815` (`PlayerExchange.NpcExchange`) | P1 | backlog |
@@ -153,14 +153,14 @@ con su gravedad, paso de T4).
 | H24 | Gestos, `eU`, sentarse | Usar gestos (sentarse duplica la regeneración); el menú de actor los tiene deshabilitados desde el sprint 16 | P1 | backlog |
 | H25 | `GDO` en el mundo | Dibujar los objetos del suelo y los del cercado (tras H13) | P1 | backlog |
 | H26 | `Oa` en el mundo | Repintar el actor con los accesorios nuevos (tras H10) | P1 | backlog |
-| H27 | `eUK` en el mundo | Animación del gesto del actor (tras H14) | P2 | backlog |
+| H27 | `eUK` en el mundo | Animación del gesto del actor (tras H14) | P2 | RESUELTO (10-nov-2026, sprint 51) |
 | H28 | `EW` en el mundo | Icono de artesano público sobre el actor (tras H07) | P2 | backlog |
 | H29 | Cinematic, `GA;2` | Cinemáticas (molino del pueblo brigandino) | P2 | backlog |
 | H30 | Debug, ItemSummoner, ItemSelector, MonsterAndLookSelector, `BaM`, `BW`, `BWK`, `BYA`, `BYI` | Consola y herramientas de MJ, `whois`, ausente e invisible (el canal `@` del chat cubre parte) | P2 | backlog |
-| H31 | MovableContainerBar | Barras de accesos móviles (`MOVABLEBAR*` sin registrar, sprint 30) | P2 | backlog |
-| H32 | `hud/Banner` | Barra rápida con iniciales en vez de iconos de hechizo y objeto (backlog del sprint 21); sin botón de montura (solo tecla D) | P2 | backlog |
-| H33 | `hud/Chat` | Minimizar y maximizar, historial de privados, autocompletar nombres (acciones sin consumidor del sprint 30) | P2 | backlog |
-| H34 | Smileys, `BS`, `cS` | Caritas del chat sobre la cabeza del personaje | P2 | backlog |
+| H31 | MovableContainerBar | Barras de accesos móviles (`MOVABLEBAR*` sin registrar, sprint 30) | P2 | RESUELTO (10-nov-2026, sprint 51) |
+| H32 | `hud/Banner` | Barra rápida con iniciales en vez de iconos de hechizo y objeto (backlog del sprint 21); sin botón de montura (solo tecla D) | P2 | RESUELTO (10-nov-2026, sprint 51) |
+| H33 | `hud/Chat` | Minimizar y maximizar, historial de privados, autocompletar nombres (acciones sin consumidor del sprint 30) | P2 | RESUELTO (10-nov-2026, sprint 51) |
+| H34 | Smileys, `BS`, `cS` | Caritas del chat sobre la cabeza del personaje | P2 | RESUELTO (10-nov-2026, sprint 51) |
 | H35 | Login y servidores | Enlaces «Crear una cuenta» y «¿Has olvidado la contraseña?» sin web; doble clic en «Jugar» manda dos `AX` (backlog del sprint 15) | P2 | backlog |
 | H36 | AskYesNoIgnore | Peticiones de intercambio, grupo, gremio y duelo sin «Ignorar a este jugador» | P2 | backlog |
 | H37 | `panels/guild`, `gA`, `gU`, `gF`, `gT`, `gf`, `gh`, `hG`, GuildHouseRights | Casas y cercados del gremio, teletransporte a ellos, defensa y retirada de recaudadores, aviso de ataque, rango y % de XP del miembro | P2 | backlog |
@@ -172,11 +172,11 @@ con su gravedad, paso de T4).
 | H43 | FightChallenge, `Gd`, `Gf` | Mostrar el objetivo de un reto y marcar una casilla al equipo | P2 | backlog |
 | H44 | SpellViewerOnCreate | Hechizos de la clase en la creación de personaje | P2 | backlog |
 | H45 | `panels/dialog` | Respuestas sin etiqueta (Fin, Oficio, Boda): el servidor no las manda | P2 | backlog |
-| H46 | `panels/options` | Cuatro opciones ocultas sin consumidor (transparencia, animaciones de pelea, ventana de nivel, censura) | P2 | backlog |
+| H46 | `panels/options` | Cuatro opciones ocultas sin consumidor (transparencia, animaciones de pelea, ventana de nivel, censura) | P2 | RESUELTO (10-nov-2026, sprint 51) |
 | H47 | StatsJob, `Apc`, `Apk` | Reiniciar características desde la ficha | P2 | backlog |
 | H48 | Decraft, ItemViewer, ItemUtility | Vista propia de rotura (skill 181) y ficha de objeto desde el clic derecho | P2 | backlog |
 | H49 | `panels/house` | Etiqueta de dueño sobre la puerta sin montar (backlog del sprint 24) | P2 | backlog |
-| H50 | `FJ`, StringCourse | Ir junto a la pareja; nombre del actor al pasar el ratón | P2 | backlog |
+| H50 | `FJ`, StringCourse | Ir junto a la pareja; nombre del actor al pasar el ratón | P2 | RESUELTO (10-nov-2026, sprint 51) |
 | H51 | Acciones menores del mundo | `GA507` (skill sin objeto), `GA618`/`GA619` (boda), `GA906` (agresión), `GA909` (atacar recaudador), `GP` (modo JcJ), `GF`, `GDE`, `AC` (cambio de clase), `AR`, `OrM` S→C, `eD`, `eUE`; capa de misiones del mapa del mundo vacía | P2 | backlog |
 | H52 | Capturas propias | Sin captura en modo réplica de apodo, cola y carga | P2 | backlog |
 | H53 | Comparación con el Flash | HDV sin botón «Cerrar» en el pie; iconos de categoría de logros distintos | P2 | backlog |
@@ -260,8 +260,8 @@ Resumen: 7 diferencias (2 diseño, 3 hueco ya existentes, 1 noAplica, 1 extra).
 |---|---|---|---|
 | Alineación de la subárea en el nombre del mapa («Amakna (Le village) - Neutre»): sale de `al`, que va con la conquista excluida | noAplica | | H03 |
 | Retrato del personaje en el círculo, con menú para elegir el indicador (XP, pods, energía); nosotros enseñamos fijos corazón, PA, PM, pods, energía y kamas, y la XP en la barra fina del banner (`Banner.tsx:31-36`) | diseño (maqueta v8) | | |
-| Barra rápida con iniciales en vez de iconos | hueco | P2 | H32 |
-| Botones de caritas y de gestos a la izquierda del chat | hueco | P2 | H34, H24 |
+| Barra rápida con iniciales en vez de iconos | resuelto (sprint 51) | P2 | H32 |
+| Botones de caritas y de gestos a la izquierda del chat | resuelto (sprint 51) | P2 | H34, H24 |
 | Botones de la ventana (opciones, ayuda, salir): sin menú de juego para desconectar o cambiar de personaje | hueco | P1 | H15 |
 | Orden y número de botones del menú (9 y «+» en el Flash, 11 y «+» nuestros) | diseño (maqueta v8) | | |
 | Minimapa y bloque de pods, energía y kamas | extra | | |
@@ -270,10 +270,10 @@ Resumen: 7 diferencias (2 diseño, 3 hueco ya existentes, 1 noAplica, 1 extra).
 Resumen: 4 diferencias (1 hueco, 1 diseño, 1 extra, 1 hueco ya existente).
 | Diferencia | Clase | Gravedad | Hueco |
 |---|---|---|---|
-| Bocadillo con el mensaje sobre la cabeza del que habla («holaaa»): el Flash lo pinta con cada `cMK` del mapa (`dofus/aks/Chat.as:354-384`, `addSpriteBubble`); nosotros solo pintamos bocadillos de fallo crítico en pelea (`selectors/fightFx.ts:149`, `WorldView.ts:299`) y la maqueta v13 tiene la opción «Bocadillos sobre los personajes» activada | hueco | P2 | H57 |
+| Bocadillo con el mensaje sobre la cabeza del que habla («holaaa»): el Flash lo pinta con cada `cMK` del mapa (`dofus/aks/Chat.as:354-384`, `addSpriteBubble`); nosotros solo pintamos bocadillos de fallo crítico en pelea (`selectors/fightFx.ts:149`, `WorldView.ts:299`) y la maqueta v13 tiene la opción «Bocadillos sobre los personajes» activada | resuelto (sprint 51) | P2 | H57 |
 | Hora «[20:14]» en cada línea: la tenemos como opción `chat.timestamps`, apagada por defecto (`ActiveHud.tsx:167`) | diseño (maqueta v13, opción «Mostrar la hora» apagada) | | |
 | Pestañas por canal, búsqueda, borrar y botón de prefijo «/s» | extra | | |
-| Minimizar, historial de privados y autocompletar nombres | hueco | P2 | H33 |
+| Minimizar, historial de privados y autocompletar nombres | resuelto (sprint 51) | P2 | H33 |
 
 Nota: «hola» sale una vez por el antiflood del servidor (informe de T2), no es diferencia.
 
@@ -338,7 +338,7 @@ Resumen: 5 diferencias (2 diseño, 1 noAplica, 1 hueco ya existente, 1 extra).
 | Diferencia | Clase | Gravedad | Hueco |
 |---|---|---|---|
 | Opciones del Flash sin fila nuestra: cierre automático del panel de gestos, información al pasar sobre un jugador en combate, hechizos activos fuera de combate, aviso de inactividad en combate y vida en forma de barra. Nota para el usuario (pregunta 3) | diseño (maqueta v13 y sprint 30) | | |
-| Transparencia de jugadores sin efecto (opción oculta sin consumidor) | hueco | P2 | H46 |
+| Transparencia de jugadores sin efecto (opción oculta sin consumidor) | resuelto (sprint 51) | P2 | H46 |
 | «Vider le cache» | noAplica | | |
 | Cuatro pestañas del Flash frente a seis secciones; «Défaut» frente a «Restablecer esta sección» | diseño (maqueta v13) | | |
 | Idioma, escala de la interfaz, fotogramas, día y noche, sonido por canal y silencio en segundo plano | extra | | |
@@ -473,7 +473,7 @@ Resumen: 8 diferencias (3 diseño, 5 hueco). La captura en vivo de T2 es la vent
 | Diferencia | Clase | Gravedad | Hueco |
 |---|---|---|---|
 | «Inventaire de la monture»: el Flash abre el inventario de la montura (`ER15`, `Mount.as:118-119`); nosotros no mandamos `ER15` ni interpretamos `ECK15`/`EL` de tipo 15 (`exchange.ts:121`). La maqueta v15 tampoco lo dibuja, pero es una acción con paquete | hueco | P1 | H64 |
-| Sin botón de montura en la barra del HUD (el Flash lo tiene junto al chat); solo tecla D | hueco | P2 | H32 |
+| Sin botón de montura en la barra del HUD; solo tecla D. El Flash lo pone en la fila de menús tras «Gremio» (`Banner.as:2586-2604`), y ahí va | resuelto (sprint 51) | P2 | H32 |
 | Castrar: el Flash lo ofrece siempre en el menú de acciones; nosotros solo si la montura es fecundable (`MountPanel.tsx:325`), y el Java castra cualquiera (`GameClient.java:9946-9953`) | hueco | P2 | H65 |
 | «Sauvage», reproducciones (x/20) y horas desde la fecundación: llegan en `Rd`/`Re` y el selector los tiene (`selectors/mount.ts:71,197-199`), pero la ventana no los enseña | hueco | P2 | H66 |
 | Árbol genealógico (lupa del visor) | hueco | P2 | H40 |
@@ -550,7 +550,7 @@ Resumen: 8 diferencias (3 diseño, 5 hueco). Estado distinto (un Piou, el hechiz
 | Botones de opciones de pelea junto a la línea de turnos | hueco | P1 | H20 |
 | Esquiva de PA y de PM del luchador señalado: llegan en `GM` (`actor.ts:305`) y el tooltip corta a 5 resistencias (`fighterData.ts:117-120`) | hueco | P2 | H71 |
 | Botón «Etats» del luchador (sprint 50: conmutador «Estados» en la ficha del luchador) | resuelto | P2 | H42 |
-| Barra de hechizos con iniciales | hueco | P2 | H32 |
+| Barra de hechizos con iniciales | resuelto (sprint 51) | P2 | H32 |
 | Ficha del luchador fija abajo a la derecha: nosotros, `FighterTooltip` al pasar el ratón con los mismos datos salvo la esquiva | diseño | | |
 | Línea de turnos abajo a la derecha: nosotros, arriba a la derecha con retratos | diseño | | |
 | Aviso «¡Te toca!», cuenta atrás, botón de arma y bandera de abandonar | diseño | | |
@@ -601,7 +601,7 @@ Cada fila `falta` o `desconocido` de `protocol.md` tiene gravedad o exclusión p
 | `EP`, `EQ` C→S, `Eq` S→C y C→S | P1 | H21 |
 | `AG` C→S | P1 | H12 |
 | `eU` C→S | P1 | H24 |
-| `BS` C→S, `cS` S→C | P2 | H34 |
+| `BS` C→S, `cS` S→C | resuelto (sprint 51) | H34 |
 | `BW`, `BYA`, `BYI`, `BaM` C→S, `BWK` S→C | P2 | H30 |
 | `gA`, `gU` S→C, `gF`, `gT`, `gf`, `gh`, `hG` C→S | P2 | H37 |
 | `Of`, `Os`, `Ox`, `Ol` C→S, `OCK` S→C | P2 | H38 |
@@ -609,7 +609,7 @@ Cada fila `falta` o `desconocido` de `protocol.md` tiene gravedad o exclusión p
 | `Ew` S→C, `Ro` C→S | P2 | H40 |
 | `Gd` C→S, `Gf` S→C y C→S | P2 | H43 |
 | `Apc`, `Apk` C→S | P2 | H47 |
-| `FJ` C→S | P2 | H50 |
+| `FJ` C→S | resuelto (sprint 47) | H50 |
 | `GA507`, `GA618`, `GA619`, `GA906`, `GA909`, `GP`, `GF`, `AR`, `eD` C→S; `GDE`, `AC`, `OrM`, `eUE` S→C | P2 | H51 |
 
 **Exclusiones propuestas (64 nuevas, 71 en total):**

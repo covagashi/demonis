@@ -54,6 +54,25 @@ type Fighters = NonNullable<SessionState["fight"]>["fighters"] | null;
 /** Resultado por identidad del `Map` de actores del estado. */
 const actorMaps = new WeakMap<ReadonlyMap<number, Actor>, ActorsEntry>();
 
+/**
+ * Gesto del actor fuera de pelea (sprint 51, H27): el de `eUK` se reproduce como `emote<n>`
+ * (`Emotes.as:45-54`, `setSpriteTimerAnim` sin temporizador; el clip pasa solo a
+ * `emoteStatic<n>`), y el que trae el alta (`GM`, campo 14) arranca en `EmoteStatic<n>`
+ * (`CharactersManager.as:141`).
+ */
+function emoteAnim(actor: Actor): WorldActorModel["anim"] {
+  if (actor.emote !== undefined) {
+    return actor.emote > 0
+      ? { name: `emote${actor.emote}`, loop: false, until: null }
+      : null;
+  }
+  const wired = "emote" in actor.wire ? Number(actor.wire.emote) : 0;
+  if (Number.isInteger(wired) && wired > 0 && actor.movement === null) {
+    return { name: `emoteStatic${wired}`, loop: true, until: null };
+  }
+  return null;
+}
+
 function worldActorOf(
   actor: Actor,
   state: SessionState,
@@ -72,7 +91,9 @@ function worldActorOf(
     followers: selectActorFollowers(actor, lang),
     anim:
       actor.anim === null
-        ? null
+        ? fighting
+          ? null
+          : emoteAnim(actor)
         : {
             name: actor.anim.name,
             loop: actor.anim.loop,

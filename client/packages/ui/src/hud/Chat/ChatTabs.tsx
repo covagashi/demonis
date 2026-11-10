@@ -23,6 +23,8 @@ export interface ChatTabsProps {
   /** Letras de canal activas (`state.chat.channels`), para las casillas del engranaje. */
   channels: string;
   onSetChannel: (letter: string, on: boolean) => void;
+  /** Sprint 51 (H33): botón del chat grande (`MAXI`) junto al engranaje; sin él no se pinta. */
+  maximize?: { on: boolean; onToggle: () => void };
 }
 
 /** Color de cada pestaña pública (token del canal que recibe). */
@@ -65,6 +67,7 @@ export function ChatTabs({
   onClose,
   channels,
   onSetChannel,
+  maximize,
 }: ChatTabsProps): ReactElement {
   const [gearOpen, setGearOpen] = useState(false);
   return (
@@ -125,6 +128,32 @@ export function ChatTabs({
           );
         })}
       </div>
+      {maximize !== undefined && (
+        <button
+          type="button"
+          className={`${styles.gear} ${styles.maximize}`}
+          aria-label={t(maximize.on ? "hud.chat.restore" : "hud.chat.maximize")}
+          aria-pressed={maximize.on}
+          data-part="maximize"
+          onClick={maximize.onToggle}
+        >
+          <svg
+            viewBox="0 0 16 16"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            {maximize.on ? (
+              <path d="M6 3v3H3M10 3v3h3M6 13v-3H3M10 13v-3h3" />
+            ) : (
+              <path d="M3 6V3h3M13 6V3h-3M3 10v3h3M13 10v3h-3" />
+            )}
+          </svg>
+        </button>
+      )}
       <button
         type="button"
         className={styles.gear}

@@ -13,6 +13,7 @@ export const STORE_KEYS: readonly StoreKey[] = Object.freeze([
   "heroes.preferences",
   "ui.layout",
   "demonis.achievements",
+  "ui.movableBar",
 ] as const satisfies readonly StoreKey[]);
 
 /** Tamaño máximo de `JSON.stringify(value)` en bytes UTF-8 para `store.set`. */

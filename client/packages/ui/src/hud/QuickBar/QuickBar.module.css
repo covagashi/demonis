@@ -202,3 +202,26 @@
   background: var(--c-wood-600);
   box-shadow: inset var(--bw-3) 0 0 var(--c-accent);
 }
+
+/* Barra móvil (sprint 51, H31): solo huecos, en fila o en columna; la coloca su contenedor. */
+.bar[data-layout="row"],
+.bar[data-layout="column"] {
+  position: static;
+}
+
+.bar[data-layout="row"] .slots {
+  grid-template-columns: repeat(var(--slots), calc(40 * var(--u)));
+  grid-template-rows: calc(40 * var(--u));
+}
+
+.bar[data-layout="column"] .slots {
+  grid-template-columns: calc(40 * var(--u));
+  grid-template-rows: repeat(var(--slots), calc(40 * var(--u)));
+}
+
+.bar[data-layout="row"] .slots,
+.bar[data-layout="column"] .slots {
+  padding: 0;
+  background: none;
+  border: 0;
+}

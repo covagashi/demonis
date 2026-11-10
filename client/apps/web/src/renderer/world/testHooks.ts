@@ -22,6 +22,7 @@ import type {
   DaylightTint,
   DrawnCellHighlight,
   FxCommand,
+  OverheadView,
   RenderInfo,
   SceneStats,
   WorldCameraState,
@@ -60,6 +61,8 @@ export interface DcTestApi {
   enqueueFx(commands: readonly FxCommand[]): void;
   /** Congela (o suelta) el reloj de efectos y números. */
   freezeFx(on: boolean): void;
+  /** Sprint 51: pinta bocadillos y caritas como si llegaran del chat. */
+  showOverheads(items: readonly OverheadView[]): void;
   /** Con el reloj congelado, avanza `frames` fotogramas de 60 fps. */
   stepFx(frames: number): void;
   /** Pasos de cada efecto en escena (1 = fotograma 0 pintado). */
@@ -175,6 +178,7 @@ export function installWorldTestHooks(input: {
     renders: () => debug?.renders() ?? 0,
     enqueueFx: (commands) => debug?.enqueueFx(commands),
     freezeFx: (on) => debug?.freezeFx(on),
+    showOverheads: (items) => view.showOverheads(items),
     stepFx: (frames) => debug?.stepFx(frames),
     fxFrames: () => debug?.fxFrames() ?? [],
     cellToPage,

@@ -15,6 +15,6 @@ function has(path: string): boolean {
 describe("HIDDEN_SETTINGS", () => {
   it("lists only paths that exist in SettingsV1", () => {
     for (const path of HIDDEN_SETTINGS) expect(has(path)).toBe(true);
-    expect(HIDDEN_SETTINGS).toContain("chat.censorship");
+    expect(HIDDEN_SETTINGS).toEqual(["chat.censorship"]);
   });
 });

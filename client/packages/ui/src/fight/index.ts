@@ -25,5 +25,7 @@ export type { FightChallengeInfo, PlacementBarProps } from "./PlacementBar";
 export { PlacementBar } from "./PlacementBar";
 export type { TurnControlsProps } from "./TurnControls";
 export { TurnControls } from "./TurnControls";
+export type { TurnIllustrationProps } from "./TurnIllustration";
+export { TURN_ILLUSTRATION_MS, TurnIllustration } from "./TurnIllustration";
 export type { TurnTimelineProps } from "./TurnTimeline";
 export { TurnTimeline } from "./TurnTimeline";

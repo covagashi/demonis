@@ -116,6 +116,15 @@ export interface UseEmoteIntent {
   emote: number;
 }
 
+/**
+ * Carita `BS<id>` (sprint 51, H34): una de las 15 del selector (`Smileys.as:45-56`), también en
+ * pelea; el servidor la difunde con `cS` (`client/Player.java:3192-3203`).
+ */
+export interface UseSmileyIntent {
+  type: "useSmiley";
+  smiley: number;
+}
+
 /** Clic en una celda fuera de pelea (sprint 14, `intents/move.ts`). */
 export interface MoveToIntent {
   type: "moveTo";
@@ -1260,6 +1269,7 @@ export type Intent =
   | RequestMapIntent
   | RequestServerTimeIntent
   | UseEmoteIntent
+  | UseSmileyIntent
   | SwitchCharacterIntent
   | CloseDocumentIntent
   | AttributeGiftIntent

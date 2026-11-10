@@ -24,6 +24,7 @@ import { DonationNotice } from "./donations/DonationNotice";
 import { ActiveFightHud } from "./fight/ActiveFightHud";
 import { FightOptionsButton } from "./fight/FightOptionsButton";
 import { FightPanels } from "./fight/FightPanels";
+import { TurnIllustrationHost } from "./fight/TurnIllustrationHost";
 import { createHeroesController } from "./heroes/controller";
 import { focusWorld } from "./heroes/focus";
 import {
@@ -34,7 +35,7 @@ import {
 import { HeroesPanelView } from "./heroes/HeroesPanelView";
 import { installHeroesDemo } from "./heroes/heroesDemo";
 import { createHeroSecrets } from "./heroes/heroSecrets";
-import { ActiveBanner, ActiveHudLeft } from "./hud/ActiveHud";
+import { ActiveBanner, ActiveHudLeft, ActiveMovableBar } from "./hud/ActiveHud";
 import { LevelUpHost } from "./hud/LevelUpHost";
 import { LeagueNotices } from "./league/LeagueNotices";
 import { createBridgeTransport } from "./net/bridgeTransport";
@@ -273,7 +274,12 @@ async function start(): Promise<void> {
       services={services}
       hudLeft={
         <>
-          <ActiveHudLeft lang={lang} />
+          <ActiveHudLeft lang={lang} assetsBaseUrl={assetsBaseUrl} />
+          <ActiveMovableBar
+            lang={lang}
+            now={sessionNow}
+            assetsBaseUrl={assetsBaseUrl}
+          />
           <PartyHost assetsBaseUrl={assetsBaseUrl} />
         </>
       }
@@ -292,6 +298,7 @@ async function start(): Promise<void> {
             now={sessionNow}
             options={<FightOptionsButton />}
           />
+          <TurnIllustrationHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           {heroes === null ? null : (
             <HeroesTurnQueueSlot assetsBaseUrl={assetsBaseUrl} />
           )}

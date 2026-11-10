@@ -29,6 +29,12 @@
   height: calc(320 * var(--u));
 }
 
+/* Sprint 51 (H33): chat grande (`MAXI`). */
+.panel[data-size="max"] {
+  height: calc(560 * var(--u));
+  max-height: calc(100% - 20 * var(--u));
+}
+
 .panel:hover,
 .panel:focus-within {
   background: color-mix(

@@ -1,6 +1,7 @@
 export type {
   MenuButtonsProps,
   MenuHeroesButton,
+  MenuMountButton,
   MenuPanel,
   PanelId,
 } from "./MenuButtons";

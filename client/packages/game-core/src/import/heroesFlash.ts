@@ -110,6 +110,9 @@ const OPTION_MAP: Readonly<Record<string, OptionTarget>> = Object.freeze({
   AskForWrongCraft: { section: "general", key: "confirmUnknownRecipe" },
   Grid: { section: "display", key: "showGrid" },
   Transparency: { section: "display", key: "transparentPlayers" },
+  MovableBar: { section: "display", key: "movableBar" },
+  MovableBarSize: { section: "display", key: "movableBarSize" },
+  StringCourse: { section: "combat", key: "turnIllustration" },
 });
 
 /**

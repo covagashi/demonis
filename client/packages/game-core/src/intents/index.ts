@@ -32,6 +32,7 @@ import {
   spouseIntent,
   switchCharacterIntent,
   useEmoteIntent,
+  useSmileyIntent,
 } from "./basic";
 import {
   boostStatIntent,
@@ -559,6 +560,7 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   requestMap: true,
   requestServerTime: true,
   useEmote: true,
+  useSmiley: true,
   switchCharacter: true,
   closeDocument: true,
   ignorePlayer: true,
@@ -732,6 +734,8 @@ export function handleIntent(
       return requestServerTimeIntent(state, intent, now);
     case "useEmote":
       return useEmoteIntent(state, intent);
+    case "useSmiley":
+      return useSmileyIntent(state, intent);
     case "switchCharacter":
       return switchCharacterIntent(state, intent);
     case "closeDocument":

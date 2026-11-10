@@ -11,7 +11,13 @@ import {
   type SessionState,
 } from "@dc/game-core";
 import { getShortcutHandler } from "@dc/ui";
-import { act, cleanup, fireEvent, screen } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  screen,
+  within,
+} from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
@@ -227,14 +233,14 @@ describe("quick bar shortcuts", () => {
     await renderShell(source, fakeServices(), <div />, {
       hudBottom: <ActiveBanner lang={{}} />,
     });
+    // La pestaña se guarda por sesión fuera del banner (sprint 51): se mira el cambio, no el inicio.
     const tabs = () =>
-      screen
+      within(screen.getByRole("group", { name: "Tipo de accesos" }))
         .getAllByRole("button")
-        .filter((b) => b.hasAttribute("aria-pressed"))
         .map((b) => b.getAttribute("aria-pressed"));
-    expect(tabs()).toEqual(["true", "false"]);
+    const before = tabs();
     press("quickBarSwap");
-    expect(tabs()).toEqual(["false", "true"]);
+    expect(tabs()).toEqual([...before].reverse());
   });
 
   it("quickSlot key ignores placement phase", async () => {

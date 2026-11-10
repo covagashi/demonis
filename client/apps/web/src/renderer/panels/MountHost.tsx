@@ -1,6 +1,7 @@
 /**
  * Ventana de montura de la sesión activa (sprint 24, T9). Se abre y se cierra con el atajo `openMount`
- * (`D`) y `mounting` (`Mayús+D`) monta o desmonta; el menú del banner no tiene botón de montura.
+ * (`D`) o con el botón «Montura» del banner (sprint 51, H32: `_btnMount`, `Banner.as:3060-3083`), y
+ * `mounting` (`Mayús+D`) monta o desmonta.
  * `@dc/ui` es presentacional: aquí se leen el selector y las intenciones.
  */
 
@@ -17,9 +18,39 @@ import {
   useActiveSessionDo,
   useShortcut,
 } from "@dc/ui";
-import { type ReactElement, useMemo, useState } from "react";
+import {
+  type ReactElement,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+} from "react";
 
 const selectState = (s: SessionState | null): SessionState | null => s;
+
+// Ventana abierta o cerrada, compartida con el botón del banner.
+let mountOpen = false;
+const listeners = new Set<() => void>();
+function setMountOpen(next: boolean | ((v: boolean) => boolean)): void {
+  const value = typeof next === "function" ? next(mountOpen) : next;
+  if (value === mountOpen) return;
+  mountOpen = value;
+  for (const l of listeners) l();
+}
+const subscribe = (l: () => void): (() => void) => {
+  listeners.add(l);
+  return () => listeners.delete(l);
+};
+const snapshot = (): boolean => mountOpen;
+
+/** Abre o cierra la ventana de montura (botón del banner). */
+export function toggleMountWindow(): void {
+  setMountOpen((v) => !v);
+}
+
+/** La ventana de montura está abierta (botón pulsado). */
+export function useMountWindowOpen(): boolean {
+  return useSyncExternalStore(subscribe, snapshot, snapshot);
+}
 
 function refusedText(result: IntentResult): string | null {
   if (result.ok) return null;
@@ -40,7 +71,8 @@ function refusedText(result: IntentResult): string | null {
 export function MountHost({ lang }: { lang: LangData }): ReactElement | null {
   const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
-  const [open, setOpen] = useState(false);
+  const open = useMountWindowOpen();
+  const setOpen = setMountOpen;
   const [error, setError] = useState<string | null>(null);
   const inWorld = state?.phase === "world";
 

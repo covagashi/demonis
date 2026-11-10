@@ -1,5 +1,6 @@
 import {
   ANTIFLOOD_MS,
+  autoCompleteName,
   type ChatItemRef,
   type IntentResult,
   parseChatInput,
@@ -48,7 +49,26 @@ export interface ChatInputProps {
   lastSent?: Readonly<Record<string, number>>;
   /** Reloj inyectable (ms); por defecto `Date.now`. */
   now?: () => number;
+  /**
+   * Sprint 51 (H33): nombres para el autocompletado (`autocomplete`, Ctrl+→ o Tab): grupo,
+   * amigos, gremio y personajes del mapa.
+   */
+  names?: () => Iterable<string>;
+  /** Sprint 51 (H34): selector de caritas junto al campo; sin la prop no hay botón. */
+  smileys?: ChatSmileys;
 }
+
+/** Caritas del chat (`Smileys.as`): de la 1 a `count`, cada una con su icono. */
+export interface ChatSmileys {
+  count: number;
+  url: (smiley: number) => string | null;
+  onPick: (smiley: number) => void;
+}
+
+/** Destinatarios de privados recordados (`ChatConsoleParser.pushWhisper`, tope de 50). */
+const WHISPER_HISTORY = 50;
+/** Lo que dura el aviso del autocompletado con los nombres posibles. */
+const HINT_MS = 4000;
 
 const MAX_LENGTH = 200;
 const COUNTER_FROM = 180;
@@ -81,6 +101,8 @@ export function ChatInput({
   onChannelChange,
   lastSent,
   now = Date.now,
+  names,
+  smileys,
 }: ChatInputProps): ReactElement {
   const inputRef = useRef<HTMLInputElement>(null);
   const [value, setValue] = useState("");
@@ -93,6 +115,16 @@ export function ChatInput({
   const valueRef = useRef("");
   const draft = useRef("");
   valueRef.current = value;
+  // Sprint 51 (H33): `/w <nombre> ` de los privados enviados y su puntero (`ChatConsoleParser.as:556-589`).
+  const whispers = useRef<string[]>([]);
+  const whisperAt = useRef(0);
+  const [hint, setHint] = useState<string | null>(null);
+  const [smileysOpen, setSmileysOpen] = useState(false);
+  useEffect(() => {
+    if (hint === null) return;
+    const timer = setTimeout(() => setHint(null), HINT_MS);
+    return () => clearTimeout(timer);
+  }, [hint]);
 
   useEffect(
     () =>
@@ -194,6 +226,15 @@ export function ChatInput({
     if (result.ok) {
       setValue("");
       refs.current = [];
+      if (parsed.dest.length > 1) {
+        const entry = `/w ${parsed.dest} `;
+        const list = whispers.current;
+        if (list[list.length - 1] !== entry) {
+          list.push(entry);
+          if (list.length > WHISPER_HISTORY) list.shift();
+        }
+        whisperAt.current = list.length;
+      }
     } else {
       const key = `hud.chat.error.${result.reason}`;
       const text = t(key);
@@ -248,6 +289,43 @@ export function ChatInput({
   useShortcut("chatHistoryUp", () => browseHistory(1), {
     context: "chatInput",
   });
+  // `getWhisperHistoryUp` y `getWhisperHistoryDown`: el puntero no pasa de los extremos y, fuera
+  // de la lista, el campo queda vacío.
+  const browseWhispers = (step: 1 | -1): void => {
+    const list = whispers.current;
+    const at = Math.max(0, Math.min(list.length, whisperAt.current + step));
+    whisperAt.current = at;
+    const next = list[at] ?? "";
+    setValue(next);
+    requestAnimationFrame(() => {
+      const el = inputRef.current;
+      el?.setSelectionRange(next.length, next.length);
+    });
+  };
+  useShortcut("whisperHistoryUp", () => browseWhispers(-1), {
+    context: "chatInput",
+  });
+  useShortcut("whisperHistoryDown", () => browseWhispers(1), {
+    context: "chatInput",
+  });
+  useShortcut(
+    "autocomplete",
+    () => {
+      if (names === undefined) return false;
+      const result = autoCompleteName(valueRef.current, names());
+      setValue(result.text.slice(0, MAX_LENGTH));
+      setHint(
+        result.full
+          ? null
+          : result.candidates.length === 0
+            ? t("hud.chat.autocomplete.none")
+            : t("hud.chat.autocomplete.list", {
+                names: result.candidates.join(", "),
+              }),
+      );
+    },
+    { context: "chatInput" },
+  );
   useShortcut("chatHistoryDown", () => browseHistory(-1), {
     context: "chatInput",
   });
@@ -255,7 +333,7 @@ export function ChatInput({
   const onKeyDown = (event: ReactKeyboardEvent<HTMLInputElement>): void => {
     if (event.key === "Escape") {
       // Con el menú de canales abierto, el `Esc` sube al contenedor, que lo cierra.
-      if (menuOpen) return;
+      if (menuOpen || smileysOpen) return;
       inputRef.current?.blur();
       onEscape?.();
     }
@@ -264,10 +342,11 @@ export function ChatInput({
   // `Esc` con el menú de canales abierto, esté el foco en el botón, en un canal o en el campo: lo
   // cierra él solo (sin que una ventana abierta lo reciba antes).
   const onBarKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>): void => {
-    if (event.key !== "Escape" || !menuOpen) return;
+    if (event.key !== "Escape" || (!menuOpen && !smileysOpen)) return;
     event.preventDefault();
     event.stopPropagation();
     setMenuOpen(false);
+    setSmileysOpen(false);
     inputRef.current?.focus();
   };
 
@@ -312,6 +391,50 @@ export function ChatInput({
         }}
         onKeyDown={onKeyDown}
       />
+      {smileys !== undefined && (
+        <button
+          type="button"
+          className={styles.smileyButton}
+          aria-haspopup="menu"
+          aria-expanded={smileysOpen}
+          aria-label={t("hud.chat.smileys")}
+          disabled={!connected}
+          data-part="smileys"
+          onClick={() => setSmileysOpen((o) => !o)}
+        >
+          <SmileyIcon url={smileys.url(1)} />
+        </button>
+      )}
+      {hint !== null && (
+        <span className={styles.hint} role="status" data-part="hint">
+          {hint}
+        </span>
+      )}
+      {smileys !== undefined && smileysOpen && (
+        <div
+          className={styles.smileys}
+          role="menu"
+          aria-label={t("hud.chat.smileys")}
+        >
+          {Array.from({ length: smileys.count }, (_, i) => i + 1).map((n) => (
+            <button
+              key={n}
+              type="button"
+              role="menuitem"
+              className={styles.smiley}
+              aria-label={t("hud.chat.smiley", { n })}
+              data-smiley={n}
+              onClick={() => {
+                smileys.onPick(n);
+                setSmileysOpen(false);
+                inputRef.current?.focus();
+              }}
+            >
+              <SmileyIcon url={smileys.url(n)} />
+            </button>
+          ))}
+        </div>
+      )}
       {value.length > COUNTER_FROM && (
         <span className={styles.counter} aria-live="polite">
           {value.length}/{MAX_LENGTH}
@@ -347,5 +470,12 @@ export function ChatInput({
         </div>
       )}
     </div>
+  );
+}
+
+function SmileyIcon({ url }: { url: string | null }): ReactElement {
+  if (url === null) return <span className={styles.smileyFallback}>:)</span>;
+  return (
+    <img className={styles.smileyIcon} src={url} alt="" draggable={false} />
   );
 }

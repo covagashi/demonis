@@ -10,6 +10,7 @@ import { EMPTY_LANG } from "../lang/types";
 import type { ChatState, SessionState } from "../state/types";
 import { connectLineText, isConnectInfo } from "./friendConnect";
 import { resolveInfo, splitMessage } from "./inline";
+import { emoteBubbleText, pushOverhead, wantsBubble } from "./overheads";
 import { sanitizeServerHtml } from "./sanitize";
 import { findPrivateKey, privateTab, tabForChannel } from "./tabs";
 import type { ChatLangText, ChatLine, ChatLineKind } from "./types";
@@ -238,7 +239,42 @@ export function reduceChat(
       } else if (c.kind === "message") {
         chat = { ...chat, unread: bump(chat, tabForChannel(c.channel)) };
       }
+      // Sprint 51 (H57): bocadillo sobre quien habla, piensa o hace un emote en el canal del mapa
+      // (`Chat.as:348-384`). El emote lleva su propio texto (`*Sonríe*`).
+      if (
+        packet.channel === "" &&
+        c.kind !== "whisperFrom" &&
+        wantsBubble(state, packet.senderId)
+      ) {
+        chat = pushOverhead(chat, {
+          actorId: packet.senderId,
+          kind: c.kind === "think" ? "think" : "say",
+          text: c.kind === "emote" ? emoteBubbleText(packet.text) : c.text,
+          itemsData: packet.itemsData,
+        });
+      }
       return { ...state, chat };
+    }
+    case "chat.smiley": {
+      // `Chat.as:438-451`: fuera de pelea, la carita de un jugador ignorado no se enseña.
+      const actor = state.actors.get(packet.actorId);
+      const name =
+        actor !== undefined && "name" in actor.wire ? actor.wire.name : null;
+      if (
+        state.fight === null &&
+        name !== null &&
+        state.social.ignored.includes(name.toLowerCase())
+      ) {
+        return state;
+      }
+      return {
+        ...state,
+        chat: pushOverhead(state.chat, {
+          actorId: packet.actorId,
+          kind: "smiley",
+          smiley: packet.smiley,
+        }),
+      };
     }
     case "chat.error": {
       // Chat.as:199-215. Los textos son los del lang (`USER_NOT_CONNECTED`, etc.) en español.

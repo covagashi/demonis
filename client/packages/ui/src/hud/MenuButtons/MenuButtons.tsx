@@ -1,8 +1,8 @@
-import type { ReactElement } from "react";
+import { Fragment, type ReactElement } from "react";
 import { Tooltip } from "../../components/Tooltip";
 import { t } from "../../i18n";
 import { HudTip } from "../HudTip";
-import { HeroesIcon, MENU_ICONS } from "./icons";
+import { HeroesIcon, MENU_ICONS, MountIcon } from "./icons";
 import styles from "./MenuButtons.module.css";
 
 export type PanelId =
@@ -46,12 +46,20 @@ export interface MenuHeroesButton {
   onToggle: () => void;
 }
 
+/** Botón «Montura» (sprint 51, H32; `_btnMount` del Flash): abre la ventana, atajo `D`. */
+export interface MenuMountButton {
+  open: boolean;
+  onToggle: () => void;
+}
+
 export interface MenuButtonsProps {
   /** Paneles que ya existen; el resto sale deshabilitado con «Disponible en el sprint N». */
   availablePanels?: readonly PanelId[];
   onOpenPanel: (id: PanelId) => void;
   /** Botón «Héroes» delante de los nueve paneles; sin él no se pinta. */
   heroes?: MenuHeroesButton;
+  /** Botón «Montura» tras «Gremio», como en el Flash (`Banner.as:2586-2604`); sin él no se pinta. */
+  mount?: MenuMountButton;
   className?: string;
 }
 
@@ -60,6 +68,7 @@ export function MenuButtons({
   availablePanels = [],
   onOpenPanel,
   heroes,
+  mount,
   className,
 }: MenuButtonsProps): ReactElement {
   return (
@@ -101,7 +110,7 @@ export function MenuButtons({
         const available = availablePanels.includes(panel.id);
         const name = t(`hud.menu.${panel.id}`);
         const Icon = MENU_ICONS[panel.id];
-        return (
+        const button = (
           <Tooltip
             key={panel.id}
             side="top"
@@ -133,6 +142,33 @@ export function MenuButtons({
               <Icon />
             </button>
           </Tooltip>
+        );
+        if (panel.id !== "guild" || mount === undefined) return button;
+        return (
+          <Fragment key={panel.id}>
+            {button}
+            <Tooltip
+              side="top"
+              content={
+                <HudTip
+                  title={t("hud.menu.mount")}
+                  detail={t("hud.menu.key", { key: "D" })}
+                />
+              }
+            >
+              <button
+                type="button"
+                className={styles.button}
+                aria-label={t("hud.menu.mount")}
+                aria-keyshortcuts="D"
+                aria-pressed={mount.open}
+                data-panel="mount"
+                onClick={mount.onToggle}
+              >
+                <MountIcon />
+              </button>
+            </Tooltip>
+          </Fragment>
         );
       })}
     </nav>

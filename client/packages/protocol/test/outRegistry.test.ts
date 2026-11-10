@@ -12,6 +12,7 @@ const MANUAL_SAMPLES: Readonly<Record<string, () => string>> = {
     out.login.credentials("usuario", "clave", "abcdefgh"),
   "login.nickname": () => out.login.nickname("Pippop"),
   "basic.emote": () => out.basic.emote(1),
+  "chat.smiley": () => out.chat.smiley(3),
   "game.attributeGift": () => out.game.attributeGift(2475, 38),
   "game.resetStats": () => out.game.resetStats(true),
   "friends.joinSpouse": () => out.friends.joinSpouse(),

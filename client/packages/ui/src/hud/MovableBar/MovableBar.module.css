@@ -1,0 +1,47 @@
+.root {
+  position: absolute;
+  z-index: var(--z-hud);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background: var(--c-parch-100);
+  border: var(--bw-2) solid var(--c-wood-500);
+  border-radius: calc(9 * var(--u));
+  box-shadow: 0 calc(4 * var(--u)) calc(12 * var(--u)) var(--c-shade-20);
+  pointer-events: auto;
+}
+
+.root[data-vertical="true"] {
+  flex-direction: column;
+}
+
+.handle {
+  flex: none;
+  width: calc(12 * var(--u));
+  height: calc(40 * var(--u));
+  padding: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    var(--c-wood-500) 0 calc(2 * var(--u)),
+    var(--c-parch-300) calc(2 * var(--u)) calc(4 * var(--u))
+  );
+  border: var(--bw-1) solid var(--c-wood-600);
+  border-radius: calc(4 * var(--u));
+  cursor: grab;
+  touch-action: none;
+}
+
+.handle:active {
+  cursor: grabbing;
+}
+
+.root[data-vertical="true"] .handle {
+  width: calc(40 * var(--u));
+  height: calc(12 * var(--u));
+  background: repeating-linear-gradient(
+    90deg,
+    var(--c-wood-500) 0 calc(2 * var(--u)),
+    var(--c-parch-300) calc(2 * var(--u)) calc(4 * var(--u))
+  );
+}

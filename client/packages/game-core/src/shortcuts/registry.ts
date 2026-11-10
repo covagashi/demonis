@@ -126,6 +126,22 @@ function quickSlots(): Spec[] {
   return out;
 }
 
+/**
+ * Huecos de la barra móvil (sprint 51): `MOVABLEBAR_SH0`..`MOVABLEBAR_SH15`. Sin tecla por
+ * defecto: las `Mayús+1..9` que trae el lang chocan con los conmutadores de interfaz.
+ */
+export const MOVABLE_BAR_MAX = 16;
+
+function movableSlots(): Spec[] {
+  return Array.from({ length: MOVABLE_BAR_MAX }, (_, i) => ({
+    id: `movableSlot${i + 1}`,
+    category: "quickBar" as const,
+    context: "world" as const,
+    whileTyping: false,
+    flashId: `MOVABLEBAR_SH${i}`,
+  }));
+}
+
 const SPECS: readonly Spec[] = [
   // Otros
   {
@@ -252,6 +268,8 @@ const SPECS: readonly Spec[] = [
     id: "autocomplete",
     category: "chat",
     main: bd("ArrowRight", "c"),
+    // Sprint 51 (H33): el tabulador como alternativo.
+    alt: bd("Tab"),
     context: "chatInput",
     whileTyping: true,
     flashId: "AUTOCOMPLETE",
@@ -346,6 +364,15 @@ const SPECS: readonly Spec[] = [
     whileTyping: false,
     flashId: "SWAP",
   },
+  {
+    id: "toggleMovableBar",
+    category: "quickBar",
+    main: bd("Digit4", "s"),
+    context: "world",
+    whileTyping: false,
+    flashId: "MOVABLEBAR",
+  },
+  ...movableSlots(),
   // Menús
   {
     id: "openInventory",

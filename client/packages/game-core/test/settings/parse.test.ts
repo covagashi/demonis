@@ -121,9 +121,10 @@ describe("parseSettings", () => {
     expect(r.settings.rememberedAccount).toBe("ana");
     expect(r.settings.chat).toEqual({
       timestamps: true,
-      censorship: false,
+      censorship: true,
       opacity: 70,
       generalWarned: true,
+      bubbles: true,
     });
     expect(r.settings.chat).not.toHaveProperty("showTime");
     expect(r.settings).not.toHaveProperty("fight");

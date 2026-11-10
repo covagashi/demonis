@@ -25,6 +25,7 @@ import { DAYLIGHT_DAY, type DaylightTint, daylightMatrix } from "./daylight";
 import { Bubbles } from "./fight/Bubbles";
 import { Creatures } from "./fight/Creatures";
 import { FxSequencer, type FxSequencerHost } from "./fight/FxSequencer";
+import { withoutFightAnimations } from "./fight/fightAnimations";
 import { Highlights } from "./fight/Highlights";
 import { Points } from "./fight/Points";
 import { RetainedChanges, unsyncedActors } from "./fight/Retained";
@@ -154,6 +155,7 @@ export function createWorldView(
   let renderScale = 1;
   let decorAnimations = true;
   let spellEffects = true;
+  let fightAnimations = true;
   let paused = false;
   let renders = 0;
   let info: RenderInfo | null = null;
@@ -597,6 +599,9 @@ export function createWorldView(
       ...(options.fightClipUrl === undefined
         ? {}
         : { flagUrl: options.fightClipUrl("flag") }),
+      ...(options.smileyUrl === undefined
+        ? {}
+        : { smileyUrl: options.smileyUrl }),
     });
     applyFightModel();
     applyCursor();
@@ -941,7 +946,11 @@ export function createWorldView(
         return;
       }
       if (diff.kind === "fight.fx") {
-        sequencer.enqueue(diff.commands);
+        sequencer.enqueue(
+          fightAnimations
+            ? diff.commands
+            : withoutFightAnimations(diff.commands),
+        );
         return;
       }
       const fighting = fightScene.model !== null && actorLayer !== null;
@@ -1046,6 +1055,18 @@ export function createWorldView(
 
     setSpellEffects(on) {
       spellEffects = on;
+    },
+
+    setFightAnimations(on) {
+      fightAnimations = on;
+    },
+
+    showOverheads(items) {
+      const t = fxNow();
+      for (const item of items) {
+        if (item.kind === "smiley") bubbles?.smiley(item, t);
+        else bubbles?.speech(item, t);
+      }
     },
 
     setPaused(next) {

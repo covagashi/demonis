@@ -7,6 +7,7 @@ import type {
   SpellBarEntry,
 } from "@dc/game-core";
 import {
+  type CSSProperties,
   type DragEvent,
   type MouseEvent,
   type ReactElement,
@@ -121,6 +122,11 @@ export interface QuickBarProps {
   onSpellSelfCast?: (spellId: number) => void;
   /** Posiciones de la pestaña activa que se pintan pendientes desde fuera (historias). */
   forcePending?: readonly number[];
+  /**
+   * Sprint 51 (H31): `"row"` o `"column"` pintan solo los huecos (los de la barra móvil, sin
+   * páginas ni pestañas). Por defecto `"banner"`: 2 filas de 10 con páginas y pestañas.
+   */
+  layout?: "banner" | "row" | "column";
   className?: string;
 }
 
@@ -256,8 +262,10 @@ export function QuickBar({
   selfCastKey = "Alt",
   onSpellSelfCast,
   forcePending = [],
+  layout = "banner",
   className,
 }: QuickBarProps): ReactElement {
+  const banner = layout === "banner";
   const fight = mode === "fight";
   const tab: QuickBarTab = fight ? "spells" : tabProp;
   const barRef = useRef<HTMLDivElement>(null);
@@ -561,70 +569,80 @@ export function QuickBar({
       role="group"
       data-session={sessionId}
       data-mode={mode}
-      aria-label={t("hud.quickBar")}
+      data-layout={layout}
+      aria-label={t(banner ? "hud.quickBar" : "hud.movableBar")}
+      style={
+        banner
+          ? undefined
+          : ({ "--slots": Math.max(1, slots.length) } as CSSProperties)
+      }
     >
-      {fight && controlledName !== null && (
+      {banner && fight && controlledName !== null && (
         <span className={styles.controlled} data-part="controlled">
           {t("hud.quickBar.controlled", { name: controlledName })}
         </span>
       )}
-      <div className={styles.pages}>
-        <button
-          type="button"
-          className={styles.pageButton}
-          aria-label={t("hud.quickBar.pagePrev")}
-          aria-disabled={page === 1 || undefined}
-          onClick={() => {
-            if (page === 2) onPageChange(1);
-          }}
-        >
-          ▲
-        </button>
-        <span
-          className={styles.pageNumber}
-          title={t("hud.quickBar.page", { page })}
-        >
-          {page}
-        </span>
-        <button
-          type="button"
-          className={styles.pageButton}
-          aria-label={t("hud.quickBar.pageNext")}
-          aria-disabled={page === 2 || undefined}
-          onClick={() => {
-            if (page === 1) onPageChange(2);
-          }}
-        >
-          ▼
-        </button>
-      </div>
+      {banner && (
+        <div className={styles.pages}>
+          <button
+            type="button"
+            className={styles.pageButton}
+            aria-label={t("hud.quickBar.pagePrev")}
+            aria-disabled={page === 1 || undefined}
+            onClick={() => {
+              if (page === 2) onPageChange(1);
+            }}
+          >
+            ▲
+          </button>
+          <span
+            className={styles.pageNumber}
+            title={t("hud.quickBar.page", { page })}
+          >
+            {page}
+          </span>
+          <button
+            type="button"
+            className={styles.pageButton}
+            aria-label={t("hud.quickBar.pageNext")}
+            aria-disabled={page === 2 || undefined}
+            onClick={() => {
+              if (page === 1) onPageChange(2);
+            }}
+          >
+            ▼
+          </button>
+        </div>
+      )}
       <div className={styles.slots}>{slots.map(renderSlot)}</div>
-      {/* biome-ignore lint/a11y/useSemanticElements: un fieldset arrastraría estilos de formulario */}
-      <div
-        className={styles.tabs}
-        role="group"
-        aria-label={t("hud.quickBar.tabs")}
-      >
-        <button
-          type="button"
-          className={styles.tab}
-          aria-pressed={tab === "spells"}
-          onClick={() => onTabChange("spells")}
+      {banner && (
+        // biome-ignore lint/a11y/useSemanticElements: un fieldset arrastraría estilos de formulario
+        <div
+          className={styles.tabs}
+          role="group"
+          aria-label={t("hud.quickBar.tabs")}
         >
-          {t("hud.quickBar.tabSpells")}
-        </button>
-        <button
-          type="button"
-          className={styles.tab}
-          aria-pressed={tab === "items"}
-          aria-disabled={fight || undefined}
-          onClick={() => {
-            if (!fight) onTabChange("items");
-          }}
-        >
-          {t("hud.quickBar.tabItems")}
-        </button>
-      </div>
+          <button
+            type="button"
+            className={styles.tab}
+            aria-pressed={tab === "spells"}
+            onClick={() => onTabChange("spells")}
+          >
+            {t("hud.quickBar.tabSpells")}
+          </button>
+          <button
+            type="button"
+            className={styles.tab}
+            aria-pressed={tab === "items"}
+            aria-disabled={fight || undefined}
+            onClick={() => {
+              if (!fight) onTabChange("items");
+            }}
+          >
+            {t("hud.quickBar.tabItems")}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

@@ -10,18 +10,22 @@ import {
   COMPANION_MIN_LEVEL,
   companionSigns,
   type LangData,
+  MOVABLE_BAR_MAX,
   QUICK_BAR_PAGE_SIZE,
   type QuickBarTab,
   quickSetBlocked,
   type SessionState,
+  SMILEY_COUNT,
   selectApMp,
   selectBannerSheet,
   selectChatLines,
+  selectChatNames,
   selectClaimableBadge,
   selectDisplayedHp,
   selectFrigostSearchVisible,
   selectMapInfo,
   selectMinimap,
+  selectMovableBar,
   selectQuickBar,
   selectSpellBar,
   selectXpBar,
@@ -32,7 +36,10 @@ import {
   Banner,
   ChatPanel,
   chatPrefill,
+  getSettings,
   MapInfo,
+  MovableBar,
+  type MovableBarPlace,
   type QuickBarProps,
   quickSetIconUrl,
   setSetting,
@@ -51,16 +58,19 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 
 import { fightCommands, useFightUi } from "../fight/fightUi";
 import { openFightResult } from "../fight/resultStore";
 import { useHeroesPanel } from "../heroes/HeroesHost";
 import { useItemIconResolver } from "../panels/itemIcons";
+import { toggleMountWindow, useMountWindowOpen } from "../panels/MountHost";
 import { togglePanel } from "../panels/panelStore";
 import { spellAtlasCrop, useSpellIconAtlas } from "../panels/spellIcons";
 import { openWindow, toggleWindow } from "../panels/windowStore";
 import { useFightSettings } from "../settings/useFightSettings";
+import { censorLines, useCensor } from "./censor";
 import { mergeChatLines, recordFightLog, useFightLog } from "./fightLog";
 import { setMapFlag, useMapFlag } from "./flagStore";
 import { itemName, itemTypeName, spellBarInfo } from "./langLookup";
@@ -158,8 +168,11 @@ export function useHudEscape(): void {
 /** Zona y coordenadas arriba a la izquierda y chat abajo a la izquierda, sobre el mundo. */
 export function ActiveHudLeft({
   lang,
+  assetsBaseUrl,
 }: {
   lang: LangData;
+  /** Base de `assets-out` para los iconos de las caritas (sprint 51). */
+  assetsBaseUrl?: string;
 }): ReactElement | null {
   const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
@@ -187,10 +200,15 @@ export function ActiveHudLeft({
   }, [state, lang]);
   const fightLines = useFightLog(state?.sessionId ?? null, chatFightInfo);
   // `selectChatLines` memoiza cada línea resuelta: solo se rehace la lista.
+  // Sprint 51 (H46): filtro de palabras (`chat.censorship`).
+  const censor = useCensor(lang);
   const lines =
     state === null
       ? []
-      : mergeChatLines(selectChatLines(state, lang), fightLines);
+      : censorLines(
+          mergeChatLines(selectChatLines(state, lang), fightLines),
+          censor,
+        );
   const itemType = useCallback(
     (templateId: number) => itemTypeName(lang, templateId),
     [lang],
@@ -268,44 +286,66 @@ export function ActiveHudLeft({
             void send({ type: "openGuildTab", tab: "collectors" })
           }
           itemType={itemType}
+          names={() => selectChatNames(state)}
+          smileys={{
+            count: SMILEY_COUNT,
+            url: (n) =>
+              assetsBaseUrl === undefined
+                ? null
+                : `${assetsBaseUrl}icons/smileys/${n}.svg`,
+            onPick: (smiley) => void send({ type: "useSmiley", smiley }),
+          }}
         />
       </div>
     </>
   );
 }
 
-/** Banner inferior: minimapa, vida, PA y PM, ficha, menú y accesos rápidos. */
-export function ActiveBanner({
-  lang,
-  now = Date.now,
-  assetsBaseUrl,
-}: {
-  lang: LangData;
-  /** Base de `assets-out` para los iconos del menú «+» (sprint 27, T8). */
-  assetsBaseUrl?: string;
-  /** Reloj de la sesión (`Clock.now`): regeneración de vida. */
-  now?: () => number;
-}): ReactElement | null {
-  const state = useActiveSession(selectState);
-  const send = useActiveSessionDo();
-  const heroesPanel = useHeroesPanel();
-  // Pestaña y página de la barra por sesión: cambiar de héroe no arrastra la vista del anterior.
-  const [bars, setBars] = useState<Readonly<Record<string, BarView>>>({});
-  const sessionId = state?.sessionId ?? "none";
-  const { tab, page } = bars[sessionId] ?? DEFAULT_BAR;
-  const patchBar = useCallback(
-    (patch: Partial<BarView>) =>
-      setBars((prev) => ({
-        ...prev,
-        [sessionId]: { ...(prev[sessionId] ?? DEFAULT_BAR), ...patch },
-      })),
+// Pestaña y página de la barra por sesión: cambiar de héroe no arrastra la vista del anterior. La
+// comparten la barra del banner y la barra móvil (sprint 51: la misma pestaña, `Banner.as:3624`).
+let barViews: Readonly<Record<string, BarView>> = {};
+const barListeners = new Set<() => void>();
+const subscribeBars = (l: () => void): (() => void) => {
+  barListeners.add(l);
+  return () => barListeners.delete(l);
+};
+const barsSnapshot = (): Readonly<Record<string, BarView>> => barViews;
+
+function useBarView(
+  sessionId: string,
+): [BarView, (patch: Partial<BarView>) => void] {
+  const views = useSyncExternalStore(subscribeBars, barsSnapshot, barsSnapshot);
+  const patch = useCallback(
+    (p: Partial<BarView>) => {
+      barViews = {
+        ...barViews,
+        [sessionId]: { ...(barViews[sessionId] ?? DEFAULT_BAR), ...p },
+      };
+      for (const l of barListeners) l();
+    },
     [sessionId],
   );
-  const flag = useMapFlag(sessionId);
-  const clock = useTick(state?.stats?.regen?.msPerHp ?? null, now);
-  // Sprint 18: barra de hechizos de la entidad jugada y coste en PM del camino bajo el ratón.
+  return [views[sessionId] ?? DEFAULT_BAR, patch];
+}
+
+type QuickBarBase = Omit<
+  QuickBarProps,
+  "sessionId" | "tab" | "page" | "slots" | "onTabChange" | "onPageChange"
+>;
+
+/** Lo que comparten la barra del banner y la móvil: iconos, nombres y el modo pelea. */
+function useQuickBarBase(
+  state: SessionState | null,
+  lang: LangData,
+  assetsBaseUrl: string | undefined,
+  now: () => number,
+  send: ReturnType<typeof useActiveSessionDo>,
+): {
+  props: QuickBarBase | null;
+  signIcon: (templateId: number) => string | null;
+} {
+  // Sprint 18: barra de hechizos de la entidad jugada.
   const { selfCastKey } = useFightSettings();
-  const fightUi = useFightUi();
   const fightBar = useMemo(() => {
     if (state?.fight == null) return null;
     return new Map(
@@ -316,16 +356,6 @@ export function ActiveBanner({
     (spellId) => fightBar?.get(spellId),
     [fightBar],
   );
-
-  // La brújula del servidor (`IC`) comparte la bandera del minimapa con los enlaces del chat: la
-  // última en llegar gana. Solo reacciona a cambios, no al montar sin brújula.
-  const compass = state?.chat.compass;
-  const lastCompass = useRef(compass);
-  useEffect(() => {
-    if (lastCompass.current === compass) return;
-    lastCompass.current = compass;
-    if (sessionId !== "none") setMapFlag(sessionId, compass ?? null);
-  }, [compass, sessionId]);
 
   const spellAtlas = useSpellIconAtlas(assetsBaseUrl ?? "");
   const spellInfo = useCallback<NonNullable<QuickBarProps["spellInfo"]>>(
@@ -343,7 +373,9 @@ export function ActiveBanner({
     },
     [lang, assetsBaseUrl, spellAtlas],
   );
+  const signIcon = useItemIconResolver(lang, assetsBaseUrl ?? "");
   const items = state?.inventory.items;
+  // Sprint 51 (H32): icono del objeto (atlas de `@dc/assets-runtime`) en lugar de las iniciales.
   const itemInfo = useCallback<NonNullable<QuickBarProps["itemInfo"]>>(
     (templateId) => {
       const name = itemName(lang, templateId);
@@ -352,13 +384,79 @@ export function ActiveBanner({
       for (const item of items?.values() ?? []) {
         if (item.templateId === templateId) quantity += item.quantity;
       }
-      return { name, icon: null, ...(quantity > 0 ? { quantity } : {}) };
+      const icon = assetsBaseUrl === undefined ? null : signIcon(templateId);
+      return { name, icon, ...(quantity > 0 ? { quantity } : {}) };
     },
-    [lang, items],
+    [lang, items, assetsBaseUrl, signIcon],
   );
 
-  const signIcon = useItemIconResolver(lang, assetsBaseUrl ?? "");
+  if (state === null) return { props: null, signIcon };
+  const fighting = state.fight != null;
+  return {
+    signIcon,
+    props: {
+      onIntent: send,
+      spellInfo,
+      itemInfo,
+      quickSetBlock: quickSetBlocked(state),
+      ...(assetsBaseUrl === undefined
+        ? {}
+        : {
+            quickSetIcon: (icon: number) =>
+              quickSetIconUrl(assetsBaseUrl, icon),
+          }),
+      ...(fighting
+        ? {
+            mode: "fight" as const,
+            availability,
+            controlledName:
+              state.fight?.controlledId == null
+                ? null
+                : (state.fight.controlledInfo?.name ?? null),
+            selfCastKey,
+            onSpellActivate: (spellId: number) =>
+              fightCommands.selectSpell(spellId, false),
+            onSpellSelfCast: (spellId: number) =>
+              fightCommands.selectSpell(spellId, true),
+          }
+        : {}),
+    },
+  };
+}
 
+/** Banner inferior: minimapa, vida, PA y PM, ficha, menú y accesos rápidos. */
+export function ActiveBanner({
+  lang,
+  now = Date.now,
+  assetsBaseUrl,
+}: {
+  lang: LangData;
+  /** Base de `assets-out` para los iconos del menú «+» (sprint 27, T8). */
+  assetsBaseUrl?: string;
+  /** Reloj de la sesión (`Clock.now`): regeneración de vida. */
+  now?: () => number;
+}): ReactElement | null {
+  const state = useActiveSession(selectState);
+  const send = useActiveSessionDo();
+  const heroesPanel = useHeroesPanel();
+  const mountOpen = useMountWindowOpen();
+  const sessionId = state?.sessionId ?? "none";
+  const [{ tab, page }, patchBar] = useBarView(sessionId);
+  const flag = useMapFlag(sessionId);
+  const clock = useTick(state?.stats?.regen?.msPerHp ?? null, now);
+  const fightUi = useFightUi();
+  const base = useQuickBarBase(state, lang, assetsBaseUrl, now, send);
+  const signIcon = base.signIcon;
+
+  // La brújula del servidor (`IC`) comparte la bandera del minimapa con los enlaces del chat: la
+  // última en llegar gana. Solo reacciona a cambios, no al montar sin brújula.
+  const compass = state?.chat.compass;
+  const lastCompass = useRef(compass);
+  useEffect(() => {
+    if (lastCompass.current === compass) return;
+    lastCompass.current = compass;
+    if (sessionId !== "none") setMapFlag(sessionId, compass ?? null);
+  }, [compass, sessionId]);
   // Sprint 30 (T6b): `quickSlot1`..`quickSlot20` activan el hueco de la página visible (en pelea,
   // elige el hechizo; fuera, equipa el conjunto rápido) y `quickBarSwap` cambia de pestaña.
   useShortcuts(
@@ -403,7 +501,6 @@ export function ActiveBanner({
     blockedKey: companionBlockedKey(state),
     onToggle: (guid: number) => send({ type: "toggleCompanion", guid }),
   };
-  const quickSetBlock = quickSetBlocked(state);
   const stats = state.stats;
   const cells = selectMinimap(
     state,
@@ -478,39 +575,167 @@ export function ActiveBanner({
           available: heroesPanel !== null,
           onToggle: () => heroesPanel?.setOpen(!heroesPanel.open),
         },
+        mount: { open: mountOpen, onToggle: toggleMountWindow },
       }}
       quickBar={{
+        ...base.props,
+        onIntent: send,
         tab,
         page,
         slots: selectQuickBar(state, fighting ? "spells" : tab, page),
         onTabChange: (next) => patchBar({ tab: next }),
         onPageChange: (next) => patchBar({ page: next }),
-        onIntent: send,
-        spellInfo,
-        itemInfo,
-        quickSetBlock,
-        ...(assetsBaseUrl === undefined
-          ? {}
-          : {
-              quickSetIcon: (icon: number) =>
-                quickSetIconUrl(assetsBaseUrl, icon),
-            }),
-        ...(fighting
-          ? {
-              mode: "fight" as const,
-              availability,
-              controlledName:
-                state.fight?.controlledId == null
-                  ? null
-                  : (state.fight.controlledInfo?.name ?? null),
-              selfCastKey,
-              onSpellActivate: (spellId: number) =>
-                fightCommands.selectSpell(spellId, false),
-              onSpellSelfCast: (spellId: number) =>
-                fightCommands.selectSpell(spellId, true),
-            }
-          : {}),
       }}
+    />
+  );
+}
+
+/** Lo que se guarda de la barra móvil por servidor y personaje (`MovableBarCoord` del Flash). */
+interface MovableBarSaved {
+  place: MovableBarPlace | null;
+  collapsed: boolean;
+}
+type MovableBarStore = Record<string, Record<string, MovableBarSaved>>;
+const MOVABLE_KEY = "ui.movableBar";
+const MOVABLE_SLOT_IDS = Array.from(
+  { length: MOVABLE_BAR_MAX },
+  (_, i) => `movableSlot${i + 1}`,
+);
+
+function cleanPlace(v: unknown): MovableBarPlace | null {
+  if (typeof v !== "object" || v === null) return null;
+  const o = v as Record<string, unknown>;
+  return typeof o.x === "number" &&
+    typeof o.y === "number" &&
+    typeof o.vertical === "boolean"
+    ? { x: o.x, y: o.y, vertical: o.vertical }
+    : null;
+}
+
+/**
+ * Barra móvil de accesos rápidos (sprint 51, H31): `display.movableBar` la muestra (y el atajo
+ * `toggleMovableBar`, `KeyManager.as:634-637`), `display.movableBarSize` da los huecos y la
+ * posición y el plegado se guardan por personaje en `ui.movableBar`. En pelea sigue visible
+ * (`Banner.as:2490-2493`). `movableSlot1`..`16` (`MOVABLEBAR_SH0`..`15`) activan sus huecos.
+ */
+export function ActiveMovableBar({
+  lang,
+  now = Date.now,
+  assetsBaseUrl,
+}: {
+  lang: LangData;
+  assetsBaseUrl?: string;
+  now?: () => number;
+}): ReactElement | null {
+  const state = useActiveSession(selectState);
+  const send = useActiveSessionDo();
+  const shown = useSetting("display.movableBar");
+  const size = useSetting("display.movableBarSize");
+  const sessionId = state?.sessionId ?? "none";
+  const [{ tab }, patchBar] = useBarView(sessionId);
+  const base = useQuickBarBase(state, lang, assetsBaseUrl, now, send);
+  const serverId = state?.account?.selectedServerId ?? 0;
+  const charId = state?.character?.id ?? null;
+  const [saved, setSaved] = useState<MovableBarSaved>({
+    place: null,
+    collapsed: false,
+  });
+  useEffect(() => {
+    setSaved({ place: null, collapsed: false });
+    const store = window.dc?.store;
+    if (store === undefined || charId === null) return;
+    let live = true;
+    void store
+      .get<MovableBarStore>(MOVABLE_KEY)
+      .then((raw) => {
+        const entry = raw?.[String(serverId)]?.[String(charId)];
+        if (!live || entry === undefined) return;
+        setSaved({
+          place: cleanPlace(entry.place),
+          collapsed: entry.collapsed === true,
+        });
+      })
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [serverId, charId]);
+  const persist = (next: MovableBarSaved): void => {
+    setSaved(next);
+    const store = window.dc?.store;
+    if (store === undefined || charId === null) return;
+    void store
+      .get<MovableBarStore>(MOVABLE_KEY)
+      .catch(() => undefined)
+      .then((raw) => {
+        const all: MovableBarStore = { ...(raw ?? {}) };
+        all[String(serverId)] = {
+          ...(all[String(serverId)] ?? {}),
+          [String(charId)]: next,
+        };
+        return store.set(MOVABLE_KEY, all);
+      })
+      .catch(() => undefined);
+  };
+
+  useShortcut(
+    "toggleMovableBar",
+    () => {
+      setSetting("display.movableBar", !getSettings().display.movableBar);
+    },
+    { context: "world" },
+  );
+  const fighting = state?.fight != null;
+  const barTab = fighting ? "spells" : tab;
+  const slots =
+    state === null || saved.collapsed
+      ? []
+      : selectMovableBar(state, barTab, size);
+  useShortcuts(
+    MOVABLE_SLOT_IDS,
+    (id) => {
+      if (state === null || !shown) return false;
+      const slot = slots[Number(id.slice("movableSlot".length)) - 1];
+      const content = slot?.content;
+      if (content == null) return false;
+      if (content.kind === "spell") {
+        if (state.fight?.phase !== "active") return false;
+        fightCommands.selectSpell(content.spellId, false);
+        return;
+      }
+      if (content.kind !== "quickSet" || quickSetBlocked(state) !== null) {
+        return false;
+      }
+      void send({ type: "quickSetEquip", index: content.index - 1 });
+    },
+    { context: "world" },
+  );
+
+  if (
+    state === null ||
+    base.props === null ||
+    !shown ||
+    state.phase !== "world"
+  )
+    return null;
+  return (
+    <MovableBar
+      key={state.sessionId}
+      bar={{
+        ...base.props,
+        onIntent: send,
+        sessionId: state.sessionId,
+        tab: barTab,
+        page: 1,
+        slots,
+        onTabChange: (next) => patchBar({ tab: next }),
+        onPageChange: () => undefined,
+      }}
+      place={saved.place}
+      onPlace={(place) => persist({ ...saved, place })}
+      onToggleCollapsed={() =>
+        persist({ ...saved, collapsed: !saved.collapsed })
+      }
     />
   );
 }

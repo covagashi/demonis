@@ -302,6 +302,7 @@ function reducePacket(
     case "chat.server":
       return reduceQuickSetText(reduceChat(state, packet, now), packet.html);
     case "chat.message":
+    case "chat.smiley":
     case "chat.error":
     case "chat.channels":
     case "info.server":

@@ -55,6 +55,16 @@ export type {
   BestiaryMonster,
   BestiaryType,
 } from "./bestiary/types";
+export {
+  type AutoCompleteResult,
+  autoCompleteName,
+  selectChatNames,
+} from "./chat/autocomplete";
+export {
+  type CensorDictionary,
+  censorDictionary,
+  censorText,
+} from "./chat/censor";
 export { type ChatInputResult, parseChatInput } from "./chat/commands";
 export {
   type ConnectWho,
@@ -64,6 +74,15 @@ export {
 export { resolveInfo, splitMessage } from "./chat/inline";
 export { type ChatLinkSegment, parseChatLinks } from "./chat/links";
 export { linePrefix, selectChatLines } from "./chat/model";
+export {
+  bubbleDurationMs,
+  emoteBubbleText,
+  lastOverheadSeq,
+  MAX_CHAT_OVERHEADS,
+  type OverheadView,
+  SMILEY_DURATION_MS,
+  selectOverheads,
+} from "./chat/overheads";
 export { MAX_CHAT_LINES, MAX_PRIVATE_LINES } from "./chat/reducer";
 export {
   ANTIFLOOD_MS,
@@ -87,6 +106,7 @@ export type {
   ChatItemRef,
   ChatLine,
   ChatLineKind,
+  ChatOverhead,
   ChatPart,
 } from "./chat/types";
 export {
@@ -423,6 +443,7 @@ export {
   ACHIEVEMENT_KEYS,
   ACHIEVEMENT_PINNED_REFRESH_MAX,
 } from "./intents/achievements";
+export { SMILEY_COUNT } from "./intents/basic";
 export {
   COMMAND_MAX_LENGTH,
   COMMAND_SPACING_MS,
@@ -953,6 +974,7 @@ export {
   type MinimapCell,
   type MinimapMarker,
   type MinimapMarkerKind,
+  MOVABLE_BAR_FIRST,
   mapInfoOf,
   mapSubarea,
   mapZoneTitle,
@@ -967,6 +989,7 @@ export {
   selectDisplayedHp,
   selectMapInfo,
   selectMinimap,
+  selectMovableBar,
   selectQuickBar,
   selectXpBar,
   selectXpProgress,
@@ -1125,6 +1148,7 @@ export {
   formatBinding,
   type KeyLike,
   type LayoutMap,
+  MOVABLE_BAR_MAX,
   matchBinding,
   resolveAction,
   SHORTCUT_ACTIONS,

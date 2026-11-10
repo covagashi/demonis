@@ -66,8 +66,19 @@ export type InfoCompassPacket =
   | { kind: "info.compass"; x: number; y: number }
   | { kind: "info.compass"; clear: true };
 
+/**
+ * `cS<id>|<carita>`: carita de un actor (sprint 51, H34). El servidor la difunde al mapa o a la
+ * pelea (`common/SocketManager.java:1155-1159,1556-1567`; `client/Player.java:3192-3203`).
+ */
+export interface ChatSmileyPacket {
+  kind: "chat.smiley";
+  actorId: number;
+  smiley: number;
+}
+
 export type ChatPacket =
   | ChatMessagePacket
+  | ChatSmileyPacket
   | ChatErrorPacket
   | ChatServerPacket
   | ChatChannelsPacket
@@ -90,6 +101,16 @@ function parseMessage(line: string): ChatMessagePacket {
     senderName: name ?? "",
     text: text ?? "",
     itemsData: parts.slice(4).join("|"),
+  };
+}
+
+// common/SocketManager.java:1155-1159,1556-1567; dofus/aks/Chat.as:438-451
+function parseSmiley(line: string): ChatSmileyPacket {
+  const [id, smiley] = rest(line, "cS").split("|");
+  return {
+    kind: "chat.smiley",
+    actorId: int(id, "cS.actorId"),
+    smiley: int(smiley, "cS.smiley"),
   };
 }
 
@@ -162,6 +183,12 @@ export const CHAT_ENTRIES: readonly FamilyEntry<ChatPacket>[] = [
     source:
       "common/SocketManager.java:1274-1277,1291-1296,1750,2557; game/GameClient.java:2303,2325,2539-2540",
     parse: parseMessage,
+  },
+  {
+    prefix: "cS",
+    kind: "chat.smiley",
+    source: "common/SocketManager.java:1155-1159,1556-1567",
+    parse: parseSmiley,
   },
   {
     prefix: "cME",

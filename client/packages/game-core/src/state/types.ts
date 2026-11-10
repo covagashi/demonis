@@ -25,7 +25,7 @@ import type {
 } from "@dc/protocol";
 
 import type { Actor } from "../actors/types";
-import type { ChatLine } from "../chat/types";
+import type { ChatLine, ChatOverhead } from "../chat/types";
 import type { CellData } from "../rules/mapdata";
 import type { LinkStatus, SessionId } from "../transport";
 import type { AchievementsState } from "./achievements";
@@ -527,6 +527,11 @@ export interface ChatState {
   unread: ReadonlyMap<string, number>;
   /** Brújula del servidor (`IC<x>|<y>`); ausente tras `IC|`. Alimenta la bandera del minimapa. */
   compass?: { x: number; y: number };
+  /**
+   * Bocadillos y caritas recientes (sprint 51, `chat/overheads.ts`), los últimos
+   * `MAX_CHAT_OVERHEADS`; ausente hasta el primero.
+   */
+  overheads?: readonly ChatOverhead[];
 }
 /** Pila ofrecida por este lado (`EMKO+<guid>|<cant>|<rareza>`). */
 export interface ExchangeLocalItem {

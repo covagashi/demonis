@@ -23,6 +23,7 @@ export type {
   FollowerLook,
   FxCommand,
   MountLook,
+  OverheadView,
   ResolvedAccessory,
   WorldActorAnim,
   WorldActorModel,
@@ -40,6 +41,7 @@ export type {
 import type {
   CreatureResolver,
   FxCommand,
+  OverheadView,
   WorldDiff,
   WorldEdgeDir,
   WorldModel,
@@ -132,6 +134,8 @@ export interface WorldViewOptions {
    * dibujan con `Graphics`.
    */
   fightClipUrl?: (clip: number | "flag") => string;
+  /** Sprint 51 (H34): SVG de una carita (`icons/smileys/<n>.svg`); sin ella no se pintan. */
+  smileyUrl?: (smiley: number) => string;
   /**
    * Sprint 29 (T13, README §18): decorado propio de los mapas modernos de Demonis
    * (`createModernDecorSource`). Si admite el mapa, sus suelos y objetos salen de la biblioteca
@@ -151,6 +155,11 @@ export interface WorldViewOptions {
 export interface ActorOptions {
   showAllNames: boolean;
   viewAllMonstersInGroup: boolean;
+  /**
+   * Sprint 51 (H46, `display.transparentPlayers`): vista fantasma, los actores al 60 %
+   * (`setSpriteGhostView`, `GHOSTVIEW_SPRITE_ALPHA = 60`, `ank/battlefield/Constants.as:28`).
+   */
+  ghostView?: boolean;
 }
 
 /**
@@ -255,6 +264,16 @@ export interface WorldView {
    */
   setSpellEffects(on: boolean): void;
   /**
+   * Sprint 51 (H46, `combat.fightAnimations`): con `false` la cola de pelea deja fuera los efectos
+   * de hechizo, el golpe crítico y las animaciones de golpe y muerte (`fight/fightAnimations.ts`).
+   */
+  setFightAnimations(on: boolean): void;
+  /**
+   * Sprint 51 (H34, H57): bocadillos del chat del mapa y caritas sobre la cabeza
+   * (`selectOverheads` de `@dc/game-core`); no bloquean y no esperan a la cola de pelea.
+   */
+  showOverheads(items: readonly OverheadView[]): void;
+  /**
    * Sprint 38 (T4): para (`true`) o reanuda el ticker de Pixi, para una pestaña en segundo plano.
    * No toca la sesión ni el protocolo; al volver, las animaciones se ponen al día.
    */
@@ -275,7 +294,7 @@ export interface WorldView {
    * que se desvanece en 1500 ms. `"trigger"` = celdas de salida (tecla `A`).
    */
   flashCells(cells: number[], kind: "trigger"): void;
-  /** Cambia `showAllNames` o `viewAllMonstersInGroup` sin reconstruir el mapa (sprint 13). */
+  /** Cambia `showAllNames`, `viewAllMonstersInGroup` o `ghostView` sin reconstruir el mapa. */
   setActorOptions(options: Partial<ActorOptions>): void;
   /** Eventos `end` y `sound` de las animaciones de actores (sprint 13). */
   onActorAnimEvent(cb: (e: ActorAnimEvent) => void): () => void;

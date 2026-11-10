@@ -110,9 +110,11 @@ export function moveActorAlong(
     timeline,
   };
   const lastStep = timeline.steps[timeline.steps.length - 1];
+  // Andar termina el gesto (el Flash vuelve a `static`; el servidor no manda `eUK|0`).
+  const { emote: _emote, ...still } = actor;
   return {
     state: setActor(state, {
-      ...actor,
+      ...still,
       cell: cells[cells.length - 1] as number,
       dir: lastStep?.dir ?? actor.dir,
       movement,

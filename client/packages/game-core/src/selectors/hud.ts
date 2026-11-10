@@ -365,6 +365,35 @@ export const QUICK_BAR_PAGE_SIZE = 20;
 export const SPELL_SHORTCUT_MAX = 31;
 export const ITEM_SHORTCUT_MAX = 30;
 
+function quickBarSlot(
+  state: SessionState,
+  tab: QuickBarTab,
+  position: number,
+): QuickBarSlot {
+  const max = tab === "spells" ? SPELL_SHORTCUT_MAX : ITEM_SHORTCUT_MAX;
+  const enabled = position <= max;
+  let content: QuickBarContent | null = null;
+  if (enabled && tab === "spells") {
+    const spellId = state.spells.shortcuts.get(position);
+    if (spellId !== undefined) {
+      content = {
+        kind: "spell",
+        spellId,
+        level: state.spells.byId.get(spellId)?.level ?? 1,
+      };
+    }
+  } else if (enabled) {
+    const shortcut = state.inventory.shortcuts.get(position) ?? null;
+    if (shortcut?.kind === "quickSet") {
+      const set = resolveQuickSetShortcut(state, shortcut.index);
+      content = set === null ? shortcut : { ...shortcut, set };
+    } else {
+      content = shortcut;
+    }
+  }
+  return { position, enabled, content };
+}
+
 /**
  * Los 20 huecos de una página (2 filas de 10): página 1 = posiciones 1 a 20; página 2 = 21 a 31
  * en hechizos y 21 a 30 en objetos. Los huecos más allá del máximo salen deshabilitados y vacíos.
@@ -374,35 +403,26 @@ export function selectQuickBar(
   tab: QuickBarTab,
   page: 1 | 2,
 ): QuickBarSlot[] {
-  const max = tab === "spells" ? SPELL_SHORTCUT_MAX : ITEM_SHORTCUT_MAX;
   const first = (page - 1) * QUICK_BAR_PAGE_SIZE + 1;
-  const slots: QuickBarSlot[] = [];
-  for (
-    let position = first;
-    position < first + QUICK_BAR_PAGE_SIZE;
-    position++
-  ) {
-    const enabled = position <= max;
-    let content: QuickBarContent | null = null;
-    if (enabled && tab === "spells") {
-      const spellId = state.spells.shortcuts.get(position);
-      if (spellId !== undefined) {
-        content = {
-          kind: "spell",
-          spellId,
-          level: state.spells.byId.get(spellId)?.level ?? 1,
-        };
-      }
-    } else if (enabled) {
-      const shortcut = state.inventory.shortcuts.get(position) ?? null;
-      if (shortcut?.kind === "quickSet") {
-        const set = resolveQuickSetShortcut(state, shortcut.index);
-        content = set === null ? shortcut : { ...shortcut, set };
-      } else {
-        content = shortcut;
-      }
-    }
-    slots.push({ position, enabled, content });
-  }
-  return slots;
+  return Array.from({ length: QUICK_BAR_PAGE_SIZE }, (_, i) =>
+    quickBarSlot(state, tab, first + i),
+  );
+}
+
+/** Primera posición de la barra móvil: el Flash le da los contenedores 15 a 30 (`Banner.as:2353-2368`). */
+export const MOVABLE_BAR_FIRST = 15;
+
+/**
+ * Huecos de la barra móvil (sprint 51, H31): `size` posiciones de la pestaña desde la 15, las
+ * mismas que el Flash enlaza en `linkMovableContainer` (`_msShortcuts.setContainer(i + 15)`).
+ */
+export function selectMovableBar(
+  state: SessionState,
+  tab: QuickBarTab,
+  size: number,
+): QuickBarSlot[] {
+  const count = Math.max(0, Math.min(16, Math.floor(size)));
+  return Array.from({ length: count }, (_, i) =>
+    quickBarSlot(state, tab, MOVABLE_BAR_FIRST + i),
+  );
 }

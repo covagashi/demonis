@@ -1,0 +1,14 @@
+{"t":0,"dir":"out","s":"h1","ch":"game","line":"BM*|Hola, sprint 51|"}
+{"t":6,"dir":"in","s":"h1","ch":"game","line":"cMK|38|Dcuno|Hola, sprint 51"}
+{"t":7,"dir":"in","s":"h2","ch":"game","line":"cMK|38|Dcuno|Hola, sprint 51"}
+{"t":711,"dir":"out","s":"h1","ch":"game","line":"BM*|!THINK!Tengo hambre|"}
+{"t":712,"dir":"in","s":"h1","ch":"game","line":"cMK|38|Dcuno|!THINK!Tengo hambre"}
+{"t":713,"dir":"in","s":"h2","ch":"game","line":"cMK|38|Dcuno|!THINK!Tengo hambre"}
+{"t":713,"dir":"out","s":"h1","ch":"game","line":"BS5"}
+{"t":714,"dir":"in","s":"h1","ch":"game","line":"cS38|5"}
+{"t":714,"dir":"in","s":"h2","ch":"game","line":"cS38|5"}
+{"t":714,"dir":"out","s":"h1","ch":"game","line":"eU1"}
+{"t":715,"dir":"in","s":"h2","ch":"game","line":"eUK38|1"}
+{"t":755,"dir":"in","s":"h1","ch":"game","line":"eUK38|1"}
+{"t":1120,"dir":"out","s":"h1","ch":"game","line":"eU1"}
+{"t":1121,"dir":"in","s":"h2","ch":"game","line":"eUK38|0"}

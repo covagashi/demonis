@@ -8,10 +8,8 @@
 import type { SettingPath } from "@dc/game-core";
 
 export const HIDDEN_SETTINGS: readonly SettingPath[] = [
-  // Sprint 13: el renderer no tiene transparencia de jugadores (`OPTION_TRANSPARENCY`).
-  "display.transparentPlayers",
-  // Sprint 18: los efectos de combate no distinguen «sin animaciones» (`OPTION_FIGHT_ANIMATIONS`).
-  "combat.fightAnimations",
-  // Sprint 16: no hay filtro de palabras ofensivas (`OPTION_CENSORSHIP_FILTER`).
+  // Sprint 51 (H46, decisión 51-1): el filtro de palabras existe (`censorText`), pero, como en el
+  // Flash, solo actúa si el lang lo activa (`CENSORSHIP_ENABLE_INPUT`), y el español no: en el
+  // juego en español la casilla no haría nada. En francés filtra con el valor por defecto.
   "chat.censorship",
 ];

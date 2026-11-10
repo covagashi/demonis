@@ -20,6 +20,7 @@ export {
   type Binding,
   type Context,
   DEFAULT_SHORTCUTS,
+  MOVABLE_BAR_MAX,
   SHORTCUT_ACTIONS,
   type ShortcutBindings,
   type ShortcutCategory,

@@ -69,6 +69,12 @@ function actionLabel(id: string): string {
   if (slot !== null) {
     return t("options.shortcuts.action.quickSlot", { n: Number(slot[1]) });
   }
+  const movable = /^movableSlot(\d+)$/.exec(id);
+  if (movable !== null) {
+    return t("options.shortcuts.action.movableSlot", {
+      n: Number(movable[1]),
+    });
+  }
   return t(`options.shortcuts.action.${id}`);
 }
 

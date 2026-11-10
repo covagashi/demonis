@@ -37,6 +37,8 @@ function fakeView() {
     setRenderScale: (v: number) => calls.push(["scale", v]),
     setDecorAnimations: (on: boolean) => calls.push(["decor", on]),
     setSpellEffects: (on: boolean) => calls.push(["spells", on]),
+    setFightAnimations: (on: boolean) => calls.push(["fightAnimations", on]),
+    showOverheads: () => {},
     setPaused: (on: boolean) => calls.push(["paused", on]),
     renderInfo: () => null,
     setActorOptions: (o: unknown) => calls.push(["actors", o]),
@@ -154,11 +156,22 @@ describe("WorldHost settings", () => {
 
   it("showAllMonsters setting sets viewAllMonstersInGroup", async () => {
     const calls = await mount();
-    expect(last(calls, "actors")).toEqual({ viewAllMonstersInGroup: false });
+    expect(last(calls, "actors")).toEqual({ ghostView: false });
     await act(async () => {
       store.set("display.showAllMonsters", true);
     });
     expect(last(calls, "actors")).toEqual({ viewAllMonstersInGroup: true });
+  });
+
+  it("transparentPlayers and fightAnimations reach the view (sprint 51, H46)", async () => {
+    const calls = await mount();
+    expect(last(calls, "fightAnimations")).toBe(true);
+    await act(async () => {
+      store.set("display.transparentPlayers", true);
+      store.set("combat.fightAnimations", false);
+    });
+    expect(last(calls, "actors")).toEqual({ ghostView: true });
+    expect(last(calls, "fightAnimations")).toBe(false);
   });
 
   it("toggleGrid key flips display.showGrid in the store", async () => {

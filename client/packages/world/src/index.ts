@@ -65,6 +65,7 @@ export type {
   FxCommand,
   HighlightLayer,
   MountLook,
+  OverheadView,
   ResolvedAccessory,
   WorldActorAnim,
   WorldActorModel,

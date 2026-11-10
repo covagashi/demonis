@@ -78,7 +78,8 @@ describe("eUK", () => {
     expect(sat.actors.get(38)?.emote).toBe(1);
     expect(feedLines(sat, "eUK38|1")).toBe(sat);
     const stopped = feedLines(sat, "eUK38|0");
-    expect(stopped.actors.get(38)).not.toHaveProperty("emote");
+    // Sprint 51: el `0` se guarda para tapar el gesto del `GM`.
+    expect(stopped.actors.get(38)?.emote).toBe(0);
     expect(feedLines(base, "eUK99|1")).toBe(base);
   });
 });

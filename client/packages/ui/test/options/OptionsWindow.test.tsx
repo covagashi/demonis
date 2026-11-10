@@ -179,13 +179,19 @@ describe("OptionsWindow", () => {
       "decorAnimations",
       "showGrid",
       "showCoords",
+      // Sprint 51 (H46 y H31): transparencia y barra móvil.
+      "transparentPlayers",
       "showAllMonsters",
       "dayNight",
+      "movableBar",
+      "movableBarSize",
     ]);
     fireEvent.click(screen.getByRole("tab", { name: "Combate" }));
     expect(rows()).toEqual([
       "spellEffects",
       "creaturesMode",
+      // Sprint 51 (H46): animaciones de pelea.
+      "fightAnimations",
       "hideFightResult",
       "lightEndFight",
       "colorfulTactic",
@@ -195,6 +201,7 @@ describe("OptionsWindow", () => {
       "highlightTargets",
       "turnStartSound",
       "chatFightInfo",
+      "turnIllustration",
       "selfCastKey",
     ]);
   });

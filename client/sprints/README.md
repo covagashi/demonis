@@ -25,7 +25,7 @@ citan `sprints/...` se refieren a esas versiones.
 | [48](sprint-48-comercio-oficios.md) Comercio y oficios | W11 | HECHO (10-nov) |
 | [49](sprint-49-gremio-casas-monturas.md) Gremio, casas y monturas | W11 | HECHO (10-nov) |
 | [50](sprint-50-combate.md) Combate | W11 | HECHO (10-nov) |
-| [51](sprint-51-hud-chat.md) HUD y chat | W11 | PENDIENTE |
+| [51](sprint-51-hud-chat.md) HUD y chat | W11 | HECHO (10-nov) |
 | [52](sprint-52-mundo-contenido.md) Mundo y contenido | W11 | PENDIENTE |
 | [53](sprint-53-cierre-paridad.md) Cierre de la paridad y puerta de lanzamiento | W11 | PENDIENTE |
 

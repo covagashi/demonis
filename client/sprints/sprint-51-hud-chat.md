@@ -1,6 +1,6 @@
 # Sprint 51: HUD y chat
 
-**Estado:** PENDIENTE (redactado el 10-nov-2026). Fase W11. **Depende de:** nada (sale del sprint 47,
+**Estado:** HECHO (10-nov-2026; informe en `reports/sprint-51.md`). Fase W11. **Depende de:** nada (sale del sprint 47,
 tareas T6 y T8).
 **Ejecutor:** SONNET (paneles y HUD siguiendo el sistema de diseño); OPUS revisa los bocadillos y
 los gestos, que tocan el renderer del mundo.

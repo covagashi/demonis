@@ -8,13 +8,19 @@
  *   luchador. Son sustitutos dibujados de los clips del Flash hasta tener sus assets.
  * - `cellMark` (sprint 50, H43): la bandera de `clips/flag.swf` (`flagUrl`) y un anillo rojo en
  *   la celda; sin la URL o mientras carga, una flecha roja dibujada en lugar de la bandera.
+ * - `speech` (sprint 51, H57): bocadillo del chat del mapa, el de `ank.battlefield.mc.Bubble`
+ *   (fondo `#FFFFCE`, borde `#4B4B4B`, punta abajo a la izquierda, texto de 10 px que corta a
+ *   150) o el de pensar de `BubbleThink` (blanco con borde de nubes). Uno por actor: el nuevo
+ *   sustituye al anterior (`TextHandler.addBubble` quita el de ese id).
+ * - `smiley` (sprint 51, H34): la carita `icons/smileys/<n>.svg` de 20 px sobre la cabeza
+ *   (`SmileyOverHead`), también una por actor.
  */
 
 import { Container, Graphics, Sprite, Text, TextStyle } from "pixi.js";
 
 import { labelBaseY } from "../actors/labels";
 import { loadFightClip } from "../overlays/pins";
-import type { FxCommand } from "../types";
+import type { FxCommand, OverheadView } from "../types";
 import type { FighterViews } from "./TeamMarks";
 
 export type BubbleCommand = Extract<FxCommand, { kind: "bubble" }>;
@@ -23,6 +29,18 @@ export type CellMarkCommand = Extract<FxCommand, { kind: "cellMark" }>;
 
 const BUBBLE_FONT_SIZE = 12;
 const BUBBLE_PAD = 4;
+/** `ank/battlefield/Constants.as:29-37`. */
+const SPEECH = {
+  bg: 0xffffce,
+  border: 0x4b4b4b,
+  fontSize: 10,
+  margin: 4,
+  picWidth: 10,
+  picHeight: 10,
+  maxTextWidth: 150,
+} as const;
+/** Lado de la carita sobre la cabeza (`SmileyOverHead.as:7-14`). */
+const SMILEY_SIZE = 20;
 /** Fundido de salida de burbujas y clips. */
 const FADE_MS = 250;
 
@@ -43,9 +61,44 @@ export interface BubblesOptions {
   cellPos?: (cell: number) => { x: number; y: number } | null;
   /** SVG de la bandera (`icons/fights/flag.svg`). */
   flagUrl?: string;
+  /** SVG de una carita (`icons/smileys/<n>.svg`, sprint 51). */
+  smileyUrl?: (smiley: number) => string;
+  /** Para los tests sin DOM: texto del bocadillo con ancho máximo y tamaño de letra. */
+  createSpeechText?: (text: string) => Container;
 }
 
 let bubbleStyle: TextStyle | null = null;
+let speechStyle: TextStyle | null = null;
+
+function defaultSpeechText(text: string): Container {
+  speechStyle ??= new TextStyle({
+    fontFamily: 'Verdana, Tahoma, "DejaVu Sans", sans-serif',
+    fontSize: SPEECH.fontSize,
+    fill: 0x000000,
+    wordWrap: true,
+    breakWords: true,
+    wordWrapWidth: SPEECH.maxTextWidth,
+  });
+  const t = new Text({ text, style: speechStyle });
+  t.resolution = 2;
+  return t;
+}
+
+/** Contorno de nubes de `BubbleThink.drawBackground`: círculos de radio 7 cada 14 px. */
+function drawThink(g: Graphics, w: number, top: number, bottom: number): void {
+  g.rect(0, top, w, bottom - top).fill({ color: 0xffffff });
+  for (let x = 0; x <= w; x += 14) {
+    g.circle(x, top, 7).fill({ color: 0xffffff });
+    g.circle(x, bottom, 7).fill({ color: 0xffffff });
+  }
+  for (let y = top; y <= bottom; y += 14) {
+    g.circle(w, y, 7).fill({ color: 0xffffff });
+    g.circle(0, y, 7).fill({ color: 0xffffff });
+  }
+  // La cola: dos burbujas pequeñas hacia la cabeza.
+  g.circle(4, bottom + 10, 4).fill({ color: 0xffffff });
+  g.circle(1, bottom + 17, 2.5).fill({ color: 0xffffff });
+}
 
 function defaultText(text: string): Container {
   bubbleStyle ??= new TextStyle({
@@ -64,6 +117,8 @@ export class Bubbles {
   private readonly createText: (text: string) => Container;
   private readonly cellPos: BubblesOptions["cellPos"];
   private readonly flagUrl: string | undefined;
+  private readonly smileyUrl: BubblesOptions["smileyUrl"];
+  private readonly createSpeechText: (text: string) => Container;
 
   constructor(
     private readonly overlay: Container,
@@ -73,6 +128,8 @@ export class Bubbles {
     this.createText = options.createText ?? defaultText;
     this.cellPos = options.cellPos;
     this.flagUrl = options.flagUrl;
+    this.smileyUrl = options.smileyUrl;
+    this.createSpeechText = options.createSpeechText ?? defaultSpeechText;
   }
 
   get count(): number {
@@ -92,6 +149,89 @@ export class Bubbles {
     text.position.set(-w / 2 + BUBBLE_PAD, -h + BUBBLE_PAD);
     root.addChild(box, text);
     this.push(root, cmd.actorId, nowMs, cmd.durationMs, "head");
+  }
+
+  /** Bocadillo del chat (`say`) o de pensar (`think`) sobre la cabeza; sustituye al anterior. */
+  speech(
+    item: Extract<OverheadView, { kind: "say" | "think" }>,
+    nowMs: number,
+  ): void {
+    const label = `speech:${item.actorId}`;
+    this.dropLabel(label);
+    const root = new Container({ label });
+    const text = this.createSpeechText(item.text);
+    const m = SPEECH.margin;
+    const tw = text.width > 10 ? text.width + 4 : 11;
+    const th = text.height > 10 ? text.height : 11;
+    const w = tw + m * 2;
+    const bottom = -SPEECH.picHeight;
+    const top = bottom - th - m * 2;
+    const g = new Graphics();
+    if (item.kind === "think") {
+      drawThink(g, w, top, bottom);
+    } else {
+      // `Bubble.drawBackground`: la punta sale de la esquina inferior izquierda hacia (0, 0).
+      g.poly([
+        0,
+        bottom,
+        SPEECH.picWidth / 2,
+        bottom,
+        0,
+        0,
+        SPEECH.picWidth,
+        bottom,
+        w,
+        bottom,
+        w,
+        top,
+        0,
+        top,
+      ])
+        .fill({ color: SPEECH.bg })
+        .stroke({ color: SPEECH.border, width: 1 });
+    }
+    text.position.set(m, top + m);
+    // La punta queda por encima del hueco de la carita (`SMILEY_SIZE`), que va justo sobre la cabeza.
+    const body = new Container();
+    body.y = -(SMILEY_SIZE + 2);
+    body.addChild(g, text);
+    root.addChild(body);
+    this.push(root, item.actorId, nowMs, item.durationMs, "head");
+  }
+
+  /** Carita sobre la cabeza (`SmileyOverHead`); sustituye a la anterior del mismo actor. */
+  smiley(item: Extract<OverheadView, { kind: "smiley" }>, nowMs: number): void {
+    const label = `smiley:${item.actorId}`;
+    this.dropLabel(label);
+    const root = new Container({ label });
+    root.eventMode = "none";
+    const url = this.smileyUrl?.(item.smiley);
+    if (url !== undefined) {
+      void loadFightClip(url, null).then((clip) => {
+        if (root.destroyed || clip === null) return;
+        const sprite = new Sprite(clip.texture);
+        sprite.anchor.set(0.5, 1);
+        sprite.width = SMILEY_SIZE;
+        sprite.height = SMILEY_SIZE;
+        root.addChild(sprite);
+      });
+    }
+    this.push(root, item.actorId, nowMs, item.durationMs, "head");
+  }
+
+  /** Quita el bocadillo o la carita con esa etiqueta (uno por actor). */
+  private dropLabel(label: string): void {
+    for (let i = this.items.length - 1; i >= 0; i--) {
+      const it = this.items[i] as Item;
+      if (it.node.label !== label) continue;
+      it.node.destroy({ children: true });
+      this.items.splice(i, 1);
+    }
+  }
+
+  /** Etiquetas de lo que hay pintado (tests y diagnóstico). */
+  labels(): string[] {
+    return this.items.map((it) => it.node.label);
   }
 
   extraClip(cmd: ExtraClipCommand, nowMs: number): void {

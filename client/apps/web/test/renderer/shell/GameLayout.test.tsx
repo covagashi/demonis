@@ -29,6 +29,8 @@ function fakeView() {
     setRenderScale: () => {},
     setDecorAnimations: () => {},
     setSpellEffects: () => {},
+    setFightAnimations: () => {},
+    showOverheads: () => {},
     setPaused: () => {},
     renderInfo: () => null,
     onActorAnimEvent: () => () => {},

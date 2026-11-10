@@ -91,6 +91,22 @@ export interface ChatLine {
   langText?: ChatLangText;
 }
 
+/**
+ * Lo que se pinta encima de la cabeza de un actor (sprint 51): el bocadillo de quien habla o
+ * piensa en el canal del mapa (`Chat.as:354-384`, `addSpriteBubble`) y la carita de `cS`
+ * (`Chat.as:438-451`, `SmileyOverHead`). `seq` crece con cada uno; la vista pinta los nuevos.
+ */
+export type ChatOverhead =
+  | {
+      seq: number;
+      actorId: number;
+      kind: "say" | "think";
+      /** Texto de red (con los `°n` de los objetos) y sus datos, para resolverlo con el lang. */
+      text: string;
+      itemsData: string;
+    }
+  | { seq: number; actorId: number; kind: "smiley"; smiley: number };
+
 /** Objeto enlazado en un mensaje: `[name]` en el texto, `templateId` y efectos de red. */
 export interface ChatItemRef {
   templateId: number;

@@ -79,6 +79,10 @@ describe("registry", () => {
           shift: false,
           alt: false,
         });
+      } else if (action.id.startsWith("movableSlot")) {
+        // Sprint 51 (H31): sin tecla por defecto. Las `Mayús+1..9` del lang chocan con los
+        // conmutadores de interfaz (`toggleTurnIllustration`, `toggleTransparency`...).
+        expect(action.defaults.main, action.id).toBeNull();
       } else if (entry.k === undefined) {
         // Sin tecla en el lang (SHOW_CELL): sin atajo por defecto.
         expect(action.defaults.main, action.id).toBeNull();
@@ -87,8 +91,9 @@ describe("registry", () => {
           flashBinding(entry.c, entry.k),
         );
       }
-      if (action.id === "passTurn") {
-        // Decisión del orquestador: alternativo `Space` ampliado (el lang no lo trae).
+      if (action.id === "passTurn" || action.id === "autocomplete") {
+        // Alternativos ampliados que el lang no trae: `Space` (decisión del orquestador) y `Tab`
+        // del autocompletado (sprint 51, H33).
         expect(entry.k2).toBeUndefined();
       } else if (entry.k2 === undefined) {
         expect(action.defaults.alt, `${action.id} alt`).toBeNull();

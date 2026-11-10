@@ -78,6 +78,7 @@ export const OUT_REGISTRY: readonly OutRegistryEntry[] = Object.freeze([
   { path: "hud.partyLocate", prefix: "PW", dir: "out" },
   { path: "chat.say", prefix: "BM", dir: "out" },
   { path: "chat.channel", prefix: "cC", dir: "out" },
+  { path: "chat.smiley", prefix: "BS", dir: "out" },
   { path: "demonis.cancelAutopilot", prefix: "YAC", dir: "out" },
   { path: "demonis.autopilotCancel", prefix: "YAC", dir: "out" },
   { path: "demonis.edgeQuery", prefix: "YEQ", dir: "out" },
