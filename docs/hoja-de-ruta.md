@@ -32,9 +32,14 @@ sigue en el historial de git (commit `dc819261`). Ferinia sigue en paralelo y no
 | W9 | 43 | Publicación en una web, páginas legales y retirada de Electron | W3 a W8 |
 | W9 | 46 | Todo el juego en español: clases modernas, bestiario, mensajes del lang y del servidor | Nada |
 | W10 | 44-45 | Kolizeum con fantasmas y liga mensual (las alas salen de la división). HECHO (6-nov-2026), diseño en `docs/pvp-fantasma.md` | W6 |
+| W11 | 47-53 | Paridad completa con el Flash: toda la interfaz antes de publicar. El 47 está HECHO; 48 a 52 por temas y el 53 audita y firma | Nada |
 
 El sprint S08 del servidor (`server/sprints/`) trae arreglos y datos de Demonis 1.14.8 y no
 depende de estas fases. El S09 tradujo al español el panel de administración (HECHO, 5-nov-2026).
+
+**Puerta de lanzamiento (decisión del usuario, 10-nov-2026).** El juego se publica cuando la
+interfaz esté completa, como mínimo. El orden queda: sprints 48 a 52, cierre en el 53 con la firma
+del usuario y después lo que falta del 43 (VPS) y del 42 (pago real de Ko-fi).
 
 ## Notas
 

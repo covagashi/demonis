@@ -1,6 +1,6 @@
 # Sprint 47: paridad completa con el Flash
 
-**Estado:** EN CURSO (desde el 9-nov-2026). **Depende de:** nada.
+**Estado:** HECHO (9 a 10-nov-2026; lo pendiente pasa a los sprints 48 a 53, ver «Reparto»). **Depende de:** nada.
 **Ejecutor:** OPUS para las ventanas nuevas (gremio, mercante, peleas ajenas); SONNET para el
 cableado de intenciones que ya existen y para los P2 con especificación cerrada.
 
@@ -39,10 +39,23 @@ paridad», más los de la revisión de la interfaz del 9-nov.
 - T6: H16 (carteles, libros, pergaminos y pistas; etapa `pnpm pipeline docs`).
 - Servidor: dos `switch` con caída de caso mal convertidos (`fL` en PvM y `tpCim`).
 
-Pendiente, en este orden: H19 (dibujar las espadas en su celda), H17, H21, H22, H23, H60, H64,
-H25, H26, H12 y los P2. Además, **T10**: auditar el resto de caídas de caso del Java (un `case` con
-cuerpo y sin `break` que sigue en el siguiente), porque la búsqueda de ramas vacías solo cubre
-una forma del fallo.
+Hecho después (9 y 10-nov-2026): H12, H19, H21, H22, H25, H26, H35, H36, H38, H41, H44, H47,
+H53, H56, H59, H60, H61, H62, H64 a H72 y parte de H50; H45 no aplica (el servidor no manda esas
+respuestas). Detalle en `../docs/backlog.md`.
+
+## Reparto de lo pendiente (10-nov-2026)
+
+El sprint 47 se cierra con lo hecho. Lo que queda pasa a sprints con un tema cada uno, para que
+quepan en una sesión:
+
+| Sprint | Huecos |
+|---|---|
+| [48](sprint-48-comercio-oficios.md) Comercio y oficios | H23, H28, H39, H48, H58 |
+| [49](sprint-49-gremio-casas-monturas.md) Gremio, casas y monturas | H37, H40, H49 y lo que queda de H61 y H67 |
+| [50](sprint-50-combate.md) Combate | H42, H43, captura de H19, parte de combate de H51 |
+| [51](sprint-51-hud-chat.md) HUD y chat | H27, H31, H32, H33, H34, H46, resto de H50, H57 |
+| [52](sprint-52-mundo-contenido.md) Mundo y contenido | H17, H29, H30, resto de H51, H63 |
+| [53](sprint-53-cierre-paridad.md) Cierre de la paridad | T9 y T10 de este sprint, H52 y las pruebas reales pendientes |
 
 ## Tareas
 

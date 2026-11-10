@@ -50,6 +50,16 @@ docker compose logs -f game   # esperar a que el game se registre en el login
 - Cada e2e **deja el mundo como lo encontró**: mismo mapa, sin pelea abierta y con el
   personaje vivo. El helper `resetCharacter()` (sprint 04) usa los comandos admin del
   servidor.
+- Puntos de mejora del gremio (sprint 47, H61): no hay orden de MJ que los dé. Se sube `capital`
+  en la tabla `world.entity.guilds` de `demonis_login` (el gremio 2 lo lidera `Dcuno`), se
+  reinicia el contenedor `game` (carga los gremios al arrancar) y, al acabar, se para el `game`
+  antes de devolver la fila a sus valores, porque el servidor la reescribe en cada mejora:
+
+  ```bash
+  docker exec demonis-mariadb mariadb -uroot -pdemonis -P3307 demonis_login \
+    -e 'update `world.entity.guilds` set capital=20 where id=2;'
+  docker compose restart game
+  ```
 - Los e2e se ejecutan **en serie** (`--pool=forks --poolOptions.forks.singleFork`): el
   servidor es un recurso compartido.
 
