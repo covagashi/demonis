@@ -16,6 +16,7 @@ import type {
   AddIngredientIntent,
   CraftNowIntent,
   CraftRepeatIntent,
+  DecraftIntent,
   IntentOutcome,
   RemoveIngredientIntent,
   ReplayLastCraftIntent,
@@ -178,4 +179,54 @@ export function replayLastCraftIntent(
   if (craft.lastRecipe === null) return refuse(state, "invalid");
   if (craft.repeat !== null) return refuse(state, "busy");
   return send(state, out.job.replay());
+}
+
+/** Skill del triturador (`area/map/GameCase.java:1295-1299`). */
+const DECRAFT_SKILL = 181;
+
+/**
+ * Triturador (sprint 48, H48): `EMO+<guid>|<n>` por cada objeto y `EK` en la misma tanda, como
+ * `Decraft.doRecycle` del Flash (`movementItems` y `ready`). Solo con el taller de la skill 181 vacío;
+ * cada objeto, de la bolsa y sin pasar de sus unidades; como mucho tantos objetos como casillas.
+ */
+export function decraftIntent(
+  state: SessionState,
+  intent: DecraftIntent,
+  _now: number,
+): IntentOutcome {
+  const craft = open(state);
+  if (typeof craft === "string") return refuse(state, craft);
+  if (craft.skillId !== DECRAFT_SKILL) return refuse(state, "invalid");
+  if (craft.ingredients.size > 0 || craft.repeat !== null) {
+    return refuse(state, "busy");
+  }
+  const { items } = intent;
+  if (items.length === 0 || items.length > craft.slots) {
+    return refuse(state, "invalid");
+  }
+  const seen = new Set<number>();
+  for (const { guid, quantity } of items) {
+    const item = state.inventory.items.get(guid);
+    if (item === undefined) return refuse(state, "notFound");
+    if (
+      seen.has(guid) ||
+      item.position !== -1 ||
+      !isCount(quantity) ||
+      quantity > item.quantity
+    ) {
+      return refuse(state, "invalid");
+    }
+    seen.add(guid);
+  }
+  return {
+    result: { ok: true },
+    state,
+    effects: [
+      ...items.map(({ guid, quantity }) => ({
+        type: "send" as const,
+        line: out.exchange.addItem(guid, quantity),
+      })),
+      { type: "send" as const, line: out.exchange.ready() },
+    ],
+  };
 }

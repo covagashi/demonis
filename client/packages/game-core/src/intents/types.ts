@@ -1199,6 +1199,7 @@ export type Intent =
   | PayKamasIntent
   | BankCraftReadIntent
   | BankCraftMakeIntent
+  | DecraftIntent
   | LoginIntent
   | SubmitNicknameIntent
   | SelectServerIntent
@@ -1287,6 +1288,11 @@ export interface RemoveIngredientIntent {
 /** `EK`: fabrica una vez (rechazo local sin ingredientes). */
 export interface CraftNowIntent {
   type: "craft";
+}
+/** Triturador (skill 181, sprint 48 H48): `EMO+` de cada objeto y `EK`. */
+export interface DecraftIntent {
+  type: "decraft";
+  items: readonly { guid: number; quantity: number }[];
 }
 /** `EMR<n>`: fabrica `n` veces (1 a 999). */
 export interface CraftRepeatIntent {

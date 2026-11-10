@@ -342,3 +342,105 @@ describe("BankCraftWindow (H58)", () => {
     expect(onClassic).toHaveBeenCalled();
   });
 });
+
+describe("ItemSheetWindow (H48)", () => {
+  const SHEET_LANG = {
+    lang: { NO_CONDITIONS: "Ninguna" },
+    items: {
+      I: {
+        u: {
+          "285": { n: "Harina de Trigo", t: 48, l: 1, w: 1, d: "Harina." },
+          "311": { n: "Agua", t: 48, l: 1, w: 1 },
+          "468": { n: "Pan de Amakna", t: 33, l: 1, w: 1, c: "" },
+        },
+        t: { "48": { n: "Cereal", t: 9 }, "33": { n: "Pan", t: 6 } },
+      },
+    },
+    crafts: {
+      CR: {
+        "468": [
+          [285, 1],
+          [311, 1],
+        ],
+      },
+    },
+  } as unknown as LangData;
+
+  it("shows the recipe and the recipes that use the item and links them", async () => {
+    const { ItemSheetWindow } = await import("../../src/panels/item-sheet");
+    const onOpen = vi.fn();
+    wrap(
+      <ItemSheetWindow
+        target={{ templateId: 285 }}
+        lang={SHEET_LANG}
+        onOpen={onOpen}
+        onClose={() => undefined}
+      />,
+    );
+    expect(screen.getByTestId("item-sheet").textContent).toContain("Harina.");
+    fireEvent.click(screen.getByRole("tab", { name: "Recetas asociadas" }));
+    expect(screen.getByText("No es posible crear este objeto.")).toBeTruthy();
+    const used = screen.getByTestId("item-sheet-used");
+    fireEvent.click(within(used).getByText("Pan de Amakna"));
+    expect(onOpen).toHaveBeenCalledWith(468);
+  });
+
+  it("opens from showItemSheet", async () => {
+    const { showItemSheet, useItemSheet, closeItemSheet } = await import(
+      "../../src/panels/item-sheet"
+    );
+    function Probe() {
+      const open = useItemSheet();
+      return <p data-testid="probe">{open?.target.templateId ?? "-"}</p>;
+    }
+    render(<Probe />);
+    expect(screen.getByTestId("probe").textContent).toBe("-");
+    const { act } = await import("@testing-library/react");
+    act(() => showItemSheet({ templateId: 468 }));
+    expect(screen.getByTestId("probe").textContent).toBe("468");
+    act(() => closeItemSheet());
+    expect(screen.getByTestId("probe").textContent).toBe("-");
+  });
+});
+
+describe("DecraftWindow (H48)", () => {
+  it("stages equipment and crushes it with one intent", async () => {
+    const { DecraftWindow } = await import("../../src/panels/craft");
+    const onIntent = vi.fn(() => ({ ok: true }) as IntentResult);
+    const amulet = { ...item(730034, 39, 2) };
+    const bread = item(1, 468, 3);
+    wrap(
+      <DecraftWindow
+        view={
+          {
+            skillId: 181,
+            slots: 8,
+            result: null,
+          } as unknown as import("@dc/game-core").CraftView
+        }
+        inventory={
+          new Map([
+            [730034, amulet],
+            [1, bread],
+          ])
+        }
+        lang={LANG}
+        superTypeOf={(id) => (id === 39 ? 1 : 6)}
+        onIntent={onIntent}
+        onClose={() => undefined}
+      />,
+    );
+    const bag = screen.getByTestId("decraft-bag");
+    // Solo el equipamiento (el pan no sale).
+    expect(within(bag).getAllByRole("button")).toHaveLength(1);
+    fireEvent.click(within(bag).getAllByRole("button")[0] as HTMLElement);
+    expect(screen.getByRole("status").textContent).toBe(
+      "Objetos a destruir: 1 / 8",
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Aceptar" }));
+    expect(onIntent).toHaveBeenCalledWith({
+      type: "decraft",
+      items: [{ guid: 730034, quantity: 1 }],
+    });
+  });
+});

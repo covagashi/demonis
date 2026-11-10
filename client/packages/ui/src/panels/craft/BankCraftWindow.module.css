@@ -164,3 +164,15 @@
 .notice[data-blocked] {
   color: var(--c-danger);
 }
+
+.medallion {
+  display: inline-flex;
+  flex: none;
+  width: calc(36 * var(--u));
+  height: calc(36 * var(--u));
+}
+
+.medallion img {
+  width: 100%;
+  height: 100%;
+}

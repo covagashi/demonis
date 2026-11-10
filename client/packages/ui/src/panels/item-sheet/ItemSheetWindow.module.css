@@ -1,0 +1,131 @@
+/* Ficha de objeto (sprint 48, H48): pergamino como el detalle del inventario. */
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  height: 100%;
+  min-height: 0;
+  font-family: var(--font-ui);
+  color: var(--c-text);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.top h4 {
+  margin: 0;
+  font-size: var(--fs-m);
+}
+
+.top h4[data-rarity="rare"] {
+  color: var(--c-rarity-rare);
+}
+
+.top h4[data-rarity="epic"] {
+  color: var(--c-rarity-epic);
+}
+
+.top h4[data-rarity="legendary"] {
+  color: var(--c-rarity-legendary);
+}
+
+.top small {
+  color: var(--c-text-muted);
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon[data-size="l"] {
+  width: calc(64 * var(--u));
+  height: calc(64 * var(--u));
+  border: var(--bw-1) solid var(--c-line);
+  border-radius: var(--radius-m);
+  background: var(--c-parch-100);
+}
+
+.icon[data-size="s"] {
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+}
+
+.icon img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.desc {
+  margin: 0;
+  font-size: var(--fs-s);
+  font-style: italic;
+  color: var(--c-text-muted);
+}
+
+.lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-s);
+  line-height: 1.55;
+}
+
+.lines li[data-kind="over"] {
+  font-weight: var(--fw-bold);
+  color: var(--c-info);
+}
+
+.lines li[data-kind="exo"] {
+  font-weight: var(--fw-bold);
+  color: var(--c-rarity-epic);
+}
+
+.empty {
+  margin: 0;
+  font-size: var(--fs-s);
+  font-style: italic;
+  color: var(--c-text-muted);
+}
+
+.sub {
+  margin: var(--space-2) 0 var(--space-1);
+  font-size: var(--fs-s);
+}
+
+.links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-1);
+  border: 0;
+  border-radius: var(--radius-m);
+  background: transparent;
+  font: inherit;
+  font-size: var(--fs-s);
+  text-align: left;
+  color: var(--c-text);
+  cursor: pointer;
+}
+
+.link:hover,
+.link:focus-visible {
+  background: var(--c-parch-200);
+  outline: none;
+}
+
+.recipes {
+  overflow-y: auto;
+}

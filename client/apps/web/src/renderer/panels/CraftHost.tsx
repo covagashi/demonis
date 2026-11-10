@@ -5,6 +5,7 @@
  */
 
 import {
+  itemSuperTypeOf,
   type LangData,
   type SessionState,
   selectBankCraftIngredients,
@@ -15,6 +16,7 @@ import {
 import {
   BankCraftWindow,
   CraftWindow,
+  DecraftWindow,
   useActiveSession,
   useActiveSessionDo,
 } from "@dc/ui";
@@ -86,6 +88,22 @@ export function CraftHost({
     gfx === null ? null : <JobMedallion baseUrl={assetsBaseUrl} gfx={gfx} />;
   const bankView = selectBankCraftView(state, lang);
   const leave = () => void send({ type: "leaveExchange" });
+  // Triturador (skill 181, sprint 48 H48): ventana propia como el `Decraft.as` del Flash.
+  if (view.skillId === 181) {
+    return (
+      <DecraftWindow
+        key={state.sessionId}
+        view={view}
+        inventory={state.inventory.items}
+        lang={lang}
+        iconFor={iconFor}
+        medallion={medallion}
+        superTypeOf={(id) => itemSuperTypeOf(lang, id)}
+        onIntent={send}
+        onClose={leave}
+      />
+    );
+  }
   if (bankView?.available === true && classic !== craftKey) {
     return (
       <BankCraftWindow

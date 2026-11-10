@@ -1,6 +1,8 @@
-import { type ReactElement, useState } from "react";
+import { parseItemEffects } from "@dc/game-core";
+import type { ReactElement } from "react";
 import { Tooltip } from "../../components/Tooltip";
 import { t } from "../../i18n";
+import { showItemSheet } from "../../panels/item-sheet/store";
 import { HudTip } from "../HudTip";
 import { chatInsertItem } from "./bus";
 import { itemRarity } from "./groups";
@@ -19,7 +21,6 @@ export function ItemLink({
   item,
   typeName,
 }: ItemLinkProps): ReactElement {
-  const [pinned, setPinned] = useState(false);
   const name =
     item.name === ""
       ? t("hud.chat.itemUnknown", { id: item.templateId })
@@ -30,11 +31,7 @@ export function ItemLink({
     ...(typeName === undefined || typeName === "" ? [] : [typeName]),
   ].join(" · ");
   return (
-    <Tooltip
-      side="top"
-      content={<HudTip title={name} detail={detail} />}
-      {...(pinned ? { open: true } : {})}
-    >
+    <Tooltip side="top" content={<HudTip title={name} detail={detail} />}>
       <button
         type="button"
         className={styles.link}
@@ -48,7 +45,15 @@ export function ItemLink({
             });
             return;
           }
-          setPinned((p) => !p);
+          // AS2 `Banner.as:3567-3575` (`ShowItemViewer`): el enlace abre la ficha del objeto.
+          let effects: ReturnType<typeof parseItemEffects> | undefined;
+          try {
+            effects =
+              item.effects === "" ? undefined : parseItemEffects(item.effects);
+          } catch {
+            effects = undefined;
+          }
+          showItemSheet({ templateId: item.templateId, effects });
         }}
       >
         [{name}]

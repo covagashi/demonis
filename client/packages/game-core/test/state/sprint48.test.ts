@@ -312,3 +312,46 @@ describe("sprint 48: fabricación con bolsa y banco (H58)", () => {
     ).toBeNull();
   });
 });
+
+// fixtures/golden/job/decraft.jsonl (Triturador del mapa 2051, amuleta 39).
+describe("sprint 48: Triturador (H48)", () => {
+  it("sends every EMO+ and EK at once and receives the fragment", () => {
+    let s = feed(reduce, worldState(), ["OAKOb23b2~27~2~~~100;", "ECK3|8;181"]);
+    expect(s.world.craft?.skillId).toBe(181);
+    const out = handleIntent(
+      s,
+      { type: "decraft", items: [{ guid: 730034, quantity: 1 }] },
+      0,
+    );
+    expect(lines(out.effects)).toEqual(["EMO+730034|1", "EK"]);
+    expect(
+      handleIntent(
+        s,
+        { type: "decraft", items: [{ guid: 730034, quantity: 3 }] },
+        0,
+      ).result,
+    ).toEqual({ ok: false, reason: "invalid" });
+    s = feed(reduce, out.state, [
+      "EMKO+730034|1",
+      "OQ730034|1",
+      "OAKOb23b3~20ba~1~~~0;",
+      "EcK;8378",
+    ]);
+    expect(s.world.craft?.result).toEqual({ templateId: 8378 });
+    expect(s.inventory.items.get(0xb23b3)?.templateId).toBe(8378);
+  });
+
+  it("refuses the crusher intent in a normal workshop", () => {
+    const s = feed(reduce, worldState(), [
+      "OAKOb23b2~27~2~~~100;",
+      "ECK3|2;27",
+    ]);
+    expect(
+      handleIntent(
+        s,
+        { type: "decraft", items: [{ guid: 730034, quantity: 1 }] },
+        0,
+      ).result,
+    ).toEqual({ ok: false, reason: "invalid" });
+  });
+});

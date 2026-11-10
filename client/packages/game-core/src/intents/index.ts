@@ -52,6 +52,7 @@ import {
   addIngredientIntent,
   craftIntent,
   craftRepeatIntent,
+  decraftIntent,
   removeIngredientIntent,
   replayLastCraftIntent,
   stopRepeatIntent,
@@ -571,6 +572,7 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   payKamas: true,
   bankCraftRead: true,
   bankCraftMake: true,
+  decraft: true,
   say: true,
   runCommand: true,
   dualClassQuery: true,
@@ -761,6 +763,8 @@ export function handleIntent(
       return bankCraftReadIntent(state, intent, now);
     case "bankCraftMake":
       return bankCraftMakeIntent(state, intent, now);
+    case "decraft":
+      return decraftIntent(state, intent, now);
     case "partyInvite":
       return partyInviteIntent(state, intent, now);
     case "acceptParty":

@@ -121,6 +121,24 @@ export async function launchApp(
         ? { storageState: storageFile }
         : {}),
     });
+    // Las réplicas suben de nivel (`AN`) y la ventana de subida de nivel del sprint 47 tapaba las
+    // ventanas de las capturas: sin ajustes guardados se empieza con ella oculta
+    // (`combat.hideLevelPopup`). `DC_UI_LEVEL_POPUP=1` la deja como en el juego.
+    if (process.env.DC_UI_LEVEL_POPUP !== "1") {
+      await context.addInitScript(() => {
+        try {
+          const key = "pippop:settings";
+          if (localStorage.getItem(key) === null) {
+            localStorage.setItem(
+              key,
+              JSON.stringify({ version: 1, combat: { hideLevelPopup: true } }),
+            );
+          }
+        } catch {
+          // sin almacenamiento: la ventana sale como en el juego
+        }
+      });
+    }
     const scenario = parsed.replay;
     if (scenario !== null) {
       const body = readFileSync(scenario, "utf8");

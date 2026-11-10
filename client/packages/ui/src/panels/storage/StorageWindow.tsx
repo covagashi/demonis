@@ -42,6 +42,7 @@ import { Window } from "../../components/Window";
 import { formatNumber } from "../../format";
 import { type I18nKey, t } from "../../i18n";
 import { itemName } from "../inventory/lookup";
+import { showItemSheet } from "../item-sheet/store";
 import styles from "./StorageWindow.module.css";
 
 export interface StorageWindowProps {
@@ -233,6 +234,15 @@ export function StorageWindow({
           disabled={locked}
           item={slotItem(item)}
           onClick={(event) => move(source, item, event.shiftKey)}
+          onContextMenu={(event) => {
+            event.preventDefault();
+            showItemSheet({
+              templateId: item.templateId,
+              effects: item.effects,
+              quantity: item.quantity,
+              rarity: item.rarity.tier,
+            });
+          }}
         />
       ))}
       {items.length === 0 && (

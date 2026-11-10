@@ -1,6 +1,6 @@
 # Sprint 48: comercio y oficios
 
-**Estado:** PENDIENTE (redactado el 10-nov-2026). Fase W11. **Depende de:** nada (sale del sprint 47,
+**Estado:** HECHO (10-nov-2026; informe en `reports/sprint-48.md`). Redactado el 10-nov-2026. Fase W11. **Depende de:** nada (sale del sprint 47,
 tarea T5 y parte de T7).
 **Ejecutor:** OPUS para el taller con cliente (T1) y la fabricación con el banco (T4), que son
 ventanas nuevas con estado compartido entre dos jugadores; SONNET para el resto.

@@ -1,5 +1,7 @@
 export const name = "@dc/game-core";
 
+/** Efectos comprimidos de red (`76#b#0#0#0d0+11`) a lista (enlaces de objeto del chat, sprint 48). */
+export { parseItemEffects } from "@dc/protocol";
 export { selectActorLabel } from "./actors/label";
 export { createActorLang } from "./actors/lang";
 export { selectActorFollowers, selectActorLook } from "./actors/look";
@@ -99,7 +101,9 @@ export {
   craftableCount,
   matchRecipe,
   type Recipe,
+  recipeFor,
   recipesForSkill,
+  recipesUsing,
 } from "./craft/recipes";
 export {
   CLASS_IDS,
@@ -689,6 +693,10 @@ export {
   type SkillStateCode,
   skillState,
 } from "./interactive/skillState";
+export {
+  describeItemConditions,
+  describeWeaponStats,
+} from "./items/conditions";
 export {
   type DescribedEffect,
   describeItemEffects,

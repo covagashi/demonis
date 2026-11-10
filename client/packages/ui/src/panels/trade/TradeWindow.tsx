@@ -13,6 +13,7 @@ import type {
   ExchangeState,
   Intent,
   IntentResult,
+  ItemEffect,
   ItemInstance,
   LangData,
   SessionState,
@@ -40,6 +41,7 @@ import { Window } from "../../components/Window";
 import { formatNumber } from "../../format";
 import { t } from "../../i18n";
 import { itemName } from "../inventory/lookup";
+import { showItemSheet } from "../item-sheet/store";
 import styles from "./TradeWindow.module.css";
 
 export interface TradeWindowProps {
@@ -166,6 +168,14 @@ export function TradeWindow({
       ...(tier === null ? {} : { rarity: rarityName(tier) }),
     };
   };
+
+  // Clic derecho: ficha del objeto (sprint 48, H48).
+  const sheetOf =
+    (templateId: number, effects: readonly ItemEffect[], quantity: number) =>
+    (event: { preventDefault(): void }): void => {
+      event.preventDefault();
+      showItemSheet({ templateId, effects, quantity });
+    };
 
   const items = state.inventory.items;
   const bag = useMemo(
@@ -349,6 +359,11 @@ export function TradeWindow({
                       item={toSlotItem(item.templateId, qty, item.rarity.tier)}
                       dragData={`${OFFERED_PREFIX}${item.guid.toString(16)}`}
                       onClick={() => withdraw(item, qty)}
+                      onContextMenu={sheetOf(
+                        item.templateId,
+                        item.effects,
+                        qty,
+                      )}
                     />
                   </span>
                 </Tooltip>
@@ -408,6 +423,11 @@ export function TradeWindow({
                   <span className={styles.cell}>
                     <ItemSlot
                       item={toSlotItem(item.templateId, item.qty, item.rarity)}
+                      onContextMenu={sheetOf(
+                        item.templateId,
+                        item.effects,
+                        item.qty,
+                      )}
                     />
                   </span>
                 </Tooltip>
@@ -448,6 +468,7 @@ export function TradeWindow({
                     item={toSlotItem(item.templateId, free, item.rarity.tier)}
                     dragData={item.guid.toString(16)}
                     onClick={() => offer(item, free)}
+                    onContextMenu={sheetOf(item.templateId, item.effects, free)}
                   />
                 </span>
               </Tooltip>

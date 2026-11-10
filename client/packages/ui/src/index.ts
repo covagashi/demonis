@@ -250,12 +250,15 @@ export {
 export type {
   BankCraftWindowProps,
   CraftWindowProps,
+  DecraftWindowProps,
   HarvestBarProps,
 } from "./panels/craft";
 export {
   BANK_CRAFT_TIMEOUT_MS,
   BankCraftWindow,
   CraftWindow,
+  DecraftWindow,
+  FRAGMENT_TEMPLATE,
   HARVEST_GAIN_MS,
   HarvestBar,
 } from "./panels/craft";
@@ -334,6 +337,16 @@ export {
   houseTagText,
   parseHousePrice,
 } from "./panels/house";
+export type {
+  ItemSheetTarget,
+  ItemSheetWindowProps,
+} from "./panels/item-sheet";
+export {
+  closeItemSheet,
+  ItemSheetWindow,
+  showItemSheet,
+  useItemSheet,
+} from "./panels/item-sheet";
 export type { JobOptionsValue, JobsPanelProps } from "./panels/jobs";
 export { JobsPanel } from "./panels/jobs";
 export type {

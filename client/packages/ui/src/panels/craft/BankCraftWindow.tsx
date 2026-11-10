@@ -126,7 +126,9 @@ export function BankCraftWindow({
       <div className={styles.root}>
         <section className={styles.list} aria-label={t("craft.bank.recipes")}>
           <h3>
-            {medallion}
+            {medallion != null && (
+              <span className={styles.medallion}>{medallion}</span>
+            )}
             {t("craft.bank.recipesLevel", {
               level: view.level === null ? "…" : view.level,
             })}

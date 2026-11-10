@@ -34,6 +34,7 @@ import { formatNumber } from "../../format";
 import { HudTip } from "../../hud/HudTip";
 import { t } from "../../i18n";
 import { itemName, itemTypeName } from "../inventory/lookup";
+import { showItemSheet } from "../item-sheet/store";
 import styles from "./NpcShop.module.css";
 
 export interface NpcShopProps {
@@ -140,7 +141,13 @@ function Row({
     subtitle ?? "",
   ].filter((part) => part !== "");
   return (
-    <li className={styles.row}>
+    <li
+      className={styles.row}
+      onContextMenu={(event) => {
+        event.preventDefault();
+        showItemSheet({ templateId });
+      }}
+    >
       <span className={styles.icon}>
         <ItemSlot
           size="s"

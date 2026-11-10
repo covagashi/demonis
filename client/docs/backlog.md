@@ -638,7 +638,7 @@ P2 (cosmético o de uso raro):
 - NO APLICA (9-nov-2026, sprint 47: el servidor no manda esas respuestas, no hay nada que pintar) H45 (P2), `panels/dialog`: Respuestas sin etiqueta (Fin, Oficio, Boda): el servidor no las manda.
 - H46 (P2), `panels/options`: Cuatro opciones ocultas sin consumidor (transparencia, animaciones de pelea, ventana de nivel, censura).
 - RESUELTO (9-nov-2026, sprint 47) H47 (P2), StatsJob, `Apc`, `Apk`: Reiniciar características desde la ficha.
-- H48 (P2), Decraft, ItemViewer, ItemUtility: Vista propia de rotura (skill 181) y ficha de objeto desde el clic derecho.
+- RESUELTO (10-nov-2026, sprint 48; Triturador probado contra el Docker con `record-sprint48.ts decraft`; ficha con efectos, condiciones, características, panoplia y recetas asociadas) H48 (P2), Decraft, ItemViewer, ItemUtility: Vista propia de rotura (skill 181) y ficha de objeto desde el clic derecho.
 - H49 (P2), `panels/house`: Etiqueta de dueño sobre la puerta sin montar (backlog del sprint 24).
 - RESUELTO EN PARTE (9-nov-2026, sprint 47: ir junto a la pareja y seguirla desde Amigos; falta el nombre del actor al pasar el ratón) H50 (P2), `FJ`, StringCourse: Ir junto a la pareja; nombre del actor al pasar el ratón.
 - H51 (P2), Acciones menores del mundo: `GA507` (skill sin objeto), `GA618`/`GA619` (boda), `GA906` (agresión), `GA909` (atacar recaudador), `GP` (modo JcJ), `GF`, `GDE`, `AC` (cambio de clase), `AR`, `OrM` S→C, `eD`, `eUE`; capa de misiones del mapa del mundo vacía.

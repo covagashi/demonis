@@ -20,6 +20,7 @@ import { Tooltip } from "../../components/Tooltip";
 import { formatNumber } from "../../format";
 import { t } from "../../i18n";
 import { itemName, itemPods } from "../inventory/lookup";
+import { showItemSheet } from "../item-sheet/store";
 import styles from "./HdvWindow.module.css";
 import {
   conditionLines,
@@ -284,7 +285,19 @@ function Offers({
         </Button>
       );
       return (
-        <tr key={row.lineId} className={styles.offerRow} data-line={row.lineId}>
+        <tr
+          key={row.lineId}
+          className={styles.offerRow}
+          data-line={row.lineId}
+          onContextMenu={(event) => {
+            event.preventDefault();
+            showItemSheet({
+              templateId: row.templateId,
+              effects: offer.effects,
+              rarity: offer.rarity.tier,
+            });
+          }}
+        >
           <td className={styles.offerIcon}>
             <Icon src={iconFor?.(row.templateId)} className={styles.icon24} />
           </td>

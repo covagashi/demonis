@@ -32,6 +32,7 @@ import { Window } from "../../components/Window";
 import { formatNumber } from "../../format";
 import { t } from "../../i18n";
 import { itemName } from "../inventory/lookup";
+import { showItemSheet } from "../item-sheet/store";
 import { tradePeerName } from "../trade/TradeWindow";
 import trade from "../trade/TradeWindow.module.css";
 import styles from "./SecureCraftWindow.module.css";
@@ -192,6 +193,7 @@ export function SecureCraftWindow({
       item: ItemSlotItem;
       name: string;
       onClick?: () => void;
+      templateId?: number;
     }[],
     label: string,
     min = GRID_CELLS,
@@ -216,6 +218,16 @@ export function SecureCraftWindow({
                 {...(entry.onClick === undefined
                   ? {}
                   : { onClick: entry.onClick })}
+                {...(entry.templateId === undefined
+                  ? {}
+                  : {
+                      onContextMenu: (event: { preventDefault(): void }) => {
+                        event.preventDefault();
+                        showItemSheet({
+                          templateId: entry.templateId as number,
+                        });
+                      },
+                    })}
               />
             </span>
           </Tooltip>
@@ -230,6 +242,7 @@ export function SecureCraftWindow({
     return [
       {
         key: guid,
+        templateId: item.templateId,
         name: itemName(lang, item.templateId),
         item: slot(item.templateId, offered.qty, item.rarity.tier),
         onClick: () => move("table", false, guid, offered.qty),
@@ -238,6 +251,7 @@ export function SecureCraftWindow({
   });
   const theirs = [...exchange.distant.items].map(([guid, d]) => ({
     key: guid,
+    templateId: d.templateId,
     name: itemName(lang, d.templateId),
     item: slot(d.templateId, d.qty, d.rarity),
   }));
@@ -451,6 +465,15 @@ export function SecureCraftWindow({
                       item={slot(item.templateId, free, item.rarity.tier)}
                       disabled={mode === "pay" && !isClient}
                       onClick={() => fromBag(item, free)}
+                      onContextMenu={(event) => {
+                        event.preventDefault();
+                        showItemSheet({
+                          templateId: item.templateId,
+                          effects: item.effects,
+                          quantity: item.quantity,
+                          rarity: item.rarity.tier,
+                        });
+                      }}
                     />
                   </span>
                 </Tooltip>

@@ -51,6 +51,7 @@ import { Window } from "../../components/Window";
 import { formatNumber } from "../../format";
 import { type I18nKey, t } from "../../i18n";
 import { useSetting } from "../../settings/useSettings";
+import { showItemSheet } from "../item-sheet/store";
 import { QuickSetDialog } from "../quick-sets/QuickSetDialog";
 import { blockedText, QuickSetStrip } from "../quick-sets/QuickSetStrip";
 import { useQuickSetSlots } from "../quick-sets/useQuickSetSlots";
@@ -378,6 +379,18 @@ export function InventoryPanel({
         disabled: inFight,
         reason: t("inventory.fight"),
         onSelect: () => askQuantity("destroy", item),
+      },
+      // Ficha completa (sprint 48, H48; AS2 `ItemViewer.as`).
+      {
+        id: "sheet",
+        label: t("itemSheet.open"),
+        onSelect: () =>
+          showItemSheet({
+            templateId: item.templateId,
+            effects: item.effects,
+            quantity: item.quantity,
+            rarity: item.rarity.tier,
+          }),
       },
     );
     menu.openAt(

@@ -128,3 +128,35 @@ export function craftableCount(
   }
   return Number.isFinite(count) ? count : 0;
 }
+
+/** Receta que fabrica `templateId` (`crafts.CR`), o `null` (sprint 48, H48; AS2 `ItemUtility.as`). */
+export function recipeFor(lang: LangData, templateId: number): Recipe | null {
+  return recipeOf(lang, templateId);
+}
+
+const usageIndexes = new WeakMap<LangData, Map<number, number[]>>();
+
+/**
+ * Plantillas cuyas recetas llevan `templateId` como ingrediente, en el orden del lang («Recetas en
+ * las que interviene este objeto», `ItemUtility.as`). Un índice por objeto `lang`.
+ */
+export function recipesUsing(lang: LangData, templateId: number): Recipe[] {
+  let index = usageIndexes.get(lang);
+  if (index === undefined) {
+    index = new Map();
+    for (const key of Object.keys(family(lang, "crafts", "CR"))) {
+      const recipe = recipeOf(lang, Number(key));
+      if (recipe === null) continue;
+      for (const ing of recipe.ingredients) {
+        const list = index.get(ing.templateId);
+        if (list === undefined) index.set(ing.templateId, [recipe.resultId]);
+        else if (!list.includes(recipe.resultId)) list.push(recipe.resultId);
+      }
+    }
+    usageIndexes.set(lang, index);
+  }
+  return (index.get(templateId) ?? []).flatMap((id) => {
+    const r = recipeOf(lang, id);
+    return r === null ? [] : [r];
+  });
+}

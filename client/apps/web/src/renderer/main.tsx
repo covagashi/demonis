@@ -56,6 +56,7 @@ import { GuildHost } from "./panels/GuildHost";
 import { HdvHost } from "./panels/HdvHost";
 import { HouseHost } from "./panels/HouseHost";
 import { InventoryPanels } from "./panels/InventoryPanels";
+import { ItemSheetHost } from "./panels/ItemSheetHost";
 import { LeagueHost } from "./panels/LeagueHost";
 import { MerchantHost } from "./panels/MerchantHost";
 import { MountCertificateHost } from "./panels/MountCertificateHost";
@@ -329,6 +330,7 @@ async function start(): Promise<void> {
           <ParkHost lang={lang} />
           <CraftHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <CrafterBookHost lang={lang} />
+          <ItemSheetHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <FmHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <EncyclopediaHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <AchievementsHost assetsBaseUrl={assetsBaseUrl} />
