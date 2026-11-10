@@ -529,7 +529,10 @@ export function OptionsWindow({
     }
     return (
       <div className={styles.section}>
-        <h3 className={styles.heading}>{t(def.label)}</h3>
+        <div className={styles.headingRow}>
+          <h3 className={styles.heading}>{t(def.label)}</h3>
+          <small className={styles.footnote}>{t("options.footnote")}</small>
+        </div>
         <div className={styles.rows}>{body}</div>
       </div>
     );
@@ -554,7 +557,7 @@ export function OptionsWindow({
                 : "options.reset",
             )}
           </Button>
-          <small className={styles.footnote}>{t("options.footnote")}</small>
+          <span className={styles.spacer} />
           {gameMenu !== undefined && (
             <>
               <Button

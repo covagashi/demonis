@@ -75,7 +75,8 @@ recaudador y árbol genealógico.
 - `test:ui`: `sprint24-mount` (lleva ya el botón «Árbol genealógico»), las cuatro de `sprint30-options` (pie con
   «Cambiar de personaje» y «Desconectar» del sprint 47, `64d869fe`, sin regenerar) y `sprint27-plus-menu` (siete entradas
   desde «Peleas», `8d52e88c`; la spec esperaba seis). Capturas regeneradas tras revisarlas. En el pie de Opciones la nota
-  «Los cambios se aplican al momento» queda en cinco líneas: es cosmético y se deja para el sprint 51 (HUD).
+  «Los cambios se aplican al momento» quedaba en cinco líneas; arreglado después del cierre (10-nov): va junto al título
+  de la sección y las cuatro capturas de `sprint30-options` están regeneradas.
 - `record-sprint49.ts`: la primera pasada no devolvió la fila del gremio (mariadb escapa el tabulador); se devolvió a mano
   con el game parado y el script usa ya `#` como separador.
 
@@ -92,5 +93,5 @@ recaudador y árbol genealógico.
 
 ## Pendiente
 
-Nada del sprint. Del servidor, sin investigar: `gITp+` llega sin atacantes y al abandonar el atacante no llega `gAS`
-(`docs/server-issues.md`).
+Nada. Los dos fallos del servidor que quedaban (`gITp+` sin atacantes y sin `gAS` al abandonar el atacante) se
+arreglaron después del cierre (10-nov, `docs/server-issues.md`); `collector-defense` y `boosts-points` están regrabados.

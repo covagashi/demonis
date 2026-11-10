@@ -222,12 +222,13 @@ fun Fight.leftFight(playerCaster: Player?, playerTarget: Player?) {
                             SocketManager.GAME_SEND_MAP_FIGHT_COUNT_TO_MAP(World.world.getMap(this.getMap().getId())!!)
                             SocketManager.GAME_SEND_GAME_REMFLAG_PACKET_TO_MAP(this.getMapOld(), this.getInit0().getId())
                             if (getType() == Constant.FIGHT_TYPE_PVT) {
-                                // FIXME
-                                World.world.getGuild(getGuildId()).getPlayers().stream().filter { player -> player != null && player.isOnline() }.forEach { player -> 
-                                    SocketManager.GAME_SEND_gITM_PACKET(player, Collector.parseToGuild(player.getGuild()!!.id))
-                                    SocketManager.GAME_SEND_MESSAGE(player, "Tu recaudador gana la victoria.") }
+                                // El atacante se va en la colocación: el recaudador sobrevive (gAS), como al ganar.
                                 this.getCollector()!!.inFight = 0
                                 this.getCollector()!!.inFightId = -1
+                                this.getCollector()!!.clearDefenseFight()
+                                World.world.getGuild(getGuildId()).getPlayers().stream().filter { player -> player != null && player.isOnline() }.forEach { player -> 
+                                    SocketManager.GAME_SEND_gITM_PACKET(player, Collector.parseToGuild(player.getGuild()!!.id))
+                                    SocketManager.GAME_SEND_PERCO_INFOS_PACKET(player, this.getCollector()!!, "S") }
                                 World.world.getMap(this.getCollector()!!.map)!!.getPlayers().stream().filter { player -> player != null }
                                         .forEach { player -> SocketManager.GAME_SEND_MAP_PERCO_GMS_PACKETS(player.getGameClient(), player.getCurMap()) }
                             }

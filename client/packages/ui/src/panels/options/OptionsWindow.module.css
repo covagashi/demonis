@@ -13,6 +13,14 @@
   min-height: 0;
 }
 
+.headingRow {
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
 .heading {
   flex: none;
   margin: 0;
@@ -91,8 +99,12 @@
   gap: var(--space-3);
 }
 
-.footnote {
+.spacer {
   flex: 1;
+}
+
+/* Junto al título de la sección: en el pie no cabe en una línea al lado de cuatro botones. */
+.footnote {
   font-size: var(--fs-s);
   color: var(--c-text-muted);
 }

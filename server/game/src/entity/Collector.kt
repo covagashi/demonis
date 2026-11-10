@@ -427,9 +427,15 @@ class Collector(val id: Int, var map: Short, var cell: Int, private val orientat
 
         @JvmStatic
         fun parseAttaque(perso: Player, guildID: Int) {
+            parseAttaque(perso, guildID, null)
+        }
+
+        /** [current]: el combate que aún no está en la lista del mapa (se avisa desde su constructor). */
+        @JvmStatic
+        fun parseAttaque(perso: Player, guildID: Int, current: fight.Fight?) {
             for (Collector in World.world.collectors.entries)
                 if (Collector.value.inFight > 0 && Collector.value.guildId == guildID)
-                    SocketManager.GAME_SEND_gITp_PACKET(perso, parseAttaqueToGuild(Collector.value.id, Collector.value.map, Collector.value.inFightId))
+                    SocketManager.GAME_SEND_gITp_PACKET(perso, parseAttaqueToGuild(Collector.value.id, Collector.value.map, Collector.value.inFightId, current))
         }
 
         @JvmStatic
@@ -441,12 +447,20 @@ class Collector(val id: Int, var map: Short, var cell: Int, private val orientat
 
         @JvmStatic
         fun parseAttaqueToGuild(id: Int, map: Short, fightId: Int): String {
+            return parseAttaqueToGuild(id, map, fightId, null)
+        }
+
+        @JvmStatic
+        fun parseAttaqueToGuild(id: Int, map: Short, fightId: Int, current: fight.Fight?): String {
             val str = StringBuilder()
             str.append("+").append(id)
             val gameMap = World.world.getMap(map)
 
             if (gameMap != null) {
-                gameMap.fights.stream().filter { fight -> fight.getId() == fightId }.forEach { fight ->
+                val fights = gameMap.fights.filter { fight -> fight.getId() == fightId }.toMutableList()
+                if (fights.isEmpty() && current != null && current.getCollector()?.id == id)
+                    fights.add(current)
+                fights.forEach { fight ->
                     fight.getFighters(1).stream().filter { f -> f.player != null }.forEach { f ->
                         str.append("|")
                         str.append(Integer.toString(f.player!!.id, 36)).append(";")

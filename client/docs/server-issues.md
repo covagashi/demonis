@@ -174,9 +174,17 @@ cada miembro que lo recibe (`:8330-8331`, la variable de la lambda tapa a `this.
 `gITP-` lleva el id de quien se va. Probado con `record-sprint49.ts collector`: `gTJ-10000` da `gITP+`, `gTV-10000` da
 `gITP--10000|12` (Dcuno) y el defensor entra en la pelea al acabar la colocación (`fixtures/golden/guild/collector-defense.jsonl`).
 
-Sin arreglar ni investigar (no bloquean el sprint): `gITp+-10000` llega sin atacantes aunque Dcdos ataca
-(`Collector.parseAttaqueToGuild` lista `getFighters(1)`; falta comprobar qué equipo es) y, si el atacante abandona, no
-llega `gAS`, solo el `cs` «Tu recaudador gana la victoria» (`FightEnd.kt:628` manda la `S` en otra rama).
+## ~~`gITp+` sin atacantes; sin `gAS` cuando el atacante abandona~~ RESUELTO (10-nov-2026)
+
+El combate contra el recaudador avisa al gremio desde su constructor (`Demonis/02-game/src/fight/Fight.java`, constructor
+con `Collector`), antes de que `GameMap.startFightVersusPercepteur` lo meta en la lista de combates del mapa, así que
+`Collector.parseAttaqueToGuild` no lo encontraba y `gITp+<id>` salía sin atacantes (el equipo, `getFighters(1)` = equipo 0,
+era el correcto). Arreglado en `server/game/src/entity/Collector.kt` (`parseAttaque` y `parseAttaqueToGuild` aceptan el
+combate en curso) y `fight/Fight.kt` (lo pasa el constructor). Si el atacante se iba en la colocación, la rama de
+abandono de `FightEnd.kt` solo mandaba el texto «Tu recaudador gana la victoria» y no vaciaba la defensa; ahora manda
+`gAS` como al ganar (`GAME_SEND_PERCO_INFOS_PACKET` con la `S`) y llama a `clearDefenseFight`. Probado con
+`record-sprint49.ts boosts collector`: `gITp+-10000|13;Dcdos;30;0;` y, tras el `GQ` de Dcdos, `gAS2o,z|-1|-1|2`
+(`fixtures/golden/guild/collector-defense.jsonl`, regrabado).
 
 ## ~~`OM` de equipar y desequipar no hace nada: bloque convertido en lambda sin invocar~~ RESUELTO (23-oct-2026, con permiso del usuario)
 

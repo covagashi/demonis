@@ -924,7 +924,7 @@ class Fight {
                 continue
             if (z.isOnline()) {
                 SocketManager.GAME_SEND_gITM_PACKET(z, Collector.parseToGuild(z.getGuild()!!.id))
-                Collector.parseAttaque(z, getGuildId())
+                Collector.parseAttaque(z, getGuildId(), this)
                 Collector.parseDefense(z, getGuildId())
                 SocketManager.SEND_gA_PERCEPTEUR(z, str)
             }
