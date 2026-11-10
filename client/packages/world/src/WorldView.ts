@@ -329,6 +329,9 @@ export function createWorldView(
     extraClip(cmd) {
       bubbles?.extraClip(cmd, fxNow());
     },
+    cellMark(cmd) {
+      bubbles?.cellMark(cmd, fxNow());
+    },
     slide(actorId) {
       retained.dropMove(actorId);
       const model = actors.get(actorId);
@@ -589,7 +592,12 @@ export function createWorldView(
     highlights.set([...fightScene.highlights.values()]);
     teamMarks = new TeamMarks(layers.object2, layers.overlay, views);
     points = new Points(layers.overlay, views);
-    bubbles = new Bubbles(layers.overlay, views);
+    bubbles = new Bubbles(layers.overlay, views, {
+      cellPos,
+      ...(options.fightClipUrl === undefined
+        ? {}
+        : { flagUrl: options.fightClipUrl("flag") }),
+    });
     applyFightModel();
     applyCursor();
   }
@@ -719,6 +727,7 @@ export function createWorldView(
         built.layers().overlay,
         current,
         options.itemIconUrl,
+        options.fightClipUrl,
       );
       markerOverlay = new ArchimonsterMarkers(
         built.layers().overlay,
@@ -1055,6 +1064,20 @@ export function createWorldView(
       input.refreshHover();
     },
 
+    centerOnActor(id) {
+      const p = actorPos(id);
+      if (p === null) return false;
+      camera.centerOn(p.x, p.y);
+      applyCamera();
+      input.refreshHover();
+      return true;
+    },
+
+    actorToScreen(id) {
+      const p = actorPos(id);
+      return p === null ? null : camera.mapToScreen(p.x, p.y);
+    },
+
     flashCells(cells, _kind) {
       flashes?.add(cells, now());
     },
@@ -1115,6 +1138,7 @@ export function createWorldView(
       overlays: () => ({
         edges: edgeOverlay?.drawn() ?? [],
         markers: markerOverlay?.drawn() ?? [],
+        pins: [...(pinOverlay?.drawn() ?? [])],
       }),
       daylight: () => (renderer === null ? null : { ...daylight }),
       tactic: (): WorldTacticState => ({

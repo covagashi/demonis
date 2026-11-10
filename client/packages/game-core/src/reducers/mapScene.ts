@@ -5,6 +5,7 @@
  */
 
 import type { ActorWire, PacketOf } from "@dc/protocol";
+import { pushEvent } from "../fight/util";
 import type { MapSceneState } from "../state/mapScene";
 import { createMapSceneState } from "../state/mapScene";
 import type { SessionState } from "../state/types";
@@ -84,16 +85,35 @@ export function reduceGroundObjects(
   return withScene(state, { ...scene, groundObjects });
 }
 
-/** `Gf`: guarda la última celda marcada por el luchador. Misma marca: mismo `state`. */
+/**
+ * `Gf`: guarda la última celda marcada por el luchador y, en pelea, añade el hito `flag` (sprint 50,
+ * H43): `fightFx` pinta la bandera de `clips/flag.swf` y `fightLog` escribe `PLAYER_SET_FLAG`, cada
+ * vez que llega, aunque la celda se repita (`Game.as:onFlag`). Fuera de pelea, misma marca: mismo
+ * `state`.
+ */
 export function reduceCellMark(
   state: SessionState,
   packet: PacketOf<"map.cellMark">,
+  now: number,
 ): SessionState {
   const scene = state.world.mapScene;
-  if (scene.cellMarks.get(packet.fighterId) === packet.cell) return state;
-  const cellMarks = new Map(scene.cellMarks);
-  cellMarks.set(packet.fighterId, packet.cell);
-  return withScene(state, { ...scene, cellMarks });
+  const marked =
+    scene.cellMarks.get(packet.fighterId) === packet.cell
+      ? state
+      : withScene(state, {
+          ...scene,
+          cellMarks: new Map(scene.cellMarks).set(
+            packet.fighterId,
+            packet.cell,
+          ),
+        });
+  if (state.fight === null) return marked;
+  return pushEvent(
+    marked,
+    packet.fighterId,
+    { t: "flag", id: packet.fighterId, cell: packet.cell },
+    now,
+  );
 }
 
 /** Cada `GDM` corto vacía la escena: los paquetes del mapa nuevo llegan después. */

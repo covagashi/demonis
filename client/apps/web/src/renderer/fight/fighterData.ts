@@ -30,11 +30,16 @@ function stateName(lang: LangData, stateId: number): string {
   return typeof n === "string" && n !== "" ? n : `estado ${stateId}`;
 }
 
-/** Reto del lang `fightChallenge` (`FC[tipo]`: `n` nombre, `d` objetivo con `%1` = objetivo). */
+/**
+ * Reto del lang `fightChallenge` (`FC[tipo]`: `n` nombre, `d` objetivo con `%1` = objetivo, `g`
+ * icono). `targetName` va ya con su nivel («Nombre (Niv. 12)», `FightChallengeData.as`). Con
+ * `assetsBaseUrl`, el icono es `icons/challenges/<g>.svg` (sprint 50, H43).
+ */
 export function challengeInfo(
   lang: LangData,
   type: number,
   targetName: string | null,
+  assetsBaseUrl?: string,
 ): FightChallengeInfo | undefined {
   const entry = rec(rec(rec(lang.fightChallenge)?.FC)?.[String(type)]);
   if (entry === null) return undefined;
@@ -43,7 +48,10 @@ export function challengeInfo(
   return {
     name,
     objective: objective.replace(/%1/g, targetName ?? "?"),
-    icon: null,
+    icon:
+      assetsBaseUrl === undefined || typeof entry.g !== "number"
+        ? null
+        : `${assetsBaseUrl}icons/challenges/${entry.g}.svg`,
   };
 }
 

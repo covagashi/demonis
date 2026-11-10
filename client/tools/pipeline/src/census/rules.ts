@@ -60,6 +60,8 @@ export const PATH_RULES: PathRule[] = [
     sub: () => "creature",
   },
   {
+    // Espadas de las peleas del mapa (`CHALLENGE_CLIP_FILE_*`, `dofus/Constants.as:125-133`): no
+    // son actores; `shapes-icons` saca su raíz a `icons/fights/<n>.svg` (sprint 50, T5).
     re: /^clips\/sprites\/[0-8]\.swf$/,
     category: "ui",
     sub: () => "challengeClip",

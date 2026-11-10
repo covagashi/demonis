@@ -106,6 +106,28 @@ describe("world model overlays (sprint 29, T8)", () => {
   });
 });
 
+describe("fight sword clips (sprint 50, T5)", () => {
+  it("picks the Flash clip by team type and alignment (getTeamFileFromType)", () => {
+    const w = enterWorld({ id: "pin2" });
+    // Duelo de un ángel contra un demonio; recaudador contra un neutro; monstruos de alineación 1.
+    w.emit("Gc+5;0|10;100;0;1|11;102;0;2");
+    w.emit("Gc+6;5|12;200;0;-1|-3;202;3;-1");
+    w.emit("Gc+7;4|13;250;0;0|-4;252;1;1");
+    const pins = selectWorldModel(w.session.getState()).pins ?? [];
+    const clips = pins.flatMap((p) =>
+      p.kind === "swords" ? [[p.cell, p.clip]] : [],
+    );
+    expect(clips).toEqual([
+      [100, 1],
+      [102, 2],
+      [200, 0],
+      [202, 4],
+      [250, 0],
+      [252, 1],
+    ]);
+  });
+});
+
 describe("world model pins (sprint 47, H19 y H25)", () => {
   it("fight swords and ground objects become pins by cell and diff as overlay.pins", () => {
     const w = enterWorld({ id: "pin1" });
@@ -116,8 +138,8 @@ describe("world model pins (sprint 47, H19 y H25)", () => {
     const after = selectWorldModel(w.session.getState());
     expect(after.pins).toEqual([
       { kind: "item", cell: 120, templateId: 1234, park: false },
-      { kind: "swords", cell: 271, fightId: 3, side: 1 },
-      { kind: "swords", cell: 300, fightId: 3, side: 0 },
+      { kind: "swords", cell: 271, fightId: 3, side: 1, clip: 3 },
+      { kind: "swords", cell: 300, fightId: 3, side: 0, clip: 0 },
     ]);
     expect(diffWorld(before, after)).toContainEqual({
       kind: "overlay.pins",

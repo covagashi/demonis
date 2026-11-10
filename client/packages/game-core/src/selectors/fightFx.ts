@@ -25,6 +25,8 @@ const CRITICAL_MISS_MS = 2000;
 /** Provisional: duración de `highlight.swf` por confirmar con las capturas del Flash (T4). */
 const TURN_CLIP_MS = 1000;
 const CRITICAL_MISS_TEXT = "¡Fallo crítico!";
+/** `clips/flag.swf`: 147 fotogramas a 40 fps (censo del pipeline). */
+const FLAG_CLIP_MS = 3675;
 
 /** `" -12"` si negativo, `"+8"` si positivo (`FightPointAnimManager.as`). */
 function signed(delta: number): string {
@@ -170,6 +172,15 @@ function commandsOf(
             },
           ]
         : [];
+    case "flag":
+      return [
+        {
+          kind: "cellMark",
+          actorId: action.id,
+          cell: action.cell,
+          durationMs: FLAG_CLIP_MS,
+        },
+      ];
     default:
       // `state`, `buff`, mensajes, `trap`, `glyph`, `dodgeAp`, `dodgeMp` y el resto: solo log.
       return [];

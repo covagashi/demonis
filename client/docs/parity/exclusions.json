@@ -530,20 +530,8 @@
   {
     "prefix": "GP",
     "dir": "out",
-    "reason": "Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "Gd",
-    "dir": "out",
-    "reason": "Diferido (P2, H43): retos y casilla marcada; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "Gf",
-    "dir": "out",
-    "reason": "Diferido (P2, H43): retos y casilla marcada; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+    "reason": "Quitado a propósito (sprint 50, pregunta 1; decisión 50-1): sin agresiones (sprint 40, decisión del usuario del 4-nov-2026) el modo JcJ solo cambia las alas y el honor, que la liga del sprint 45 sustituye por la división.",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 10-nov-2026"
   },
   {
     "prefix": "FJ",
@@ -608,14 +596,8 @@
   {
     "prefix": "GA906",
     "dir": "out",
-    "reason": "Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "GA909",
-    "dir": "out",
-    "reason": "Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+    "reason": "Quitado a propósito: la agresión entre jugadores la quitó el sprint 40 por decisión del usuario (4-nov-2026); el servidor contesta un GA906 con un mensaje en vez de abrir combate.",
+    "signedBy": "davian, 4-nov-2026 (sprint 40)"
   },
   {
     "prefix": "GDE",

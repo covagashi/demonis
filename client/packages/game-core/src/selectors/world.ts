@@ -209,6 +209,24 @@ function overlaysOf(
   return { edges, markers, pins };
 }
 
+/**
+ * Clip de las espadas de un bando (`dofus/Constants.as:269-326`, `getTeamFileFromType` sin el
+ * tercer argumento, como lo llama `GameIn.onChallenge`): jugadores `0` normal, `1` ángel, `2`
+ * demonio; monstruos `3` (o el de su alineación); `2` da el normal y `3` el recaudador (`4`).
+ */
+function fightClipOf(teamType: number, alignment: number): number {
+  switch (teamType) {
+    case 0:
+      return alignment === 1 ? 1 : alignment === 2 ? 2 : 0;
+    case 1:
+      return alignment === 1 ? 1 : alignment === 2 ? 2 : 3;
+    case 3:
+      return 4;
+    default:
+      return 0;
+  }
+}
+
 /** Espadas (`Gc+`) y objetos del suelo (`GDO`) del mapa, por celda (sprint 47, H19 y H25). */
 function cellPinsOf(state: SessionState): WorldCellPin[] {
   const scene = state.world.mapScene;
@@ -220,6 +238,7 @@ function cellPinsOf(state: SessionState): WorldCellPin[] {
         cell: side.cell,
         fightId: flag.fightId,
         side: i,
+        clip: fightClipOf(side.teamType, side.alignment),
       });
     });
   }

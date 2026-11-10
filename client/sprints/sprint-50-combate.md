@@ -1,6 +1,6 @@
 # Sprint 50: combate
 
-**Estado:** PENDIENTE (redactado el 10-nov-2026). Fase W11. **Depende de:** nada (sale del sprint 47,
+**Estado:** HECHO (10-nov-2026; informe en `reports/sprint-50.md`). Redactado el 10-nov-2026. Fase W11. **Depende de:** nada (sale del sprint 47,
 tarea T4).
 **Ejecutor:** OPUS (la interfaz de combate es contrato de varios sprints, regla de `../AGENTS.md`);
 SONNET para los paquetes y los tests.

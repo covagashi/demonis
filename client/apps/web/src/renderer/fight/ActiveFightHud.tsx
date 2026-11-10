@@ -44,6 +44,7 @@ import {
   fighterTooltipData,
   portraitUrl,
 } from "./fighterData";
+import { openFighterInfo } from "./fighterInfoStore";
 import { fightCommands, useFightUi } from "./fightUi";
 import { resetTacticMode } from "./tacticStore";
 
@@ -154,15 +155,21 @@ export function ActiveFightHud({
     centerTone = "mine";
   }
 
-  // Retos (`Gd`) con su objetivo: la colocación y, desde el sprint 47 (H70), el turno.
+  // Retos (`Gd`) con su objetivo: la colocación y, desde el sprint 47 (H70), el turno. El objetivo
+  // lleva su nivel y el icono sale del lang (sprint 50, H43; `FightChallengeData.as`).
+  const levels = new Map(rows.map((r) => [r.id, r.level]));
   const challengeInfoOf = (type: number) => {
     const challenge = fight.challenges.find((c) => c.type === type);
+    const id = challenge?.targetId ?? null;
+    const name = id === null ? undefined : names.get(id);
     const target =
-      challenge?.targetId == null
+      id === null || name === undefined
         ? null
-        : (names.get(challenge.targetId) ?? null);
-    return challengeInfo(lang, type, target);
+        : t("fight.challenge.target", { name, level: levels.get(id) ?? 0 });
+    return challengeInfo(lang, type, target, assetsBaseUrl);
   };
+  const showChallengeTarget = (type: number) =>
+    run({ type: "fightChallengeTarget", challengeType: type });
   const placement: FightHudProps["placement"] =
     fight.phase === "placement"
       ? {
@@ -174,14 +181,8 @@ export function ActiveFightHud({
           ready,
           waiting,
           now,
-          challengeInfo: (type) => {
-            const challenge = fight.challenges.find((c) => c.type === type);
-            const target =
-              challenge?.targetId == null
-                ? null
-                : (names.get(challenge.targetId) ?? null);
-            return challengeInfo(lang, type, target);
-          },
+          challengeInfo: challengeInfoOf,
+          onShowChallengeTarget: showChallengeTarget,
           onReady: (next) => run({ type: "fightReady", ready: next }),
           onLeave: () => run({ type: "leaveFight" }),
           options: {
@@ -206,6 +207,14 @@ export function ActiveFightHud({
           buffCounts: counts,
           portrait,
           ownTeam: selectPlayedTeam(state),
+          // Sprint 50 (H42): con un hechizo elegido apunta al luchador; si no, centra la cámara y
+          // abre su ficha (`TimelineItem.onRelease`). El ratón encima enseña su ficha flotante.
+          onSelect: (id) => {
+            if (fightCommands.targetFighter(id)) return;
+            fightCommands.focusFighter(id);
+            openFighterInfo(state.sessionId, id);
+          },
+          onHover: (id) => fightCommands.hoverFighter(id),
         };
 
   const controls: FightHudProps["controls"] =
@@ -237,6 +246,7 @@ export function ActiveFightHud({
       challenges={{
         challenges: fight.challenges,
         challengeInfo: challengeInfoOf,
+        onShowTarget: showChallengeTarget,
       }}
       placement={placement}
       timeline={timeline}

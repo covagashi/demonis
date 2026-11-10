@@ -185,7 +185,7 @@ export function installWorldTestHooks(input: {
       setSetting("combat.creaturesMode", on ? 1 : 0);
     },
     intent: input.intent,
-    overlays: () => debug?.overlays() ?? { edges: [], markers: [] },
+    overlays: () => debug?.overlays() ?? { edges: [], markers: [], pins: [] },
     daylight: () => debug?.daylight() ?? null,
     tactic: () => debug?.tactic() ?? null,
     setTactic: (on, colorful) => view.setTacticMode(on, colorful),

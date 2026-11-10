@@ -127,6 +127,12 @@ export interface WorldViewOptions {
    */
   itemIconUrl?: (templateId: number) => string | null;
   /**
+   * Sprint 50 (T5): SVG de las espadas de una pelea por clip (`icons/fights/<clip>.svg`, sacado de
+   * `clips/sprites/<clip>.swf`) y, con `"flag"`, la bandera de `Gf` (`clips/flag.swf`). Sin ella se
+   * dibujan con `Graphics`.
+   */
+  fightClipUrl?: (clip: number | "flag") => string;
+  /**
    * Sprint 29 (T13, README §18): decorado propio de los mapas modernos de Demonis
    * (`createModernDecorSource`). Si admite el mapa, sus suelos y objetos salen de la biblioteca
    * del mapa y se añaden el primer plano y los soles; si no (o sin la opción), todo va con
@@ -257,6 +263,13 @@ export interface WorldView {
   renderInfo(): RenderInfo | null;
   /** Zoom de usuario en `[1, 3]` sobre el ajuste; se recorta al intervalo. */
   setZoom(z: number): void;
+  /**
+   * Sprint 50 (H42): centra la cámara en el actor sin cambiar el zoom (el límite del paneo manda).
+   * `false` si el actor no está en la escena.
+   */
+  centerOnActor(id: number): boolean;
+  /** Sprint 50 (H42): posición del actor en px CSS del lienzo; `null` si no está en la escena. */
+  actorToScreen(id: number): { x: number; y: number } | null;
   /**
    * Destella celdas en la capa `select` (sprint 14): rombo blanco al 50 % con borde blanco de 2 px
    * que se desvanece en 1500 ms. `"trigger"` = celdas de salida (tecla `A`).
@@ -394,6 +407,8 @@ export interface WorldOverlaysState {
     y: number | null;
     visible: boolean;
   }>;
+  /** Sprint 50: espadas y objetos del suelo pintados (`CellPins.drawn`). */
+  pins: Array<{ kind: "swords" | "item"; cell: number; x: number; y: number }>;
 }
 
 /** Estado de la cámara de la vista (`WorldViewDebug.camera`), en px CSS del lienzo. */

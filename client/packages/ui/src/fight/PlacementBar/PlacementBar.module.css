@@ -19,9 +19,15 @@
   list-style: none;
 }
 
+.challengeBox {
+  position: relative;
+}
+
 .challenge {
   position: relative;
   display: grid;
+  padding: 0;
+  cursor: pointer;
   place-items: center;
   width: calc(40 * var(--u));
   height: calc(40 * var(--u));
@@ -45,6 +51,94 @@
   width: calc(32 * var(--u));
   height: calc(32 * var(--u));
   object-fit: contain;
+}
+
+.challenge:hover,
+.challenge[aria-expanded="true"] {
+  filter: brightness(1.08);
+}
+
+.viewer {
+  position: absolute;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: calc(230 * var(--u));
+  padding: var(--space-3);
+  color: var(--c-text);
+  background: var(--c-parch-50);
+  border: var(--bw-3) solid var(--c-wood-600);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-popover);
+}
+
+.challengeBox[data-viewer="below"] .viewer {
+  top: calc(46 * var(--u));
+}
+
+.challengeBox[data-viewer="above"] .viewer {
+  bottom: calc(46 * var(--u));
+}
+
+.viewerHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.viewerTitle {
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+}
+
+.viewerClose {
+  padding: 0 var(--space-1);
+  font-size: var(--fs-m);
+  line-height: 1;
+  color: var(--c-text-muted);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.viewerName {
+  font-size: var(--fs-m);
+}
+
+.viewerText {
+  margin: 0;
+  font-size: var(--fs-s);
+}
+
+.viewerBonus {
+  display: flex;
+  gap: var(--space-4);
+  margin: 0;
+  font-size: var(--fs-s);
+}
+
+.viewerBonus dt {
+  color: var(--c-text-muted);
+}
+
+.viewerBonus dd {
+  margin: 0;
+  font-weight: var(--fw-bold);
+}
+
+.viewerStatus {
+  margin: 0;
+  font-size: var(--fs-s);
+}
+
+.viewerStatus[data-status="ok"] {
+  color: var(--c-ok);
+}
+
+.viewerStatus[data-status="ko"] {
+  color: var(--c-danger);
 }
 
 .challengeInitials {

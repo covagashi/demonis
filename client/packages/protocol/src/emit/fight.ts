@@ -44,6 +44,21 @@ export interface FightOut {
   acceptChallenge(playerId: number): string;
   /** `GA902<id>` (`game/GameClient.java:6605-6609,7070-7083`). */
   refuseChallenge(playerId: number): string;
+  /**
+   * `Gf<celda>`: enseña una celda al equipo; el servidor contesta `Gf<id>|<celda>` a los del
+   * equipo (`game/GameClient.java:6409-6411,7302-7316`; `fight/Fight.java:2955-2968`).
+   */
+  showCell(cell: number): string;
+  /**
+   * `Gdi<reto>`: pide ver el objetivo del reto; el servidor contesta `Gf<objetivo>|<celda>` solo a
+   * quien lo pide (`game/GameClient.java:6403-6405,7292-7300`; `fight/Challenge.java:116-123`).
+   */
+  showChallengeTarget(challengeType: number): string;
+  /**
+   * `GA909<id>`: atacar al recaudador del mapa (`game/GameClient.java:6621-6630,7240-7266`;
+   * `dofus/aks/GameActions.as:67-70`). El id es el negativo del actor.
+   */
+  attackCollector(collectorId: number): string;
 }
 
 // game/GameClient.java:7515-7524
@@ -139,6 +154,21 @@ function refuseChallenge(playerId: number): string {
   return `GA902${wireInt(playerId, "GA902.playerId")}`;
 }
 
+// game/GameClient.java:6409-6411,7302-7316
+function showCell(cell: number): string {
+  return `Gf${wireInt(cell, "Gf.cell")}`;
+}
+
+// game/GameClient.java:6403-6405,7292-7300 (`packet.split("i")[1]`)
+function showChallengeTarget(challengeType: number): string {
+  return `Gdi${wireInt(challengeType, "Gdi.challengeType")}`;
+}
+
+// game/GameClient.java:6621-6630,7240-7266
+function attackCollector(collectorId: number): string {
+  return `GA909${wireInt(collectorId, "GA909.collectorId")}`;
+}
+
 export const fight: FightOut = Object.freeze({
   place,
   swap,
@@ -156,4 +186,7 @@ export const fight: FightOut = Object.freeze({
   challenge,
   acceptChallenge,
   refuseChallenge,
+  showCell,
+  showChallengeTarget,
+  attackCollector,
 });

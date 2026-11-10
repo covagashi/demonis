@@ -32,14 +32,17 @@ import type { SessionState } from "../state/types";
 import { refuse } from "./login";
 import type {
   AcceptChallengeIntent,
+  AttackCollectorIntent,
   CastSpellIntent,
   ChallengePlayerIntent,
+  FightChallengeTargetIntent,
   FightDetailsIntent,
   FightMoveControlledIntent,
   FightMoveIntent,
   FightOptionIntent,
   FightPlaceIntent,
   FightReadyIntent,
+  FightShowCellIntent,
   FightSwapIntent,
   IntentOutcome,
   JoinFightIntent,
@@ -301,6 +304,63 @@ export function fightOptionIntent(
     return refuse(state, "invalid");
   }
   return ok(state, out.fight.toggleOption(intent.option));
+}
+
+/**
+ * `Gf<celda>`: enseña la celda al equipo en cualquier fase de la pelea; el espectador no
+ * (`fight/Fight.java:2955-2958`). La respuesta `Gf<id>|<celda>` la pinta `fightFx` (H43).
+ */
+export function fightShowCellIntent(
+  state: SessionState,
+  intent: FightShowCellIntent,
+  _now: number,
+): IntentOutcome {
+  const fight = gate(state, [intent.cell], null);
+  if (isOutcome(fight)) return fight;
+  if (fight.spectator) return refuse(state, "phase");
+  if (intent.cell < 0) return refuse(state, "invalid");
+  return ok(state, out.fight.showCell(intent.cell));
+}
+
+/**
+ * `Gdi<reto>`: el servidor contesta `Gf<objetivo>|<celda>` solo si el reto sigue vivo y tiene
+ * objetivo (`fight/Challenge.java:116-123`); sin objetivo conocido no se pide.
+ */
+export function fightChallengeTargetIntent(
+  state: SessionState,
+  intent: FightChallengeTargetIntent,
+  _now: number,
+): IntentOutcome {
+  const fight = gate(state, [intent.challengeType], null);
+  if (isOutcome(fight)) return fight;
+  const challenge = fight.challenges.find(
+    (c) => c.type === intent.challengeType,
+  );
+  if (challenge === undefined) return refuse(state, "notFound");
+  if (challenge.targetId === null || challenge.status !== "running") {
+    return refuse(state, "invalid");
+  }
+  return ok(state, out.fight.showChallengeTarget(intent.challengeType));
+}
+
+/**
+ * `GA909<id>`: atacar al recaudador del mapa, fuera de pelea (`game/GameClient.java:7240-7266`; el
+ * servidor no pide distancia). El Flash no confirma (`DofusBattlefield.as:1906`): el menú basta.
+ */
+export function attackCollectorIntent(
+  state: SessionState,
+  intent: AttackCollectorIntent,
+  _now: number,
+): IntentOutcome {
+  if (state.phase !== "world" || state.character === null) {
+    return refuse(state, "phase");
+  }
+  if (state.fight !== null) return refuse(state, "fight");
+  if (!safeInt(intent.actorId)) return refuse(state, "invalid");
+  const actor = state.actors.get(intent.actorId);
+  if (actor === undefined) return refuse(state, "notFound");
+  if (actor.kind !== "collector") return refuse(state, "invalid");
+  return ok(state, out.fight.attackCollector(intent.actorId));
 }
 
 /** `fL`: en el mundo y fuera de pelea (`game/GameClient.java:6358-6360`). */

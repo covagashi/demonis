@@ -15,6 +15,8 @@ export type FightInputMode =
   | { kind: "move" }
   | { kind: "spell"; spellId: number }
   | { kind: "weapon" }
+  /** Enseñar una celda al equipo (`Gf`, sprint 50 H43; `GameManager.switchToFlagSet`). */
+  | { kind: "flag" }
   | { kind: "idle" };
 
 export interface FightUiState {
@@ -35,6 +37,17 @@ export interface FightUiCommands {
   toggleWeapon(): void;
   /** «Pasar turno». */
   passTurn(): void;
+  /** Botón de la bandera o atajo `showCell`: entra en `flag` o sale de él. */
+  showCell(): void;
+  /**
+   * Clic en la línea de turnos (sprint 50, H42; `TimelineItem.onRelease`): con un hechizo o el arma
+   * elegidos, apunta a la celda del luchador y devuelve `true`; si no, `false`.
+   */
+  targetFighter(id: number): boolean;
+  /** Centra la cámara en el luchador (sprint 50, H42). */
+  focusFighter(id: number): void;
+  /** Ratón sobre la línea de turnos: ficha del luchador junto a él (`TimelineItem.onRollOver`). */
+  hoverFighter(id: number | null): void;
 }
 
 const IDLE: FightUiState = {
@@ -81,6 +94,10 @@ export const fightCommands: FightUiCommands = {
   selectSpell: (spellId, self) => commands?.selectSpell(spellId, self),
   toggleWeapon: () => commands?.toggleWeapon(),
   passTurn: () => commands?.passTurn(),
+  showCell: () => commands?.showCell(),
+  targetFighter: (id) => commands?.targetFighter(id) ?? false,
+  focusFighter: (id) => commands?.focusFighter(id),
+  hoverFighter: (id) => commands?.hoverFighter(id),
 };
 
 function subscribe(listener: () => void): () => void {

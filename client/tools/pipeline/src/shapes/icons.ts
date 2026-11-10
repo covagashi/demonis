@@ -247,6 +247,39 @@ export async function stageShapesIcons(
     }
   }
 
+  // Sprint 50 (T5): espadas de las peleas del mapa (`clips/sprites/0.swf` a `8.swf`,
+  // `CHALLENGE_CLIP_FILE_*` de `dofus/Constants.as:125-133`) y la bandera de la casilla marcada
+  // (`clips/flag.swf`, `Game.as:onFlag`): frame 1 de la raíz, como las carpetas.
+  const battlefield = selectFiles(
+    census,
+    (f) =>
+      /^clips\/sprites\/[0-8]\.swf$/.test(f.path) ||
+      f.path === "clips/flag.swf",
+    opts,
+  );
+  if (battlefield.length > 0) {
+    for (const f of battlefield) sources[f.path] = f.sha1;
+    const sprites = battlefield.filter((f) => f.path !== "clips/flag.swf");
+    const flag = battlefield.filter((f) => f.path === "clips/flag.swf");
+    for (const group of [sprites, flag]) {
+      if (group.length === 0) continue;
+      const svgs = await exportTimeline(
+        group.map((f) => swfAbs(paths, f.path)),
+        cacheDir,
+      );
+      for (const f of group) {
+        jobs.push({
+          out:
+            f.path === "clips/flag.swf"
+              ? "icons/fights/flag.svg"
+              : `icons/fights/${path.basename(f.path, ".swf")}.svg`,
+          svg: svgs.get(swfAbs(paths, f.path)) ?? null,
+          source: f.path,
+        });
+      }
+    }
+  }
+
   const count = await writeSvgJobs(
     paths,
     "shapes-icons",

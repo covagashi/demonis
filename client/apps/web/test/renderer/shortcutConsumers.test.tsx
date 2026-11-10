@@ -182,6 +182,10 @@ describe("quick bar shortcuts", () => {
       selectSpell,
       toggleWeapon: vi.fn(),
       passTurn: vi.fn(),
+      showCell: vi.fn(),
+      targetFighter: vi.fn(() => false),
+      focusFighter: vi.fn(),
+      hoverFighter: vi.fn(),
     });
     const source = fakeSource(fightWorld());
     await renderShell(source, fakeServices(), <div />, {
@@ -239,6 +243,10 @@ describe("quick bar shortcuts", () => {
       selectSpell,
       toggleWeapon: vi.fn(),
       passTurn: vi.fn(),
+      showCell: vi.fn(),
+      targetFighter: vi.fn(() => false),
+      focusFighter: vi.fn(),
+      hoverFighter: vi.fn(),
     });
     const placement = fightWorld();
     const source = fakeSource({

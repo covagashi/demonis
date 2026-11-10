@@ -88,7 +88,12 @@ export interface FightUiBridge {
 
 export interface WorldInputDeps {
   view: Pick<WorldView, "on" | "flashCells"> &
-    Partial<Pick<WorldView, "setHighlights" | "setCursor">>;
+    Partial<
+      Pick<
+        WorldView,
+        "setHighlights" | "setCursor" | "centerOnActor" | "actorToScreen"
+      >
+    >;
   getState(): SessionState | null;
   getLang(): LangData;
   /** `session.do`. */
@@ -270,6 +275,10 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
         want.set(HIGHLIGHT_KEYS.spellZone, preview.zoneCells);
         nextCursor =
           hoverCell !== null && !preview.canCast ? "forbidden" : "spell";
+      } else if (mode.kind === "flag" && hoverCell !== null) {
+        // `switchToFlagSet` pinta la celda bajo el ratón (`addPointerShape("C", 0, ...)`).
+        want.set(HIGHLIGHT_KEYS.spellZone, [hoverCell]);
+        nextCursor = "spell";
       }
     }
     const changed: CellHighlight[] = [];
@@ -340,8 +349,9 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
       deps.fightUi?.patch({ sessionId: state.sessionId, hover: null });
     } else if (
       !(
-        base.kind === "move" &&
-        (mode.kind === "spell" || mode.kind === "weapon")
+        (base.kind === "move" &&
+          (mode.kind === "spell" || mode.kind === "weapon")) ||
+        (mode.kind === "flag" && !fight.spectator)
       )
     ) {
       mode = base;
@@ -414,10 +424,50 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
     report(deps.run({ type: "passTurn" }));
   };
 
+  // Sprint 50 (H43): la bandera (`FightOptionButtons._btnFlag`, atajo `SHOW_CELL`) en cualquier fase.
+  const showCell = (): void => {
+    const state = inFight();
+    if (state === null || state.fight?.spectator) return;
+    if (mode.kind === "flag") setMode(baseMode(state) ?? IDLE);
+    else setMode({ kind: "flag" });
+  };
+
+  // Sprint 50 (H42): la línea de turnos apunta, centra la cámara y enseña la ficha.
+  const targetFighter = (id: number): boolean => {
+    const state = inFight();
+    const fighter = state?.fight?.fighters.get(id);
+    if (state === null || fighter === undefined) return false;
+    if (mode.kind !== "spell" && mode.kind !== "weapon") return false;
+    if (fighter.dead || fighter.hidden) return false;
+    fightClick(state, fighter.cell, 0);
+    return true;
+  };
+
+  const focusFighter = (id: number): void => {
+    if (inFight() === null) return;
+    view.centerOnActor?.(id);
+  };
+
+  const hoverFighter = (id: number | null): void => {
+    const state = inFight();
+    if (state === null) return;
+    const screen = id === null ? null : (view.actorToScreen?.(id) ?? null);
+    deps.fightUi?.patch({
+      hover:
+        id === null || screen === null
+          ? null
+          : { actorId: id, screen: { x: screen.x, y: screen.y } },
+    });
+  };
+
   const offCommands = deps.fightUi?.register({
     selectSpell,
     toggleWeapon,
     passTurn,
+    showCell,
+    targetFighter,
+    focusFighter,
+    hoverFighter,
   });
 
   /** Clic en una celda en pelea (también sobre un actor u objeto de esa celda). */
@@ -430,6 +480,7 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
     if (fight === null) return;
     if (button === 2) {
       if (mode.kind === "spell" || mode.kind === "weapon") setMode(MOVE);
+      if (mode.kind === "flag") setMode(baseMode(state) ?? IDLE);
       return;
     }
     if (button !== 0 || cell === null) return;
@@ -470,6 +521,11 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
         }
         const result = report(deps.run({ type: "weaponAttack", cell }));
         if (result.ok) setMode(MOVE);
+        return;
+      }
+      case "flag": {
+        setMode(baseMode(state) ?? IDLE);
+        report(deps.run({ type: "fightShowCell", cell }));
         return;
       }
       case "idle":
@@ -694,7 +750,12 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
       return false;
     },
     cancelMode() {
-      if (inFight()?.fight?.phase !== "active") return false;
+      const fighting = inFight();
+      if (fighting !== null && mode.kind === "flag") {
+        setMode(baseMode(fighting) ?? IDLE);
+        return true;
+      }
+      if (fighting?.fight?.phase !== "active") return false;
       if (mode.kind !== "spell" && mode.kind !== "weapon") return false;
       setMode(MOVE);
       return true;

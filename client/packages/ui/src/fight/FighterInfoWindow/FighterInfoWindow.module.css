@@ -1,0 +1,252 @@
+/* Ficha del luchador (sprint 50, H42): `PlayerInfos` y `BannerSpriteInfos` del Flash. */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--fs-s);
+  color: var(--c-text);
+  --team: var(--c-wood-600);
+}
+
+.body[data-team="0"] {
+  --team: var(--c-team-0);
+}
+
+.body[data-team="1"] {
+  --team: var(--c-team-1);
+}
+
+.body[data-side="own"] {
+  --team: var(--c-team-own);
+}
+
+.body[data-side="rival"] {
+  --team: var(--c-team-rival);
+}
+
+.head {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.portrait {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(72 * var(--u));
+  height: calc(72 * var(--u));
+  overflow: hidden;
+  background: var(--c-parch-200);
+  border: var(--bw-2) solid var(--team);
+  border-radius: var(--radius-l);
+}
+
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.initials {
+  font-size: var(--fs-l);
+  font-weight: var(--fw-bold);
+  color: var(--c-wood-600);
+}
+
+.headText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.name {
+  font-size: var(--fs-m);
+  color: var(--c-wood-600);
+}
+
+.level {
+  color: var(--c-text-muted);
+}
+
+.bar {
+  height: calc(9 * var(--u));
+  margin: calc(5 * var(--u)) 0;
+  overflow: hidden;
+  background: var(--c-parch-300);
+  border: var(--bw-1) solid var(--c-wood-500);
+  border-radius: var(--radius-pill);
+}
+
+.barFill {
+  display: block;
+  height: 100%;
+  background: var(--team);
+}
+
+.kv {
+  display: flex;
+  gap: calc(10 * var(--u));
+  font-weight: var(--fw-bold);
+  color: var(--c-wood-600);
+}
+
+.switch {
+  display: flex;
+  gap: var(--space-1);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.switch button {
+  flex: 1;
+  padding: var(--space-1) var(--space-2);
+  font: inherit;
+  color: var(--c-wood-600);
+  background: var(--c-parch-200);
+  border: var(--bw-2) solid var(--c-wood-500);
+  border-radius: var(--radius-m);
+  cursor: pointer;
+}
+
+.switch button[aria-pressed="true"] {
+  font-weight: var(--fw-bold);
+  color: var(--c-white);
+  background: var(--c-wood-600);
+}
+
+.resists {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.resist {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.resist b {
+  margin-left: auto;
+}
+
+/* D §3.18, como Demonis: resistencia positiva en rojo, negativa en verde. */
+.resist[data-sign="positive"] b {
+  color: var(--c-danger);
+}
+
+.resist[data-sign="negative"] b {
+  color: var(--c-ok-strong);
+}
+
+.dot {
+  display: block;
+  flex: none;
+  width: calc(8 * var(--u));
+  height: calc(8 * var(--u));
+  border-radius: 50%;
+}
+
+.dot[data-tone="neutral"] {
+  background: var(--c-elem-neutral);
+}
+
+.dot[data-tone="earth"] {
+  background: var(--c-elem-earth);
+}
+
+.dot[data-tone="fire"] {
+  background: var(--c-hp-ring);
+}
+
+.dot[data-tone="water"] {
+  background: var(--c-info);
+}
+
+.dot[data-tone="air"] {
+  background: var(--c-ok);
+}
+
+.states {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.states li {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.section {
+  margin: var(--space-2) 0 0;
+  font-size: var(--fs-s);
+  color: var(--c-wood-600);
+}
+
+.effects {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-height: calc(220 * var(--u));
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.effect {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0 var(--space-2);
+  align-items: center;
+  padding: var(--space-1) var(--space-2);
+  background: var(--c-parch-100);
+  border-radius: var(--radius-m);
+}
+
+.effectText {
+  grid-column: 2;
+}
+
+.effectTurns {
+  grid-row: 1;
+  grid-column: 3;
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+}
+
+.effectSpell {
+  grid-column: 2 / 4;
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+}
+
+.icon,
+.noIcon {
+  display: block;
+  grid-row: 1 / 3;
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+}
+
+.icon {
+  object-fit: contain;
+}
+
+.empty {
+  margin: 0;
+  font-style: italic;
+  color: var(--c-text-muted);
+}

@@ -120,6 +120,11 @@ export type WorldCellPin =
       readonly fightId: number;
       /** Bando de las espadas: `0` o `1` (`Gc+`). */
       readonly side: number;
+      /**
+       * Clip del Flash para el bando (`clips/sprites/<clip>.swf`, `getTeamFileFromType` de
+       * `dofus/Constants.as:269-326`; sprint 50, T5).
+       */
+      readonly clip: number;
     }
   | {
       readonly kind: "item";
@@ -213,7 +218,12 @@ export type FxCommand =
     }
   | { kind: "slide"; actorId: number; cell: number }
   | { kind: "teleport"; actorId: number; cell: number }
-  | { kind: "remove"; actorId: number };
+  | { kind: "remove"; actorId: number }
+  /**
+   * Bandera de `clips/flag.swf` en `cell` (`Gf`, sprint 50 H43; `Game.as:onFlag`). No bloquea;
+   * `actorId` es quien la puso.
+   */
+  | { kind: "cellMark"; actorId: number; cell: number; durationMs: number };
 
 /** Comandos de un `FightEvent` (su `seq`); `commands` puede ir vacío. */
 export interface WorldFxBatch {

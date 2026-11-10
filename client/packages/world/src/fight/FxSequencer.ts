@@ -49,6 +49,8 @@ export interface FxSequencerHost {
   points(cmd: Extract<FxCommand, { kind: "points" }>): void;
   bubble(cmd: Extract<FxCommand, { kind: "bubble" }>): void;
   extraClip(cmd: Extract<FxCommand, { kind: "extraClip" }>): void;
+  /** Bandera en una celda (sprint 50, H43); no bloquea. */
+  cellMark(cmd: Extract<FxCommand, { kind: "cellMark" }>): void;
   /** Suelta el cambio retenido y desliza al actor; devuelve la duración (ms). */
   slide(actorId: number, cell: number): number;
   teleport(actorId: number, cell: number): void;
@@ -266,6 +268,9 @@ export class FxSequencer implements WorldFx {
         break;
       case "extraClip":
         this.host.extraClip(cmd);
+        break;
+      case "cellMark":
+        this.host.cellMark(cmd);
         break;
     }
     this.record(entry);

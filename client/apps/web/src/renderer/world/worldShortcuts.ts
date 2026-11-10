@@ -1,6 +1,6 @@
 /**
  * Atajos del mundo (sprint 30, T6b): `showTriggers`, `escape` (salir del modo hechizo o arma),
- * `passTurn` y `weaponAttack`. Los registra `WorldHost` mientras tiene la entrada del mundo y
+ * `passTurn`, `weaponAttack` y `showCell` (sprint 50). Los registra `WorldHost` mientras tiene la entrada del mundo y
  * sustituyen a las teclas fijas (`A`, `Esc`, `F1`) que atendía `WorldInput.keyDown`.
  */
 
@@ -50,6 +50,9 @@ export function registerWorldShortcuts(
         context: "world",
       },
     ),
+    registerShortcutHandler("showCell", () => fightCommands.showCell(), {
+      context: "world",
+    }),
   ];
   return () => {
     for (const off of offs) off();

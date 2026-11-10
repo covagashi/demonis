@@ -143,6 +143,8 @@ export type FightMarker =
   | { t: "turnStart"; id: number; serial: number }
   | { t: "turnEnd"; id: number }
   | { t: "ready"; id: number; ready: boolean }
+  /** `Gf<id>|<celda>`: celda enseñada al equipo o el objetivo de un reto (sprint 50, H43). */
+  | { t: "flag"; id: number; cell: number }
   | { t: "end" };
 
 /**

@@ -6,16 +6,20 @@
  * - `extraClip`: `critical` (aviso de golpe crítico, `CRITICAL_HIT_DURATION`) es una estrella
  *   amarilla sobre la cabeza; `turn` (`highlight.swf`, inicio de turno) un anillo blanco bajo el
  *   luchador. Son sustitutos dibujados de los clips del Flash hasta tener sus assets.
+ * - `cellMark` (sprint 50, H43): la bandera de `clips/flag.swf` (`flagUrl`) y un anillo rojo en
+ *   la celda; sin la URL o mientras carga, una flecha roja dibujada en lugar de la bandera.
  */
 
-import { Container, Graphics, Text, TextStyle } from "pixi.js";
+import { Container, Graphics, Sprite, Text, TextStyle } from "pixi.js";
 
 import { labelBaseY } from "../actors/labels";
+import { loadFightClip } from "../overlays/pins";
 import type { FxCommand } from "../types";
 import type { FighterViews } from "./TeamMarks";
 
 export type BubbleCommand = Extract<FxCommand, { kind: "bubble" }>;
 export type ExtraClipCommand = Extract<FxCommand, { kind: "extraClip" }>;
+export type CellMarkCommand = Extract<FxCommand, { kind: "cellMark" }>;
 
 const BUBBLE_FONT_SIZE = 12;
 const BUBBLE_PAD = 4;
@@ -27,13 +31,18 @@ interface Item {
   actorId: number;
   startedAt: number;
   durationMs: number;
-  /** `head` sobre la cabeza; `feet` en la celda. */
-  anchor: "head" | "feet";
+  /** `head` sobre la cabeza; `feet` en la celda del actor; `cell` en `cell`. */
+  anchor: "head" | "feet" | "cell";
+  cell?: number;
 }
 
 export interface BubblesOptions {
   /** Para los tests sin DOM: sustituye la creación del `Text` de Pixi. */
   createText?: (text: string) => Container;
+  /** Posición de una celda en el mundo (para `cellMark`). */
+  cellPos?: (cell: number) => { x: number; y: number } | null;
+  /** SVG de la bandera (`icons/fights/flag.svg`). */
+  flagUrl?: string;
 }
 
 let bubbleStyle: TextStyle | null = null;
@@ -53,6 +62,8 @@ function defaultText(text: string): Container {
 export class Bubbles {
   private readonly items: Item[] = [];
   private readonly createText: (text: string) => Container;
+  private readonly cellPos: BubblesOptions["cellPos"];
+  private readonly flagUrl: string | undefined;
 
   constructor(
     private readonly overlay: Container,
@@ -60,6 +71,8 @@ export class Bubbles {
     options: BubblesOptions = {},
   ) {
     this.createText = options.createText ?? defaultText;
+    this.cellPos = options.cellPos;
+    this.flagUrl = options.flagUrl;
   }
 
   get count(): number {
@@ -98,6 +111,41 @@ export class Bubbles {
       g.ellipse(0, 0, 20, 10).stroke({ color: 0xffffff, width: 2, alpha: 0.9 });
       this.push(g, cmd.actorId, nowMs, cmd.durationMs, "feet");
     }
+  }
+
+  cellMark(cmd: CellMarkCommand, nowMs: number): void {
+    const root = new Container({ label: `cellMark:${cmd.cell}` });
+    // El anillo se queda siempre: el primer fotograma de `flag.swf` deja la flecha muy alta y su
+    // rombo del suelo es casi transparente.
+    const ring = new Graphics();
+    ring.ellipse(0, 0, 16, 8).stroke({ color: 0xe02020, width: 2 });
+    const arrow = new Graphics();
+    arrow
+      .poly([-6, -34, 6, -34, 6, -24, 11, -24, 0, -12, -11, -24, -6, -24])
+      .fill({ color: 0xe02020 })
+      .stroke({ color: 0x5a0000, width: 1 });
+    root.addChild(ring, arrow);
+    if (this.flagUrl !== undefined) {
+      void loadFightClip(this.flagUrl, null).then((clip) => {
+        if (root.destroyed || clip === null) return;
+        const sprite = new Sprite(clip.texture);
+        sprite.anchor.set(clip.anchorX, clip.anchorY);
+        arrow.destroy();
+        root.addChild(sprite);
+      });
+    }
+    root.eventMode = "none";
+    const it: Item = {
+      node: root,
+      actorId: cmd.actorId,
+      startedAt: nowMs,
+      durationMs: cmd.durationMs,
+      anchor: "cell",
+      cell: cmd.cell,
+    };
+    this.overlay.addChild(root);
+    this.items.push(it);
+    this.place(it);
   }
 
   tick(nowMs: number): void {
@@ -139,6 +187,12 @@ export class Bubbles {
   }
 
   private place(it: Item): void {
+    if (it.anchor === "cell") {
+      const p =
+        it.cell === undefined ? null : (this.cellPos?.(it.cell) ?? null);
+      if (p !== null) it.node.position.set(p.x, p.y);
+      return;
+    }
     const view = this.actors.view(it.actorId);
     if (view === undefined) return;
     const y =

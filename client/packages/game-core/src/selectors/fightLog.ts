@@ -36,6 +36,7 @@ const TEMPLATES: Readonly<Record<string, string>> = {
   RETURN_SPELL_OK: "%1 devuelve el hechizo",
   RETURN_SPELL_NO: "%1 no consigue devolver el hechizo",
   RETURN_DAMAGES: "%1 devuelve %2 puntos de daño",
+  PLAYER_SET_FLAG: "%1 ha enseñado la celda %2.",
   INVISIBILITY: "%1 se vuelve invisible",
   VISIBILITY: "%1 se vuelve visible",
   HAS_START_TRAP: "%1 activa la trampa %2",
@@ -199,6 +200,9 @@ function textOf(
       }
       return null;
     }
+    case "flag":
+      // `Gf` (sprint 50, H43): `Game.as:onFlag` escribe `PLAYER_SET_FLAG` en `INFO_CHAT`.
+      return message(lang, "PLAYER_SET_FLAG", [name(action.id), action.cell]);
     default:
       return null;
   }

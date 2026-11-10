@@ -7,6 +7,8 @@
 
 export type { DuelDialogProps } from "./DuelDialog";
 export { DuelDialog } from "./DuelDialog";
+export type { FighterInfoWindowProps } from "./FighterInfoWindow";
+export { FighterInfoWindow } from "./FighterInfoWindow";
 export type {
   FighterEffectChip,
   FighterTooltipData,

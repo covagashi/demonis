@@ -68,6 +68,7 @@ export type {
   DuelDialogProps,
   FightChallengeInfo,
   FighterEffectChip,
+  FighterInfoWindowProps,
   FighterTooltipData,
   FighterTooltipProps,
   FightHudProps,
@@ -79,6 +80,7 @@ export type {
 } from "./fight";
 export {
   DuelDialog,
+  FighterInfoWindow,
   FighterTooltip,
   FightHud,
   FightResultCompact,

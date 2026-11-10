@@ -860,6 +860,13 @@ export {
   selectSpellCast,
   selectSpellCooldown,
 } from "./selectors/fight";
+export {
+  type EffectTurns,
+  type FighterEffectRow,
+  type FighterInfo,
+  type FighterStateRow,
+  selectFighterInfo,
+} from "./selectors/fighterInfo";
 export { fightFxCommands } from "./selectors/fightFx";
 export { type FightLogLine, fightLogLines } from "./selectors/fightLog";
 export { actorLangOf } from "./selectors/fightNames";

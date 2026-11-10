@@ -707,6 +707,21 @@ export interface JoinFightIntent {
   fightId: number;
   leaderId?: number;
 }
+/** `Gf<celda>`: enseña una celda al equipo (sprint 50, H43; `FightOptionButtons.as` `_btnFlag`). */
+export interface FightShowCellIntent {
+  type: "fightShowCell";
+  cell: number;
+}
+/** `Gdi<reto>`: pide la celda del objetivo del reto (sprint 50, H43; `FightChallengeViewer.as`). */
+export interface FightChallengeTargetIntent {
+  type: "fightChallengeTarget";
+  challengeType: number;
+}
+/** `GA909<id>`: atacar al recaudador del mapa (sprint 50, H51; `DofusBattlefield.as:1906`). */
+export interface AttackCollectorIntent {
+  type: "attackCollector";
+  actorId: number;
+}
 /** `fN`/`fP`/`fH`/`fS`: alterna una opción de la pelea (sprint 47, H20). */
 export interface FightOptionIntent {
   type: "fightOption";
@@ -740,6 +755,9 @@ export type FightIntent =
   | LeaveFightIntent
   | KickFromFightIntent
   | FightOptionIntent
+  | FightShowCellIntent
+  | FightChallengeTargetIntent
+  | AttackCollectorIntent
   | ListFightsIntent
   | FightDetailsIntent
   | JoinFightIntent

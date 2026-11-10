@@ -117,6 +117,7 @@ export function useActorMenu(
           inFight: state.fight != null,
           emotes: state.worldEntry.emotes,
           publicCrafts: state.worldEntry.publicCrafts,
+          guildName: state.social.guild?.name ?? null,
           fight:
             state.fight == null
               ? null

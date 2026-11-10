@@ -23,7 +23,7 @@ import {
   EDGE_STRIP,
   EdgeOverlay,
 } from "../src/overlays/edges";
-import { CellPins } from "../src/overlays/pins";
+import { CellPins, fightRingColor, tintFightClip } from "../src/overlays/pins";
 import type { WorldEvent, WorldEventName } from "../src/types";
 import { fakeTiles, loadWorldMap } from "./fixtures";
 
@@ -270,7 +270,7 @@ describe("CellPins (sprint 47, H19 y H25)", () => {
     });
     const pins = new CellPins(renderer.layers().overlay, map);
     pins.set([
-      { kind: "swords", cell: 300, fightId: 3, side: 0 },
+      { kind: "swords", cell: 300, fightId: 3, side: 0, clip: 0 },
       { kind: "item", cell: 120, templateId: 1234, park: false },
     ]);
     const data = map.cells[300];
@@ -288,5 +288,31 @@ describe("CellPins (sprint 47, H19 y H25)", () => {
     expect(pins.root.visible).toBe(false);
     pins.set([]);
     expect(pins.drawn()).toEqual([]);
+  });
+});
+
+describe("fight sword clips (sprint 50, T5)", () => {
+  const svg =
+    '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="37.1" height="57.4" viewBox="0 0 37.1 57.4"><g transform="translate(18.5 45.5)"><use xlink:href="#x-a" width="37.1" height="18.9" transform="translate(-18.5 -7)"/><use xlink:href="#x-b"/></g><defs><use xlink:href="#x-c" id="x-a"/><use xlink:href="#x-d" id="x-b"/><g id="x-c" fill-rule="evenodd"><path d="M0 0"/></g><g id="x-d"><path fill="#c46000" d="M1 1"/></g></defs></svg>';
+
+  it("fills the ring (first use of the root) and reads the origin", () => {
+    const out = tintFightClip(svg, 0x12ab0f);
+    expect(out).not.toBeNull();
+    expect(out?.svg).toContain(
+      '<g id="x-c" fill="#12ab0f" fill-rule="evenodd">',
+    );
+    expect(out?.svg).toContain('<g id="x-d"><path fill="#c46000"');
+    expect(out).toMatchObject({
+      originX: 18.5,
+      originY: 45.5,
+      width: 37.1,
+      height: 57.4,
+    });
+  });
+
+  it("ring colour is (cos(id) + 1) * 8388607 truncated like Color.setRGB", () => {
+    expect(fightRingColor(0)).toBe(16777214);
+    expect(fightRingColor(3)).toBe(Math.trunc((Math.cos(3) + 1) * 8388607));
+    expect(fightRingColor(Math.PI)).toBe(0);
   });
 });

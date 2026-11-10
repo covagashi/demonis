@@ -252,7 +252,7 @@ function reducePacket(
     case "map.groundObjects":
       return reduceGroundObjects(state, packet);
     case "map.cellMark":
-      return reduceCellMark(state, packet);
+      return reduceCellMark(state, packet, now);
     case "move.action":
       return state.fight === null
         ? reduceDuel(reduceMoveAction(state, packet, now), packet)

@@ -35,6 +35,7 @@ function scene(ids: number[]) {
     points: () => {},
     bubble: () => {},
     extraClip: () => {},
+    cellMark: () => {},
     slide: () => 0,
     teleport: (id) => retained.releaseMove(id),
     remove: (id) => retained.releaseRemoval(id),

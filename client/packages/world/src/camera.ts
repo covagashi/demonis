@@ -259,6 +259,15 @@ export class Camera {
   }
 
   /**
+   * Lleva el punto del mapa `(x, y)` al centro del lienzo sin cambiar el zoom (sprint 50, H42:
+   * clic en la línea de turnos). El límite del paneo manda: a zoom 1 el mapa no se mueve.
+   */
+  centerOn(x: number, y: number): void {
+    const p = this.mapToScreen(x, y);
+    this.panBy(this.viewW / 2 - p.x, this.viewH / 2 - p.y);
+  }
+
+  /**
    * Por eje: si la máscara mide al menos el lienzo, no deja huecos; si mide menos, se centra.
    */
   private clampPan(): void {

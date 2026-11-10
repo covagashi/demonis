@@ -1,20 +1,11 @@
 import type { PlacementView } from "@dc/game-core";
-import { type ReactElement, useRef, useState } from "react";
+import { type ReactElement, useRef } from "react";
 
 import { Button } from "../../components/Button";
-import { Tooltip } from "../../components/Tooltip";
-import { HudTip } from "../../hud/HudTip";
 import { t } from "../../i18n";
 import { FightClock, LeaveButton, useNow } from "../FightClock";
+import { ChallengeList, type FightChallengeInfo } from "./ChallengeList";
 import styles from "./PlacementBar.module.css";
-
-/** Datos de un reto para su tarjeta y su tooltip (lang `challenges`, lo resuelve la app). */
-export interface FightChallengeInfo {
-  name: string;
-  objective: string;
-  /** URL del icono; si falta, iniciales del nombre. */
-  icon?: string | null;
-}
 
 export interface PlacementBarProps {
   sessionId: string;
@@ -31,6 +22,8 @@ export interface PlacementBarProps {
   /** Reloj de la sesión para la cuenta atrás; por defecto `Date.now`. */
   now?: () => number;
   challengeInfo?: (type: number) => FightChallengeInfo | undefined;
+  /** «Ver el objetivo del reto» (`Gdi`, sprint 50 H43). */
+  onShowChallengeTarget?: (type: number) => void;
   /** `fightReady` con el nuevo valor. */
   onReady: (ready: boolean) => void;
   /** Tras confirmar el `Dialog` «¿Abandonar el combate?»: `leaveFight`. */
@@ -59,94 +52,6 @@ const OPTION_IDS: readonly PlacementOptionId[] = [
 ];
 
 /**
- * Retos de la pelea (`Gd`): icono, nombre, objetivo y bonus; en verde o rojo según `GdOK`/`GdKO`.
- * Lo usan la colocación y, desde el sprint 47 (H70), el HUD del turno.
- */
-export function ChallengeList({
-  challenges,
-  challengeInfo,
-}: {
-  challenges: PlacementView["challenges"];
-  challengeInfo?:
-    | ((type: number) => FightChallengeInfo | undefined)
-    | undefined;
-}): ReactElement | null {
-  if (challenges.length === 0) return null;
-  return (
-    <ul
-      className={styles.challenges}
-      aria-label={t("fight.placement.challenges")}
-    >
-      {challenges.map((challenge) => {
-        const info = challengeInfo?.(challenge.type);
-        const name = info?.name ?? `#${challenge.type}`;
-        return (
-          <li key={challenge.type}>
-            <Tooltip
-              content={
-                <HudTip
-                  title={name}
-                  detail={
-                    <>
-                      {info?.objective ?? ""}
-                      <br />
-                      {t("fight.placement.challengeBonus", {
-                        xp: challenge.xpBonus,
-                        drop: challenge.dropBonus,
-                      })}
-                    </>
-                  }
-                />
-              }
-            >
-              <span
-                className={styles.challenge}
-                data-status={challenge.status}
-                aria-label={name}
-                role="img"
-              >
-                <ChallengeIcon icon={info?.icon} name={name} />
-              </span>
-            </Tooltip>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
-function initials(name: string): string {
-  const words = name.split(/\s+/).filter((w) => w !== "");
-  return words
-    .slice(0, 2)
-    .map((w) => Array.from(w)[0] ?? "")
-    .join("")
-    .toUpperCase();
-}
-
-function ChallengeIcon({
-  icon,
-  name,
-}: {
-  icon: string | null | undefined;
-  name: string;
-}): ReactElement {
-  const [failed, setFailed] = useState(false);
-  if (icon === undefined || icon === null || failed) {
-    return <span className={styles.challengeInitials}>{initials(name)}</span>;
-  }
-  return (
-    <img
-      className={styles.challengeIcon}
-      src={icon}
-      alt=""
-      draggable={false}
-      onError={() => setFailed(true)}
-    />
-  );
-}
-
-/**
  * Colocación (sprint 18, T5; maqueta v10 «Colocación», que manda sobre el texto del sprint): abajo a
  * la derecha del mundo, la fila de retos, la bandera «Abandonar», el aviso «Esperando a los
  * demás…», la cuenta atrás redonda (oculta en duelo) y el botón «Listo» («No listo» si ya lo
@@ -161,6 +66,7 @@ export function PlacementBar({
   waiting,
   now = Date.now,
   challengeInfo,
+  onShowChallengeTarget,
   onReady,
   onLeave,
   options,
@@ -192,6 +98,8 @@ export function PlacementBar({
       <ChallengeList
         challenges={view.challenges}
         challengeInfo={challengeInfo}
+        onShowTarget={onShowChallengeTarget}
+        viewer="above"
       />
       {!spectator && (
         <div className={styles.flags}>

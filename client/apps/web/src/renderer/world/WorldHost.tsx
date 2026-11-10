@@ -299,6 +299,8 @@ export function WorldHost({
               return null;
             return itemIconLibrary(assetsBaseUrl).url(type, gfx);
           },
+          // Sprint 50 (T5): espadas de las peleas del mapa con el clip del Flash.
+          fightClipUrl: (clip) => `${assetsBaseUrl}icons/fights/${clip}.svg`,
           ...(now === undefined ? {} : { now }),
           ...(sprites === undefined ? {} : { sprites }),
           ...(modernDecor === undefined ? {} : { modernDecor }),

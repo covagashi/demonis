@@ -18,8 +18,13 @@ export interface TurnTimelineProps {
   buffCounts?: ReadonlyMap<number, { bonus: number; malus: number }>;
   /** URL del retrato (artwork de clase o de monstruo); `null` = iniciales sobre el color de equipo. */
   portrait?: (row: TimelineRow) => string | null;
-  /** Clic en un elemento: la app centra la cámara en ese luchador. */
+  /**
+   * Clic en un elemento (sprint 50, H42; `TimelineItem.onRelease`): la app apunta el hechizo
+   * elegido o centra la cámara y abre la ficha del luchador.
+   */
   onSelect?: (id: number) => void;
+  /** Ratón sobre un elemento o fuera (`null`): la app enseña la ficha junto al luchador. */
+  onHover?: (id: number | null) => void;
   /**
    * Equipo de quien juega (`selectPlayedTeam`): el propio sale azul y el rival rojo (maqueta v10);
    * sin él (espectador), por índice como el Flash.
@@ -79,6 +84,7 @@ export function TurnTimeline({
   buffCounts,
   portrait,
   onSelect,
+  onHover,
   ownTeam = null,
 }: TurnTimelineProps): ReactElement | null {
   const running =
@@ -151,6 +157,8 @@ export function TurnTimeline({
                 aria-current={row.current ? "step" : undefined}
                 aria-label={label}
                 onClick={() => onSelect?.(row.id)}
+                onPointerEnter={() => onHover?.(row.id)}
+                onPointerLeave={() => onHover?.(null)}
               >
                 <span className={styles.pic}>
                   <Portrait url={portrait?.(row) ?? null} row={row} />

@@ -7,12 +7,6 @@
     "sprint": "ninguno"
   },
   {
-    "id": "challenge-clips",
-    "match": "clips/sprites/[0-8].swf",
-    "reason": "Clips de reto (CHALLENGE_CLIP_FILE_*), no son actores",
-    "sprint": "18"
-  },
-  {
     "id": "cinematics",
     "match": "clips/cinematics/*.swf",
     "reason": "Se graban a vídeo, prioridad baja (A §8.3)",

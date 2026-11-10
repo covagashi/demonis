@@ -100,4 +100,21 @@ describe("camera", () => {
     expect(cam.panX).toBe(0);
     expect(cam.panY).toBe(0);
   });
+
+  it("camera: centerOn brings a map point to the middle when zoomed, and does nothing at zoom 1 (sprint 50, H42)", () => {
+    const cam = new Camera(1280, 800);
+    cam.setMap(15, 17);
+    const before = { x: cam.panX, y: cam.panY };
+    cam.centerOn(200, 150);
+    expect({ x: cam.panX, y: cam.panY }).toEqual(before);
+    cam.setZoom(3);
+    cam.centerOn(371, 216);
+    const p = cam.mapToScreen(371, 216);
+    expect(p.x).toBeCloseTo(640, 6);
+    expect(p.y).toBeCloseTo(400, 6);
+    // Una esquina no deja huecos: el límite del paneo manda.
+    cam.centerOn(0, 0);
+    expect(cam.maskRect().x).toBeCloseTo(cam.mapToScreen(0, 0).x, 6);
+    expect(cam.maskRect().x).toBeLessThanOrEqual(0);
+  });
 });

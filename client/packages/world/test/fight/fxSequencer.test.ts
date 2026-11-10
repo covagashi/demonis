@@ -58,6 +58,7 @@ function recorder(play?: FxSequencerHost["playSpell"]) {
     casterAnim: (id, anim) => calls.push(`anim:${id}:${anim}`),
     points: (c) => calls.push(`points:${c.actorId}:${c.text}`),
     bubble: (c) => calls.push(`bubble:${c.actorId}`),
+    cellMark: (c) => calls.push(`cellMark:${c.actorId}:${c.cell}`),
     extraClip: (c) => calls.push(`clip:${c.actorId}:${c.clip}`),
     slide: (id, cell) => {
       calls.push(`slide:${id}:${cell}`);

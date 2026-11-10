@@ -3,6 +3,8 @@
  * (`combat.creaturesMode`: activa 1, apaga 0; el umbral fino está en Opciones), «Modo táctico» (sprint 34, T3:
  * `tacticStore`) y otra con el modo del resultado.
  * Va en el hueco `options` de `FightHud` (T5), junto a la bandera «Abandonar». Solo se ve en pelea.
+ * Sprint 50 (H43): a su izquierda, «Enseñar una celda» (`FightOptionButtons._btnFlag`, atajo
+ * `showCell`), salvo al espectador.
  */
 
 import type { SessionState } from "@dc/game-core";
@@ -17,6 +19,7 @@ import {
 import { type ReactElement, useEffect, useRef, useState } from "react";
 
 import styles from "./FightOptionsButton.module.css";
+import { fightCommands, useFightUi } from "./fightUi";
 import {
   resetTacticMode,
   toggleTacticMode,
@@ -24,10 +27,14 @@ import {
 } from "./tacticStore";
 
 const selectInFight = (s: SessionState | null): boolean => s?.fight != null;
+const selectSpectator = (s: SessionState | null): boolean =>
+  s?.fight?.spectator ?? false;
 const selectSessionId = (s: SessionState | null): string => s?.sessionId ?? "";
 
 export function FightOptionsButton(): ReactElement | null {
   const inFight = useActiveSession(selectInFight);
+  const spectator = useActiveSession(selectSpectator);
+  const flagMode = useFightUi().mode.kind === "flag";
   const sessionId = useActiveSession(selectSessionId);
   const { creaturesMode, lightEndFight } = useSettings().combat;
   const tactic = useTacticMode(sessionId);
@@ -72,6 +79,22 @@ export function FightOptionsButton(): ReactElement | null {
   if (!inFight) return null;
   return (
     <div ref={root} className={styles.root} data-fight="options">
+      {!spectator && (
+        <button
+          type="button"
+          className={styles.button}
+          data-fight="show-cell"
+          aria-pressed={flagMode}
+          aria-label={t("fight.showCell")}
+          title={t("fight.showCell.help")}
+          onClick={() => fightCommands.showCell()}
+        >
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M3 14.5 10 11l7 3.5-7 3.5z" fill="none" />
+            <path d="M10 2v7M7 6.5 10 9.5 13 6.5" fill="none" />
+          </svg>
+        </button>
+      )}
       <button
         type="button"
         className={styles.button}

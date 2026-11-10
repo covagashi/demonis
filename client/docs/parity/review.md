@@ -83,8 +83,8 @@ datos del lang `es` completado con el francés hasta la T8 de este sprint. **Hé
 | `panels/encyclopedia` | KnownledgeBase, ItemViewer, ItemUtility | hecho (ItemViewer e ItemUtility parcial) | `encyclopedie.png` | V C N | sí | sí | sí | global | H48 |
 | `panels/quests` | Quests, quests.* | hecho | `flash/quests.png` | V N | sí | sí | sí | sí | - |
 | `panels/options` | Options, Shortcuts, AskCustomShortcut | parcial | `flash/options.png` | N E | sí | sí | sí | global | H46 |
-| `fight/PlacementBar` | ChallengeMenu, FightChallenge | hecho (FightChallenge parcial) | `flash/fight-placement.png` | N D | sí | sí | sí | sí | H43 |
-| `fight/FightHud`, `TurnTimeline`, `FighterTooltip` | Timeline, Buff, BuffInfos, CenterText, PlayerInfos | parcial | `flash/fight-turn.png` | N D | sí | sí | sí | sí | H42 |
+| `fight/PlacementBar` | ChallengeMenu, FightChallenge | hecho (sprint 50: ficha del reto y «Ver el objetivo») | `flash/fight-placement.png` | N D | sí | sí | sí | sí | H43 |
+| `fight/FightHud`, `TurnTimeline`, `FighterTooltip`, `FighterInfoWindow` | Timeline, Buff, BuffInfos, CenterText, PlayerInfos | hecho (sprint 50) | `flash/fight-turn.png` | N D | sí | sí | sí | sí | H42 |
 | `fight/FightResultWindow`, `FightResultCompact` | GameResult, GameResultLight, gameresult.* | hecho | `flash/fight-result.png` | N | sí | sí | sí | sí | - |
 | Logros, Doble clase, Prestigio, Gladiatrool, Héroes | (Demonis, sin clase AS2) | hecho | `succes.png`, `classes-secondaires.png`, `mode-heros.png` | V N E D | sí | sí | sí | sí | H53 |
 
@@ -168,7 +168,7 @@ con su gravedad, paso de T4).
 | H39 | CrafterList, CrafterCard, `EJ`, `Ej`, `EW` C→S | Libro de artesanos y activar el modo público desde el oficio | P2 | backlog |
 | H40 | MountAncestorsViewer, `Ew`, `Ro` | Árbol genealógico, pods de la montura en el intercambio, quitar objetos del cercado | P2 | backlog |
 | H41 | Ventana de subida de nivel | No existe (`combat.hideLevelPopup` sin consumidor, sprint 30); el chat avisa | P2 | backlog |
-| H42 | `fight/*` | Línea de turnos sin centrar la cámara, sin conmutadores de estados, ilustración e información de sprites; detalle de efectos del luchador (PlayerInfos) | P2 | backlog |
+| H42 | `fight/*` | Línea de turnos sin centrar la cámara, sin conmutadores de estados, ilustración e información de sprites; detalle de efectos del luchador (PlayerInfos) | P2 | resuelto (sprint 50) |
 | H43 | FightChallenge, `Gd`, `Gf` | Mostrar el objetivo de un reto y marcar una casilla al equipo | P2 | backlog |
 | H44 | SpellViewerOnCreate | Hechizos de la clase en la creación de personaje | P2 | backlog |
 | H45 | `panels/dialog` | Respuestas sin etiqueta (Fin, Oficio, Boda): el servidor no las manda | P2 | backlog |
@@ -549,7 +549,7 @@ Resumen: 8 diferencias (3 diseño, 5 hueco). Estado distinto (un Piou, el hechiz
 | Reto del combate arriba a la izquierda con su bonus («+36 % XP, +36 % botín») durante toda la pelea. Nosotros lo enseñamos solo en la colocación (`ActiveFightHud.tsx:115`): tras ella no se ve el reto ni si se cumple o falla, aunque `GdOK`/`GdKO` se guardan (`fight/reducer.ts:357-375`) | hueco | P2 | H70 |
 | Botones de opciones de pelea junto a la línea de turnos | hueco | P1 | H20 |
 | Esquiva de PA y de PM del luchador señalado: llegan en `GM` (`actor.ts:305`) y el tooltip corta a 5 resistencias (`fighterData.ts:117-120`) | hueco | P2 | H71 |
-| Botón «Etats» del luchador | hueco | P2 | H42 |
+| Botón «Etats» del luchador (sprint 50: conmutador «Estados» en la ficha del luchador) | resuelto | P2 | H42 |
 | Barra de hechizos con iniciales | hueco | P2 | H32 |
 | Ficha del luchador fija abajo a la derecha: nosotros, `FighterTooltip` al pasar el ratón con los mismos datos salvo la esquiva | diseño | | |
 | Línea de turnos abajo a la derecha: nosotros, arriba a la derecha con retratos | diseño | | |

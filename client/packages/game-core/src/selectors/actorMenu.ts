@@ -48,6 +48,11 @@ export interface ActorMenuContext {
    * puede trabajar aquí (sprint 48, H28). Sin dato, ninguno.
    */
   publicCrafts?: ReadonlyMap<number, readonly number[]>;
+  /**
+   * Nombre del gremio propio (sprint 50, H51): «Atacar» al recaudador solo si es de otro gremio
+   * (`DofusBattlefield.as:1900-1906`). Sin dato, ninguno.
+   */
+  guildName?: string | null;
 }
 
 type Rec = Readonly<Record<string, unknown>>;
@@ -274,19 +279,34 @@ function merchantMenu(actor: Actor, ctx: ActorMenuContext): MenuItem[] {
   ];
 }
 
-/** Recaudador (sprint 47, H22): «Recoger el botín» (`ER8`); el servidor exige gremio y derecho. */
+/**
+ * Recaudador (sprint 47, H22): «Recoger el botín» (`ER8`); el servidor exige gremio y derecho.
+ * Sprint 50 (H51): «Atacar» (`GA909`), deshabilitado si es del gremio propio, como el Flash
+ * (`DofusBattlefield.as:1906`).
+ */
 function collectorMenu(actor: Actor, ctx: ActorMenuContext): MenuItem[] {
   if (ctx.inFight) return [];
-  if (!ctx.availableIntents.has("collectorLoot")) {
-    return [disabled("collectorLoot", "Recoger el botín", SOON)];
-  }
-  return [
-    {
-      id: "collectorLoot",
-      label: "Recoger el botín",
-      intent: { type: "collectorLoot", actorId: actor.id },
-    },
-  ];
+  const loot: MenuItem = ctx.availableIntents.has("collectorLoot")
+    ? {
+        id: "collectorLoot",
+        label: "Recoger el botín",
+        intent: { type: "collectorLoot", actorId: actor.id },
+      }
+    : disabled("collectorLoot", "Recoger el botín", SOON);
+  const ownGuild =
+    actor.wire.type === "collector" &&
+    ctx.guildName != null &&
+    actor.wire.guild.name === ctx.guildName;
+  const attack: MenuItem = !ctx.availableIntents.has("attackCollector")
+    ? disabled("attackCollector", "Atacar", SOON)
+    : ownGuild
+      ? disabled("attackCollector", "Atacar", "Es un recaudador de tu gremio")
+      : {
+          id: "attackCollector",
+          label: "Atacar",
+          intent: { type: "attackCollector", actorId: actor.id },
+        };
+  return [loot, attack];
 }
 
 /** Entradas del menú de `actor`, en orden; vacío para los tipos sin menú. */
