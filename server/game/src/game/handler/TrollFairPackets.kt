@@ -29,7 +29,8 @@ class TrollFairPackets(private val client: GameClient) {
                 if (packet.length > 2 && packet[2] != '0' && packet[2] != '4')
                     try {
                         val index = (packet[2] + "").toInt() - 1
-                        tutorial.getReward().get(index)!!.apply(this.player!!, null, -1, (-1).toShort().toInt())
+                        // Sprint 52: un premio vacío (la ruleta 31 no tiene ninguno) no es un error.
+                        tutorial.getReward().getOrNull(index)?.apply(this.player!!, null, -1, (-1).toShort().toInt())
                     } catch (e: Exception) {
                         log.error("Error en parseFoireTroll", e)
                     }

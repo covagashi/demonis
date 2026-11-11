@@ -1313,10 +1313,8 @@ class Action {
                         return true;
                     if (player == null)
                         return true;
-                    if (tuto.getStart() == null) {
-                        player.sendMessage("Sin dev");
-                        return true;
-                    }
+                    // Sprint 52 (H17): un minijuego sin acción de inicio también empieza. El Java original
+                    // contestaba «Pas dev» y la ruleta del bouftou (30 y 31, respuesta 1273) no se jugaba.
                     if (player.getKamas() >= price) {
                         if (price != 0) {
                             player.setKamas(player.getKamas() - price);
@@ -1326,7 +1324,7 @@ class Action {
                                     + price);
                         }
                         try {
-                            tuto.getStart()!!.apply(player, player, -1, (-1).toShort().toInt());
+                            tuto.getStart()?.apply(player, player, -1, (-1).toShort().toInt());
                         } catch (e: Exception) {
                             log.error("Error en apply", e);
                         }
