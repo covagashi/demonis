@@ -74,12 +74,15 @@ export function selectBankCraftView(
     notice,
     level: bank.level,
     slots: craft.slots,
-    recipes: bank.recipes.map((r) => ({
-      template: r.template,
-      name: nameOf(lang, r.template),
-      supported: r.supported,
-      cases: r.cases,
-    })),
+    // El Flash solo lista las recetas con `cases <= casillas` (DoAction_63.as:305-316).
+    recipes: bank.recipes
+      .filter((r) => r.cases <= craft.slots)
+      .map((r) => ({
+        template: r.template,
+        name: nameOf(lang, r.template),
+        supported: r.supported,
+        cases: r.cases,
+      })),
     bankStock: [...bank.stock.values()]
       .filter((s) => s.bank > 0)
       .map((s) => ({

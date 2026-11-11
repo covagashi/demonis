@@ -90,3 +90,29 @@ describe("effect text", () => {
     expect(fx).toEqual([]);
   });
 });
+
+describe("efectos null (E10)", () => {
+  it("omite los efectos cuya plantilla es 'null' (971 a 974 de un objeto vivo)", () => {
+    const lang: LangData = {
+      effects: {
+        E: {
+          "111": { d: "+#1 PA" },
+          "971": { d: "null" },
+          "974": { d: "null" },
+        },
+      },
+    };
+    const out = describeItemEffects(
+      {
+        templateId: 1,
+        effects: [
+          { id: 111, p1: 1 },
+          { id: 971, p3: 1 },
+          { id: 974, p3: 3 },
+        ],
+      },
+      lang,
+    );
+    expect(out.map((e) => e.text)).toEqual(["+1 PA"]);
+  });
+});

@@ -20,8 +20,8 @@ import type {
   SecureCraftState,
   SessionState,
 } from "@dc/game-core";
-import { rarityName } from "@dc/game-core";
-import { type ReactElement, useState } from "react";
+import { rarityName, recipesForSkill } from "@dc/game-core";
+import { type ReactElement, useMemo, useState } from "react";
 
 import { Button } from "../../components/Button";
 import { Dialog } from "../../components/Dialog";
@@ -31,6 +31,7 @@ import { Tooltip } from "../../components/Tooltip";
 import { Window } from "../../components/Window";
 import { formatNumber } from "../../format";
 import { t } from "../../i18n";
+import { RecipesPane } from "../craft/RecipesPane";
 import { itemName } from "../inventory/lookup";
 import { showItemSheet } from "../item-sheet/store";
 import { tradePeerName } from "../trade/TradeWindow";
@@ -77,6 +78,12 @@ export function SecureCraftWindow({
   const isClient = secure.role === "client";
   const peer = tradePeerName(state, exchange.peerId, lang);
   const [mode, setMode] = useState<"craft" | "pay">("craft");
+  // Sprint 53 (H83): «Recetas» (`SecureCraft.as:284-289`), el libro de la habilidad del ECK13.
+  const [recipesOpen, setRecipesOpen] = useState(false);
+  const recipes = useMemo(
+    () => recipesForSkill(secure.skillId, lang),
+    [secure.skillId, lang],
+  );
   const [bar, setBar] = useState<1 | 2>(1);
   const [error, setError] = useState<string | null>(null);
   const [quantity, setQuantity] = useState<QuantityRequest | null>(null);
@@ -329,195 +336,223 @@ export function SecureCraftWindow({
   const coop = secure.coop;
 
   return (
-    <Window
-      id="secure-craft"
-      title={t(
-        isClient ? "secureCraft.title.client" : "secureCraft.title.artisan",
-        {
-          name: peer,
-        },
-      )}
-      width={820}
-      height={520}
-      initialPosition={{ x: 240, y: 60 }}
-      onClose={() => run({ type: "leaveExchange" })}
-      footer={
-        <>
-          <span className={trade.note} role="status">
-            {error ??
-              (ready.local && !ready.distant
-                ? t("trade.waitingPeer", { name: peer })
-                : t("secureCraft.notice"))}
-          </span>
-          <Button variant="ghost" onClick={() => onWhisper(peer)}>
-            {t("secureCraft.whisper")}
-          </Button>
-          <Button
-            variant="secondary"
-            onClick={() => {
-              setError(null);
-              setMode(mode === "craft" ? "pay" : "craft");
-            }}
-          >
-            {t(mode === "craft" ? "secureCraft.toPay" : "secureCraft.toCraft")}
-          </Button>
-          <Button
-            variant="secondary"
-            onClick={() => run({ type: "leaveExchange" })}
-          >
-            {t("trade.cancel")}
-          </Button>
-          <Button
-            data-secure-validate
-            variant={ready.local ? "secondary" : "primary"}
-            disabled={mode === "craft" && tableCount === 0}
-            onClick={
-              mode === "craft" ? combine : () => run({ type: "toggleReady" })
-            }
-          >
-            {ready.local
-              ? t("trade.unvalidate")
-              : t(
-                  mode === "craft"
-                    ? "secureCraft.combine"
-                    : "secureCraft.accept",
-                )}
-          </Button>
-        </>
-      }
-    >
-      <div className={styles.root}>
-        <p className={styles.skill}>
-          {t("secureCraft.skill", { skill: skillName })} ·{" "}
-          {t("secureCraft.slotsInfo", {
-            used: tableCount,
-            slots: secure.slots,
-          })}
-        </p>
-        <div className={styles.columns}>
-          {mode === "craft" ? (
-            <>
-              <section
-                className={trade.col}
-                data-ready={ready.local || undefined}
-                data-testid="secure-mine"
-                aria-label={t("secureCraft.mine")}
-              >
-                <h3>
-                  {t("secureCraft.mine")}
-                  {ready.local && (
-                    <span className={trade.badge}>{t("trade.validated")}</span>
-                  )}
-                </h3>
-                {grid(mine, t("secureCraft.mine"))}
-              </section>
-              <section
-                className={trade.col}
-                data-ready={ready.distant || undefined}
-                data-testid="secure-theirs"
-                aria-label={t("secureCraft.theirs", { name: peer })}
-              >
-                <h3>
-                  {t("secureCraft.theirs", { name: peer })}
-                  {ready.distant && (
-                    <span className={trade.badge}>{t("trade.validated")}</span>
-                  )}
-                </h3>
-                {grid(theirs, t("secureCraft.theirs", { name: peer }))}
-                <div className={styles.result} data-testid="secure-result">
-                  <span className={styles.resultLabel}>
-                    {t("secureCraft.crafted")}
-                  </span>
-                  <ItemSlot
-                    {...(coop === null
-                      ? {}
-                      : { item: slot(coop.templateId, coop.quantity, null) })}
-                  />
-                  {resultText !== null && (
-                    <small data-ok={result?.ok || undefined}>
-                      {resultText}
-                    </small>
-                  )}
-                </div>
-              </section>
-            </>
-          ) : (
-            <>
-              {payColumn(1)}
-              {payColumn(2)}
-            </>
-          )}
-          <section className={trade.col} aria-label={t("trade.bag")}>
-            <h3>{t("trade.bag")}</h3>
-            {/* biome-ignore lint/a11y/useSemanticElements: rejilla de la bolsa */}
-            <div
-              className={trade.grid}
-              role="group"
-              aria-label={t("trade.bagGrid")}
+    <>
+      <Window
+        id="secure-craft"
+        title={t(
+          isClient ? "secureCraft.title.client" : "secureCraft.title.artisan",
+          {
+            name: peer,
+          },
+        )}
+        width={820}
+        height={520}
+        initialPosition={{ x: 240, y: 60 }}
+        onClose={() => run({ type: "leaveExchange" })}
+        footer={
+          <>
+            <span className={trade.note} role="status">
+              {error ??
+                (ready.local && !ready.distant
+                  ? t("trade.waitingPeer", { name: peer })
+                  : t("secureCraft.notice"))}
+            </span>
+            <Button variant="ghost" onClick={() => onWhisper(peer)}>
+              {t("secureCraft.whisper")}
+            </Button>
+            <Button variant="ghost" onClick={() => setRecipesOpen((v) => !v)}>
+              {t("secureCraft.recipes")}
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={() => {
+                setError(null);
+                setMode(mode === "craft" ? "pay" : "craft");
+              }}
             >
-              {bag.map(({ item, free }) => (
-                <Tooltip
-                  key={item.guid}
-                  content={itemName(lang, item.templateId)}
-                >
-                  <span className={trade.cell}>
-                    <ItemSlot
-                      item={slot(item.templateId, free, item.rarity.tier)}
-                      disabled={mode === "pay" && !isClient}
-                      onClick={() => fromBag(item, free)}
-                      onContextMenu={(event) => {
-                        event.preventDefault();
-                        showItemSheet({
-                          templateId: item.templateId,
-                          effects: item.effects,
-                          quantity: item.quantity,
-                          rarity: item.rarity.tier,
-                        });
-                      }}
-                    />
-                  </span>
-                </Tooltip>
-              ))}
-            </div>
-          </section>
-        </div>
-      </div>
-      <Dialog
-        open={quantity !== null}
-        onCancel={() => setQuantity(null)}
-        onConfirm={() => {
-          if (quantity !== null) {
-            send(
-              quantity.target,
-              quantity.add,
-              quantity.guid,
-              Math.min(Math.max(1, amount), quantity.max),
-            );
-          }
-          setQuantity(null);
-        }}
-        title={
-          quantityItem === undefined
-            ? ""
-            : itemName(lang, quantityItem.templateId)
+              {t(
+                mode === "craft" ? "secureCraft.toPay" : "secureCraft.toCraft",
+              )}
+            </Button>
+            <Button
+              variant="secondary"
+              onClick={() => run({ type: "leaveExchange" })}
+            >
+              {t("trade.cancel")}
+            </Button>
+            <Button
+              data-secure-validate
+              variant={ready.local ? "secondary" : "primary"}
+              disabled={mode === "craft" && tableCount === 0}
+              onClick={
+                mode === "craft" ? combine : () => run({ type: "toggleReady" })
+              }
+            >
+              {ready.local
+                ? t("trade.unvalidate")
+                : t(
+                    mode === "craft"
+                      ? "secureCraft.combine"
+                      : "secureCraft.accept",
+                  )}
+            </Button>
+          </>
         }
-        description={t(
-          quantity?.add === false
-            ? "trade.quantity.withdrawAsk"
-            : "trade.quantity.offerAsk",
-        )}
-        confirmLabel={t(
-          quantity?.add === false ? "trade.withdraw" : "trade.offer",
-        )}
       >
-        <NumberInput
-          label={t("inventory.quantity.label")}
-          value={amount}
-          min={1}
-          max={quantity?.max ?? 1}
-          onValueChange={(value) => setAmount(value ?? 1)}
-        />
-      </Dialog>
-    </Window>
+        <div className={styles.root}>
+          <p className={styles.skill}>
+            {t("secureCraft.skill", { skill: skillName })} ·{" "}
+            {t("secureCraft.slotsInfo", {
+              used: tableCount,
+              slots: secure.slots,
+            })}
+          </p>
+          <div className={styles.columns}>
+            {mode === "craft" ? (
+              <>
+                <section
+                  className={trade.col}
+                  data-ready={ready.local || undefined}
+                  data-testid="secure-mine"
+                  aria-label={t("secureCraft.mine")}
+                >
+                  <h3>
+                    {t("secureCraft.mine")}
+                    {ready.local && (
+                      <span className={trade.badge}>
+                        {t("trade.validated")}
+                      </span>
+                    )}
+                  </h3>
+                  {grid(mine, t("secureCraft.mine"))}
+                </section>
+                <section
+                  className={trade.col}
+                  data-ready={ready.distant || undefined}
+                  data-testid="secure-theirs"
+                  aria-label={t("secureCraft.theirs", { name: peer })}
+                >
+                  <h3>
+                    {t("secureCraft.theirs", { name: peer })}
+                    {ready.distant && (
+                      <span className={trade.badge}>
+                        {t("trade.validated")}
+                      </span>
+                    )}
+                  </h3>
+                  {grid(theirs, t("secureCraft.theirs", { name: peer }))}
+                  <div className={styles.result} data-testid="secure-result">
+                    <span className={styles.resultLabel}>
+                      {t("secureCraft.crafted")}
+                    </span>
+                    <ItemSlot
+                      {...(coop === null
+                        ? {}
+                        : { item: slot(coop.templateId, coop.quantity, null) })}
+                    />
+                    {resultText !== null && (
+                      <small data-ok={result?.ok || undefined}>
+                        {resultText}
+                      </small>
+                    )}
+                  </div>
+                </section>
+              </>
+            ) : (
+              <>
+                {payColumn(1)}
+                {payColumn(2)}
+              </>
+            )}
+            <section className={trade.col} aria-label={t("trade.bag")}>
+              <h3>{t("trade.bag")}</h3>
+              {/* biome-ignore lint/a11y/useSemanticElements: rejilla de la bolsa */}
+              <div
+                className={trade.grid}
+                role="group"
+                aria-label={t("trade.bagGrid")}
+              >
+                {bag.map(({ item, free }) => (
+                  <Tooltip
+                    key={item.guid}
+                    content={itemName(lang, item.templateId)}
+                  >
+                    <span className={trade.cell}>
+                      <ItemSlot
+                        item={slot(item.templateId, free, item.rarity.tier)}
+                        disabled={mode === "pay" && !isClient}
+                        onClick={() => fromBag(item, free)}
+                        onContextMenu={(event) => {
+                          event.preventDefault();
+                          showItemSheet({
+                            templateId: item.templateId,
+                            effects: item.effects,
+                            quantity: item.quantity,
+                            rarity: item.rarity.tier,
+                          });
+                        }}
+                      />
+                    </span>
+                  </Tooltip>
+                ))}
+              </div>
+            </section>
+          </div>
+        </div>
+        <Dialog
+          open={quantity !== null}
+          onCancel={() => setQuantity(null)}
+          onConfirm={() => {
+            if (quantity !== null) {
+              send(
+                quantity.target,
+                quantity.add,
+                quantity.guid,
+                Math.min(Math.max(1, amount), quantity.max),
+              );
+            }
+            setQuantity(null);
+          }}
+          title={
+            quantityItem === undefined
+              ? ""
+              : itemName(lang, quantityItem.templateId)
+          }
+          description={t(
+            quantity?.add === false
+              ? "trade.quantity.withdrawAsk"
+              : "trade.quantity.offerAsk",
+          )}
+          confirmLabel={t(
+            quantity?.add === false ? "trade.withdraw" : "trade.offer",
+          )}
+        >
+          <NumberInput
+            label={t("inventory.quantity.label")}
+            value={amount}
+            min={1}
+            max={quantity?.max ?? 1}
+            onValueChange={(value) => setAmount(value ?? 1)}
+          />
+        </Dialog>
+      </Window>
+      {recipesOpen && (
+        <Window
+          id="secure-craft-recipes"
+          title={t("secureCraft.recipes")}
+          width={420}
+          height={420}
+          initialPosition={{ x: 1080, y: 60 }}
+          onClose={() => setRecipesOpen(false)}
+        >
+          <RecipesPane
+            recipes={recipes}
+            lang={lang}
+            iconFor={iconFor}
+            onPick={(recipe) => showItemSheet({ templateId: recipe.resultId })}
+          />
+        </Window>
+      )}
+    </>
   );
 }

@@ -726,6 +726,13 @@ export {
   formatEffect,
 } from "./items/effectText";
 export {
+  feedCandidates,
+  LIVING_LEVEL_STEP,
+  type LivingItemInfo,
+  type LivingMood,
+  livingItemInfo,
+} from "./items/living";
+export {
   compareByRarity,
   RARITY_NAMES,
   type RarityLike,

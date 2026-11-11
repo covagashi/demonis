@@ -114,7 +114,7 @@ export function describeItemEffects(
   const out: DescribedEffect[] = [];
   for (const e of effects) {
     const pattern = slot(lang, "effects", "E", String(e.id), "d");
-    if (typeof pattern !== "string") continue;
+    if (typeof pattern !== "string" || pattern === "null") continue;
     const params: EffectParam[] =
       source === "template"
         ? [nz(e.p1), nz(e.p2), nz(e.p3), e.dice]

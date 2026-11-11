@@ -8,20 +8,24 @@
  *   (`EMO-`). El modo mercante se activa desde el menú del personaje (`Eq`, `EQ`).
  */
 
-import type {
-  Intent,
-  IntentResult,
-  LangData,
-  SessionState,
+import {
+  type Intent,
+  type IntentResult,
+  type ItemEffect,
+  type LangData,
+  parseItemEffects,
+  type SessionState,
 } from "@dc/game-core";
 import { type ReactElement, useState } from "react";
 
 import { Button } from "../../components/Button";
+import { ItemSlot } from "../../components/ItemSlot";
 import { NumberInput } from "../../components/NumberInput";
 import { Window } from "../../components/Window";
 import { formatNumber } from "../../format";
 import { t } from "../../i18n";
 import { itemName } from "../inventory/lookup";
+import { showItemSheet } from "../item-sheet/store";
 import styles from "./MerchantWindow.module.css";
 
 export interface MerchantWindowProps {
@@ -29,30 +33,80 @@ export interface MerchantWindowProps {
   lang: LangData;
   /** Nombre del mercante (tipo 4). */
   sellerName: string;
+  /** Icono de la plantilla (`clips/items/...`); sin él, las dos primeras letras del nombre. */
+  iconFor?: ((templateId: number) => string | null) | undefined;
   onIntent: (intent: Intent) => IntentResult;
   onClose: () => void;
+}
+
+/** Efectos del ejemplar en el formato de objeto; `undefined` si no hay o están mal formados. */
+function effectsOf(text: string): ItemEffect[] | undefined {
+  if (text === "") return undefined;
+  try {
+    return parseItemEffects(text, "EL.effects");
+  } catch {
+    return undefined;
+  }
+}
+
+/** Icono del artículo (sprint 53, H85): un clic abre su ficha con los efectos del ejemplar. */
+function Article({
+  templateId,
+  effects,
+  quantity,
+  lang,
+  iconFor,
+}: {
+  templateId: number;
+  effects: ItemEffect[] | undefined;
+  quantity: number;
+  lang: LangData;
+  iconFor: ((templateId: number) => string | null) | undefined;
+}): ReactElement {
+  const name = itemName(lang, templateId);
+  return (
+    <ItemSlot
+      size="m"
+      item={{
+        icon: iconFor?.(templateId) ?? "",
+        marker: name.slice(0, 2),
+        name,
+        quantity,
+      }}
+      onClick={() => showItemSheet({ templateId, effects, quantity })}
+    />
+  );
 }
 
 function BuyRow({
   entry,
   lang,
   kamas,
+  iconFor,
   onIntent,
 }: {
   entry: NonNullable<NonNullable<SessionState["exchange"]>["merchant"]>[number];
   lang: LangData;
   kamas: number;
+  iconFor: MerchantWindowProps["iconFor"];
   onIntent: (intent: Intent) => IntentResult;
 }): ReactElement {
   const [qty, setQty] = useState(1);
   const total = entry.price * qty;
   return (
     <li className={styles.row}>
+      <Article
+        templateId={entry.templateId}
+        effects={effectsOf(entry.effects)}
+        quantity={1}
+        lang={lang}
+        iconFor={iconFor}
+      />
       <span className={styles.name}>
         {itemName(lang, entry.templateId)}
         <small>
           {t("merchant.unitPrice", { price: formatNumber(entry.price) })} ·{" "}
-          {t("merchant.stock", { n: entry.quantity })}
+          {t("merchant.stock", { count: entry.quantity })}
         </small>
       </span>
       <NumberInput
@@ -83,23 +137,34 @@ function BuyRow({
 function SellRow({
   guid,
   templateId,
+  effects,
   quantity,
   lang,
+  iconFor,
   onIntent,
 }: {
   guid: number;
   templateId: number;
+  effects: ItemEffect[];
   quantity: number;
   lang: LangData;
+  iconFor: MerchantWindowProps["iconFor"];
   onIntent: (intent: Intent) => IntentResult;
 }): ReactElement {
   const [qty, setQty] = useState(quantity);
   const [price, setPrice] = useState<number | null>(null);
   return (
     <li className={styles.row}>
+      <Article
+        templateId={templateId}
+        effects={effects.length === 0 ? undefined : effects}
+        quantity={1}
+        lang={lang}
+        iconFor={iconFor}
+      />
       <span className={styles.name}>
         {itemName(lang, templateId)}
-        <small>{t("merchant.stock", { n: quantity })}</small>
+        <small>{t("merchant.stock", { count: quantity })}</small>
       </span>
       <NumberInput
         inline
@@ -133,6 +198,7 @@ export function MerchantWindow({
   state,
   lang,
   sellerName,
+  iconFor,
   onIntent,
   onClose,
 }: MerchantWindowProps): ReactElement | null {
@@ -178,8 +244,10 @@ export function MerchantWindow({
                   key={item.guid}
                   guid={item.guid}
                   templateId={item.templateId}
+                  effects={item.effects}
                   quantity={item.quantity}
                   lang={lang}
+                  iconFor={iconFor}
                   onIntent={onIntent}
                 />
               ))}
@@ -195,13 +263,20 @@ export function MerchantWindow({
               {entries.map((entry) =>
                 own ? (
                   <li key={entry.guid} className={styles.row}>
+                    <Article
+                      templateId={entry.templateId}
+                      effects={effectsOf(entry.effects)}
+                      quantity={1}
+                      lang={lang}
+                      iconFor={iconFor}
+                    />
                     <span className={styles.name}>
                       {itemName(lang, entry.templateId)}
                       <small>
                         {t("merchant.unitPrice", {
                           price: formatNumber(entry.price),
                         })}{" "}
-                        · {t("merchant.stock", { n: entry.quantity })}
+                        · {t("merchant.stock", { count: entry.quantity })}
                       </small>
                     </span>
                     <Button
@@ -223,6 +298,7 @@ export function MerchantWindow({
                     entry={entry}
                     lang={lang}
                     kamas={state.inventory.kamas}
+                    iconFor={iconFor}
                     onIntent={onIntent}
                   />
                 ),

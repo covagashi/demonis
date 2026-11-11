@@ -6,3 +6,5 @@ export type { DecraftWindowProps } from "./DecraftWindow";
 export { DecraftWindow, FRAGMENT_TEMPLATE } from "./DecraftWindow";
 export type { HarvestBarProps } from "./HarvestBar";
 export { HARVEST_GAIN_MS, HarvestBar } from "./HarvestBar";
+export type { PaneRecipe, RecipesPaneProps } from "./RecipesPane";
+export { RecipesPane } from "./RecipesPane";

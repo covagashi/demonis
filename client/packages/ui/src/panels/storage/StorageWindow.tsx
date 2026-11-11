@@ -393,7 +393,11 @@ export function StorageWindow({
                 {t(
                   chest
                     ? "panels.storage.kamasChest"
-                    : "panels.storage.kamasBank",
+                    : collector
+                      ? "panels.storage.kamasCollector"
+                      : mount
+                        ? "panels.storage.kamasMount"
+                        : "panels.storage.kamasBank",
                 )}
               </span>
               <b>{formatNumber(storage?.kamas ?? 0)}</b>
@@ -470,7 +474,10 @@ export function StorageWindow({
         ) : (
           <div className={styles.foot}>
             <small className={styles.note} role="status">
-              {finishedText ?? t("panels.storage.cost", { n: storageCount })}
+              {finishedText ??
+                (kind === "bank"
+                  ? t("panels.storage.cost", { n: storageCount })
+                  : "")}
             </small>
             <Button
               size="s"
@@ -482,7 +489,7 @@ export function StorageWindow({
             <Button
               size="s"
               variant="primary"
-              disabled={loading}
+              disabled={loading || collector}
               onClick={() => transferAll("bag")}
             >
               {t("panels.storage.transferToStorage")}
