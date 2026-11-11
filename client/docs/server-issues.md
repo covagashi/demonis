@@ -200,6 +200,26 @@ Arreglado en `server/game/src/other/Action.kt` (la acción de inicio es opcional
 el personaje vuelve a hablar con el PNJ (`DQ`; durante el minijuego, `ERES`) y a andar
 (`fixtures/golden/tutorial/roulette.jsonl`).
 
+## ~~Dos `case` del Java que caían al siguiente se convirtieron sin caída~~ RESUELTO (11-nov-2026, sprint 53, T4)
+
+Auditoría de todos los `switch` clásicos del Java del game y del login (551 `switch`, script
+`server/tools/fallthrough/fallthrough.py`): ocho `case` con cuerpo que cae al siguiente, uno falso positivo y seis ya
+bien convertidos. Los dos que quedaban mal, ambos sin efecto visible hoy:
+
+1. **`GA34` (cartel de misiones) no cae en `GA300`.** El `case 34` no tiene `break` (`Demonis/02-game/src/game/GameClient.java:6548-6551`)
+   y sigue con `gameTryCastSpell(packet)` del `case 300`. Con `GA34<misión>` el paquete no lleva `;`, así que
+   `gameTryCastSpell` sale en la primera comprobación y no se nota. Arreglado en `server/game/src/game/handler/GamePackets.kt`
+   (rama `34`).
+2. **`JobAction.setNewPuit` no encadena `"over"` -> `"exo"` -> `"normal"`.** Los `case "over"` y `"exo"` no tienen `break`
+   (`Demonis/02-game/src/job/JobAction.java:1915` y `:1929`), de modo que con `"over"` el pozo se descuenta dos veces y con
+   `"exo"` una (el cuerpo de `"normal"`). El Kotlin los trataba como excluyentes. La función no la llama nadie (el Java
+   la marca «FONCTION PAS UTILISE»), así que no cambia nada en juego. Arreglado en `server/game/src/job/JobAction.kt`
+   (el cuerpo de `"normal"` se factoriza y se ejecuta también tras `"over"` y `"exo"`).
+
+Ya replicaban la caída el `case 9052` de `ConditionParser.haveNPC` (`common/ConditionParser.kt`), el `case 265` de
+`Function.java:4903` (`fight/ia/util/Function.kt`, queda en `-1000`), el `case 'E'` de `GameClient.java:1795`
+(`game/handler/AccountPackets.kt`, un `Af` tras cada `AE`) y el `case 26` de `Constant.tpCim` (`kernel/Constant.kt`).
+
 ## ~~`OM` de equipar y desequipar no hace nada: bloque convertido en lambda sin invocar~~ RESUELTO (23-oct-2026, con permiso del usuario)
 
 Arreglado en `server/game/src/game/GameClient.kt:1505` con `run { }` (el bloque anónimo de `GameClient.java:9077`); `server/tools/audit/lambda-blocks.py` vigila ahora los bloques sueltos (era el único del servidor). E2E `sprint21 equip ring round trip` en verde. Texto original:

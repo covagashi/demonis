@@ -1835,6 +1835,21 @@ class JobAction {
         fun setNewPuit(success: Boolean, loi: String, player: Player, objectFm: GameObject, poid: Int, pwrPerte: Int) {        // La gestión del pozo era codificado con el cu
 
             if (!success) {
+                // JobAction.java:1915: los case "over" y "exo" no tienen break y caen en
+                // "normal" ("over" -> "exo" -> "normal"); "exo" solo trae un comentario.
+                // Se factoriza el cuerpo de "normal" y se ejecuta tras "over" y "exo".
+                fun casoNormal() {
+                    // el caso normal depende del pozo quedando también
+                    if (objectFm.getPuit() > poid) { // Si el pozo puede absorber el fallo o el SN él el toma
+                        objectFm.setPuit(objectFm.getPuit() - poid)
+                    } else { // Si no se quita el pozo + Los características perdido (Caract adapté con el pozo quedando)
+                        if (((objectFm.getPuit() + pwrPerte) - poid) < 0) { // Si el pozo + carac es caído debajo de 0 se el pone a 0
+                            objectFm.setPuit(0)
+                        } else {
+                            objectFm.setPuit((objectFm.getPuit() + pwrPerte) - poid) // Si el pozo + Carac es positif se recupera el pozo quedando
+                        }
+                    }
+                }
                 when (loi) {
                     "over" -> {
                         // el caso de el over depende del pozo quedando
@@ -1847,24 +1862,14 @@ class JobAction {
                                 objectFm.setPuit((objectFm.getPuit() + pwrPerte) - poid) // Si el pozo + Carac es positif se recupera el pozo quedando
                             }
                         }
+                        casoNormal()
                     }
                     "exo" -> {
                         // EL caso de el exo es critique obligatorio o fallo, si los stats no peuevent absorber el fallo se quita todas los stats pero no se cambio el pozo
                         //player.sendMessage("Sin pérdida de pozo porque EXO intentado");
-
+                        casoNormal()
                     }
-                    "normal" -> {
-                        // el caso normal depende del pozo quedando también
-                        if (objectFm.getPuit() > poid) { // Si el pozo puede absorber el fallo o el SN él el toma
-                            objectFm.setPuit(objectFm.getPuit() - poid)
-                        } else { // Si no se quita el pozo + Los características perdido (Caract adapté con el pozo quedando)
-                            if (((objectFm.getPuit() + pwrPerte) - poid) < 0) { // Si el pozo + carac es caído debajo de 0 se el pone a 0
-                                objectFm.setPuit(0)
-                            } else {
-                                objectFm.setPuit((objectFm.getPuit() + pwrPerte) - poid) // Si el pozo + Carac es positif se recupera el pozo quedando
-                            }
-                        }
-                    }
+                    "normal" -> casoNormal()
                 }
             } else {
                 player.sendMessage("Sin pérdida de pozo porque SC")

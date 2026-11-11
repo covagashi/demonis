@@ -234,6 +234,10 @@ class GamePackets(private val client: GameClient) {
             }
             34 -> {
                 gameCheckSign(packet)
+                // GameClient.java:6548: el case 34 no tiene break y cae en 300 (Sort).
+                // Con GA34<misión> no hay ';', así que gameTryCastSpell sale sin hacer nada;
+                // se conserva la llamada igualmente.
+                gameTryCastSpell(packet)
             }
             300 -> {
                 gameTryCastSpell(packet)
