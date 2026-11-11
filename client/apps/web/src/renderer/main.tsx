@@ -352,7 +352,7 @@ async function start(): Promise<void> {
           <DocumentHost assetsBaseUrl={assetsBaseUrl} />
           <FightsHost lang={lang} />
           <LevelUpHost />
-          <MerchantHost lang={lang} />
+          <MerchantHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <MarriageHost lang={lang} />
           <GmToolsHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <CinematicHost assetsBaseUrl={assetsBaseUrl} />

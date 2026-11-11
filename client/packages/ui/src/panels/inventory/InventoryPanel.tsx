@@ -13,6 +13,7 @@ import {
   certificateMountId,
   checkEquip,
   describeItemEffects,
+  feedCandidates,
   type Intent,
   type IntentResult,
   type ItemInstance,
@@ -20,6 +21,7 @@ import {
   itemLevelOf,
   itemSuperTypeOf,
   type LangData,
+  livingItemInfo,
   type QuickSetBlock,
   quickSetBlocked,
   rarityName,
@@ -40,6 +42,7 @@ import {
 import { Button } from "../../components/Button";
 import { type MenuEntry, useContextMenu } from "../../components/ContextMenu";
 import { Dialog } from "../../components/Dialog";
+import { Gauge } from "../../components/Gauge";
 import {
   ITEM_DRAG_TYPE,
   ItemSlot,
@@ -433,6 +436,7 @@ export function InventoryPanel({
   };
 
   const selectedItem = selected === null ? undefined : items.get(selected);
+  const obviItem = obvi === null ? undefined : items.get(obvi.guid);
 
   const cellFor = (
     item: ItemInstance,
@@ -766,31 +770,36 @@ export function InventoryPanel({
               label={t("inventory.obvi.skin")}
               value={obviValue}
               min={1}
-              max={20}
+              max={
+                obviItem === undefined
+                  ? 20
+                  : (livingItemInfo(obviItem)?.level ?? 20)
+              }
               onValueChange={(value) => setObviValue(value ?? 1)}
             />
           ) : (
-            <ul className={styles.obviList}>
-              {[...state.inventory.items.values()]
-                .filter((i) => i.position === -1 && i.guid !== obvi.guid)
-                .map((i) => (
-                  <li key={i.guid}>
-                    <Button
-                      size="s"
-                      onClick={() => {
-                        run({
-                          type: "obvi",
-                          action: "feed",
-                          guid: obvi.guid,
-                          victimGuid: i.guid,
-                        });
-                        setObvi(null);
-                      }}
-                    >
-                      {itemName(lang, i.templateId)}
-                    </Button>
-                  </li>
-                ))}
+            <ul className={styles.obviList} data-testid="obvi-feed-list">
+              {(obviItem === undefined
+                ? []
+                : feedCandidates(lang, items.values(), obviItem)
+              ).map((i) => (
+                <li key={i.guid}>
+                  <Button
+                    size="s"
+                    onClick={() => {
+                      run({
+                        type: "obvi",
+                        action: "feed",
+                        guid: obvi.guid,
+                        victimGuid: i.guid,
+                      });
+                      setObvi(null);
+                    }}
+                  >
+                    {itemName(lang, i.templateId)}
+                  </Button>
+                </li>
+              ))}
             </ul>
           )}
         </Dialog>
@@ -878,6 +887,35 @@ function Effects({
   );
 }
 
+/** Estado, nivel y XP de un objeto vivo (sprint 53, H81; `LivingItemsViewer.as:47-70`). */
+function LivingInfo({ item }: { item: ItemInstance }): ReactElement | null {
+  const info = livingItemInfo(item);
+  if (info === null) return null;
+  const span = info.xpMax === null ? 1 : info.xpMax - info.xpMin;
+  const done = info.xpMax === null ? 1 : info.xp - info.xpMin;
+  return (
+    <div className={styles.living} data-testid="living-info">
+      <dl>
+        <dt>{t("inventory.living.state")}</dt>
+        <dd>{t(`inventory.living.mood${info.mood}` as I18nKey)}</dd>
+        <dt>{t("inventory.living.level")}</dt>
+        <dd>{`${info.level} / ${info.maxLevel}`}</dd>
+      </dl>
+      <Gauge
+        kind="xp"
+        value={done}
+        max={span}
+        ariaLabel={t("inventory.living.xp")}
+        text={
+          info.xpMax === null
+            ? formatNumber(info.xp)
+            : `${formatNumber(info.xp)} / ${formatNumber(info.xpMax)}`
+        }
+      />
+    </div>
+  );
+}
+
 function rarityClass(item: ItemInstance): string {
   return styles[`rarity${item.rarity.tier}`] ?? "";
 }
@@ -948,6 +986,7 @@ function ItemDetail({
         </div>
       </div>
       <Effects item={item} lang={lang} />
+      <LivingInfo item={item} />
       {set !== null && (
         <div className={styles.setBox} title={t("inventory.setPieces")}>
           <b>{set.name}</b> ({set.templates.length})

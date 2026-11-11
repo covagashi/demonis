@@ -442,3 +442,29 @@
   overflow-y: auto;
   list-style: none;
 }
+
+.living {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-block: var(--space-2);
+  padding: var(--space-2);
+  border: var(--bw-1) solid var(--c-line);
+  border-radius: var(--radius-s);
+}
+
+.living dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+  font-size: var(--fs-s);
+}
+
+.living dt {
+  color: var(--c-text-muted);
+}
+
+.living dd {
+  margin: 0;
+}

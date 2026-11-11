@@ -3,6 +3,7 @@ import { AVAILABLE_INTENTS, handleIntent } from "../../src/intents/index";
 import { EMPTY_LANG } from "../../src/lang/types";
 import { reduce } from "../../src/reduce";
 import { buildActorMenu } from "../../src/selectors/actorMenu";
+import { selectBankCraftView } from "../../src/selectors/bankCraft";
 import { selectCrafterBook } from "../../src/selectors/crafters";
 import type { SessionState } from "../../src/state/types";
 import { feed, worldState } from "../helpers";
@@ -301,6 +302,19 @@ describe("sprint 48: fabricación con bolsa y banco (H58)", () => {
     expect(
       lines(handleIntent(s, { type: "leaveExchange" }, 0).effects),
     ).toEqual(["YCF|X|e86d41de-4bed-4606-b4c5-9a279646c1be", "EV"]);
+  });
+
+  it("E7: solo lista las recetas que caben en las casillas del taller", () => {
+    const [, ready] = ycf();
+    // ECK3 con 2 casillas y oficio 27, nivel 3: el Flash filtra `cases <= casillas`.
+    const s = feed(reduce, worldState(), ["ECK3|2;27", ready ?? ""]);
+    const all = s.world.craft?.bank?.recipes ?? [];
+    expect(all.some((r) => r.cases > 2)).toBe(true);
+    const view = selectBankCraftView(s, EMPTY_LANG);
+    expect(view?.recipes.length).toBe(all.filter((r) => r.cases <= 2).length);
+    expect(view?.recipes.every((r) => r.cases <= (view?.slots ?? 0))).toBe(
+      true,
+    );
   });
 
   it("FM workshops and the crusher have no bank mode", () => {

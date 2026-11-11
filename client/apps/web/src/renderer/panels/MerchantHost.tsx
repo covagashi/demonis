@@ -14,6 +14,8 @@ import {
 } from "@dc/ui";
 import type { ReactElement } from "react";
 
+import { useItemIconResolver } from "./itemIcons";
+
 const selectState = (s: SessionState | null): SessionState | null => s;
 
 function sellerName(state: SessionState): string {
@@ -26,9 +28,12 @@ function sellerName(state: SessionState): string {
 
 export function MerchantHost({
   lang,
+  assetsBaseUrl,
 }: {
   lang: LangData;
+  assetsBaseUrl: string;
 }): ReactElement | null {
+  const iconFor = useItemIconResolver(lang, assetsBaseUrl);
   const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   if (state === null || state.phase !== "world") return null;
@@ -40,6 +45,7 @@ export function MerchantHost({
         state={state}
         lang={lang}
         sellerName={sellerName(state)}
+        iconFor={iconFor}
         onIntent={send}
         onClose={() => void send({ type: "leaveExchange" })}
       />

@@ -41,6 +41,7 @@ import { t } from "../../i18n";
 import { useSetting } from "../../settings/useSettings";
 import { itemName } from "../inventory/lookup";
 import styles from "./CraftWindow.module.css";
+import { RecipesPane } from "./RecipesPane";
 
 const REPEAT_MAX = 999;
 const GLOW_MS = 600;
@@ -86,11 +87,6 @@ function levelOf(lang: LangData, templateId: number): number | null {
   return typeof l === "number" ? l : null;
 }
 
-/** Minúsculas y sin tildes, para buscar «harina» en «Harina de trigo». */
-function fold(text: string): string {
-  return text.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase("es");
-}
-
 export function CraftWindow({
   view,
   inventory,
@@ -105,7 +101,6 @@ export function CraftWindow({
   onBankMode,
 }: CraftWindowProps): ReactElement {
   const [times, setTimes] = useState(1);
-  const [query, setQuery] = useState("");
   const [tab, setTab] = useState("bag");
   const [making, setMaking] = useState(false);
   const [glow, setGlow] = useState(false);
@@ -360,29 +355,6 @@ export function CraftWindow({
     };
   })();
 
-  const recipeRows = useMemo(() => {
-    const needle = fold(query.trim());
-    return view.recipes
-      .filter((recipe) => {
-        if (needle === "") return true;
-        if (fold(itemName(lang, recipe.resultId)).includes(needle)) return true;
-        return recipe.ingredients.some((i) =>
-          fold(itemName(lang, i.templateId)).includes(needle),
-        );
-      })
-      .map((recipe) => ({
-        recipe,
-        name: itemName(lang, recipe.resultId),
-        level: levelOf(lang, recipe.resultId),
-      }))
-      .sort(
-        (a, b) =>
-          Number(b.recipe.matches) - Number(a.recipe.matches) ||
-          a.recipe.ingredients.length - b.recipe.ingredients.length ||
-          (a.level ?? 0) - (b.level ?? 0),
-      );
-  }, [view.recipes, query, lang]);
-
   const slotCells: ReactElement[] = [];
   for (let i = 0; i < view.slots; i++) {
     const ing = view.ingredients[i];
@@ -465,62 +437,13 @@ export function CraftWindow({
   );
 
   const recipesPane = (
-    <div className={styles.recipes}>
-      <input
-        type="search"
-        className={styles.search}
-        placeholder={t("craft.search")}
-        aria-label={t("craft.search")}
-        value={query}
-        onChange={(event) => setQuery(event.target.value)}
-      />
-      <ul className={styles.recipeList}>
-        {recipeRows.length === 0 && (
-          <li className={styles.note}>{t("craft.noRecipes")}</li>
-        )}
-        {recipeRows.map(({ recipe, name, level }) => {
-          const icon = iconFor?.(recipe.resultId) ?? "";
-          return (
-            <li key={recipe.resultId}>
-              <button
-                type="button"
-                className={styles.recipe}
-                data-match={recipe.matches || undefined}
-                data-lack={recipe.craftable < 1 || undefined}
-                data-testid="craft-recipe"
-                disabled={busy}
-                title={recipe.ingredients
-                  .map((i) => `${i.quantity} × ${itemName(lang, i.templateId)}`)
-                  .join(", ")}
-                onClick={() => placeRecipe(recipe)}
-              >
-                <span className={styles.recipeIcon}>
-                  {icon === "" ? null : (
-                    <img src={icon} alt="" draggable={false} />
-                  )}
-                </span>
-                <span className={styles.recipeName}>
-                  <b>{name}</b>
-                  <small>
-                    {level === null
-                      ? t("craft.recipeSlots", { n: recipe.ingredients.length })
-                      : t("craft.recipeLevel", {
-                          level,
-                          n: recipe.ingredients.length,
-                        })}
-                  </small>
-                </span>
-                <span className={styles.recipeCount}>
-                  {recipe.craftable > 0
-                    ? t("craft.possible", { n: formatNumber(recipe.craftable) })
-                    : t("craft.lacking")}
-                </span>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
+    <RecipesPane
+      recipes={view.recipes}
+      lang={lang}
+      iconFor={iconFor}
+      disabled={busy}
+      onPick={placeRecipe}
+    />
   );
 
   return (
