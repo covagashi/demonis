@@ -59,7 +59,6 @@ object Spanish : AbstractLang() {
                 + "<b>.deblo</b> - Desbloquea tu personaje en una celda transitable.\n"
                 + "<b>.fightdeblo</b> - Desbloquea el combate (pasa turno del luchador activo).\n"
                 + "<b>.controlinvo</b> - Controla/quita el control de tus invocaciones.\n"
-                + "<b>.mapXP</b> - Teletransporta al mapa de XP (lleno de Kanigroos).\n"
                 + "<b>.staff</b> - Ve los miembros del staff conectados.\n"
                 + "<b>.save</b> - Fuerza el guardado de tu inventario.\n"
                 + "<b>.all</b> - Envía un mensaje a todo el servidor.\n"

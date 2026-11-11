@@ -72,7 +72,6 @@ object French : AbstractLang() {
                 + "<b>.deblo</b> - Permite desbloquearte de una casilla no transitable.\n"
                 + "<b>.fightdeblo</b> - Permite desbloquearte en combate (pasa el turno).\n"
                 + "<b>.controlinvo</b> - Permite controlar o dejar de controlar tus invocaciones.\n"
-                + "<b>.mapXP</b> - Permite teletransportarte al mapa Xp Kani.\n"
                 + "<b>.staff</b> - Permite ver los miembros del staff conectados.\n"
                 + "<b>.save</b> - Permite guardar tu personaje.\n"
                 + "<b>.all</b> - Permite enviar un mensaje a todos los jugadores.\n"

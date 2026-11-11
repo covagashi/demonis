@@ -59,7 +59,6 @@ object English : AbstractLang() {
                 + "<b>.deblo</b> - Unblock your player on a walkable cell.\n"
                 + "<b>.fightdeblo</b> - Unblock fight (skip turn on active fighter).\n"
                 + "<b>.controlinvo</b> - Control/remove control of your summoners.\n"
-                + "<b>.mapXP</b> - Teleport to Xp Map (fill with Kanigrou).\n"
                 + "<b>.staff</b> - See online staff member.\n"
                 + "<b>.save</b> - Force save your inventory.\n"
                 + "<b>.all</b> - Send a message to the whole server.\n"

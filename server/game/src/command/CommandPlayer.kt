@@ -698,6 +698,8 @@ class CommandPlayer {
                     }
                     return true
                 } else if (command(msg, "mapXP")) {
+                    // Solo MJ (decisión del usuario, 11-nov-2026), como .zaap y .banque.
+                    if (onlyStaff(player)) return true
                     if (player.isInPrison())
                         return true
                     if (player.cantTP())
