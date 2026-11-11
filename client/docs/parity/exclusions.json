@@ -426,24 +426,6 @@
     "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
-    "prefix": "GA034",
-    "dir": "out",
-    "reason": "El loader no manda la acción 34: `sendActions` del AS2 solo usa 500, 507, 512, 618, 619, 900 a 903, 906, 909, 910, 912, 920 y 976.",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "Apc",
-    "dir": "out",
-    "reason": "Diferido (P2, H47): reinicio de características; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "Apk",
-    "dir": "out",
-    "reason": "Diferido (P2, H47): reinicio de características; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
     "prefix": "eUE",
     "dir": "in",
     "reason": "No aplica (sprint 52, H51): `GAME_SEND_NO_EMOTE` (`common/SocketManager.java:2279-2282`) no tiene llamadas en `server/game/src` ni en `02-game/src`; un gesto desconocido se descarta sin respuesta (`game/GameClient.java:6106-6130`).",
@@ -458,38 +440,14 @@
   {
     "prefix": "OCK",
     "dir": "in",
-    "reason": "Diferido (P2, H38): objetos vivos; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "Of",
-    "dir": "out",
-    "reason": "Diferido (P2, H38): objetos vivos; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "Ol",
-    "dir": "out",
-    "reason": "Diferido (P2, H38): objetos vivos; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+    "reason": "Solo lo mandan MorphItemDiscard y MorphitemChange (`game/GameClient.java:836-878`, `886-989`), a los que se llega por `Om` (`:8575-8576`), `AEi` (`:1805-1811`) y el panel `wm` (`:782-783`): los tres excluidos porque el loader 1.43.7 no los manda. El objeto vivo usa `OCO` y `OR`, no `OCK` (sprint 53, H38).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 11-nov-2026 (sprint 53)"
   },
   {
     "prefix": "OrM",
     "dir": "in",
     "reason": "No aplica (sprint 52, H51): el servidor no lo envía (búsqueda de `\"OrM` vacía en `server/game/src` y en `02-game/src`; a `OrM` contesta `OrR` y `OrA`, `game/GameClient.java:8636-8656`) y el Flash no lo lee (`DataProcessor.as:608-618`, solo `OrA` y `OrR`).",
     "signedBy": "davian (por delegación, decisión por heurística de Claude), 11-nov-2026"
-  },
-  {
-    "prefix": "Os",
-    "dir": "out",
-    "reason": "Diferido (P2, H38): objetos vivos; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "Ox",
-    "dir": "out",
-    "reason": "Diferido (P2, H38): objetos vivos; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
     "prefix": "GA507",
