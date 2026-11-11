@@ -233,7 +233,7 @@
   },
   {
     "class": "ChooseFeed",
-    "note": "Alimentar objeto vivo (`Of`, H38). Lista sin filtro por tipo: E11 abierto (sprint 53).",
+    "note": "Alimentar objeto vivo (`Of`, H38). Lista sin filtro por tipo: E11 resuelto (sprint 53).",
     "ours": "panels/inventory",
     "screenshot": "fixtures/visual/parity/living-feed.jpg",
     "sprint": 47,
@@ -241,7 +241,7 @@
   },
   {
     "class": "ChooseItemSkin",
-    "note": "Apariencia del objeto vivo (`Os`, H38). Ofrece 1 a 20 sin mirar el nivel: E11 abierto (sprint 53).",
+    "note": "Apariencia del objeto vivo (`Os`, H38). Ofrece 1 a 20 sin mirar el nivel: E11 resuelto (sprint 53).",
     "ours": "panels/inventory",
     "screenshot": "fixtures/visual/parity/living-skin.jpg",
     "sprint": 47,
@@ -273,7 +273,7 @@
   },
   {
     "class": "Cinematic",
-    "note": "`GA;2` con las cinemáticas 3 y 4 en MP4 (H29) y la 8 de la bienvenida (H75); confirmación al saltar igual que el Flash (`Cinematic.as:118-123`). Subtítulos cortados en la 8: E13 abierto.",
+    "note": "`GA;2` con las cinemáticas 3 y 4 en MP4 (H29) y la 8 de la bienvenida (H75); confirmación al saltar igual que el Flash (`Cinematic.as:118-123`). Subtítulos cortados en la 8: E13 resuelto (sprint 53).",
     "ours": "hud/CinematicOverlay",
     "screenshot": "fixtures/visual/parity/game-begin-cinematic.jpg",
     "sprint": 52,
@@ -289,7 +289,7 @@
   },
   {
     "class": "Craft",
-    "note": "Taller clásico y fabricación con bolsa y banco (`YCF`, H58; par `bank-craft`). La lista de recetas no se filtra por casillas: E7 abierto.",
+    "note": "Taller clásico y fabricación con bolsa y banco (`YCF`, H58; par `bank-craft`). La lista de recetas no se filtra por casillas: E7 resuelto (sprint 53).",
     "ours": "panels/craft",
     "screenshot": "fixtures/visual/parity/bank-craft.jpg",
     "sprint": 24,
@@ -409,11 +409,11 @@
   },
   {
     "class": "FightsInfos",
-    "note": "Lista de peleas del mapa, detalle `fD`, espectar y unirse (H18, H19); sin la duración de la pelea en curso: H82.",
+    "note": "Lista de peleas del mapa, detalle `fD`, espectar y unirse (H18, H19); duración de la pelea en curso (H82, sprint 53).",
     "ours": "panels/fights",
     "screenshot": "fixtures/visual/parity/fights.jpg",
-    "sprint": 50,
-    "status": "parcial"
+    "sprint": 53,
+    "status": "hecho"
   },
   {
     "class": "FloatingTips",
@@ -465,7 +465,7 @@
   },
   {
     "class": "Gifts",
-    "note": "Regalos de cuenta (`Ag`, `AG`, H12). El bloque queda tapado por las fichas de personaje: E8 abierto. Caducidad: el servidor no la manda (noAplica).",
+    "note": "Regalos de cuenta (`Ag`, `AG`, H12). El bloque queda tapado por las fichas de personaje: E8 resuelto (sprint 53). Caducidad: el servidor no la manda (noAplica).",
     "ours": "screens/CharacterSelectScreen",
     "screenshot": "fixtures/visual/parity/gifts.jpg",
     "sprint": 47,
@@ -473,11 +473,11 @@
   },
   {
     "class": "Guild",
-    "note": "Casas, cercados, recaudadores, mejoras, notas y anuncio (H37, H61; pares `guild-houses`, `guild-farms`, `guild-collectors`, `guild-boosts`); sin «Poner un recaudador» (`gH`): H84.",
+    "note": "Casas, cercados, recaudadores, mejoras, notas y anuncio (H37, H61; pares `guild-houses`, `guild-farms`, `guild-collectors`, `guild-boosts`); «Poner un recaudador» con coste y confirmación (`gH`, H84, sprint 53; sin prueba real todavía).",
     "ours": "panels/guild",
     "screenshot": "fixtures/visual/parity/guild-houses.jpg",
-    "sprint": 49,
-    "status": "parcial"
+    "sprint": 53,
+    "status": "hecho"
   },
   {
     "class": "GuildHouseRights",
@@ -529,11 +529,11 @@
   },
   {
     "class": "Inventory",
-    "note": "Bolsa, equipo, objetos vivos y barra rápida (`sprint21-inventory`, `sprint29-rarity-slots`). Sin estado, nivel ni XP del objeto vivo (`LivingItemsViewer`): H81; efectos «null»: E10.",
+    "note": "Bolsa, equipo, objetos vivos y barra rápida (`sprint21-inventory`, `sprint29-rarity-slots`); ficha del objeto vivo con estado, nivel y XP (H81) y efectos sin «null» (E10, sprint 53).",
     "ours": "panels/inventory",
     "screenshot": null,
-    "sprint": 47,
-    "status": "parcial"
+    "sprint": 53,
+    "status": "hecho"
   },
   {
     "class": "InventorySearch",
@@ -777,19 +777,19 @@
   },
   {
     "class": "PlayerShop",
-    "note": "Comprar a un mercante (`ER4`, `EB`, H21); sin iconos ni ficha del objeto elegido, aunque `EL` trae sus efectos: H85. «1 disponibles»: E14 abierto.",
+    "note": "Comprar a un mercante (`ER4`, `EB`, H21); iconos y ficha del objeto elegido (H85) y «1 disponible» en singular (E14, sprint 53).",
     "ours": "panels/merchant",
     "screenshot": "fixtures/visual/parity/merchant-buy.jpg",
-    "sprint": 47,
-    "status": "parcial"
+    "sprint": 53,
+    "status": "hecho"
   },
   {
     "class": "PlayerShopModifier",
-    "note": "Tienda propia y modo mercante (`ER6`, `EMO±`, `Eq`, `EQ`); sin ficha del objeto elegido: H85. Sin «Modificar» porque el Java descarta `EMO+` con cantidad 0 (`game/GameClient.java:4063-4068`).",
+    "note": "Tienda propia y modo mercante (`ER6`, `EMO±`, `Eq`, `EQ`); iconos y ficha del objeto elegido (H85, sprint 53). Sin «Modificar» porque el Java descarta `EMO+` con cantidad 0 (`game/GameClient.java:4063-4068`).",
     "ours": "panels/merchant",
     "screenshot": "fixtures/visual/parity/merchant-own.jpg",
-    "sprint": 47,
-    "status": "parcial"
+    "sprint": 53,
+    "status": "hecho"
   },
   {
     "class": "PopupHexa",
@@ -849,11 +849,11 @@
   },
   {
     "class": "SecureCraft",
-    "note": "Taller con cliente: ingredientes, pago y prima (`ER12`, `ER13`, `EP`, `ErK`; H23); sin el libro «Recetas» del oficio: H83.",
+    "note": "Taller con cliente: ingredientes, pago y prima (`ER12`, `ER13`, `EP`, `ErK`; H23) y libro «Recetas» del oficio (H83, sprint 53).",
     "ours": "panels/secure-craft",
     "screenshot": "fixtures/visual/parity/secure-craft.jpg",
-    "sprint": 48,
-    "status": "parcial"
+    "sprint": 53,
+    "status": "hecho"
   },
   {
     "class": "ServerInformations",
@@ -937,7 +937,7 @@
   },
   {
     "class": "Storage",
-    "note": "Banco, cofre, montura y recaudador (`sprint22-bank`). Fuera del banco salen textos del banco: E6 abierto.",
+    "note": "Banco, cofre, montura y recaudador (`sprint22-bank`). Fuera del banco salen textos del banco: E6 resuelto (sprint 53).",
     "ours": "panels/storage",
     "screenshot": null,
     "sprint": 22,
@@ -945,7 +945,7 @@
   },
   {
     "class": "StringCourse",
-    "note": "Ilustración de quien empieza turno (decisión 51-5). Imagen rota si faltan artwork y retrato: E12 abierto.",
+    "note": "Ilustración de quien empieza turno (decisión 51-5). Imagen rota si faltan artwork y retrato: E12 resuelto (sprint 53).",
     "ours": "fight/TurnIllustration",
     "screenshot": "fixtures/visual/parity/turn-illustration.jpg",
     "sprint": 51,
@@ -985,7 +985,7 @@
   },
   {
     "class": "TaxCollectorStorage",
-    "note": "Botín del recaudador (`ECK8`, `EMO-`, H22). Textos del banco en la ventana: E6 abierto.",
+    "note": "Botín del recaudador (`ECK8`, `EMO-`, H22). Textos del banco en la ventana: E6 resuelto (sprint 53).",
     "ours": "panels/storage",
     "screenshot": "fixtures/visual/parity/collector-loot.jpg",
     "sprint": 47,
@@ -1161,11 +1161,11 @@
   },
   {
     "class": "fightsinfos.FightsInfosFightItem",
-    "note": "Subcomponente de FightsInfos; sin duración: H82.",
+    "note": "Subcomponente de FightsInfos (`fD`) que muestra la duración de la pelea en curso (H82, sprint 53).",
     "ours": "panels/fights",
     "screenshot": "fixtures/visual/parity/fights.jpg",
-    "sprint": 47,
-    "status": "parcial"
+    "sprint": 53,
+    "status": "hecho"
   },
   {
     "class": "fightsinfos.FightsInfosPlayerItem",

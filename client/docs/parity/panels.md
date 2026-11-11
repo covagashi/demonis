@@ -7,8 +7,8 @@ Generado por `pnpm pipeline panels-map` desde `docs/parity/panels-map.json`; no 
 
 | Estado | Clases |
 |---|---|
-| hecho | 133 |
-| parcial | 7 |
+| hecho | 140 |
+| parcial | 0 |
 | falta | 0 |
 | noAplica | 45 |
 | total | 185 |
@@ -46,14 +46,14 @@ Generado por `pnpm pipeline panels-map` desde `docs/parity/panels-map.json`; no 
 | ChallengeMenu | fight/PlacementBar | 18 | hecho | - | Menú de colocación y retos (`Game.as:171`). |
 | CharactersMigration | - | - | noAplica | - | Migración de personajes entre servidores de Ankama (`AM`); no existe en Demonis. |
 | ChooseCharacter | screens/CharacterSelectScreen | 15 | hecho | - | Capturas `pregame-characters*`. |
-| ChooseFeed | panels/inventory | 47 | hecho | fixtures/visual/parity/living-feed.jpg | Alimentar objeto vivo (`Of`, H38). Lista sin filtro por tipo: E11 abierto (sprint 53). |
-| ChooseItemSkin | panels/inventory | 47 | hecho | fixtures/visual/parity/living-skin.jpg | Apariencia del objeto vivo (`Os`, H38). Ofrece 1 a 20 sin mirar el nivel: E11 abierto (sprint 53). |
+| ChooseFeed | panels/inventory | 47 | hecho | fixtures/visual/parity/living-feed.jpg | Alimentar objeto vivo (`Of`, H38). Lista sin filtro por tipo: E11 resuelto (sprint 53). |
+| ChooseItemSkin | panels/inventory | 47 | hecho | fixtures/visual/parity/living-skin.jpg | Apariencia del objeto vivo (`Os`, H38). Ofrece 1 a 20 sin mirar el nivel: E11 resuelto (sprint 53). |
 | ChooseNickName | screens/NicknameScreen | 15 | hecho | - | Apodo de la cuenta; sin captura propia (P2). |
 | ChooseReward | - | - | noAplica | - | Recompensas de Temporis (`aks/ChooseReward.as`). |
 | ChooseServer | screens/ServerSelectScreen | 15 | hecho | - | Captura `pregame-servers`. |
-| Cinematic | hud/CinematicOverlay | 52 | hecho | fixtures/visual/parity/game-begin-cinematic.jpg | `GA;2` con las cinemáticas 3 y 4 en MP4 (H29) y la 8 de la bienvenida (H75); confirmación al saltar igual que el Flash (`Cinematic.as:118-123`). Subtítulos cortados en la 8: E13 abierto. |
+| Cinematic | hud/CinematicOverlay | 52 | hecho | fixtures/visual/parity/game-begin-cinematic.jpg | `GA;2` con las cinemáticas 3 y 4 en MP4 (H29) y la 8 de la bienvenida (H75); confirmación al saltar igual que el Flash (`Cinematic.as:118-123`). Subtítulos cortados en la 8: E13 resuelto (sprint 53). |
 | Conquest | - | - | noAplica | - | Conquista y prismas: exclusiones propuestas en `exclusions.json`. |
-| Craft | panels/craft | 24 | hecho | fixtures/visual/parity/bank-craft.jpg | Taller clásico y fabricación con bolsa y banco (`YCF`, H58; par `bank-craft`). La lista de recetas no se filtra por casillas: E7 abierto. |
+| Craft | panels/craft | 24 | hecho | fixtures/visual/parity/bank-craft.jpg | Taller clásico y fabricación con bolsa y banco (`YCF`, H58; par `bank-craft`). La lista de recetas no se filtra por casillas: E7 resuelto (sprint 53). |
 | CrafterCard | panels/crafters | 48 | hecho | fixtures/visual/parity/crafter-card.jpg | Ficha del artesano con «Mensaje privado» y «Localizar» (H39); sin retrato ni casillas de solo lectura (diseño). |
 | CrafterList | panels/crafters | 48 | hecho | fixtures/visual/parity/crafter-book.jpg | Libro de artesanos (`EJ`, `Ej`, `EJF`; skill 170), mismas columnas que el Flash. |
 | CreateCharacter | screens/CharacterCreateScreen | 53 | hecho | fixtures/visual/parity/create-spells.jpg | Creación completa; hechizos de la clase en rejilla con ficha compacta (H77, cierra H44). |
@@ -68,22 +68,22 @@ Generado por `pnpm pipeline panels-map` desde `docs/parity/panels-map.json`; no 
 | Exchange | panels/trade | 22 | hecho | - | Intercambio entre jugadores (`sprint22-trade`). |
 | FightChallenge | fight/PlacementBar | 50 | hecho | fixtures/visual/parity/challenge.jpg | Ficha del reto con objetivo, bonus y «Ver el objetivo» (`Gdi`, H43). |
 | FightOptionButtons | fight/PlacementBar | 53 | hecho | fixtures/visual/parity/fight-options-turn.jpg | Bloquear, solo grupo, ayuda y espectadores en la colocación (H20), «Enseñar una celda» (H43) y «Bloquear espectadores» en el turno (H74, `FightOptionsButton`). |
-| FightsInfos | panels/fights | 50 | parcial | fixtures/visual/parity/fights.jpg | Lista de peleas del mapa, detalle `fD`, espectar y unirse (H18, H19); sin la duración de la pelea en curso: H82. |
+| FightsInfos | panels/fights | 53 | hecho | fixtures/visual/parity/fights.jpg | Lista de peleas del mapa, detalle `fD`, espectar y unirse (H18, H19); duración de la pelea en curso (H82, sprint 53). |
 | FloatingTips | - | - | noAplica | - | Consejos de principiante del `TipsManager`, sin paquete; el cliente usa sus propios tooltips. |
 | ForgemagusCraft | panels/fm | 26 | hecho | Demonis/docs/screenshots/forgemagie-moderne.png | Comparado con `forgemagie-moderne.png` (par en `fixtures/visual/parity/`). |
 | Friends | panels/friends | 23 | hecho | - | Capturas `sprint23-friends*`. |
 | GameOver | - | - | noAplica | - | Solo con el modo heroico (`Player.setGhost`, Player.java:6298); Demonis corre sin `HEROIC`. |
 | GameResult | fight/FightResultWindow | 53 | hecho | fixtures/visual/parity/fight-result-challenges.jpg | Resultado completo con «Bonus de retos» (H79). |
 | GameResultLight | fight/FightResultCompact | 53 | hecho | fixtures/visual/parity/fight-result-challenges.jpg | Resultado compacto de Demonis con «Bonus de retos» (H79). |
-| Gifts | screens/CharacterSelectScreen | 47 | hecho | fixtures/visual/parity/gifts.jpg | Regalos de cuenta (`Ag`, `AG`, H12). El bloque queda tapado por las fichas de personaje: E8 abierto. Caducidad: el servidor no la manda (noAplica). |
-| Guild | panels/guild | 49 | parcial | fixtures/visual/parity/guild-houses.jpg | Casas, cercados, recaudadores, mejoras, notas y anuncio (H37, H61; pares `guild-houses`, `guild-farms`, `guild-collectors`, `guild-boosts`); sin «Poner un recaudador» (`gH`): H84. |
+| Gifts | screens/CharacterSelectScreen | 47 | hecho | fixtures/visual/parity/gifts.jpg | Regalos de cuenta (`Ag`, `AG`, H12). El bloque queda tapado por las fichas de personaje: E8 resuelto (sprint 53). Caducidad: el servidor no la manda (noAplica). |
+| Guild | panels/guild | 53 | hecho | fixtures/visual/parity/guild-houses.jpg | Casas, cercados, recaudadores, mejoras, notas y anuncio (H37, H61; pares `guild-houses`, `guild-farms`, `guild-collectors`, `guild-boosts`); «Poner un recaudador» con coste y confirmación (`gH`, H84, sprint 53; sin prueba real todavía). |
 | GuildHouseRights | panels/house | 49 | hecho | - | `HouseGuildRights`: compartir la casa con el gremio y sus derechos (`hG`; decisión 49-5). Sin captura del Flash (sprint 53: casa compartida en BD). |
 | GuildMemberInfos | panels/guild | 49 | hecho | fixtures/visual/parity/guild-member.jpg | `GuildMemberSheet`: rango, % de XP y derechos con un solo `gP` (H37). |
 | HistoryViewerOnCreate | screens/CharacterCreateScreen | 15 | hecho | - | Historia de la clase en la creación. |
 | HouseIndoor | panels/house | 24 | hecho | - | Menú de casa por dentro. |
 | HouseSale | panels/house | 24 | hecho | - | Compra y venta de casa. |
 | Indicator | - | - | noAplica | - | Flecha del `TipsManager` para principiantes, sin paquete. |
-| Inventory | panels/inventory | 47 | parcial | - | Bolsa, equipo, objetos vivos y barra rápida (`sprint21-inventory`, `sprint29-rarity-slots`). Sin estado, nivel ni XP del objeto vivo (`LivingItemsViewer`): H81; efectos «null»: E10. |
+| Inventory | panels/inventory | 53 | hecho | - | Bolsa, equipo, objetos vivos y barra rápida (`sprint21-inventory`, `sprint29-rarity-slots`); ficha del objeto vivo con estado, nivel y XP (H81) y efectos sin «null» (E10, sprint 53). |
 | InventorySearch | panels/inventory | 21 | hecho | - | Buscador del inventario. |
 | ItemFound | - | - | noAplica | - | El loader no la carga en ningún sitio. |
 | ItemSelector | panels/gmTools | 52 | hecho | fixtures/visual/parity/gm-tools.jpg | Selector de objeto de las herramientas de MJ (H30). |
@@ -114,8 +114,8 @@ Generado por `pnpm pipeline panels-map` desde `docs/parity/panels-map.json`; no 
 | PayZoneDialog | - | - | noAplica | - | Zona de pago de Ankama. |
 | PayZoneDialog2 | - | - | noAplica | - | Zona de pago de Ankama. |
 | PlayerInfos | fight/FighterInfoWindow | 50 | hecho | fixtures/visual/parity/fighter-info.jpg | Ficha del luchador con «Resistencias / Estados» y efectos (H42). |
-| PlayerShop | panels/merchant | 47 | parcial | fixtures/visual/parity/merchant-buy.jpg | Comprar a un mercante (`ER4`, `EB`, H21); sin iconos ni ficha del objeto elegido, aunque `EL` trae sus efectos: H85. «1 disponibles»: E14 abierto. |
-| PlayerShopModifier | panels/merchant | 47 | parcial | fixtures/visual/parity/merchant-own.jpg | Tienda propia y modo mercante (`ER6`, `EMO±`, `Eq`, `EQ`); sin ficha del objeto elegido: H85. Sin «Modificar» porque el Java descarta `EMO+` con cantidad 0 (`game/GameClient.java:4063-4068`). |
+| PlayerShop | panels/merchant | 53 | hecho | fixtures/visual/parity/merchant-buy.jpg | Comprar a un mercante (`ER4`, `EB`, H21); iconos y ficha del objeto elegido (H85) y «1 disponible» en singular (E14, sprint 53). |
+| PlayerShopModifier | panels/merchant | 53 | hecho | fixtures/visual/parity/merchant-own.jpg | Tienda propia y modo mercante (`ER6`, `EMO±`, `Eq`, `EQ`); iconos y ficha del objeto elegido (H85, sprint 53). Sin «Modificar» porque el Java descarta `EMO+` con cantidad 0 (`game/GameClient.java:4063-4068`). |
 | PopupHexa | panels/guild | 47 | hecho | fixtures/visual/parity/guild-create.jpg | El selector de color nativo cubre el código hexadecimal (diseño). |
 | PopupQuantity | components/NumberInput | 21 | hecho | - | Cantidades al tirar, destruir, ofrecer y retirar. |
 | PopupQuantityWithDescription | components/NumberInput | 22 | hecho | - | Cantidad en tienda y banco. |
@@ -123,7 +123,7 @@ Generado por `pnpm pipeline panels-map` desde `docs/parity/panels-map.json`; no 
 | Quests | panels/quests | 29 | hecho | - | Diario (`sprint29-quests*`). |
 | Register | - | - | noAplica | - | Alta de cuenta de Ankama; la web de Demonis la sustituye. |
 | ReportPlayerToModeration | - | - | noAplica | - | Reportes a moderación: el servidor ignora `BR`. |
-| SecureCraft | panels/secure-craft | 48 | parcial | fixtures/visual/parity/secure-craft.jpg | Taller con cliente: ingredientes, pago y prima (`ER12`, `ER13`, `EP`, `ErK`; H23); sin el libro «Recetas» del oficio: H83. |
+| SecureCraft | panels/secure-craft | 53 | hecho | fixtures/visual/parity/secure-craft.jpg | Taller con cliente: ingredientes, pago y prima (`ER12`, `ER13`, `EP`, `ErK`; H23) y libro «Recetas» del oficio (H83, sprint 53). |
 | ServerInformations | screens/ServerSelectScreen | 15 | hecho | - | Datos del servidor en su tarjeta. |
 | ServerList | screens/ServerSelectScreen | 15 | hecho | - | Lista de servidores. |
 | ServersManagerRetry | - | - | noAplica | - | El loader no la carga en ningún sitio. |
@@ -134,13 +134,13 @@ Generado por `pnpm pipeline panels-map` desde `docs/parity/panels-map.json`; no 
 | Spells | panels/spells | 21 | hecho | - | Grimorio (`sprint21-spells`). |
 | SpellsCollection | - | - | noAplica | - | Mazos de hechizos de Temporis (`Temporis.episodeTwo`). |
 | StatsJob | panels/characteristics | 21 | hecho | - | Ficha y oficios (`sprint21-characteristics`, `sprint21-jobs`); reinicio `Apc`/`Apk` desde la ficha (H47, sprint 47). |
-| Storage | panels/storage | 22 | hecho | - | Banco, cofre, montura y recaudador (`sprint22-bank`). Fuera del banco salen textos del banco: E6 abierto. |
-| StringCourse | fight/TurnIllustration | 51 | hecho | fixtures/visual/parity/turn-illustration.jpg | Ilustración de quien empieza turno (decisión 51-5). Imagen rota si faltan artwork y retrato: E12 abierto. |
+| Storage | panels/storage | 22 | hecho | - | Banco, cofre, montura y recaudador (`sprint22-bank`). Fuera del banco salen textos del banco: E6 resuelto (sprint 53). |
+| StringCourse | fight/TurnIllustration | 51 | hecho | fixtures/visual/parity/turn-illustration.jpg | Ilustración de quien empieza turno (decisión 51-5). Imagen rota si faltan artwork y retrato: E12 resuelto (sprint 53). |
 | Subway | panels/zaap | 24 | hecho | - | Zaapis (`Wc`, `Wu`, `Wv`). |
 | Survey | - | - | noAplica | - | Encuestas de Ankama (`z` no-op). |
 | SurveyNotification | - | - | noAplica | - | Encuestas de Ankama. |
 | SurveyQuestionItem | - | - | noAplica | - | Encuestas de Ankama. |
-| TaxCollectorStorage | panels/storage | 47 | hecho | fixtures/visual/parity/collector-loot.jpg | Botín del recaudador (`ECK8`, `EMO-`, H22). Textos del banco en la ventana: E6 abierto. |
+| TaxCollectorStorage | panels/storage | 47 | hecho | fixtures/visual/parity/collector-loot.jpg | Botín del recaudador (`ECK8`, `EMO-`, H22). Textos del banco en la ventana: E6 resuelto (sprint 53). |
 | Temporis | - | - | noAplica | - | Temporada Temporis de Ankama. |
 | Timeline | fight/TurnTimeline | 18 | hecho | - | Línea de turnos; centrar la cámara y conmutadores resueltos en el sprint 50 (H42). |
 | Tips | - | - | noAplica | - | Consejos del `TipsManager`, sin paquete. |
@@ -162,7 +162,7 @@ Generado por `pnpm pipeline panels-map` desde `docs/parity/panels-map.json`; no 
 | crafterlist.CrafterListItem | panels/crafters | 48 | hecho | fixtures/visual/parity/crafter-book.jpg | Subcomponente de CrafterList. |
 | customset.CustomSet | panels/quick-sets | 28 | hecho | - | Conjuntos rápidos (`sprint28-quicksets`). |
 | customset.CustomSetEdit | panels/quick-sets | 28 | hecho | - | Editar conjunto (`sprint28-quickset-dialog`). |
-| fightsinfos.FightsInfosFightItem | panels/fights | 47 | parcial | fixtures/visual/parity/fights.jpg | Subcomponente de FightsInfos; sin duración: H82. |
+| fightsinfos.FightsInfosFightItem | panels/fights | 53 | hecho | fixtures/visual/parity/fights.jpg | Subcomponente de FightsInfos (`fD`) que muestra la duración de la pelea en curso (H82, sprint 53). |
 | fightsinfos.FightsInfosPlayerItem | panels/fights | 47 | hecho | fixtures/visual/parity/fights.jpg | Subcomponente de FightsInfos (`fD`). |
 | friends.FriendsConnectedItem | panels/friends | 23 | hecho | - | Subcomponente de Friends. |
 | friends.FriendsDisconnectedItem | panels/friends | 23 | hecho | - | Subcomponente de Friends. |

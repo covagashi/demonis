@@ -683,13 +683,24 @@ Huecos que encontró la auditoría del sprint 53 (T1) y que el mismo sprint cier
 - RESUELTO (11-nov-2026, sprint 53; captura `sprint53-create-spells`) H77 (P2), CreateCharacter y SpellViewerOnCreate: rejilla de iconos de los hechizos de la clase (`screens/ClassSpells.tsx`) y ficha compacta de nivel 1 del elegido (`SpellSheetBody` en modo `compact`). Cierra lo que H44 dejó.
 - RESUELTO (11-nov-2026, sprint 53; test en `test/selectors/actorMenu.test.ts`) H78 (P2), menú del actor, `hQ<id>`: «Expulsar» en `playerMenu` dentro de la casa propia, con la intención `leaveHouse` existente.
 - RESUELTO (11-nov-2026, sprint 53; test en `test/fight/resultChallenges.test.ts`, capturas `sprint53-result-full` y `sprint53-result-compact`) H79 (P2), GameResult y GameResultLight: «Bonus de retos» con el icono y el estado de cada reto en el resultado completo y el compacto (`FightState.resultChallenges`, congelado en el `GE` como `GameIn.as:960`). Cierra lo que H70 dejó anotado.
-- H80 (P2), menú propio sin «Dar bofetada». Abierto (sprint 53, T1); detalle en `sprints/reports/sprint-53-t1.md`.
-- H81 (P2), ficha del objeto vivo sin estado, nivel ni XP. Abierto (sprint 53, T1).
-- H82 (P2), lista de peleas del mapa sin duración. Abierto (sprint 53, T1).
-- H83 (P2), taller con cliente sin «Recetas». Abierto (sprint 53, T1).
-- H84 (P1), gremio sin «Poner un recaudador» (`gH`). Abierto (sprint 53, T1).
-- H85 (P1), tienda de mercante sin iconos ni ficha del objeto. Abierto (sprint 53, T1).
-- E6 a E14 (dos P1: E8 regalos tapados, E9 menú contextual cortado; el resto P2): errores de la comparación con el Flash del sprint 53, detalle en `sprints/reports/sprint-53-t1.md`. Abiertos.
+- RESUELTO (11-nov-2026, sprint 53; `game-core/test/items/living.test.ts`, `ui/test/panels/Sprint53W1.test.tsx`, captura `sprint53-w1-living`) H81 (P2)
+- RESUELTO (11-nov-2026, sprint 53; `ui/test/panels/Sprint53W1.test.tsx` «taller con cliente: Recetas») H83 (P2)
+- RESUELTO (11-nov-2026, sprint 53; `ui/test/panels/Sprint53W1.test.tsx`, capturas `sprint53-w1-merchant` y `-merchant-sheet`) H85 (P1)
+- RESUELTO (11-nov-2026, sprint 53; `ui/test/panels/Sprint53W1.test.tsx`, captura `sprint53-w1-collector`) E6 (P2)
+- RESUELTO (11-nov-2026, sprint 53; `game-core/test/state/sprint48.test.ts` «E7») E7 (P2)
+- RESUELTO (11-nov-2026, sprint 53; `game-core/test/items/effectText.test.ts` «efectos null») E10 (P2)
+- RESUELTO (11-nov-2026, sprint 53; `game-core/test/items/living.test.ts` feedCandidates, `ui/test/panels/Sprint53W1.test.tsx`) E11 (P2)
+- RESUELTO (11-nov-2026, sprint 53; `ui/test/panels/Sprint53W1.test.tsx` «E14») E14 (P2)
+- RESUELTO (11-nov-2026, sprint 53; `actorMenu.test.ts`, captura `sprint53-w2-own-menu`) H80 (P2)
+- RESUELTO (11-nov-2026, sprint 53; `FightsWindow.test.tsx` con reloj falso) H82 (P2)
+- RESUELTO (11-nov-2026, sprint 53; `sprint49.test.ts`, `Sprint49.test.tsx`; sin prueba real con el servidor, ver arriba) H84 (P1)
+- RESUELTO (11-nov-2026, sprint 53; `CharacterScreens.test.tsx`, captura `sprint53-w2-gifts`) E8 (P1)
+- RESUELTO (11-nov-2026, sprint 53; `ContextMenu.test.tsx`, captura `sprint53-w2-own-menu`) E9 (P1)
+- RESUELTO (11-nov-2026, sprint 53; `Sprint51.test.tsx`) E12 (P2)
+- RESUELTO (11-nov-2026, sprint 53; `cinematics-subtitles.test.ts`, `cinematics.rc.test.ts`, `Sprint52.test.tsx`, capturas `sprint53-w2-cinematic`) E13 (P2)
+- RESUELTO (11-nov-2026, sprint 53; `Sprint52.test.tsx`, captura `sprint53-w2-cinematic`, `sprint52-cinematic`) Diseño 4: cinemática sin HUD
+- RESUELTO (11-nov-2026, sprint 53; `ForgetSpellDialog.test.tsx`, capturas `sprint53-w2-forget-1` y `-2`) Diseño 6: segunda confirmación al olvidar un hechizo
+- RESUELTO (11-nov-2026, sprint 53; capturas del carril w2) Capturas propias pendientes: olvidar hechizo, crear gremio, regalos, libro y cartel, «Ignorar a este jugador», derechos de casa de gremio, ventana de nivel y Combate de Opciones
 
 ## Sprint 33: verificación
 

@@ -50,14 +50,14 @@ Desde el sprint 33, `hecho` exige además la comparación con el Flash cuando ha
 |---|---|---|
 | Clases del Flash (185) | 84 hecho, 19 parcial, 38 falta, 44 noAplica | **133 hecho, 7 parcial, 0 falta, 45 noAplica** |
 | Protocolo (`protocol.md`) | 68 falta, 11 desconocido, 71 excluido | 309 ok, 48 sinGolden, **0 falta**, 76 excluido, **0 desconocido** (433 filas; regenerado en la T5 del sprint 53) |
-| Huecos | 13 P0, 17 P1, 42 P2 (H01 a H72) | H01 a H79 cerrados (H45 no aplica); **6 abiertos**, H80 a H85: 2 P1 y 4 P2 |
-| Errores (lo que mostramos mal) | E1 a E5 (sprint 33), arreglados | **9 abiertos**, E6 a E14: 2 P1 y 7 P2 |
+| Huecos | 13 P0, 17 P1, 42 P2 (H01 a H72) | H01 a H85 cerrados (H45 no aplica); **0 abiertos** (H80 a H85: 2 P1 y 4 P2, cerrados en el sprint 53) |
+| Errores (lo que mostramos mal) | E1 a E5 (sprint 33), arreglados | **0 abiertos**; E6 a E14 (2 P1 y 7 P2) arreglados en el sprint 53 |
 | Comparación con el Flash | 39 pantallas, 148 diferencias (sprint 33) | 43 pares nuevos, 75 diferencias: 47 diseño, 7 hueco, 10 error, 9 extra, 2 noAplica |
 
-Las 7 `parcial` lo son por los huecos abiertos: Inventory (H81), FightsInfos y su `FightsInfosFightItem` (H82),
-SecureCraft (H83), Guild (H84), PlayerShop y PlayerShopModifier (H85). Los errores no cambian el estado de la clase; cada
-uno está anotado en la nota de su fila de `panels-map.json`. Ningún P0. Con H80 a H85 arreglados quedarían 140 hecho y
-45 noAplica.
+Las 7 `parcial` de la auditoría se debían a H81 (Inventory), H82 (FightsInfos y su `FightsInfosFightItem`), H83
+(SecureCraft), H84 (Guild) y H85 (PlayerShop y PlayerShopModifier); los cierra el sprint 53, así que quedan 140 hecho,
+0 parcial, 0 falta y 45 noAplica. Los errores no cambian el estado de la clase; cada uno está anotado en la nota de su
+fila de `panels-map.json`. Ningún P0 y ningún hueco ni error abierto.
 
 Cambios de estado del sprint 53 respecto de la auditoría estática (`s53_t1a`, que proponía 131/6/3/45): AskGameBegin,
 Buff, BuffInfos, CreateCharacter, SpellViewerOnCreate, DocumentParchment, FightOptionButtons, GameResult y
@@ -74,7 +74,7 @@ Estado vigente (sprint 53). La columna «Par del Flash» dice de qué sprint es 
 sin ella son deuda del criterio `hecho`, como lo fue H52. Las comprobaciones de teclado, tooltips, español y héroe de la
 tabla del sprint 32 siguen valiendo para sus filas; las pantallas nuevas usan `Window` o `Dialog` del sistema de diseño
 (Esc cierra, Enter confirma salvo en peligro), textos por `t()` con `check-i18n` y la sesión activa (`useActiveSession`).
-En «Huecos y errores» lo que no dice «abierto» está resuelto (sprint en la tabla «Huecos»).
+En «Huecos y errores» todo está resuelto (el sprint que lo cerró figura en la tabla «Huecos» y en la de errores).
 
 | Pantalla nuestra | Clases del Flash | Estado | Par del Flash | Captura propia | Huecos y errores |
 |---|---|---|---|---|---|
@@ -82,7 +82,7 @@ En «Huecos y errores» lo que no dice «abierto» está resuelto (sprint en la 
 | `screens/NicknameScreen` | ChooseNickName | hecho | 33 `nickname` | `sprint53-nickname`, `-nickname-error` | H52 |
 | `screens/ServerSelectScreen` | ChooseServer, ServerList, ServerInformations, ChooseServerListItem | hecho | 33 `servers` | sí | H35, H56 |
 | `screens/QueueScreen`, `LoadingScreen` | WaitingQueue, Waiting, WaitingMessage | hecho | sin par (la cola solo sale con jugadores esperando) | `sprint53-queue`, `sprint53-loading` | H52 |
-| `screens/CharacterSelectScreen`, `DeleteDialog` | ChooseCharacter, AskSecretAnswer, Gifts, gifts.* | hecho | 33 `characters`, 53 `gifts` | sí; los regalos no | H12, H56; **E8 abierto** |
+| `screens/CharacterSelectScreen`, `DeleteDialog` | ChooseCharacter, AskSecretAnswer, Gifts, gifts.* | hecho | 33 `characters`, 53 `gifts` | sí; los regalos no | H12, H56; E8 RESUELTO (sprint 53) |
 | `screens/CharacterCreateScreen`, `ClassSpells` | CreateCharacter, SpellViewerOnCreate, HistoryViewerOnCreate | hecho | 32 `classes-modernes.png`, 53 `create-spells` | `pregame-create`, `sprint53-create-spells` | H44, H77 |
 | `hud/Banner`, `hud/MapInfo` | Banner, BannerGauge, BannerCircleXtra, MapInfos | hecho | 33 `hud` | `sprint51-banner` | H31, H32, H41 |
 | `hud/MovableBar` | MovableContainerBar | hecho | 53 `movable-bar` | `sprint51-movable-bar` | H31 |
@@ -93,36 +93,36 @@ En «Huecos y errores» lo que no dice «abierto» está resuelto (sprint en la 
 | `panels/characteristics` | StatsJob | hecho | 33 `characteristics` | sí | H47, H72 |
 | `panels/jobs` | StatsJob | hecho | 33 `jobs` | sí | H39 |
 | `panels/spells`, `ForgetSpellDialog` | Spells, SpellInfos, SpellsItem, SpellForget, spellforget.* | hecho | 33 `spells`, 53 `spell-forget` | sí; olvidar no | H04 |
-| `panels/inventory`, `panels/quick-sets` | Inventory, InventorySearch, Container*, CustomSet, CustomSetEdit, ChooseFeed, ChooseItemSkin | parcial | 33 `inventory`, `quick-sets`; 53 `living-feed`, `living-skin` | sí; objetos vivos no | H38; **H81 abierto**; **E10, E11 abiertos** |
+| `panels/inventory`, `panels/quick-sets` | Inventory, InventorySearch, Container*, CustomSet, CustomSetEdit, ChooseFeed, ChooseItemSkin | hecho | 33 `inventory`, `quick-sets`; 53 `living-feed`, `living-skin` | sí; objetos vivos no | H38; H81 RESUELTO (sprint 53); E10, E11 RESUELTO (sprint 53) |
 | `panels/item-sheet` | ItemViewer, ItemUtility | hecho | 53 `item-sheet` | `sprint48-item-sheet` | H48; E10 (efectos «null») |
 | `panels/document` | DocumentBook, DocumentParchment, DocumentRoadSign | hecho | 53 `document-book`, `-parchment`, `-sign` | `sprint53-parchment-quest`; libro y cartel no | H16, H73 |
-| `panels/gameBegin`, `hud/CinematicOverlay` | AskGameBegin, Cinematic | hecho | 53 `game-begin`, `game-begin-cinematic` (teleférico sin par) | `sprint53-game-begin`, `sprint52-cinematic` | H29, H75; **E13 abierto** |
+| `panels/gameBegin`, `hud/CinematicOverlay` | AskGameBegin, Cinematic | hecho | 53 `game-begin`, `game-begin-cinematic` (teleférico sin par) | `sprint53-game-begin`, `sprint52-cinematic` | H29, H75; E13 RESUELTO (sprint 53) |
 | `hud/TutorialOverlay` | Tutorial, CenterText (minijuegos) | hecho | sin par (PNJ de pago con BD) | `sprint52-tutorial` | H17 |
 | `panels/dialog` | NpcDialog | hecho | 33 `dialog` | `sprint22-dialog` | H45 (no aplica) |
 | `panels/shop` | NpcShop | hecho | 33 `shop` | sí | H59 |
 | `panels/trade` | Exchange | hecho | 33 `trade` | sí | H36, H60 |
-| `panels/storage` | Storage, TaxCollectorStorage | hecho | 33 `storage`, 53 `collector-loot` | `sprint22-bank`; botín no | H22, H64; **E6 abierto** |
-| `panels/merchant` | PlayerShop, PlayerShopModifier | parcial | 53 `merchant-buy`, `merchant-own` | no | H21; **H85 abierto**; **E14 abierto** |
+| `panels/storage` | Storage, TaxCollectorStorage | hecho | 33 `storage`, 53 `collector-loot` | `sprint22-bank`; botín no | H22, H64; E6 RESUELTO (sprint 53) |
+| `panels/merchant` | PlayerShop, PlayerShopModifier | hecho | 53 `merchant-buy`, `merchant-own` | no | H21; H85 RESUELTO (sprint 53); E14 RESUELTO (sprint 53) |
 | `panels/friends` | Friends, FriendsConnectedItem, FriendsDisconnectedItem | hecho | 33 `friends` | sí | H50 |
-| `panels/guild` | Guild, GuildMemberInfos, CreateGuild, PopupHexa | parcial | 33 `guild`, `guild-invite`, `guild-rights`; 53 `guild-houses`, `-farms`, `-collectors`, `-boosts`, `-member`, `guild-create` | `sprint49-farms`, `-houses`, `-collectors`, `-member`; crear gremio no | H11, H37, H61; **H84 abierto** |
+| `panels/guild` | Guild, GuildMemberInfos, CreateGuild, PopupHexa | hecho | 33 `guild`, `guild-invite`, `guild-rights`; 53 `guild-houses`, `-farms`, `-collectors`, `-boosts`, `-member`, `guild-create` | `sprint49-farms`, `-houses`, `-collectors`, `-member`; crear gremio no | H11, H37, H61; H84 RESUELTO (sprint 53) |
 | `panels/party` | Party, PartyItem | hecho | 33 `party` | sí | H62 |
-| `panels/craft` | Craft, Decraft, (Demonis `YCF`) | hecho | 33 `craft`; 53 `bank-craft`, `decraft` | `sprint48-crusher` | H48, H58; **E7 abierto** |
-| `panels/secure-craft` | SecureCraft | parcial | 53 `secure-craft` | `sprint48-secure-craft`, `-secure-pay` | H23; **H83 abierto** |
+| `panels/craft` | Craft, Decraft, (Demonis `YCF`) | hecho | 33 `craft`; 53 `bank-craft`, `decraft` | `sprint48-crusher` | H48, H58; E7 RESUELTO (sprint 53) |
+| `panels/secure-craft` | SecureCraft | hecho | 53 `secure-craft` | `sprint48-secure-craft`, `-secure-pay` | H23; H83 RESUELTO (sprint 53) |
 | `panels/crafters` | CrafterList, CrafterCard, crafterlist.* | hecho | 53 `crafter-book`, `crafter-card` | `sprint48-crafter-book` | H39 |
 | `panels/house` | HouseIndoor, HouseSale, KeyCode, GuildHouseRights | hecho | 33 `house`; derechos de gremio sin par | sí; derechos de gremio no | H49 |
 | `panels/mount`, `panels/park` | Mount, MountViewer, MountStorage, MountParkSale, MountAncestorsViewer | hecho | 33 `mount`, `park`, `park-mount`, `mount-certificate`; 53 `mount-ancestors` | `sprint49-ancestors` | H40, H64 a H68 |
 | `panels/zaap` | Waypoints, Subway | hecho | 33 `zaap` | sí | - |
 | `panels/worldMap` | MapExplorer | hecho | 33 `world-map`, 53 `world-map-places` | sí | H51, H63 |
-| `panels/fights` | FightsInfos, fightsinfos.* | parcial | 53 `fights` | `sprint50-fights` | H18, H19; **H82 abierto** |
+| `panels/fights` | FightsInfos, fightsinfos.* | hecho | 53 `fights` | `sprint50-fights` | H18, H19; H82 RESUELTO (sprint 53) |
 | `panels/hdv` | BigStoreBuy, BigStoreSearch, BigStoreSell, bigstore.* | hecho | 32 `hdv-moderne.png` | sí | H53 |
 | `panels/fm` | ForgemagusCraft | hecho | 32 `forgemagie-moderne.png` | sí | - |
 | `panels/encyclopedia` | KnownledgeBase | hecho | 32 `encyclopedie.png` | sí | - |
 | `panels/quests` | Quests, quests.* | hecho | 33 `quests` | sí | - |
 | `panels/options` | Options, Shortcuts, AskCustomShortcut, MainMenu, AskMainMenu | hecho | 33 `options`; 53 `main-menu`, `options-comfort` | `sprint30-options-*` | H15, H46 |
 | `panels/gmTools` | Debug, ItemSummoner, ItemSelector, MonsterAndLookSelector | hecho | 53 `gm-tools` (`gm-menu` sin par) | `sprint52-gm-console` | H30 |
-| Menú del actor, `world/DirectionLayer` | menú de `GameManager`, DirectionChooser | hecho | 53 `actor-menu-own`, `direction` | `sprint52-direction` | H24, H51, H78; **H80 abierto**; **E9 abierto** |
+| Menú del actor, `world/DirectionLayer` | menú de `GameManager`, DirectionChooser | hecho | 53 `actor-menu-own`, `direction` | `sprint52-direction` | H24, H51, H78; H80 RESUELTO (sprint 53); E9 RESUELTO (sprint 53) |
 | `fight/PlacementBar`, `FightOptionsButton` | ChallengeMenu, FightChallenge, FightOptionButtons | hecho | 33 `fight-placement`; 53 `challenge`, `fight-options-turn` | `sprint50-challenge`, `sprint50-flag`, `fight-hud-placement` | H20, H43, H74 |
-| `fight/FightHud`, `TurnTimeline`, `FighterInfoWindow`, `TurnIllustration` | Timeline, CenterText, PlayerInfos, playerinfos.*, StringCourse | hecho | 33 `fight-turn`; 53 `fighter-info`, `turn-illustration` | `sprint50-fighter-info`, `-states`, `sprint51-turn` | H42, H50, H70, H71; **E12 abierto** |
+| `fight/FightHud`, `TurnTimeline`, `FighterInfoWindow`, `TurnIllustration` | Timeline, CenterText, PlayerInfos, playerinfos.*, StringCourse | hecho | 33 `fight-turn`; 53 `fighter-info`, `turn-illustration` | `sprint50-fighter-info`, `-states`, `sprint51-turn` | H42, H50, H70, H71; E12 RESUELTO (sprint 53) |
 | `fight/FightResultWindow`, `FightResultCompact` | GameResult, GameResultLight, gameresult.* | hecho | 33 `fight-result`, 53 `fight-result-challenges` | `sprint53-result-full`, `-compact` | H70, H79 |
 | Logros, Doble clase, Prestigio, Gladiatrool, Héroes | (Demonis, sin clase AS2) | hecho | 32 `succes.png`, `classes-secondaires.png`, `mode-heros.png`; 33 `dual-class`, `prestige`, `gladiatrool` | sí | H53, H69 |
 
@@ -132,9 +132,9 @@ ayudas del `TipsManager`, migración de Ankama, alerta del XML, aviso de enlace 
 y PopupText, que solo abre renombrar un rango (`GuildMemberInfos.as:356`, `gER`) y el Java no lo atiende
 (`game/GameClient.java:8024-8034`: solo `N` e `I`).
 
-Capturas propias que faltan (deuda del criterio `hecho`, ninguna es hueco funcional): olvidar hechizo, crear gremio,
-regalos, libro y cartel, tienda de mercante, botín del recaudador, alimentar y apariencia de objeto vivo, petición con
-«Ignorar a este jugador», derechos de casa de gremio y ventana de nivel.
+Capturas propias: la deuda del criterio `hecho` que anotó la T1 (olvidar hechizo, crear gremio, regalos, libro y
+cartel, tienda de mercante, botín del recaudador, objetos vivos, «Ignorar a este jugador», derechos de casa de gremio y
+ventana de nivel) se pagó en el mismo sprint: specs `sprint53-w1` y `sprint53-w2` de `apps/web/e2e/visual`.
 
 ### Histórico del sprint 32
 
@@ -160,7 +160,7 @@ iconos de categoría de los logros son otros (backlog del sprint 27). La barra r
 Una fila por hueco, H01 a H85. «Estado»: RESUELTO con el sprint que lo cerró (detalle y prueba en
 `docs/backlog.md`), NO APLICA o abierto. Los P0 del sprint 32 los cerraron las subtareas de su T4 (sección «Plan de T4»,
 histórico). H73 a H79 salen de la auditoría estática del sprint 53 y se cerraron en el mismo sprint; H80 a H85, de la
-comparación con el Flash del sprint 53 (sección siguiente), y están abiertos.
+comparación con el Flash del sprint 53 (sección siguiente), se cerraron también en el sprint 53.
 
 | # | Pantalla o paquete | Hueco | Gravedad | Estado |
 |---|---|---|---|---|
@@ -243,17 +243,17 @@ comparación con el Flash del sprint 53 (sección siguiente), y están abiertos.
 | H77 | CreateCharacter, SpellViewerOnCreate | Hechizos de la clase con icono y ficha en la creación (`SpellViewerOnCreate.as:295-315`) | P2 | RESUELTO (sprint 53) |
 | H78 | menú del actor, `hQ` | Expulsar a un visitante de la casa propia (`GameManager.as:1408-1413`) | P2 | RESUELTO (sprint 53) |
 | H79 | GameResult, GameResultLight | «Bonus de retos» con el estado de cada reto en el resultado (`GameResult.as:52-55, 118-133`) | P2 | RESUELTO (sprint 53) |
-| H80 | menú del actor propio | «Dar bofetada» (`HIT_HIMSELF`), que manda `SLAP_SENTENCE` al canal general (`GameManager.as:1330-1332`) | P2 | abierto |
-| H81 | Inventory (objetos vivos) | Estado (delgado, satisfecho, gordo), nivel `x / y` y barra de XP del objeto vivo (`LivingItemsViewer.as:47-70`; efectos 971, 974 y 975) | P2 | abierto |
-| H82 | FightsInfos, `fL` | Duración de la pelea en curso: `fL` trae el inicio (`fight/Fight.java:7041-7042`) y el Flash pinta el tiempo (`FightsInfosFightItem.as:26`) | P2 | abierto |
-| H83 | SecureCraft | Botón «Recetas» del taller con cliente: libro de recetas del oficio (`SecureCraft.as:284-289`) | P2 | abierto |
-| H84 | Guild, `gH` | «Poner un recaudador» con su coste y confirmación (`TaxCollectorsViewer.as:41-78`, `game/GameClient.java:7666-7667, 7926`) | P1 | abierto |
-| H85 | PlayerShop, PlayerShopModifier | Tienda de mercante sin iconos ni ficha del objeto elegido, aunque `EL` trae sus efectos (`PlayerShop.as:289-300`, `client/Player.java:6364-6377`) | P1 | abierto |
+| H80 | menú del actor propio | «Dar bofetada» (`HIT_HIMSELF`), que manda `SLAP_SENTENCE` al canal general (`GameManager.as:1330-1332`) | P2 | RESUELTO (sprint 53) |
+| H81 | Inventory (objetos vivos) | Estado (delgado, satisfecho, gordo), nivel `x / y` y barra de XP del objeto vivo (`LivingItemsViewer.as:47-70`; efectos 971, 974 y 975) | P2 | RESUELTO (sprint 53) |
+| H82 | FightsInfos, `fL` | Duración de la pelea en curso: `fL` trae el inicio (`fight/Fight.java:7041-7042`) y el Flash pinta el tiempo (`FightsInfosFightItem.as:26`) | P2 | RESUELTO (sprint 53) |
+| H83 | SecureCraft | Botón «Recetas» del taller con cliente: libro de recetas del oficio (`SecureCraft.as:284-289`) | P2 | RESUELTO (sprint 53) |
+| H84 | Guild, `gH` | «Poner un recaudador» con su coste y confirmación (`TaxCollectorsViewer.as:41-78`, `game/GameClient.java:7666-7667, 7926`) | P1 | RESUELTO (sprint 53); sin prueba real todavía |
+| H85 | PlayerShop, PlayerShopModifier | Tienda de mercante sin iconos ni ficha del objeto elegido, aunque `EL` trae sus efectos (`PlayerShop.as:289-300`, `client/Player.java:6364-6377`) | P1 | RESUELTO (sprint 53) |
 
 Recuento: 85 huecos. P0 14 (H01 a H03, H05 a H10, H13, H14, H54, H55 y la línea `TB` de H75), P1 20 (H04, H11, H12, H15 a
-H26, H60, H64, H73, H84 y H85) y P2 51 (H27 a H53, H56 a H59, H61 a H63, H65 a H72, H74 y H76 a H83). Cerrados 79 (78
-RESUELTO y H45 NO APLICA); abiertos 6, H80 a H85 (P1: H84 y H85; P2: H80 a H83). Errores abiertos: E6 a E14 (sección
-siguiente).
+H26, H60, H64, H73, H84 y H85) y P2 51 (H27 a H53, H56 a H59, H61 a H63, H65 a H72, H74 y H76 a H83). Cerrados 85 (84
+RESUELTO y H45 NO APLICA); abiertos 0. Errores: E6 a E14 arreglados en el sprint 53 (sección
+siguiente); abiertos 0.
 
 ## Comparación con el Flash (sprint 53)
 
@@ -287,26 +287,26 @@ duración de las peleas (H82).
 
 | # | Pantalla | Hueco | Gravedad | Estado |
 |---|---|---|---|---|
-| H80 | actor-menu-own | «Dar bofetada» del menú propio, que manda `¡Ay!` (`SLAP_SENTENCE`) al canal general (`AS2/managers/GameManager.as:1330-1332`; canal `*` en `game/GameClient.java:2292`); `selfMenu` no lo tiene (`game-core/src/selectors/actorMenu.ts:92-141`) | P2 | abierto |
-| H81 | living-feed | Ficha del objeto vivo: estado (delgado, satisfecho, gordo), nivel `x / y`, barra de XP y fecha de la última comida (`AS2/graphics/gapi/controls/LivingItemsViewer.as:47-70`, efectos 971, 974 y 975 leídos en `AS2/datacenter/Item.as:900-935`; el Java los escribe en `object/GameObject.java:1389-1419`) | P2 | abierto |
-| H82 | fights | Duración de la pelea en curso en la lista: `fL` trae el inicio (`fight/Fight.java:7038-7042`), el Flash la pinta (`AS2/aks/Fights.as:83-86`, `FightsInfosFightItem.as:26`); nosotros parseamos `startedAt` (`protocol/src/packets/fight.ts:788-801`) y solo decimos «Empezada» (`ui/src/panels/fights/FightsWindow.tsx:59-61`) | P2 | abierto |
-| H83 | secure-craft | «Recetas» del taller con cliente: libro de recetas del oficio de la skill (`AS2/graphics/gapi/ui/SecureCraft.as:284-289`, sale del lang); el taller normal ya lo tiene (`CraftWindow.tsx:126, 467`) y `SecureCraftWindow` no | P2 | abierto |
-| H84 | guild-collectors | «Poner un recaudador» con su coste y confirmación (`AS2/graphics/gapi/controls/TaxCollectorsViewer.as:41-78`, `AS2/aks/Guild.as:86-89`; `game/GameClient.java:7666-7667, 7926`). Existe el emisor `out.guild.placeCollector` (`protocol/src/emit/guild.ts:48, 87`) sin intención ni botón | P1 | abierto |
-| H85 | merchant-buy, merchant-own | Tienda de mercante sin iconos ni ficha del objeto elegido: el Flash enseña sus efectos al elegirlo (`AS2/graphics/gapi/ui/PlayerShop.as:289-300`), y el `EL` del mercante los trae (`client/Player.java:6364-6377`; `MerchantEntry.effects` en `protocol/src/packets/exchange.ts:180-188`). Se compra un ejemplar concreto sin ver sus características | P1 | abierto |
+| H80 | actor-menu-own | «Dar bofetada» del menú propio, que manda `¡Ay!` (`SLAP_SENTENCE`) al canal general (`AS2/managers/GameManager.as:1330-1332`; canal `*` en `game/GameClient.java:2292`); `selfMenu` no lo tiene (`game-core/src/selectors/actorMenu.ts:92-141`) | P2 | RESUELTO (sprint 53) |
+| H81 | living-feed | Ficha del objeto vivo: estado (delgado, satisfecho, gordo), nivel `x / y`, barra de XP y fecha de la última comida (`AS2/graphics/gapi/controls/LivingItemsViewer.as:47-70`, efectos 971, 974 y 975 leídos en `AS2/datacenter/Item.as:900-935`; el Java los escribe en `object/GameObject.java:1389-1419`) | P2 | RESUELTO (sprint 53) |
+| H82 | fights | Duración de la pelea en curso en la lista: `fL` trae el inicio (`fight/Fight.java:7038-7042`), el Flash la pinta (`AS2/aks/Fights.as:83-86`, `FightsInfosFightItem.as:26`); nosotros parseamos `startedAt` (`protocol/src/packets/fight.ts:788-801`) y solo decimos «Empezada» (`ui/src/panels/fights/FightsWindow.tsx:59-61`) | P2 | RESUELTO (sprint 53) |
+| H83 | secure-craft | «Recetas» del taller con cliente: libro de recetas del oficio de la skill (`AS2/graphics/gapi/ui/SecureCraft.as:284-289`, sale del lang); el taller normal ya lo tiene (`CraftWindow.tsx:126, 467`) y `SecureCraftWindow` no | P2 | RESUELTO (sprint 53) |
+| H84 | guild-collectors | «Poner un recaudador» con su coste y confirmación (`AS2/graphics/gapi/controls/TaxCollectorsViewer.as:41-78`, `AS2/aks/Guild.as:86-89`; `game/GameClient.java:7666-7667, 7926`). Existe el emisor `out.guild.placeCollector` (`protocol/src/emit/guild.ts:48, 87`) sin intención ni botón | P1 | RESUELTO (sprint 53); sin prueba real todavía |
+| H85 | merchant-buy, merchant-own | Tienda de mercante sin iconos ni ficha del objeto elegido: el Flash enseña sus efectos al elegirlo (`AS2/graphics/gapi/ui/PlayerShop.as:289-300`), y el `EL` del mercante los trae (`client/Player.java:6364-6377`; `MerchantEntry.effects` en `protocol/src/packets/exchange.ts:180-188`). Se compra un ejemplar concreto sin ver sus características | P1 | RESUELTO (sprint 53) |
 
 ### Errores (lo que mostramos mal)
 
 | # | Pantalla | Error | Gravedad | Estado |
 |---|---|---|---|---|
-| E6 | collector-loot (y cofre y montura) | `StorageWindow` pone textos del banco fuera del banco: «Kamas en el banco» en el recaudador y la montura (`StorageWindow.tsx:391-397`), la nota «Abrir el banco cuesta…» en todos los tipos (`:473`) y «Transferir todo →» activo en el recaudador, donde `transferAll` no hace nada (`:164-166`, `:482-489`) | P2 | abierto |
-| E7 | bank-craft | La lista de recetas enseña las que no caben en las casillas del taller (24 en vez de 3 a nivel 3); el Flash las filtra (`.pipeline-cache/loader_as/scripts/frame_1/DoAction_63.as:305-316`, `cases <= _nMaxItem`) y nosotros solo deshabilitamos «Fabricar» (`BankCraftWindow.tsx:71-87`) | P2 | abierto |
-| E8 | gifts | El bloque de regalos queda detrás de las fichas de personaje: `.row` es absoluta y `.gifts` va en el flujo normal (`CharacterSelectScreen.module.css:64-72, 310-318`); los nombres de los regalos no se ven, solo los botones «Dar a …» | P1 | abierto |
-| E9 | actor-menu-own | El menú contextual no cabe en la pantalla y no se desplaza: con todos los gestos se corta por abajo (`ContextMenu.module.css:10-18`, sin `max-height` ni `overflow`) | P1 | abierto |
-| E10 | living-feed (ficha de objeto) | Cinco líneas «null» en los efectos del objeto vivo: el lang tiene `d: "null"` en 34 efectos (970 a 974 entre ellos) y `describeItemEffects` solo salta los que no tienen plantilla (`game-core/src/items/effectText.ts:117`); el Flash los oculta (`AS2/datacenter/Effect.as:83-90`, `isNothing`) | P2 | abierto |
-| E11 | living-feed, living-skin | Alimentar ofrece toda la bolsa (`InventoryPanel.tsx:773-790`); el Flash solo objetos del mismo tipo, no vivos, en la bolsa e intercambiables (`ChooseFeed.as:62-80`), y el Java rechaza los demás (`object/GameObject.java:1396`). Apariencia ofrece 1 a 20 (`InventoryPanel.tsx:764-771`); el Flash, hasta el nivel del objeto (`Item.as:652-664`, `maxSkin`) | P2 | abierto |
-| E12 | turn-illustration | Imagen rota cuando fallan el artwork y el retrato: `onError` solo cambia al retrato y no a las iniciales (`ui/src/fight/TurnIllustration/TurnIllustration.tsx:32-50`) | P2 | abierto |
-| E13 | game-begin-cinematic | Subtítulos de la cinemática 8 en francés, en una línea y cortados por los dos lados («Jans ce Monde…talismansporteurs…»): van quemados en el vídeo desde el SWF (`tools/pipeline/src/data/cinematics.ts`). El Flash cambia el texto por el del lang (`Cinematic.as:166-179`, `getSubtitle`), y `assets-out/lang/es/subtitles.json` trae `SUB.8` en español | P2 | abierto |
-| E14 | merchant-buy, merchant-own | «1 disponibles»: `merchant.stock` no tiene forma singular (`ui/src/i18n/es.json:2216`; usos en `MerchantWindow.tsx:55, 102, 204`) | P2 | abierto |
+| E6 | collector-loot (y cofre y montura) | `StorageWindow` pone textos del banco fuera del banco: «Kamas en el banco» en el recaudador y la montura (`StorageWindow.tsx:391-397`), la nota «Abrir el banco cuesta…» en todos los tipos (`:473`) y «Transferir todo →» activo en el recaudador, donde `transferAll` no hace nada (`:164-166`, `:482-489`) | P2 | Arreglado (sprint 53; `ui/test/panels/Sprint53W1.test.tsx`, captura `sprint53-w1-collector`) |
+| E7 | bank-craft | La lista de recetas enseña las que no caben en las casillas del taller (24 en vez de 3 a nivel 3); el Flash las filtra (`.pipeline-cache/loader_as/scripts/frame_1/DoAction_63.as:305-316`, `cases <= _nMaxItem`) y nosotros solo deshabilitamos «Fabricar» (`BankCraftWindow.tsx:71-87`) | P2 | Arreglado (sprint 53; `game-core/test/state/sprint48.test.ts`, «E7») |
+| E8 | gifts | El bloque de regalos queda detrás de las fichas de personaje: `.row` es absoluta y `.gifts` va en el flujo normal (`CharacterSelectScreen.module.css:64-72, 310-318`); los nombres de los regalos no se ven, solo los botones «Dar a …» | P1 | Arreglado (sprint 53; `CharacterScreens.test.tsx`, captura `sprint53-w2-gifts`) |
+| E9 | actor-menu-own | El menú contextual no cabe en la pantalla y no se desplaza: con todos los gestos se corta por abajo (`ContextMenu.module.css:10-18`, sin `max-height` ni `overflow`) | P1 | Arreglado (sprint 53; `ContextMenu.test.tsx`, captura `sprint53-w2-own-menu`) |
+| E10 | living-feed (ficha de objeto) | Cinco líneas «null» en los efectos del objeto vivo: el lang tiene `d: "null"` en 34 efectos (970 a 974 entre ellos) y `describeItemEffects` solo salta los que no tienen plantilla (`game-core/src/items/effectText.ts:117`); el Flash los oculta (`AS2/datacenter/Effect.as:83-90`, `isNothing`) | P2 | Arreglado (sprint 53; `game-core/test/items/effectText.test.ts`, «efectos null») |
+| E11 | living-feed, living-skin | Alimentar ofrece toda la bolsa (`InventoryPanel.tsx:773-790`); el Flash solo objetos del mismo tipo, no vivos, en la bolsa e intercambiables (`ChooseFeed.as:62-80`), y el Java rechaza los demás (`object/GameObject.java:1396`). Apariencia ofrece 1 a 20 (`InventoryPanel.tsx:764-771`); el Flash, hasta el nivel del objeto (`Item.as:652-664`, `maxSkin`) | P2 | Arreglado (sprint 53; `game-core/test/items/living.test.ts`, `ui/test/panels/Sprint53W1.test.tsx`) |
+| E12 | turn-illustration | Imagen rota cuando fallan el artwork y el retrato: `onError` solo cambia al retrato y no a las iniciales (`ui/src/fight/TurnIllustration/TurnIllustration.tsx:32-50`) | P2 | Arreglado (sprint 53; `Sprint51.test.tsx`) |
+| E13 | game-begin-cinematic | Subtítulos de la cinemática 8 en francés, en una línea y cortados por los dos lados («Jans ce Monde…talismansporteurs…»): van quemados en el vídeo desde el SWF (`tools/pipeline/src/data/cinematics.ts`). El Flash cambia el texto por el del lang (`Cinematic.as:166-179`, `getSubtitle`), y `assets-out/lang/es/subtitles.json` trae `SUB.8` en español | P2 | Arreglado (sprint 53; `cinematics-subtitles.test.ts`, `cinematics.rc.test.ts`, `Sprint52.test.tsx`, captura `sprint53-w2-cinematic`) |
+| E14 | merchant-buy, merchant-own | «1 disponibles»: `merchant.stock` no tiene forma singular (`ui/src/i18n/es.json:2216`; usos en `MerchantWindow.tsx:55, 102, 204`) | P2 | Arreglado (sprint 53; `ui/test/panels/Sprint53W1.test.tsx`, «E14») |
 
 ### Notas para el usuario (`diseño` que conviene enseñar)
 
@@ -623,6 +623,8 @@ Resumen: 2 diferencias (2 diseño). Misma ficha del hechizo elegido (alcance, PA
 | `guild-house-rights` | GuildHouseRights | Casa compartida en BD (`hG641`) con el game parado; no se hizo por tiempo |
 | Resultado compacto | GameResultLight | Misma captura que `fight-result-challenges`; sin variante compacta |
 | `gm-menu` | (menú de MJ) | Solo del Flash, sin par: queda como referencia en `fixtures/visual/flash/panels/` |
+
+Diseño 4 (la cinemática oculta el HUD) y diseño 6 (segunda confirmación al olvidar un hechizo) se cambiaron en el mismo sprint para seguir al Flash.
 
 ## Comparación con el Flash (sprint 33)
 
