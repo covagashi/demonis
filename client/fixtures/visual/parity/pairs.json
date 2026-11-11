@@ -666,6 +666,525 @@
       "pair": "fixtures/visual/parity/park-mount.jpg",
       "note": "La propia es la del cercado, no la de la montura en el cercado.",
       "live": "fixtures/visual/parity/live/park-mount.png"
+    },
+    {
+      "id": "actor-menu-own",
+      "flashClasses": [
+        "GameManager (menú del actor)"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/actor-menu-own.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/actor-menu-own.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/actor-menu-own.png"
+    },
+    {
+      "id": "bank-craft",
+      "flashClasses": [],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/bank-craft.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/bank-craft.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/bank-craft.png"
+    },
+    {
+      "id": "buff-bar",
+      "flashClasses": [
+        "Buff"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/buff-bar.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/buff-bar.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/buff-bar.png"
+    },
+    {
+      "id": "buff-infos",
+      "flashClasses": [
+        "BuffInfos"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/buff-infos.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/buff-infos.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/buff-infos.png"
+    },
+    {
+      "id": "challenge",
+      "flashClasses": [
+        "FightChallenge"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/challenge.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/challenge.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/challenge.png"
+    },
+    {
+      "id": "chat-bubbles",
+      "flashClasses": [
+        "Chat"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/chat-bubbles.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/chat-bubbles.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/chat-bubbles.png"
+    },
+    {
+      "id": "collector-loot",
+      "flashClasses": [
+        "TaxCollectorStorage"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/collector-loot.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/collector-loot.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/collector-loot.png"
+    },
+    {
+      "id": "crafter-book",
+      "flashClasses": [
+        "CrafterList"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/crafter-book.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/crafter-book.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/crafter-book.png"
+    },
+    {
+      "id": "crafter-card",
+      "flashClasses": [
+        "CrafterCard"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/crafter-card.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/crafter-card.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/crafter-card.png"
+    },
+    {
+      "id": "create-spells",
+      "flashClasses": [
+        "SpellViewerOnCreate",
+        "CreateCharacter"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/create-spells.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/create-spells.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/create-spells.png"
+    },
+    {
+      "id": "decraft",
+      "flashClasses": [
+        "Decraft"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/decraft.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/decraft.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/decraft.png"
+    },
+    {
+      "id": "direction",
+      "flashClasses": [
+        "DirectionChooser"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/direction.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/direction.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/direction.png"
+    },
+    {
+      "id": "document-book",
+      "flashClasses": [
+        "DocumentBook"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/document-book.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/document-book.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/document-book.png"
+    },
+    {
+      "id": "document-parchment",
+      "flashClasses": [
+        "DocumentParchment"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/document-parchment.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/document-parchment.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/document-parchment.png"
+    },
+    {
+      "id": "document-sign",
+      "flashClasses": [
+        "DocumentRoadSign"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/document-sign.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/document-sign.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/document-sign.png"
+    },
+    {
+      "id": "fighter-info",
+      "flashClasses": [
+        "PlayerInfos"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/fighter-info.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/fighter-info.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/fighter-info.png"
+    },
+    {
+      "id": "fight-options-turn",
+      "flashClasses": [
+        "FightOptionButtons"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/fight-options-turn.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/fight-options-turn.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/fight-options-turn.png"
+    },
+    {
+      "id": "fight-result-challenges",
+      "flashClasses": [
+        "GameResult",
+        "GameResultLight"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/fight-result-challenges.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/fight-result-challenges.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/fight-result-challenges.png"
+    },
+    {
+      "id": "fights",
+      "flashClasses": [
+        "FightsInfos"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/fights.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/fights.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/fights.png"
+    },
+    {
+      "id": "game-begin-cinematic",
+      "flashClasses": [
+        "Cinematic"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/game-begin-cinematic.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/game-begin-cinematic.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/game-begin-cinematic.png"
+    },
+    {
+      "id": "game-begin",
+      "flashClasses": [
+        "AskGameBegin"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/game-begin.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/game-begin.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/game-begin.png"
+    },
+    {
+      "id": "gifts",
+      "flashClasses": [
+        "Gifts"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/gifts.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/gifts.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/gifts.png"
+    },
+    {
+      "id": "gm-tools",
+      "flashClasses": [
+        "Debug",
+        "ItemSummoner",
+        "MonsterAndLookSelector"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/gm-tools.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/gm-tools.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/gm-tools.png"
+    },
+    {
+      "id": "guild-boosts",
+      "flashClasses": [
+        "Guild"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/guild-boosts.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/guild-boosts.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/guild-boosts.png"
+    },
+    {
+      "id": "guild-collectors",
+      "flashClasses": [
+        "Guild"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/guild-collectors.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/guild-collectors.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/guild-collectors.png"
+    },
+    {
+      "id": "guild-create",
+      "flashClasses": [
+        "CreateGuild",
+        "PopupHexa"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/guild-create.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/guild-create.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/guild-create.png"
+    },
+    {
+      "id": "guild-farms",
+      "flashClasses": [
+        "Guild"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/guild-farms.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/guild-farms.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/guild-farms.png"
+    },
+    {
+      "id": "guild-houses",
+      "flashClasses": [
+        "Guild"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/guild-houses.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/guild-houses.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/guild-houses.png"
+    },
+    {
+      "id": "guild-member",
+      "flashClasses": [
+        "GuildMemberInfos"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/guild-member.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/guild-member.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/guild-member.png"
+    },
+    {
+      "id": "item-sheet",
+      "flashClasses": [
+        "ItemViewer",
+        "ItemUtility"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/item-sheet.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/item-sheet.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/item-sheet.png"
+    },
+    {
+      "id": "level-up",
+      "flashClasses": [],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/level-up.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/level-up.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/level-up.png"
+    },
+    {
+      "id": "living-feed",
+      "flashClasses": [
+        "ChooseFeed"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/living-feed.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/living-feed.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/living-feed.png"
+    },
+    {
+      "id": "living-skin",
+      "flashClasses": [
+        "ChooseItemSkin"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/living-skin.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/living-skin.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/living-skin.png"
+    },
+    {
+      "id": "main-menu",
+      "flashClasses": [
+        "MainMenu",
+        "AskMainMenu"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/main-menu.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/main-menu.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/main-menu.png"
+    },
+    {
+      "id": "merchant-buy",
+      "flashClasses": [
+        "PlayerShop"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/merchant-buy.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/merchant-buy.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/merchant-buy.png"
+    },
+    {
+      "id": "merchant-own",
+      "flashClasses": [
+        "PlayerShopModifier"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/merchant-own.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/merchant-own.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/merchant-own.png"
+    },
+    {
+      "id": "mount-ancestors",
+      "flashClasses": [
+        "MountAncestorsViewer"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/mount-ancestors.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/mount-ancestors.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/mount-ancestors.png"
+    },
+    {
+      "id": "movable-bar",
+      "flashClasses": [
+        "MovableContainerBar"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/movable-bar.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/movable-bar.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/movable-bar.png"
+    },
+    {
+      "id": "options-comfort",
+      "flashClasses": [
+        "Options"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/options-comfort.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/options-comfort.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/options-comfort.png"
+    },
+    {
+      "id": "secure-craft",
+      "flashClasses": [
+        "SecureCraft"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/secure-craft.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/secure-craft.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/secure-craft.png"
+    },
+    {
+      "id": "spell-forget",
+      "flashClasses": [
+        "SpellForget"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/spell-forget.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/spell-forget.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/spell-forget.png"
+    },
+    {
+      "id": "turn-illustration",
+      "flashClasses": [
+        "StringCourse"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/turn-illustration.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/turn-illustration.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/turn-illustration.png"
+    },
+    {
+      "id": "world-map-places",
+      "flashClasses": [
+        "MapExplorer"
+      ],
+      "ours": [],
+      "flash": "fixtures/visual/flash/panels/world-map-places.png",
+      "flashPending": null,
+      "pair": "fixtures/visual/parity/world-map-places.jpg",
+      "sprint53": true,
+      "live": "fixtures/visual/parity/live/world-map-places.png"
     }
   ]
 }
