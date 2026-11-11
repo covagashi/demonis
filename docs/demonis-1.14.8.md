@@ -17,7 +17,7 @@ todo es del cliente Flash y de Demonis Studio, que Pippop no usa.
 |---|---|
 | game, Java | 49 ficheros, unas 1.830 líneas añadidas y 80 quitadas |
 | login, Java | 3 ficheros |
-| SQL del game | 9 tablas nuevas (`demonis_tower_*`) y unas 30 tablas con datos distintos |
+| SQL del game | 9 tablas nuevas (`demonis_tower_*`); de las estáticas solo cambia `maps` (850 mapas corregidos y 440 nuevos de la Torre y las dimensiones), además de HDV y objetos de juego (medido el 11-nov-2026 en el S08) |
 | Datos sueltos | `navigation/continuous-retro.tsv` (5.037 mapas), `tower/`, `dimensions/` |
 
 ## Qué conviene traer a Pippop
@@ -52,8 +52,8 @@ planean los sprints 38 a 40:
 - `AutopilotPath` y el cambio de `WorldNavigation`: inundación una vez por componente
   conexa; las rutas largas ya no agotan el límite de 5 s.
 
-**Contenido de Frigost.** Mapas, PNJ, misiones, celdas con acción y grupos fijos
-corregidos. El contenido se sustituye en F8, pero hasta entonces arregla errores reales.
+**Contenido de Frigost.** Mapas corregidos (medido el 11-nov-2026: entre los dumps solo cambia
+`maps`; los PNJ, misiones, celdas con acción y grupos fijos son iguales). El contenido se sustituye en F8, pero hasta entonces arregla errores reales.
 Los dumps de `Demonis/00-kit/db-1.43.7` ya son los de la 1.14.8: una base nueva del Docker
 los importa sin cambios en el esquema de las tablas existentes (solo se añaden las
 `demonis_tower_*`), y el game Kotlin arranca con ellos.

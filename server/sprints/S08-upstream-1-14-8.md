@@ -1,6 +1,6 @@
 # Sprint S08: lo útil de Demonis 1.14.8
 
-**Estado:** PARCIAL (11-nov-2026): T1 y T2 hechas; la T3 espera a la próxima versión de upstream. **Depende de:** nada.
+**Estado:** HECHO (11-nov-2026). **Depende de:** nada.
 **Ejecutor:** SONNET; OPUS para la navegación.
 
 ## Objetivo
@@ -40,10 +40,9 @@ sigue a upstream. El análisis está en `../../docs/demonis-1.14.8.md`.
 
 ## Resultado (11-nov-2026)
 
-Decisión del usuario el 11-nov-2026: upstream anunció en Discord una versión nueva con más
-ajustes de Frigost, así que se hacen ya la T1 y la T2 y la T3 espera a esa versión. Cuando el
-usuario pase el zip se saca la diferencia de datos de una vez, y lo que traiga para el servidor
-(conexiones a MariaDB, guardados simultáneos) va en un sprint corto aparte.
+Upstream anunció en Discord el 11-nov-2026 una versión nueva. Primero la T3 iba a esperarla,
+pero el usuario pidió hacerla ya con la 1.14.8. Revisar esa versión nueva queda como deuda técnica
+del sprint 43 (`../../client/sprints/sprint-43-publicacion-web.md`), antes de contratar la VPS.
 
 **T1. Arreglos, HECHA.** Cada uno con su test (13 en total):
 
@@ -75,9 +74,11 @@ componente en `WorldNavigation.findRouteToAny` y el ejecutor local del Autopilot
 | Astrub 7411 a [-20,20] | 5,0 s, sin ruta | 0,9 s, 35 mapas |
 
 Antes, ninguna ruta de Frigost salía: el pathfinding de cada salida agotaba el límite de 5 s.
-Las dos de [-56,-75] y [-65,-86] terminan ahora en menos de medio segundo sin ruta: la búsqueda
-se queda sin estados, no sin tiempo. Seguramente esas zonas solo se alcanzan por salidas
-condicionadas, fuera del grafo seguro; se revisa con la T3.
+Las rutas a [-56,-75] y [-65,-86] siguen sin salir, aunque ahora terminan en menos de medio
+segundo. Revisado tras la T3: los tramos existen (de 22658 a [-66,-55], 29 mapas, y de ahí a
+[-56,-75], otros 29), pero la ruta entera agota las cotas de la búsqueda (10.000 estados y 40.000
+comprobaciones de salida con `autopilot.maxMaps=250`), que son las mismas en la 1.14.8
+(`WorldNavigation.java:171-173`). Se deja como está, por paridad; el jugador lo hace en dos tramos.
 
 **No se trae** el `BorderCrossing` ni el `findBestEdgeTransition` con posición del clic, que
 pertenecen a la continuidad entre mapas descartada el 3-nov-2026.
@@ -88,4 +89,36 @@ línea seguida por el diff entre versiones.
 **Comprobaciones.** `./gradlew build detekt` en verde; Docker: login, entrada al game y rutas
 largas con el bot; `pnpm check` en verde; Docker apagado.
 
-**T3. Datos de Frigost, PENDIENTE** de la próxima versión de upstream.
+**T3. Datos de Frigost, HECHA** (con la 1.14.8, a petición del usuario). Medido fila a fila
+entre los dumps 1.8.102 y 1.14.8: de las tablas estáticas solo cambia `maps`. Los PNJ, sus
+preguntas y respuestas, las celdas con acción, los grupos fijos, las misiones, los objetos, los
+drops, los hechizos y `endfight_action` son idénticos, así que la lista de tablas de arriba sobraba
+(`../../docs/demonis-1.14.8.md` decía «unas 30 tablas», y no era así). En `maps` cambian 850
+mapas:
+
+| Cambio | Mapas |
+|---|---|
+| Solo la clave | 474 |
+| Fecha, clave y `mapData` (SWF nuevo) | 245 |
+| Las 65 salas de Frigost y Sakaï (subáreas 813 a 826): fecha, alto, `places`, `mapData`, posición y fondo | 65 |
+| Grupos de monstruos (`monsters`, `numgroup`) | 49 |
+| Otros (fondo, fecha) | 17 |
+
+Los 440 mapas nuevos son de la Torre (`modern_tour_*`, subárea 54) y de las dimensiones (5000 a
+5008 y 9990): no se importan. HDV, `demonis_tower_*` y los objetos del login son datos de uso.
+
+- `../docker/migrate-1.14.8.sh`: carga `maps` del dump 1.14.8 en una tabla temporal y reemplaza
+  solo los mapas que ya existen y difieren; se puede repetir (la segunda vez reemplaza 0). Aplicado
+  a la base del Docker: 850 reemplazados, 0 distintos después. La base local era idéntica al dump
+  1.8.102 en `maps`, así que no había cambios propios que proteger.
+- Cliente: el pipeline no podía con los SWF de la 1.14.8. Unos 3.800 traen `canUseObject` y
+  compañía como 0 y 1 (`maps-worker.ts` los acepta, igual que el Flash), y las 65 salas traen
+  además `<id>.swf`, copia idéntica de `<id>_<fecha>.swf` (`maps.ts` las salta). `data-maps`
+  regenerado: 16.955 mapas, 0 errores (antes 16.120); después `asset-indexes`, `publish` y
+  `web-publish`. Los mapas que ya estaban solo cambian en los indicadores `can*` y algún dato
+  suelto del SWF; `mapData` no cambia en ninguno. El cliente monta la rejilla con el `mapData` del
+  `GDM` del servidor, así que la base es la que manda.
+- Comprobado con el bot contra el Docker migrado: el game arranca sin errores nuevos (los avisos
+  de los mapas 6528, 9467 y 10693 ya salían antes); en 8 mapas cambiados el `GDM` trae la fecha
+  nueva y el cliente tiene su JSON; los 850 `mapData` se descifran con su clave y dan las celdas
+  de su tamaño.

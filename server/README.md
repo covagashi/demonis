@@ -54,6 +54,8 @@ Qué hace:
   Con el volumen vacío importa los tres dumps y aplica `docker/db-init/` (columnas Prestige,
   `inventory_shortcuts`, contraseñas en claro, cuentas `sl1..sl8` y `dctest1..8`, Mully y Ougi
   en el mapa 4). Para reimportar: `docker compose down -v && docker compose up -d`.
+  Una base importada de los dumps 1.8.102 se pone al día con `docker/migrate-1.14.8.sh` (con
+  el game parado): reemplaza los 850 mapas que corrige la 1.14.8, sin tocar personajes ni cuentas.
 - `login` (`demonis-login`) y `game` (`demonis-game`) van en red de host: `127.0.0.1:1135`
   y `:6667` el login, `:15555` el game. Es el puerto que el login anuncia al cliente, así que
   tiene que ser el mismo dentro y fuera. Montan `login/` y `game/` en `/app`: ahí se crea
