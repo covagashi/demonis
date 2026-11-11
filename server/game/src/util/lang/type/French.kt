@@ -71,15 +71,12 @@ object French : AbstractLang() {
                 + "<b>.infos</b> - Permite obtener información sobre el servidor.\n"
                 + "<b>.deblo</b> - Permite desbloquearte de una casilla no transitable.\n"
                 + "<b>.fightdeblo</b> - Permite desbloquearte en combate (pasa el turno).\n"
-                + "<b>.astrub</b> - Permite teletransportarte a Astrub.\n"
-                + "<b>.incarnam</b> - Permite teletransportarte a Incarnam.\n"
                 + "<b>.controlinvo</b> - Permite controlar o dejar de controlar tus invocaciones.\n"
                 + "<b>.mapXP</b> - Permite teletransportarte al mapa Xp Kani.\n"
                 + "<b>.staff</b> - Permite ver los miembros del staff conectados.\n"
                 + "<b>.save</b> - Permite guardar tu personaje.\n"
                 + "<b>.all</b> - Permite enviar un mensaje a todos los jugadores.\n"
                 + "<b>.noall</b> - Permite dejar de recibir los mensajes globales.\n"
-                + "<b>.banque</b> - Abre tu banco (de pago si no eres VIP).\n"
                 + "<b>.noitems</b> - Permite impedir el drop de objetos.\n"
                 + "<b>.noblackitems</b> - Permite impedir el drop de objetos aleatorios.\n"
                 + "<b>.boutique</b> - Permite mostrar los objetos de la tienda.\n"
@@ -88,7 +85,6 @@ object French : AbstractLang() {
         this.sentences.add(index, "<b>***COMANDOS DE MAESTRO***</b> disponibles :\n"
                 + "<b>.multi</b> - Permite agrupar/Maestro/Tp/OneWindows a todos tus personajes.\n"
                 + "<b>.groupe</b> - Permite agrupar a todos tus personajes.\n"
-                + "<b>.tp</b> - Permite teletransportar a tus personajes a tu mapa.\n"
                 + "<b>.maitre</b> - Permite hacer seguir a tus esclavos (combate,mapa,listo).\n"
                 + "<b>.onewindows</b> - Permite jugar todos tus personajes desde el maestro en combate.\n"
                 + "<b>.ipdrop</b> - Permite recoger los drops de tus esclavos.\n"
@@ -99,9 +95,7 @@ object French : AbstractLang() {
                 + "<b>.slavepass</b> - Permite poner en estado pasa-turno a todos sus esclavos."); index++
         //19
         this.sentences.add(index, "<b>***COMANDOS VIP***</b> disponibles :\n"
-                + "<b>.banque</b> - Permite abrir el banco gratis.\n"
-                + "<b>.refreshMobs</b> - Permite refrescar los monstruos del mapa.\n"
-                + "<b>.zaap</b> - Permite abrir la lista de zaaps."); index++
+                + "<b>.refreshMobs</b> - Permite refrescar los monstruos del mapa."); index++
         // + "<b>.zaap</b> - permite abrir la banco."
         //20
         this.sentences.add(index, "<b>***COMANDOS DE PAGO***</b> disponibles :\n"

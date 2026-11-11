@@ -58,15 +58,12 @@ object Spanish : AbstractLang() {
                 + "<b>.infos</b> - Obtiene información del servidor.\n"
                 + "<b>.deblo</b> - Desbloquea tu personaje en una celda transitable.\n"
                 + "<b>.fightdeblo</b> - Desbloquea el combate (pasa turno del luchador activo).\n"
-                + "<b>.astrub</b> - Teletransporta a Astrub.\n"
-                + "<b>.incarnam</b> - Teletransporta a Incarnam.\n"
                 + "<b>.controlinvo</b> - Controla/quita el control de tus invocaciones.\n"
                 + "<b>.mapXP</b> - Teletransporta al mapa de XP (lleno de Kanigroos).\n"
                 + "<b>.staff</b> - Ve los miembros del staff conectados.\n"
                 + "<b>.save</b> - Fuerza el guardado de tu inventario.\n"
                 + "<b>.all</b> - Envía un mensaje a todo el servidor.\n"
                 + "<b>.noall</b> - Bloquea/desbloquea los mensajes .all.\n"
-                + "<b>.banque</b> - Abre el banco (cuesta kamas si no eres VIP).\n"
                 + "<b>.noitems</b> - Bloquea/desbloquea el saqueo de objetos (excepto Dofus).\n"
                 + "<b>.noblackitems</b> - Bloquea/desbloquea el saqueo de objetos aleatorios.\n"
                 + "<b>.boutique</b> - Abre la tienda (precio en PB).\n"
@@ -75,7 +72,6 @@ object Spanish : AbstractLang() {
         this.sentences.add(index, "<b>***COMANDOS MULTIJUGADOR***</b> disponibles :\n"
                 + "<b>.multi</b> - Te permite agrupar/definir maestro/teletransportar/OneWindows todas tus cuentas.\n"
                 + "<b>.groupe</b> - Agrupa todos tus personajes con la misma IP.\n"
-                + "<b>.tp</b> - Teletransporta todos tus personajes con la misma IP.\n"
                 + "<b>.maitre</b> - Tus cuentas secundarias te seguirán (combate,mapa,listo).\n"
                 + "<b>.onewindows</b> - Te permite jugar cada cuenta en la misma ventana en combate.\n"
                 + "<b>.ipdrop</b> - Tu maestro recibirá todo el drop de tus cuentas secundarias.\n"
@@ -86,9 +82,7 @@ object Spanish : AbstractLang() {
                 + "<b>.slavepass</b> - Pasa turno automático de todas tus cuentas secundarias."); index++
         //19
         this.sentences.add(index, "<b>***COMANDOS VIP***</b> disponibles :\n"
-                + "<b>.banque</b> - Abre tu banco (sin coste en kamas).\n"
-                + "<b>.refreshMobs</b> - Refresca los grupos de monstruos del mapa.\n"
-                + "<b>.zaap</b> - Abre el menú zaap."); index++
+                + "<b>.refreshMobs</b> - Refresca los grupos de monstruos del mapa."); index++
         // + "<b>.zaap</b> - permite abrir la banco."
         //20
         this.sentences.add(index, "<b>***COMANDOS DE PAGO***</b> disponibles :\n"

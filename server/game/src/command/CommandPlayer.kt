@@ -711,6 +711,9 @@ class CommandPlayer {
                     player.teleport(13000.toShort(), 222)
                     return true
                 } else if (command(msg, "hdv")) {
+                    // Solo MJ (decisión del usuario, 11-nov-2026): los atajos que te llevan o te
+                    // abren algo desde cualquier sitio quitan la gracia de recorrer el mundo.
+                    if (onlyStaff(player)) return true
                     if (player.getExchangeAction() != null) GameClient.leaveExchange(player)
 
                     if (player.getFight() != null) {
@@ -869,17 +872,10 @@ class CommandPlayer {
                     }
                     player.teleport(player.getCurMap().getId(), player.getCurMap().getRandomFreeCellId())
                     return true
-                } else if (command(msg, "astrub")) {
-                    if (player.isInPrison())
-                        return true
-                    if (player.getFight() != null) {
-                        player.sendMessage("Imposible usar este comando en combate")
-                        return true
-                    }
-
-                    player.teleport(7411.toShort(), 311)
-                    return true
                 } else if (command(msg, "xpoffi")) {
+                    // Aquí iban .astrub e .incarnam, quitados por decisión del usuario (11-nov-2026):
+                    // teletransportarse con un comando quitaba la gracia de recorrer el mundo. Los MJ
+                    // conservan ASTRUB e INCARNAM en la consola.
                     if (player.isXpOffilike) {
                         player.isXpOffilike = false
                         SocketManager.GAME_SEND_MESSAGE(player, "<b>(Información)</b> Has desactivado el modo xp offilike")
@@ -901,16 +897,6 @@ class CommandPlayer {
                             }
                         }
                     }
-                    return true
-                } else if (command(msg, "incarnam")) {
-                    if (player.isInPrison())
-                        return true
-                    if (player.getFight() != null) {
-                        player.sendMessage("Imposible usar este comando en combate")
-                        return true
-                    }
-
-                    player.teleport(10295.toShort(), 340)
                     return true
                 } else if (command(msg, "save")) {
                     Database.getStatics().playerData.update(player)
@@ -996,6 +982,9 @@ class CommandPlayer {
                     //player.sendMessage("El grupo ha sido creado con " + player.getAccount().getName() + " como jefe");
                     return true
                 } else if (command(msg, "tp")) {
+                    // Solo MJ (decisión del usuario, 11-nov-2026): los atajos que te llevan o te
+                    // abren algo desde cualquier sitio quitan la gracia de recorrer el mundo.
+                    if (onlyStaff(player)) return true
                     if (player.getFight() != null) {
                         player.sendMessage("Imposible usar este comando en combate")
                         return true
@@ -1016,6 +1005,9 @@ class CommandPlayer {
                     }
                     return true
                 } else if (command(msg, "banque")) {
+                    // Solo MJ (decisión del usuario, 11-nov-2026): los atajos que te llevan o te
+                    // abren algo desde cualquier sitio quitan la gracia de recorrer el mundo.
+                    if (onlyStaff(player)) return true
 
                     val cost = 0
                     if (player.getExchangeAction() != null) {
@@ -1058,6 +1050,9 @@ class CommandPlayer {
                     }
                     return true
                 } else if (command(msg, "zaap")) {
+                    // Solo MJ (decisión del usuario, 11-nov-2026): los atajos que te llevan o te
+                    // abren algo desde cualquier sitio quitan la gracia de recorrer el mundo.
+                    if (onlyStaff(player)) return true
                     if (player.getFight() != null) {
                         player.sendMessage("Imposible usar este comando en combate")
                         return true
@@ -1343,6 +1338,13 @@ class CommandPlayer {
                 }
             }
             return false
+        }
+
+        /** Avisa y devuelve `true` si el jugador no es MJ (sin grupo). */
+        private fun onlyStaff(player: Player): Boolean {
+            if (player.getGroupe() != null) return false
+            player.sendMessage("Este comando es solo para el equipo del servidor.")
+            return true
         }
 
         private fun command(msg: String, command: String): Boolean {
