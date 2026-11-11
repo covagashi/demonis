@@ -13,6 +13,7 @@ import type {
   AnswerMarriageIntent,
   CinematicEndIntent,
   FreeSoulIntent,
+  GameBeginOkIntent,
   GmMoveIntent,
   IntentOutcome,
   PlayerStateIntent,
@@ -145,7 +146,31 @@ export function cinematicEndIntent(
   if (state.world.cinematic === null) return refuse(state, "invalid");
   return {
     result: { ok: true },
-    state: { ...state, world: { ...state.world, cinematic: null } },
+    state: {
+      ...state,
+      world: {
+        ...state.world,
+        cinematic: null,
+        // La cinemática de `TB` da paso a la ventana de bienvenida (`Tutorial.as:50-53`).
+        gameBegin:
+          state.world.gameBegin === "cinematic"
+            ? "welcome"
+            : state.world.gameBegin,
+      },
+    },
+    effects: [],
+  };
+}
+
+/** Aceptar la ventana de bienvenida (`AskGameBegin.click`): solo la cierra, no manda nada. */
+export function gameBeginOkIntent(
+  state: SessionState,
+  _intent: GameBeginOkIntent,
+): IntentOutcome {
+  if (state.world.gameBegin !== "welcome") return refuse(state, "invalid");
+  return {
+    result: { ok: true },
+    state: { ...state, world: { ...state.world, gameBegin: null } },
     effects: [],
   };
 }

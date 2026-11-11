@@ -17,6 +17,7 @@ function fakeSession(id: string, character = 7) {
     sessionId: id,
     map: { musicId: 3, ambianceId: 1, cells: [] },
     fight: null,
+    world: { gameBegin: null },
     character: { id: character },
   } as unknown as SessionState;
   const listeners = new Set<() => void>();

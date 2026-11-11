@@ -144,6 +144,113 @@ Revisadas a ojo (leí cada PNG): los textos están en español con tildes, no ha
 error del campo y la barra de la cola se ven como en el diseño. Lecciones aplicadas: se regeneró borrando el PNG, y no
 había ningún `vite preview` vivo en el 5176 al empezar cada tanda (el build se rehízo).
 
+## H75. `TB`: bienvenida tras crear personaje (P0 la línea, P2 la ventana)
+
+**Qué hace el Flash** (`AS2/aks/DataProcessor.as:1145-1146`, `AS2/aks/Tutorial.as:43-54`): al recibir `TB` para todos los
+sonidos, reproduce la cinemática `clips/cinematics/8.swf` (hasta 120 s), abre `AskGameBegin` (`AskGameBegin.as:31-48`: título,
+subtítulo y tres párrafos, `POPUP_GAME_BEGINNING_*` del lang) y pone la música 129 (Incarnam). El Java la manda al crear el
+personaje (`client/Player.java:756`, `common/SocketManager.java:2677-2679`) y en la acción -11 (`other/Action.java:168-171`).
+
+**Test primero** (parser y emisor, antes de implementar; `pnpm --filter @dc/protocol exec vitest run test/packets/sprint52.test.ts`):
+
+```
+ × sprint 53: bienvenida tras crear personaje (H75) > parses TB (common/SocketManager.java:2677-2679)
+   → expected { kind: 'unknown', raw: 'TB' } to deeply equal { kind: 'tutorial.gameBegin' }
+ × sprint 53: bienvenida tras crear personaje (H75) > emits GA034<id> (dofus/aks/GameActions.as:21-25)
+   → out.basic.signQuest is not a function
+ Tests  2 failed | 5 passed (7)
+```
+
+Tras implementar: `Tests 9 passed (9)` (con `outRegistry.test.ts`).
+
+**Prueba real** (`record-sprint53.ts begin`): `dctest8` entra, crea `Dcnuevo` (clase 1) y lo borra al acabar (`AD<id>|x`, nivel 1).
+El game del Docker se reconstruyó con `docker compose up -d --build` antes de grabar. Captura
+`fixtures/golden/tutorial/game-begin.jsonl` (11 líneas, 10 `in`): `AADcnuevo|1|0|-1|-1|-1`, `TB`, los siete `OAKO` del equipo
+inicial, `AAK` y `ALK`. El servidor manda `TB` **antes** de `AAK`, o sea con la sesión aún en la elección de personaje: el
+reducer lo acepta en cualquier fase y la cinemática se ve encima de esa pantalla (como el Flash, que la encola). Comprobado en la
+BD: `Dcnuevo` ya no existe, no quedan objetos con id mayor que el máximo de la foto y `restoreWorld` devolvió a Dcuno y Dcdos.
+
+**Implementación**
+
+- Protocolo: `TB` en `packages/protocol/src/packets/basic.ts` (`tutorial.gameBegin`, con la cita del Java), fila en
+  `docs/parity/protocol.md` (`ok`, 1 golden) y en `docs/parity/server-packets.json` (que sale de `tools/bot/scripts/parity/catalog.ts`;
+  la fila se añadió allí y se regeneró con `pnpm parity`).
+- game-core: `world.gameBegin` (`"cinematic" | "welcome" | null`) y `reducers/gameBegin.ts` (`TB` pone `gameBegin: "cinematic"` y
+  `cinematic: { id: 8 }`). `cinematicEnd` pasa a `"welcome"` si la cinemática era la de `TB`; intención nueva `gameBeginOk` (cierra,
+  no manda nada). Constantes `INTRO_CINEMATIC_ID` (8), `INTRO_CINEMATIC_MAX_LEN` (120) y `NOOB_AREA_MUSIC_ID` (129).
+- Cinemática: la 8 entra en la etapa `cinematics` (`SERVER_CINEMATICS = [3, 4, 8]`) y se ejecutó `pnpm pipeline cinematics`:
+  `assets-out/cinematics/8.mp4`, 3309 fotogramas a 20 fps (165 s, 742 x 560, 2,8 MB). Se miraron dos fotogramas (20 s y 100 s): ilustraciones
+  con los subtítulos en francés que lleva el propio SWF, igual que en el Flash (no hay variante en español de la 8). Sin sonido, como la 3 y la 4
+  (ffdec solo saca los fotogramas). `CinematicOverlay` recibe `maxSeconds` y `CinematicHost` pasa 120 para la 8: el `Sequencer` del
+  Flash da la cinemática por terminada a los 120 s y sigue (el vídeo dura más).
+- Ventana: `packages/ui/src/panels/gameBegin/GameBeginWindow` y `apps/web/src/renderer/panels/GameBeginHost.tsx` (textos de `lang.json`,
+  `POPUP_GAME_BEGINNING_TITLE`, `SUBTITLE`, `PARAGRAPH1` a `3` y `OK`; respaldo en `gameBegin.*` de i18n), montada tras `CinematicHost`.
+- Música: `audio/bridge.ts` pide la 129 mientras `gameBegin === "welcome"` (el Flash la pone justo al abrir la ventana,
+  `Tutorial.as:53`). Es la de Incarnam (`music/loc_incarnam.mp3`), la misma que ya tocaba el mapa de salida.
+- No se hizo: el consejo `TIP_START_POPUP` que el Flash muestra al aceptar (`AskGameBegin.as:44`); el cliente no tiene `TipsManager`.
+
+**Tests**: parser y emisor (`packages/protocol/test/packets/sprint52.test.ts`, `outRegistry.test.ts`, caso de reemisión
+`out.basic.signQuest`); reducer e intenciones (`packages/game-core/test/state/sprint53-begin.test.ts`, 4 tests); golden
+(`sprint53-begin.golden.test.ts`, 2 tests: reproduce la captura real desde la elección de personaje); componentes
+(`packages/ui/test/panels/GameBeginWindow.test.tsx`: ventana, enlace de pergamino y tope de 120 s con reloj falso);
+`pipeline-rc` actualizado (`cinematics.rc.test.ts`: tres vídeos, la 8 con 3309 fotogramas).
+
+**Captura**: `apps/web/e2e/visual/sprint53-begin.spec.ts` (`sprint53-game-begin-ui-linux.png`): `TB` en modo réplica, el vídeo
+visible, se salta con la confirmación de `LEAVE_CINEMATIC` y sale la ventana sobre Incarnam con los tres párrafos en español y el botón
+«Ok» (así lo llama el lang). Leí el PNG: textos con tildes, sin desbordes, ventana centrada sobre el mapa.
+
+## H73. `GA034`: enlaces «Ponerse en busca de…» de los pergaminos (P1)
+
+**Qué hace el Flash** (`DocumentParchment.as:83-93`): `asfunction:onHref,34|<misión>` llama a `sendActions(34, [<misión>])`
+(`GA034<misión>`, `GameActions.as:21-25`) y a `Documents.leave()` (`dV`). El servidor da la misión (`GameClient.java:6548-6549`,
+`6880-6887`; Kotlin `game/handler/GamePackets.kt:235-237` y `510-518`). Son 12 pergaminos del catálogo (documentos 61, 63, 64, 67,
+68, 69, 70, 93, 94, 96, 98 y 100); el libro 145 también lleva el enlace, pero el Flash solo lo trata en `DocumentParchment`, así que
+en los libros sigue siendo texto.
+
+**Implementación**: emisor `out.basic.signQuest(id)` (`GA034<id>`, `OUT_REGISTRY` `basic.signQuest`); intención `acceptDocumentQuest`
+(manda `GA034<id>` y `dV`, cierra el documento; rechaza sin documento abierto o con un id no válido); `DocumentPage` pinta ese `<a>` como
+botón (`.link`) solo si recibe `onQuestLink`, y `DocumentWindow` se lo da solo cuando `doc.type === "parchment"`; `DocumentHost` lo cablea.
+
+**Prueba real** (`record-sprint53.ts signquest`, contra el Docker reconstruido): `GA03429` (misión 29, Noai, documento 61) responde
+`Im054;29` y el PNJ de la misión (`GM|+364...`), más un `YEM|10298|gauche:392` del propio Demonis; `dV` se repite como eco; la segunda
+vez contesta `cs<font ...>Ya has aprendido la misión.</font>`; `GA034999999` (misión que no existe) no contesta. Captura
+`fixtures/golden/document/sign-quest.jsonl` (11 líneas, 6 `in`). `restoreWorld` devolvió a Dcuno a su estado y borró lo añadido.
+La fila `GA034` de `protocol.md` pasa a tener emisor y 3 goldens pero sigue `excluido`: la entrada de `exclusions.json` («El loader no manda
+la acción 34») ya no es cierta y hay que quitarla (lo hace el orquestador).
+
+**Tests**: emisor (`sprint52.test.ts`, `outRegistry.test.ts`, caso de reemisión `GA034<id>`), intención (`sprint53-begin.test.ts`),
+golden real (`sprint53-begin.golden.test.ts`: envía `GA03429` y `dV` como la captura y reduce las respuestas reales), componente
+(`GameBeginWindow.test.tsx`: botón en pergamino que llama a `onQuestLink(29)`, enlace ajeno aplanado, libro sin botón).
+Captura `sprint53-parchment-quest-ui-linux.png` (el pergamino 61 con «Ir en busca de Noai» subrayado en naranja; el foco inicial cae en
+el enlace y por eso lleva el aro de foco).
+
+## Checks de H73 y H75
+
+- `pnpm check`: biome (sin errores, 45 avisos de siempre), tokens, i18n, tsc, dependency-cruiser y knip en verde; `vitest` 486 ficheros, 4111 tests
+  en verde (con `--maxWorkers=6`; con los workers por defecto y la máquina a carga 30 por otra tarea en paralelo fallaron 81 tests por
+  `Test timed out in 5000ms`, que pasan al repetir; el único fallo real fue `bridge.test.ts` con su estado de mentira sin `world`, ya
+  arreglado).
+- `pnpm test:golden`: 8 ficheros, 18 tests en verde (con los 2 nuevos de `sprint53-begin.golden.test.ts`); los snapshots de
+  `bot-enter` ganan `gameBegin: null` y el del golden del protocolo las dos capturas nuevas.
+- `pnpm test:ui -- sprint53-begin`: catálogo de `@dc/ui` y 2 de 2 en Playwright.
+- `cinematics.rc.test.ts` (`pipeline-rc`) actualizado pero **no verificado**: dos intentos se quedaron sin salida (el primero agotó el `beforeAll` de 5 min, el segundo, con 15 min, quedó parado sin ffdec ni ffmpeg en marcha). La etapa en sí sí corrió a mano (`pnpm pipeline cinematics`, 3 vídeos, index con 3, 4 y 8 y 3309 fotogramas de 742 x 560), que es lo que el test comprueba. Queda como deuda revisar por qué el test se cuelga.
+- Typecheck con `pnpm -r exec tsc --noEmit`, nunca `tsc -b`.
+- Docker parado al terminar (`docker compose stop`).
+
+## Ficheros de H73 y H75
+
+Nuevos: `packages/game-core/src/reducers/gameBegin.ts`, `packages/ui/src/panels/gameBegin/` (ventana, CSS e índice),
+`apps/web/src/renderer/panels/GameBeginHost.tsx`, `fixtures/golden/{tutorial/game-begin,document/sign-quest}.jsonl`,
+`packages/game-core/test/state/sprint53-begin{,.golden}.test.ts`, `packages/ui/test/panels/GameBeginWindow.test.tsx`,
+`apps/web/e2e/visual/sprint53-begin.spec.ts` con sus dos PNG `-linux`.
+
+Cambiados: `packages/protocol/src/{packets/basic,emit/basic,registry/outRegistry}.ts` y sus tests (`sprint52.test.ts`,
+`outRegistry.test.ts`, `golden/emit-cases.ts`, snapshot del golden), `packages/game-core/src/{state/world,reduce,index,intents/{basic,minor,types,index}}.ts`,
+`packages/ui/src/{index.ts,hud/CinematicOverlay/CinematicOverlay.tsx,panels/document/DocumentWindow.{tsx,module.css},i18n/{es,fr}.json}`,
+`apps/web/src/renderer/{main.tsx,audio/bridge.ts,panels/{CinematicHost,DocumentHost}.tsx}` y `apps/web/test/audio/bridge.test.ts`,
+`tools/pipeline/src/data/cinematics.ts` y su test `rc`, `tools/bot/scripts/{record-sprint53.ts,parity/catalog.ts}`, los snapshots de `bot-enter`,
+`docs/parity/{protocol.md,server-packets.json}` y `docs/backlog.md`. `assets-out/cinematics/8.mp4` e `index.json` (fuera de git).
+
 ## Checks
 
 - `pnpm check`: exit 0 (484 ficheros de test, 4093 tests; biome, tokens, i18n, tsc, dependency-cruiser y knip incluidos).

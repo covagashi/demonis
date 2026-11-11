@@ -65,6 +65,7 @@ export const OUT_REGISTRY: readonly OutRegistryEntry[] = Object.freeze([
   { path: "basic.gmMove", prefix: "BaM", dir: "out" },
   { path: "basic.acceptMarriage", prefix: "GA618", dir: "out" },
   { path: "basic.refuseMarriage", prefix: "GA619", dir: "out" },
+  { path: "basic.signQuest", prefix: "GA034", dir: "out" },
   { path: "move.request", prefix: "GA001", dir: "out" },
   { path: "move.ack", prefix: "GKK", dir: "out" },
   { path: "move.cancel", prefix: "GKE", dir: "out" },

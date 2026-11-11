@@ -2480,5 +2480,8 @@
   "gm.look.apply": "Me transformer",
   "cinematic.loading": "Chargement...",
   "cinematic.skip": "Passer l'animation",
-  "cinematic.leave": "Es-tu sûr de vouloir interrompre cette séquence animée ?"
+  "cinematic.leave": "Es-tu sûr de vouloir interrompre cette séquence animée ?",
+  "gameBegin.ok": "Valider",
+  "gameBegin.title": "Bienvenue dans DOFUS !",
+  "gameBegin.subtitle": "Bienvenue dans le Monde des Douze !"
 }

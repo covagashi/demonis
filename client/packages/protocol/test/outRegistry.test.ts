@@ -20,6 +20,7 @@ const MANUAL_SAMPLES: Readonly<Record<string, () => string>> = {
   "basic.gmMove": () => out.basic.gmMove(4, -18),
   "basic.acceptMarriage": () => out.basic.acceptMarriage(38),
   "basic.refuseMarriage": () => out.basic.refuseMarriage(38),
+  "basic.signQuest": () => out.basic.signQuest(61),
   "game.resetCharacter": () => out.game.resetCharacter(38),
   "chat.smiley": () => out.chat.smiley(3),
   "game.attributeGift": () => out.game.attributeGift(2475, 38),

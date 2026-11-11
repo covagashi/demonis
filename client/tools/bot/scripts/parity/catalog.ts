@@ -272,6 +272,13 @@ const EXTRA_ROWS: readonly CatalogRow[] = [
     java: "other/Action.java:1284",
     note: "TC<id>|<celdas> empezar tutorial o minijuego (respuesta TV)",
   },
+  {
+    prefix: "TB",
+    dir: "in",
+    family: "basic",
+    java: "common/SocketManager.java:2677-2679",
+    note: "TB bienvenida tras crear personaje (client/Player.java:756, other/Action.java:168-171): cinemática 8, AskGameBegin y música 129",
+  },
 ];
 
 /** Familia (kinds de C3) según la primera letra del prefijo; la regla más específica gana. */

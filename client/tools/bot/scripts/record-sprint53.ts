@@ -18,6 +18,12 @@
  *   cert     H67: `mount/certificate` (`Rd<id>|<tiempo>` desde un certificado de la bolsa). Con el
  *            game parado se da a Dcuno un certificado de la montura -1 (efecto 995 = 1).
  *
+ *   begin    H75: `tutorial/game-begin` (`TB`). `dctest8` crea un personaje nuevo («Dcnuevo») y lo borra
+ *            al acabar; el servidor manda `TB` al crearlo (`Player.java:756`).
+ *   signquest H73: `document/sign-quest` (`GA034<misión>` de un pergamino, `DocumentParchment.as:83-93`,
+ *            y `dV`). Misión 29 (Noai, documento 61): la primera vez la da, la segunda avisa de que
+ *            ya la tiene; una misión que no existe no contesta.
+ *
  * Sin argumentos ejecuta todos. Se ejecuta desde `client/`:
  * `pnpm exec tsx tools/bot/scripts/record-sprint53.ts [paso ...] [--no-restore]`. Requiere el Docker
  * de `server/` levantado. Al acabar devuelve el mundo con `restoreWorld` (personajes, objetos,
@@ -25,13 +31,16 @@
  * devuelve el gremio 2 a su fila original.
  */
 
+import { out } from "@dc/protocol";
+
 import { admin } from "../src/flows/admin";
 import {
   restoreWorld,
   snapshotWorld,
   withGameStopped,
 } from "../src/flows/worldSnapshot";
-import type { BotSession } from "../src/session";
+import { type BotHarness, createBotHarness } from "../src/harness";
+import { type BotSession, createBotSession } from "../src/session";
 import {
   closeTeam,
   dump,
@@ -69,7 +78,12 @@ function saved(r: { file: string; lines: number; inLines: number }): void {
   if (r.inLines === 0) throw new Error(`${r.file}: sin líneas in`);
 }
 
-function show(t: Team, label: string, since: number, bs: BotSession): void {
+function show(
+  t: Team | BotHarness,
+  label: string,
+  since: number,
+  bs: BotSession,
+): void {
   console.log(`${label} (${bs.state.character?.name ?? bs.id}):`);
   for (const e of entries(t, since, [bs])) {
     console.log(`   ${e.dir === "in" ? "<" : ">"} ${e.line.slice(0, 220)}`);
@@ -453,6 +467,127 @@ async function stepCert(): Promise<void> {
   }
 }
 
+// ---------------------------------------------------------------- begin (H75)
+const NEW_CHARACTER = {
+  account: "dctest8",
+  name: "Dcnuevo",
+  classId: 1,
+} as const;
+
+async function stepBegin(): Promise<void> {
+  const h = createBotHarness();
+  const bs = createBotSession(h, "h1");
+  let created: number | null = null;
+  try {
+    const login = bs.do({
+      type: "login",
+      account: NEW_CHARACTER.account,
+      password: "dctest",
+    });
+    if (!login.ok) throw new Error(`login rechazado (${login.reason})`);
+    await bs.waitForState(
+      (s) => s.phase === "serverPick" && (s.account?.servers.length ?? 0) > 0,
+      { timeoutMs: 30_000 },
+    );
+    const online = (bs.state.account?.servers ?? []).find((v) => v.state === 1);
+    if (online === undefined) throw new Error("ningún servidor en línea");
+    act(bs, { type: "selectServer", serverId: online.id });
+    await bs.waitForState((s) => s.phase === "charPick", { timeoutMs: 30_000 });
+    const mark = h.log.mark();
+    act(bs, {
+      type: "createCharacter",
+      name: NEW_CHARACTER.name,
+      classId: NEW_CHARACTER.classId,
+      sex: 0,
+      colors: [-1, -1, -1],
+    });
+    await bs.waitForState(
+      (s) =>
+        s.world.gameBegin !== null ||
+        s.account?.lastCreateError != null ||
+        s.phase === "closed",
+      { timeoutMs: 15_000 },
+    );
+    if (bs.state.account?.lastCreateError != null) {
+      throw new Error(`AAE${bs.state.account.lastCreateError} al crear`);
+    }
+    console.log(
+      `TB: gameBegin=${bs.state.world.gameBegin}, cinemática=${JSON.stringify(bs.state.world.cinematic)}`,
+    );
+    if (bs.state.world.gameBegin !== "cinematic") {
+      throw new Error("TB no abrió la cinemática");
+    }
+    await sleep(h, 600);
+    const mine = (bs.state.account?.characters ?? []).find(
+      (c) => c.name === NEW_CHARACTER.name,
+    );
+    created = mine?.id ?? null;
+    act(bs, { type: "cinematicEnd" });
+    if ((bs.state.world.gameBegin as string | null) !== "welcome") {
+      throw new Error("el fin de la cinemática no abrió la bienvenida");
+    }
+    act(bs, { type: "gameBeginOk" });
+    if (bs.state.world.gameBegin !== null) throw new Error("gameBeginOk");
+    show(h, "begin", mark, bs);
+    saved(dump(h, mark, [bs], "golden/tutorial/game-begin.jsonl"));
+  } finally {
+    // Borra el personaje nuevo (nivel 1: `AD<id>|<respuesta>` basta con cualquier respuesta).
+    const id =
+      created ??
+      (bs.state.account?.characters ?? []).find(
+        (c) => c.name === NEW_CHARACTER.name,
+      )?.id ??
+      null;
+    if (id !== null && bs.state.phase !== "closed") {
+      bs.do({ type: "deleteCharacter", characterId: id, secretAnswer: "x" });
+      await bs
+        .waitForState(
+          (s) =>
+            !(s.account?.characters ?? []).some(
+              (c) => c.name === NEW_CHARACTER.name,
+            ),
+          { timeoutMs: 10_000 },
+        )
+        .catch(() =>
+          note(`el personaje ${NEW_CHARACTER.name} sigue en la cuenta`),
+        );
+    } else if (id !== null) {
+      note(
+        `personaje ${NEW_CHARACTER.name} (${id}) sin borrar: sesión cerrada`,
+      );
+    }
+    bs.do({ type: "disconnect" });
+    await h.close();
+  }
+}
+
+// ---------------------------------------------------------------- signquest (H73)
+const SIGN_QUEST = 29;
+
+async function stepSignQuest(): Promise<void> {
+  const t = await openTeam({ accounts: 1, heroes: false });
+  const bs = t.a;
+  try {
+    const mark = t.h.log.mark();
+    // `DocumentParchment.onHref` manda la acción 34 y después `dV`.
+    await exchange(t, bs, out.basic.signQuest(SIGN_QUEST), /^(Im|cMK|Q)/, 800);
+    send(t, bs, out.basic.closeDocument());
+    await settle(t, 400);
+    await exchange(t, bs, out.basic.signQuest(SIGN_QUEST), /^(Im|cMK|Q)/, 800);
+    send(t, bs, out.basic.closeDocument());
+    await settle(t, 400);
+    await exchange(t, bs, out.basic.signQuest(999999), null, 600);
+    show(t, "signquest", mark, bs);
+    saved(
+      dump(t, mark, [bs], "golden/document/sign-quest.jsonl", {
+        filter: quiet,
+      }),
+    );
+  } finally {
+    await closeTeam(t);
+  }
+}
+
 // ---------------------------------------------------------------- main
 const STEPS: Record<string, () => Promise<void>> = {
   forget: stepForget,
@@ -460,6 +595,8 @@ const STEPS: Record<string, () => Promise<void>> = {
   obvi: stepObvi,
   npc: stepNpc,
   cert: stepCert,
+  begin: stepBegin,
+  signquest: stepSignQuest,
 };
 
 const args = process.argv.slice(2);

@@ -54,6 +54,12 @@ export interface BasicOut {
   acceptMarriage(id: number): string;
   /** `GA619<id>`: no a la boda (`game/GameClient.java:6584-6593`, `dofus/aks/GameActions.as:87-90`). */
   refuseMarriage(id: number): string;
+  /**
+   * `GA034<id>`: «Ponerse en busca de…» de un pergamino (sprint 53, H73); `id` es la misión del
+   * enlace `asfunction:onHref,34|<id>` (`dofus/graphics/gapi/ui/DocumentParchment.as:83-93`,
+   * `dofus/aks/GameActions.as:21-25`; `game/GameClient.java:6548-6549`).
+   */
+  signQuest(id: number): string;
 }
 
 // game/GameClient.java:178-181
@@ -158,6 +164,14 @@ function refuseMarriage(id: number): string {
   return `GA619${id}`;
 }
 
+// game/GameClient.java:6548-6549,6880-6887; dofus/aks/GameActions.as:21-25
+function signQuest(id: number): string {
+  if (!Number.isSafeInteger(id) || id <= 0) {
+    throw new RangeError(`GA034.id: ${id}`);
+  }
+  return `GA034${id}`;
+}
+
 export const basic: BasicOut = Object.freeze({
   ping,
   qping,
@@ -176,4 +190,5 @@ export const basic: BasicOut = Object.freeze({
   freeSoul,
   acceptMarriage,
   refuseMarriage,
+  signQuest,
 });

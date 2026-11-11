@@ -1,6 +1,7 @@
 /**
  * Documentos del mundo de la sesión activa (sprint 47, H16): `state.world.document` (`dCK`) abre
- * `DocumentWindow` con el texto de `<assetsBaseUrl>data/docs-es.json`; cerrar manda `dV`. El
+ * `DocumentWindow` con el texto de `<assetsBaseUrl>data/docs-es.json`; cerrar manda `dV`; el enlace «Ponerse en busca de…» de un pergamino manda `GA034<misión>` y `dV`
+ * (sprint 53, H73). El
  * catálogo se pide la primera vez que hace falta y queda en memoria.
  */
 
@@ -65,6 +66,9 @@ export function DocumentHost({
       key={key}
       doc={catalog[key] ?? null}
       onClose={() => void send({ type: "closeDocument" })}
+      onQuestLink={(questId) =>
+        void send({ type: "acceptDocumentQuest", questId })
+      }
     />
   );
 }

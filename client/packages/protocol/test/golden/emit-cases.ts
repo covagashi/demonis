@@ -176,6 +176,13 @@ export const EMIT_CASES: readonly EmitCase[] = [
     sample: "TV0|213|7",
   },
   {
+    name: "out.basic.signQuest",
+    // Sprint 53 (H73): `GA034<misión>`.
+    match: /^GA034(\d+)$/,
+    build: (m) => out.basic.signQuest(Number(g(m, 1))),
+    sample: "GA03461",
+  },
+  {
     name: "out.basic.date",
     match: /^BD$/,
     build: () => out.basic.date(),

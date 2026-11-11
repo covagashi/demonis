@@ -16,15 +16,15 @@ beforeAll(async () => {
   requireRc();
   paths = tmpPaths("cinematics");
   result = await stageCinematics(paths);
-}, 300000);
+}, 900000);
 
 describe("cinematics (sprint 52, H29)", () => {
-  it("converts the two cable car cinematics the server sends", () => {
-    expect(result).toEqual({ entries: 2, code: 0 });
+  it("converts the cable car cinematics the server sends and the intro of TB (sprint 53)", () => {
+    expect(result).toEqual({ entries: 3, code: 0 });
     const index = readJson(
       path.join(paths.out, "cinematics", "index.json"),
     ) as Record<string, CinematicEntry>;
-    expect(Object.keys(index)).toEqual(["3", "4"]);
+    expect(Object.keys(index)).toEqual(["3", "4", "8"]);
     expect(index["3"]).toMatchObject({
       frames: 192,
       fps: 20,
@@ -32,6 +32,12 @@ describe("cinematics (sprint 52, H29)", () => {
       height: 432,
     });
     expect(index["4"]).toMatchObject({ frames: 180, fps: 20 });
+    expect(index["8"]).toMatchObject({
+      frames: 3309,
+      fps: 20,
+      width: 742,
+      height: 560,
+    });
   });
 
   it("the MP4 has every frame of the SWF at the loader speed", () => {

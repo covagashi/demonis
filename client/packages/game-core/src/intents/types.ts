@@ -60,6 +60,14 @@ export interface AdminCommandIntent {
 export interface CloseDocumentIntent {
   type: "closeDocument";
 }
+/**
+ * `GA034<misión>` y `dV`: «Ponerse en busca de…» de un pergamino (H73). Manda la acción 34 y
+ * cierra el documento (`DocumentParchment.onHref`, `DocumentParchment.as:83-93`).
+ */
+export interface AcceptDocumentQuestIntent {
+  type: "acceptDocumentQuest";
+  questId: number;
+}
 /** `AG<plantilla>|<personaje>`: da un regalo de la cuenta en la elección de personaje (H12). */
 export interface AttributeGiftIntent {
   type: "attributeGift";
@@ -159,6 +167,11 @@ export interface AnswerMarriageIntent {
 /** Fin o salto de la cinemática (`onCinematicFinished`); no manda nada. */
 export interface CinematicEndIntent {
   type: "cinematicEnd";
+}
+
+/** Aceptar la bienvenida de `TB` (`AskGameBegin`); no manda nada. */
+export interface GameBeginOkIntent {
+  type: "gameBeginOk";
 }
 
 /** `BW<nombre>`: ¿quién es? (vacío: uno mismo). */
@@ -1353,6 +1366,7 @@ export type Intent =
   | ResetCharacterIntent
   | WhoIsIntent
   | CinematicEndIntent
+  | GameBeginOkIntent
   | PlayerStateIntent
   | GmMoveIntent
   | TutorialStartIntent
@@ -1361,6 +1375,7 @@ export type Intent =
   | TutorialCancelIntent
   | SwitchCharacterIntent
   | CloseDocumentIntent
+  | AcceptDocumentQuestIntent
   | AttributeGiftIntent
   | ResetStatsIntent
   | IgnorePlayerIntent

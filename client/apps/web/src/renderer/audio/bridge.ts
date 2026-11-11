@@ -5,6 +5,7 @@
 
 import {
   type HeroesSnapshot,
+  NOOB_AREA_MUSIC_ID,
   PRIMARY_SESSION_ID,
   type SessionId,
   type SessionState,
@@ -73,10 +74,17 @@ export function createAudioBridge(deps: AudioBridgeDeps): AudioBridge {
     const entry = watched.get(id);
     if (entry === undefined) return;
     const map = selectMapGrid(state);
-    const key = map === null ? "" : `${map.musicId}|${map.ambianceId}`;
+    // Con la bienvenida de `TB` abierta suena la música 129 (`Tutorial.as:53`, sprint 53 H75).
+    const musicId =
+      map === null
+        ? 0
+        : state.world.gameBegin === "welcome"
+          ? NOOB_AREA_MUSIC_ID
+          : map.musicId;
+    const key = map === null ? "" : `${musicId}|${map.ambianceId}`;
     if (map !== null && key !== entry.map) {
       entry.map = key;
-      audio.setMap(id, { musicId: map.musicId, ambianceId: map.ambianceId });
+      audio.setMap(id, { musicId, ambianceId: map.ambianceId });
     }
     const fight = state.fight;
     const serial = fight?.turnSerial ?? 0;

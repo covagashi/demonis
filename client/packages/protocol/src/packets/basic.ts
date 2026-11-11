@@ -93,6 +93,16 @@ export interface TutorialCreatePacket {
 }
 
 /**
+ * `TB`: bienvenida tras crear un personaje (sprint 53, H75). El Java la manda al crearlo y en la
+ * acción -11 (`client/Player.java:756`, `common/SocketManager.java:2677-2679`,
+ * `other/Action.java:168-171`); el Flash pone la cinemática 8, abre `AskGameBegin` y suena la
+ * música 129 (`dofus/aks/Tutorial.as:43-54`, `DataProcessor.as:1145-1146`).
+ */
+export interface TutorialGameBeginPacket {
+  kind: "tutorial.gameBegin";
+}
+
+/**
  * `BWK<cuenta>|<estado>|<nombre>|<área>`: respuesta a `BW` (sprint 52, H30). `estado` 1 = en el
  * mundo, 2 = en pelea; `área` -1 si no se enseña (`game/GameClient.java:2549-2572`,
  * `dofus/aks/Basics.as:476-516`).
@@ -116,6 +126,7 @@ export type BasicPacket =
   | DocumentOpenPacket
   | DocumentClosePacket
   | TutorialCreatePacket
+  | TutorialGameBeginPacket
   | BasicWhoIsPacket;
 
 // common/SocketManager.java:1116-1126,2930-2933; client/Player.java:7547,7551
@@ -211,7 +222,13 @@ function parseTutorialCreate(line: string): TutorialCreatePacket {
   return { kind: "tutorial.create", key: `${n}_${version}`, id: n };
 }
 
-/** Entradas de la familia (`BN`, `pong`, `qpong`, `rping`, `BAT`, `BT`, `BD`, `HS`, `dCK`, `dV`, `TC`). */
+// common/SocketManager.java:2677-2679; dofus/aks/DataProcessor.as:1145-1146
+function parseTutorialGameBegin(line: string): TutorialGameBeginPacket {
+  if (rest(line, "TB") !== "") fail("TB: no lleva datos");
+  return { kind: "tutorial.gameBegin" };
+}
+
+/** Entradas de la familia (`BN`, `pong`, `qpong`, `rping`, `BAT`, `BT`, `BD`, `HS`, `dCK`, `dV`, `TC`, `TB`). */
 export const BASIC_ENTRIES: readonly FamilyEntry<BasicPacket>[] = [
   {
     prefix: "BN",
@@ -287,5 +304,12 @@ export const BASIC_ENTRIES: readonly FamilyEntry<BasicPacket>[] = [
     kind: "tutorial.create",
     source: "other/Action.java:1283-1287",
     parse: parseTutorialCreate,
+  },
+  {
+    prefix: "TB",
+    kind: "tutorial.gameBegin",
+    source:
+      "common/SocketManager.java:2677-2679; client/Player.java:756; other/Action.java:168-171",
+    parse: parseTutorialGameBegin,
   },
 ];

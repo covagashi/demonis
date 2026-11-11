@@ -14244,6 +14244,7 @@ exports[`scenario bot-enter-dctest1 > scenario bot-enter-dctest1 matches snapsho
     "craft": null,
     "crafterBook": null,
     "document": null,
+    "gameBegin": null,
     "gmConsole": [],
     "harvest": null,
     "houseDialog": null,

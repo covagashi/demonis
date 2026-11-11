@@ -26,8 +26,12 @@ const execFileP = promisify(execFile);
  * sha1 } }`). Necesita `java` (ffdec de `vendor/`) y `ffmpeg` en el PATH.
  */
 
-/** Cinemáticas que manda el servidor (`InteractiveObject.kt:222,226`). */
-export const SERVER_CINEMATICS: readonly number[] = [3, 4];
+/**
+ * Cinemáticas que se usan: la 3 y la 4 las manda el servidor (`InteractiveObject.kt:222,226`); la 8
+ * es la introducción tras crear personaje (`TB`, sprint 53 H75; `dofus/aks/Tutorial.as:6,43-54`,
+ * hasta 120 s).
+ */
+export const SERVER_CINEMATICS: readonly number[] = [3, 4, 8];
 
 /** Velocidad de `loader.swf` (`fps` de su cabecera). */
 export const CINEMATIC_FPS = 20;

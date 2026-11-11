@@ -1022,6 +1022,13 @@
     "note": "SUK<id>~<nivel> / error"
   },
   {
+    "prefix": "TB",
+    "dir": "in",
+    "family": "basic",
+    "java": "common/SocketManager.java:2677-2679",
+    "note": "TB bienvenida tras crear personaje (client/Player.java:756, other/Action.java:168-171): cinemática 8, AskGameBegin y música 129"
+  },
+  {
     "prefix": "TC",
     "dir": "in",
     "family": "basic",

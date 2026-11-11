@@ -49,6 +49,12 @@ export interface WorldSystemsState
    * `cinematics/<n>.mp4` (`GameActionsEx.as:179-201`); `seq` distingue dos seguidas iguales.
    */
   cinematic: { id: number; seq: number } | null;
+  /**
+   * Bienvenida tras crear personaje (`TB`, sprint 53 H75): primero la cinemática 8
+   * (`"cinematic"`, sobre `cinematic`), luego la ventana `AskGameBegin` (`"welcome"`) con la
+   * música 129 (`dofus/aks/Tutorial.as:43-54`).
+   */
+  gameBegin: "cinematic" | "welcome" | null;
 }
 
 /** Línea de la consola de MJ: `level` 0 a 3 (`BAT`: info, error, aviso, MJ). */
@@ -77,5 +83,6 @@ export function createWorldSystemsState(): WorldSystemsState {
     marriage: null,
     gmConsole: [],
     cinematic: null,
+    gameBegin: null,
   };
 }

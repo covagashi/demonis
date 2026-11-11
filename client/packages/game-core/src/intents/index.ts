@@ -24,6 +24,7 @@ import {
 } from "./achievements";
 import { bankCraftMakeIntent, bankCraftReadIntent } from "./bankCraft";
 import {
+  acceptDocumentQuestIntent,
   adminCommandIntent,
   closeDocumentIntent,
   ignorePlayerIntent,
@@ -226,6 +227,7 @@ import {
   answerMarriageIntent,
   cinematicEndIntent,
   freeSoulIntent,
+  gameBeginOkIntent,
   gmMoveIntent,
   playerStateIntent,
   resetCharacterIntent,
@@ -584,6 +586,7 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   resetCharacter: true,
   whoIs: true,
   cinematicEnd: true,
+  gameBeginOk: true,
   playerState: true,
   gmMove: true,
   tutorialTick: true,
@@ -591,6 +594,7 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   tutorialCancel: true,
   switchCharacter: true,
   closeDocument: true,
+  acceptDocumentQuest: true,
   ignorePlayer: true,
   spouse: true,
   obvi: true,
@@ -776,6 +780,8 @@ export function handleIntent(
       return whoIsIntent(state, intent);
     case "cinematicEnd":
       return cinematicEndIntent(state, intent);
+    case "gameBeginOk":
+      return gameBeginOkIntent(state, intent);
     case "playerState":
       return playerStateIntent(state, intent);
     case "gmMove":
@@ -790,6 +796,8 @@ export function handleIntent(
       return tutorialCancelIntent(state, intent, now);
     case "switchCharacter":
       return switchCharacterIntent(state, intent);
+    case "acceptDocumentQuest":
+      return acceptDocumentQuestIntent(state, intent);
     case "closeDocument":
       return closeDocumentIntent(state, intent);
     case "ignorePlayer":

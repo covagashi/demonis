@@ -9,7 +9,7 @@ Cruza los catálogos `server-packets.json` y `client-packets.json` (tablas de P 
 | Familia | ok | sinGolden | falta | excluido | desconocido | total |
 |---|---:|---:|---:|---:|---:|---:|
 | account | 5 | 2 | 0 | 9 | 0 | 16 |
-| basic | 18 | 2 | 0 | 3 | 0 | 23 |
+| basic | 19 | 2 | 0 | 3 | 0 | 24 |
 | char | 9 | 3 | 0 | 0 | 0 | 12 |
 | chat | 6 | 0 | 0 | 0 | 0 | 6 |
 | conquest | 0 | 0 | 0 | 15 | 0 | 15 |
@@ -21,19 +21,19 @@ Cruza los catálogos `server-packets.json` y `client-packets.json` (tablas de P 
 | guild | 25 | 1 | 0 | 0 | 0 | 26 |
 | heroes | 0 | 2 | 0 | 0 | 0 | 2 |
 | house | 8 | 1 | 0 | 0 | 0 | 9 |
-| info | 8 | 2 | 0 | 1 | 0 | 11 |
-| item | 18 | 3 | 0 | 9 | 0 | 30 |
+| info | 9 | 1 | 0 | 1 | 0 | 11 |
+| item | 19 | 2 | 0 | 9 | 0 | 30 |
 | job | 13 | 0 | 0 | 0 | 0 | 13 |
 | login | 1 | 0 | 0 | 0 | 0 | 1 |
 | map | 21 | 9 | 0 | 5 | 0 | 35 |
 | mount | 22 | 3 | 0 | 0 | 0 | 25 |
 | party | 15 | 0 | 0 | 0 | 0 | 15 |
 | quest | 4 | 0 | 0 | 0 | 0 | 4 |
-| spell | 9 | 5 | 0 | 0 | 0 | 14 |
+| spell | 11 | 3 | 0 | 0 | 0 | 14 |
 | zaap | 9 | 0 | 0 | 4 | 0 | 13 |
-| **total** | 299 | 50 | 0 | 83 | 0 | 432 |
+| **total** | 304 | 46 | 0 | 83 | 0 | 433 |
 
-Resumen por familia: account: 5 ok/2 sinGolden/0 falta/9 excluido/0 desconocido; basic: 18 ok/2 sinGolden/0 falta/3 excluido/0 desconocido; char: 9 ok/3 sinGolden/0 falta/0 excluido/0 desconocido; chat: 6 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; conquest: 0 ok/0 sinGolden/0 falta/15 excluido/0 desconocido; demonis: 39 ok/2 sinGolden/0 falta/36 excluido/0 desconocido; dialog: 6 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; exchange: 26 ok/2 sinGolden/0 falta/0 excluido/0 desconocido; fight: 22 ok/11 sinGolden/0 falta/1 excluido/0 desconocido; friends: 15 ok/2 sinGolden/0 falta/0 excluido/0 desconocido; guild: 25 ok/1 sinGolden/0 falta/0 excluido/0 desconocido; heroes: 0 ok/2 sinGolden/0 falta/0 excluido/0 desconocido; house: 8 ok/1 sinGolden/0 falta/0 excluido/0 desconocido; info: 8 ok/2 sinGolden/0 falta/1 excluido/0 desconocido; item: 18 ok/3 sinGolden/0 falta/9 excluido/0 desconocido; job: 13 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; login: 1 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; map: 21 ok/9 sinGolden/0 falta/5 excluido/0 desconocido; mount: 22 ok/3 sinGolden/0 falta/0 excluido/0 desconocido; party: 15 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; quest: 4 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; spell: 9 ok/5 sinGolden/0 falta/0 excluido/0 desconocido; zaap: 9 ok/0 sinGolden/0 falta/4 excluido/0 desconocido.
+Resumen por familia: account: 5 ok/2 sinGolden/0 falta/9 excluido/0 desconocido; basic: 19 ok/2 sinGolden/0 falta/3 excluido/0 desconocido; char: 9 ok/3 sinGolden/0 falta/0 excluido/0 desconocido; chat: 6 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; conquest: 0 ok/0 sinGolden/0 falta/15 excluido/0 desconocido; demonis: 39 ok/2 sinGolden/0 falta/36 excluido/0 desconocido; dialog: 6 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; exchange: 26 ok/2 sinGolden/0 falta/0 excluido/0 desconocido; fight: 22 ok/11 sinGolden/0 falta/1 excluido/0 desconocido; friends: 15 ok/2 sinGolden/0 falta/0 excluido/0 desconocido; guild: 25 ok/1 sinGolden/0 falta/0 excluido/0 desconocido; heroes: 0 ok/2 sinGolden/0 falta/0 excluido/0 desconocido; house: 8 ok/1 sinGolden/0 falta/0 excluido/0 desconocido; info: 9 ok/1 sinGolden/0 falta/1 excluido/0 desconocido; item: 19 ok/2 sinGolden/0 falta/9 excluido/0 desconocido; job: 13 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; login: 1 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; map: 21 ok/9 sinGolden/0 falta/5 excluido/0 desconocido; mount: 22 ok/3 sinGolden/0 falta/0 excluido/0 desconocido; party: 15 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; quest: 4 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; spell: 11 ok/3 sinGolden/0 falta/0 excluido/0 desconocido; zaap: 9 ok/0 sinGolden/0 falta/4 excluido/0 desconocido.
 
 ## account
 
@@ -54,7 +54,7 @@ Resumen por familia: account: 5 ok/2 sinGolden/0 falta/9 excluido/0 desconocido;
 | `Apc` | C→S | `game/GameClient.java:1807-1852` | game.resetStats | 0 | excluido |
 | `Apk` | C→S | `game/GameClient.java:1807-1852` | game.resetStats | 0 | excluido |
 | `Aps` | C→S | `game/GameClient.java:1807-1852` | game.resetStats | 0 | excluido |
-| `As` | S→C | `client/Player.java:2878-2922` | stats.full | 103 | ok |
+| `As` | S→C | `client/Player.java:2878-2922` | stats.full | 107 | ok |
 
 ## basic
 
@@ -66,7 +66,7 @@ Resumen por familia: account: 5 ok/2 sinGolden/0 falta/9 excluido/0 desconocido;
 | `BD` | C→S | `game/GameClient.java:2225` | basic.date | 3 | ok |
 | `BK` | C→S | `game/GameClient.java:2186-2188` | - | 0 | excluido |
 | `BM` | C→S | `game/GameClient.java:2236` | chat.say | 49 | ok |
-| `BN` | S→C | `common/SocketManager.java:1116-1126` | basic.noop | 68 | ok |
+| `BN` | S→C | `common/SocketManager.java:1116-1126` | basic.noop | 69 | ok |
 | `BR` | C→S | `game/GameClient.java:2192` | - | 0 | excluido |
 | `BS` | C→S | - | chat.smiley | 1 | ok |
 | `BT` | S→C | `game/GameClient.java:2239-2248` | basic.serverTime | 3 | ok |
@@ -75,6 +75,7 @@ Resumen por familia: account: 5 ok/2 sinGolden/0 falta/9 excluido/0 desconocido;
 | `BYA` | C→S | `game/GameClient.java:2553` | basic.away | 2 | ok |
 | `BYI` | C→S | `game/GameClient.java:2553` | basic.invisible | 2 | ok |
 | `BaM` | C→S | `game/GameClient.java:2577` | basic.gmMove | 1 | ok |
+| `TB` | S→C | `common/SocketManager.java:2677-2679` | tutorial.gameBegin | 1 | ok |
 | `TC` | S→C | `other/Action.java:1284` | tutorial.create | 2 | ok |
 | `TV` | C→S | `game/GameClient.java:10111` | basic.tutorialEnd | 2 | ok |
 | `eD` | S→C | `common/SocketManager.java:1419-1424` | actor.direction | 2 | ok |
@@ -88,7 +89,7 @@ Resumen por familia: account: 5 ok/2 sinGolden/0 falta/9 excluido/0 desconocido;
 
 | Prefijo | Dir | Java | Parser o emisor | Goldens | Estado |
 |---|---|---|---|---:|---|
-| `AA` | C→S | `game/GameClient.java:1872` | game.createCharacter | 2 | ok |
+| `AA` | C→S | `game/GameClient.java:1872` | game.createCharacter | 3 | ok |
 | `AD` | C→S | `game/GameClient.java:1978` | game.deleteCharacter | 1 | ok |
 | `AG` | C→S | `game/GameClient.java:2024` | game.attributeGift | 0 | sinGolden |
 | `AL` | C→S | `game/GameClient.java:2090` | game.characterList | 8 | ok |
@@ -110,7 +111,7 @@ Resumen por familia: account: 5 ok/2 sinGolden/0 falta/9 excluido/0 desconocido;
 | `cMEf` | S→C | `common/SocketManager.java:1413-1417` | chat.error | 1 | ok |
 | `cMK` | S→C | `common/SocketManager.java:1274-1353` | chat.message | 22 | ok |
 | `cS` | S→C | `common/SocketManager.java:1155-1160` | chat.smiley | 2 | ok |
-| `cs` | S→C | `common/SocketManager.java:797-815` | chat.server | 154 | ok |
+| `cs` | S→C | `common/SocketManager.java:797-815` | chat.server | 161 | ok |
 
 ## conquest
 
@@ -155,7 +156,7 @@ Resumen por familia: account: 5 ok/2 sinGolden/0 falta/9 excluido/0 desconocido;
 | `Xv` | C→S | `game/GameClient.java:1675` | - | 0 | excluido |
 | `Xw` | C→S | `game/GameClient.java:1002-1009` | - | 0 | excluido |
 | `YAC` | C→S | `game/GameClient.java:396-412` | demonis.autopilotCancel, demonis.cancelAutopilot | 43 | ok |
-| `YAM` | S→C | `game/GameClient.java:541-562` | demonis.archimonsters | 56 | ok |
+| `YAM` | S→C | `game/GameClient.java:541-562` | demonis.archimonsters | 59 | ok |
 | `YAM` | C→S | `game/GameClient.java:414-435` | demonis.attackGroup | 6 | ok |
 | `YAP` | C→S | `game/GameClient.java:437-453` | demonis.autopilotTo | 4 | ok |
 | `YCF` | S→C | `game/GameClient.java:393` | demonis.bankCraft | 4 | ok |
@@ -165,8 +166,8 @@ Resumen por familia: account: 5 ok/2 sinGolden/0 falta/9 excluido/0 desconocido;
 | `YDR` | C→S | `game/GameClient.java:468-491` | demonis.dualClassRemove | 1 | ok |
 | `YDS` | C→S | `game/GameClient.java:468-491` | demonis.dualClassChoose | 2 | ok |
 | `YED` | C→S | `game/GameClient.java:455-461` | demonis.edgeGo | 2 | ok |
-| `YEM` | S→C | `game/GameClient.java:541-562` | demonis.edgeExits | 21 | ok |
-| `YEQ` | C→S | `game/GameClient.java:463-466` | demonis.edgeQuery | 20 | ok |
+| `YEM` | S→C | `game/GameClient.java:541-562` | demonis.edgeExits | 30 | ok |
+| `YEQ` | C→S | `game/GameClient.java:463-466` | demonis.edgeQuery | 23 | ok |
 | `YFM` | S→C | `game/GameClient.java:389` | demonis.fm | 52 | ok |
 | `YFM` | C→S | `game/GameClient.java:389` | demonis.fmAttempt, demonis.fmClose, demonis.fmRead | 57 | ok |
 | `YGA` | C→S | `feature/gladiatrool/GladiaProtocol.java:18-39` | demonis.gladiaAction, demonis.gladiaExit, demonis.gladiaView | 12 | ok |
@@ -186,7 +187,7 @@ Resumen por familia: account: 5 ok/2 sinGolden/0 falta/9 excluido/0 desconocido;
 | `YRC` | S→C | `client/Player.java:2419` | demonis.runeShield | 8 | ok |
 | `ZC` | S→C | `common/SocketManager.java:281-297` | - | 0 | excluido |
 | `ZHA` | S→C | `feature/achievements/AchievementRuntime.java:177-242` | demonis.achievementCount, demonis.achievementDetail, demonis.achievementList +2 | 24 | ok |
-| `ZPR` | S→C | `PrestigeRuntime.java:41-42` | demonis.prestigeCatalog, demonis.prestigeState | 121 | ok |
+| `ZPR` | S→C | `PrestigeRuntime.java:41-42` | demonis.prestigeCatalog, demonis.prestigeState | 125 | ok |
 | `ZS` | S→C | `common/SocketManager.java:281-297` | char.alignment | 8 | ok |
 | `aM` | S→C | `common/SocketManager.java:281-297` | - | 0 | excluido |
 | `al` | S→C | `common/SocketManager.java:281-297` | conquest.subareas | 8 | ok |
@@ -233,29 +234,29 @@ Resumen por familia: account: 5 ok/2 sinGolden/0 falta/9 excluido/0 desconocido;
 | `EB` | C→S | `game/GameClient.java:3272` | exchange.buy, exchange.buyFromMerchant | 7 | ok |
 | `EBE` | S→C | `common/SocketManager.java:1486-1522` | exchange.buyError | 3 | ok |
 | `EBK` | S→C | `common/SocketManager.java:1486-1522` | exchange.buyOk | 3 | ok |
-| `ECK` | S→C | `common/SocketManager.java:1426-1440` | exchange.create | 41 | ok |
+| `ECK` | S→C | `common/SocketManager.java:1426-1440` | exchange.create | 43 | ok |
 | `EH` | S→C | `common/SocketManager.java:2419-2468` | exchange.hdvLineUpdate, exchange.hdvLines, exchange.hdvPrice +3 | 38 | ok |
 | `EH` | C→S | `game/GameClient.java:3530` | hdv.buy, hdv.lines, hdv.price +2 | 34 | ok |
-| `EK` | S→C | `common/SocketManager.java:1651-1661` | exchange.ready | 90 | ok |
-| `EK` | C→S | `game/GameClient.java:3708` | exchange.ready | 14 | ok |
-| `EL` | S→C | `common/SocketManager.java:1442-1458` | exchange.list | 17 | ok |
+| `EK` | S→C | `common/SocketManager.java:1651-1661` | exchange.ready | 94 | ok |
+| `EK` | C→S | `game/GameClient.java:3708` | exchange.ready | 15 | ok |
+| `EL` | S→C | `common/SocketManager.java:1442-1458` | exchange.list | 18 | ok |
 | `EL` | C→S | `game/GameClient.java:3966` | job.replay | 1 | ok |
-| `EM` | C→S | `game/GameClient.java:3972` | exchange.addItem, exchange.kamas, exchange.removeItem +5 | 101 | ok |
-| `EMK` | S→C | `common/SocketManager.java:1614-1649` | exchange.localMove | 54 | ok |
+| `EM` | C→S | `game/GameClient.java:3972` | exchange.addItem, exchange.kamas, exchange.removeItem +5 | 105 | ok |
+| `EMK` | S→C | `common/SocketManager.java:1614-1649` | exchange.localMove | 55 | ok |
 | `EP` | C→S | `game/GameClient.java:5084` | exchange.payItem, exchange.payKamas | 6 | ok |
 | `EQ` | C→S | `game/GameClient.java:5108` | exchange.confirmMerchantMode | 0 | sinGolden |
-| `ER` | C→S | `game/GameClient.java:5396` | exchange.openMountInventory, exchange.openOwnStore, exchange.request +2 | 21 | ok |
+| `ER` | C→S | `game/GameClient.java:5396` | exchange.openMountInventory, exchange.openOwnStore, exchange.request +2 | 23 | ok |
 | `ERE` | S→C | `common/SocketManager.java:1595-1606` | exchange.requestError | 4 | ok |
 | `ERK` | S→C | `common/SocketManager.java:1595-1606` | exchange.request | 12 | ok |
 | `ES` | C→S | `game/GameClient.java:5800` | exchange.sell | 3 | ok |
 | `ESE` | S→C | `common/SocketManager.java:1486-1522` | exchange.sellError | 1 | ok |
 | `ESK` | S→C | `common/SocketManager.java:1486-1522` | exchange.sellOk | 2 | ok |
-| `EV` | S→C | `common/SocketManager.java:1460-1464` | exchange.leave | 49 | ok |
-| `EV` | C→S | - | exchange.leave | 33 | ok |
+| `EV` | S→C | `common/SocketManager.java:1460-1464` | exchange.leave | 51 | ok |
+| `EV` | C→S | - | exchange.leave | 34 | ok |
 | `Em` | S→C | `common/SocketManager.java:1898-1945` | exchange.distantMove, exchange.hdvOfferAdded, exchange.hdvOfferRemoved | 0 | sinGolden |
-| `EmK` | S→C | `common/SocketManager.java:1614-1649` | exchange.distantMove, exchange.hdvOfferAdded, exchange.hdvOfferRemoved | 43 | ok |
+| `EmK` | S→C | `common/SocketManager.java:1614-1649` | exchange.distantMove, exchange.hdvOfferAdded, exchange.hdvOfferRemoved | 44 | ok |
 | `Ep` | S→C | `entity/exchange/CraftSecure.java:132-221` | exchange.payMove | 12 | ok |
-| `EsK` | S→C | `common/SocketManager.java:1898-1945` | exchange.storageMove | 47 | ok |
+| `EsK` | S→C | `common/SocketManager.java:1898-1945` | exchange.storageMove | 50 | ok |
 | `Ew` | S→C | `common/SocketManager.java:1898-1945` | exchange.mountPods | 1 | ok |
 
 ## fight
@@ -287,7 +288,7 @@ Resumen por familia: account: 5 ok/2 sinGolden/0 falta/9 excluido/0 desconocido;
 | `Gp` | C→S | `game/GameClient.java:7432` | fight.place | 6 | ok |
 | `Gt` | S→C | `common/SocketManager.java:541-563` | map.fightTeam | 9 | ok |
 | `Gt` | C→S | `game/GameClient.java:6382-6391` | fight.pass | 4 | ok |
-| `fC` | S→C | `common/SocketManager.java:479-483` | map.fightCount | 66 | ok |
+| `fC` | S→C | `common/SocketManager.java:479-483` | map.fightCount | 69 | ok |
 | `fD` | S→C | `common/SocketManager.java:1281-1291` | fight.details | 0 | sinGolden |
 | `fD` | C→S | `game/GameClient.java:6265-6275` | fight.fightDetails, fight.toggleOption | 0 | sinGolden |
 | `fH` | C→S | `game/GameClient.java:6278-6302` | fight.toggleOption | 0 | sinGolden |
@@ -328,9 +329,9 @@ Resumen por familia: account: 5 ok/2 sinGolden/0 falta/9 excluido/0 desconocido;
 | `gC` | S→C | `common/SocketManager.java:2152-2235` | guild.createResult | 3 | ok |
 | `gC` | C→S | `game/GameClient.java:7670` | guild.create | 3 | ok |
 | `gE` | C→S | `game/GameClient.java:7928` | guild.editAnnounce, guild.editNote | 2 | ok |
-| `gF` | C→S | `game/GameClient.java:7786` | guild.removeCollector | 1 | ok |
+| `gF` | C→S | `game/GameClient.java:7786` | guild.removeCollector | 2 | ok |
 | `gH` | C→S | `game/GameClient.java:7843` | guild.placeCollector | 1 | ok |
-| `gI` | S→C | `common/SocketManager.java:2152-2235` | guild.announce, guild.boosts, guild.collectorAttack +6 | 42 | ok |
+| `gI` | S→C | `common/SocketManager.java:2152-2235` | guild.announce, guild.boosts, guild.collectorAttack +6 | 43 | ok |
 | `gI` | C→S | `game/GameClient.java:7962` | guild.info | 14 | ok |
 | `gJ` | S→C | `common/SocketManager.java:2152-2235` | guild.inviteResult, guild.invited, guild.joined | 11 | ok |
 | `gJE` | C→S | `game/GameClient.java:7997` | guild.refuse | 1 | ok |
@@ -340,7 +341,7 @@ Resumen por familia: account: 5 ok/2 sinGolden/0 falta/9 excluido/0 desconocido;
 | `gK` | C→S | `game/GameClient.java:8067` | guild.kick | 4 | ok |
 | `gP` | C→S | `game/GameClient.java:8140` | guild.profile | 1 | ok |
 | `gS` | S→C | `common/SocketManager.java:2152-2235` | guild.stats | 4 | ok |
-| `gT` | S→C | `common/SocketManager.java:2152-2235` | guild.collectorEvent | 4 | ok |
+| `gT` | S→C | `common/SocketManager.java:2152-2235` | guild.collectorEvent | 5 | ok |
 | `gT` | C→S | `game/GameClient.java:8223` | guild.joinDefense, guild.leaveDefense | 3 | ok |
 | `gU` | S→C | `common/SocketManager.java:2152-2235` | guild.openTab | 0 | sinGolden |
 | `gV` | S→C | `common/SocketManager.java:2152-2235` | guild.createClose | 2 | ok |
@@ -364,7 +365,7 @@ Resumen por familia: account: 5 ok/2 sinGolden/0 falta/9 excluido/0 desconocido;
 | `K` | S→C | `common/SocketManager.java:2326-2336` | house.code | 16 | ok |
 | `KK` | C→S | `game/GameClient.java:8453` | house.code | 6 | ok |
 | `KV` | C→S | `game/GameClient.java:8442` | house.closeCode | 1 | ok |
-| `h` | S→C | `common/SocketManager.java:2326-2336` | house.close, house.guild, house.owned +3 | 49 | ok |
+| `h` | S→C | `common/SocketManager.java:2326-2336` | house.close, house.guild, house.owned +3 | 50 | ok |
 | `hB` | C→S | `game/GameClient.java:8288` | house.buy | 1 | ok |
 | `hG` | C→S | `game/GameClient.java:8288` | house.guild, house.guildRights | 4 | ok |
 | `hQ` | C→S | `game/GameClient.java:8288` | house.leave | 1 | ok |
@@ -382,34 +383,34 @@ Resumen por familia: account: 5 ok/2 sinGolden/0 falta/9 excluido/0 desconocido;
 | `ILS` | S→C | `client/Player.java:2402-2403` | stats.regenStart | 9 | ok |
 | `IO` | S→C | `common/SocketManager.java:1947-1952` | info.objectSign | 24 | ok |
 | `IQ` | S→C | `common/SocketManager.java:1768-1772` | info.quantity | 1 | ok |
-| `Im` | S→C | `common/SocketManager.java:758-795` | info.message | 79 | ok |
+| `Im` | S→C | `common/SocketManager.java:758-795` | info.message | 81 | ok |
 | `M` | S→C | `common/SocketManager.java:2211-2243` | info.server | 4 | ok |
 | `dCK` | S→C | `area/map/entity/InteractiveObject.java:240` | document.open | 0 | sinGolden |
-| `dV` | C→S | `game/GameClient.java:3159` | basic.closeDocument | 0 | sinGolden |
+| `dV` | C→S | `game/GameClient.java:3159` | basic.closeDocument | 2 | ok |
 
 ## item
 
 | Prefijo | Dir | Java | Parser o emisor | Goldens | Estado |
 |---|---|---|---|---:|---|
 | `OAEL` | S→C | `common/SocketManager.java:1569-1573` | item.addError | 0 | sinGolden |
-| `OAKO` | S→C | `common/SocketManager.java:1511-1515` | item.add | 68 | ok |
+| `OAKO` | S→C | `common/SocketManager.java:1511-1515` | item.add | 83 | ok |
 | `OC` | S→C | `common/SocketManager.java:113-118` | item.change | 2 | ok |
 | `OCK` | S→C | `common/SocketManager.java:128-143` | - | 0 | excluido |
-| `OCO` | S→C | `common/SocketManager.java:241-245` | item.change | 0 | sinGolden |
+| `OCO` | S→C | `common/SocketManager.java:241-245` | item.change | 6 | ok |
 | `OD` | C→S | `game/GameClient.java:8622` | item.drop | 1 | ok |
-| `OM` | S→C | `common/SocketManager.java:1541-1548` | item.move | 3 | ok |
-| `OM` | C→S | `game/GameClient.java:8681` | item.move | 6 | ok |
+| `OM` | S→C | `common/SocketManager.java:1541-1548` | item.move | 5 | ok |
+| `OM` | C→S | `game/GameClient.java:8681` | item.move | 8 | ok |
 | `OQ` | S→C | `common/SocketManager.java:1504-1509` | item.quantity | 54 | ok |
-| `OR` | S→C | `common/SocketManager.java:1529-1533` | item.remove | 55 | ok |
-| `OS` | S→C | `common/SocketManager.java:2005-2066` | item.setBonus | 6 | ok |
+| `OR` | S→C | `common/SocketManager.java:1529-1533` | item.remove | 58 | ok |
+| `OS` | S→C | `common/SocketManager.java:2005-2066` | item.setBonus | 7 | ok |
 | `OS` | C→S | `game/GameClient.java:9166` | - | 0 | excluido |
-| `OT` | S→C | `common/SocketManager.java:311-317` | item.tool | 4 | ok |
+| `OT` | S→C | `common/SocketManager.java:311-317` | item.tool | 5 | ok |
 | `OU` | C→S | `game/GameClient.java:9242` | item.use | 1 | ok |
-| `Oa` | S→C | `common/SocketManager.java:606-627` | actor.accessories | 4 | ok |
+| `Oa` | S→C | `common/SocketManager.java:606-627` | actor.accessories | 7 | ok |
 | `Od` | C→S | `game/GameClient.java:8581` | item.destroy | 3 | ok |
 | `OdE` | S→C | `common/SocketManager.java:1535-1539` | item.deleteError | 0 | sinGolden |
-| `Of` | C→S | `game/GameClient.java:9310` | item.obviFeed | 0 | excluido |
-| `Ol` | C→S | `game/GameClient.java:809` | - | 0 | excluido |
+| `Of` | C→S | `game/GameClient.java:9310` | item.obviFeed | 1 | excluido |
+| `Ol` | C→S | `game/GameClient.java:809` | item.link | 2 | excluido |
 | `Om` | C→S | `game/GameClient.java:809` | - | 0 | excluido |
 | `OrA` | S→C | `client/Player.java:223-245` | item.shortcutAdded | 5 | ok |
 | `OrA` | C→S | `game/GameClient.java:8512` | hud.setItemShortcut | 2 | ok |
@@ -417,10 +418,10 @@ Resumen por familia: account: 5 ok/2 sinGolden/0 falta/9 excluido/0 desconocido;
 | `OrM` | C→S | `game/GameClient.java:8512` | hud.moveItemShortcut | 2 | ok |
 | `OrR` | S→C | `client/Player.java:223-245` | item.shortcutRemoved | 4 | ok |
 | `OrR` | C→S | `game/GameClient.java:8512` | hud.removeItemShortcut | 1 | ok |
-| `Os` | C→S | `game/GameClient.java:9310` | item.obviSkin | 0 | excluido |
+| `Os` | C→S | `game/GameClient.java:9310` | item.obviSkin | 1 | excluido |
 | `Ou` | C→S | `game/GameClient.java:9242` | - | 0 | excluido |
-| `Ow` | S→C | `common/SocketManager.java:305-309` | inventory.pods | 220 | ok |
-| `Ox` | C→S | `game/GameClient.java:9310` | item.obviDissociate | 0 | excluido |
+| `Ow` | S→C | `common/SocketManager.java:305-309` | inventory.pods | 232 | ok |
+| `Ox` | C→S | `game/GameClient.java:9310` | item.obviDissociate | 1 | excluido |
 
 ## job
 
@@ -429,7 +430,7 @@ Resumen por familia: account: 5 ok/2 sinGolden/0 falta/9 excluido/0 desconocido;
 | `EA` | S→C | `common/SocketManager.java:1898-1945` | job.craftRepeat | 6 | ok |
 | `EJ` | S→C | `common/SocketManager.java:1898-1945` | job.crafter | 4 | ok |
 | `EJ` | C→S | `game/GameClient.java:5818` | job.findCrafters | 2 | ok |
-| `EW` | S→C | `common/SocketManager.java:1898-1945` | job.publicCrafts | 102 | ok |
+| `EW` | S→C | `common/SocketManager.java:1898-1945` | job.publicCrafts | 105 | ok |
 | `EW` | C→S | `game/GameClient.java:5856` | job.publicMode | 2 | ok |
 | `Ea` | S→C | `common/SocketManager.java:1898-1945` | job.craftRepeat | 4 | ok |
 | `Ec` | S→C | `common/SocketManager.java:1898-1945` | job.craftResult | 24 | ok |
@@ -450,9 +451,9 @@ Resumen por familia: account: 5 ok/2 sinGolden/0 falta/9 excluido/0 desconocido;
 
 | Prefijo | Dir | Java | Parser o emisor | Goldens | Estado |
 |---|---|---|---|---:|---|
-| `GA` | S→C | `common/SocketManager.java:683-691` | fight.actionsEnd, fight.actionsStart, move.action | 194 | ok |
+| `GA` | S→C | `common/SocketManager.java:683-691` | fight.actionsEnd, fight.actionsStart, move.action | 197 | ok |
 | `GA001` | C→S | `game/GameClient.java:6636` | move.request | 40 | ok |
-| `GA034` | C→S | `game/GameClient.java:6800` | - | 0 | excluido |
+| `GA034` | C→S | `game/GameClient.java:6800` | basic.signQuest | 3 | excluido |
 | `GA300` | C→S | `game/GameClient.java:6809` | fight.castSpell | 6 | ok |
 | `GA303` | C→S | `game/GameClient.java:6859` | fight.weaponAttack | 0 | sinGolden |
 | `GA500` | C→S | `game/GameClient.java:6879` | move.useObject | 40 | ok |
@@ -470,21 +471,21 @@ Resumen por familia: account: 5 ok/2 sinGolden/0 falta/9 excluido/0 desconocido;
 | `GAF` | S→C | `common/SocketManager.java:988-1000` | fight.actionsEnd, move.action | 13 | ok |
 | `GAS` | S→C | `common/SocketManager.java:988-1000` | fight.actionsStart, move.action | 13 | ok |
 | `GC` | C→S | `game/GameClient.java:6319-6322` | game.gameCreate | 16 | ok |
-| `GD` | C→S | `game/GameClient.java:6326-6328` | game.mapFull | 46 | ok |
+| `GD` | C→S | `game/GameClient.java:6326-6328` | game.mapFull | 49 | ok |
 | `GDC` | S→C | `common/SocketManager.java:1393-1405` | map.cellOverride | 0 | sinGolden |
-| `GDD` | S→C | `game/GameClient.java:7308` | map.capabilities | 48 | ok |
+| `GDD` | S→C | `game/GameClient.java:7308` | map.capabilities | 51 | ok |
 | `GDE` | S→C | `common/SocketManager.java:700-711` | map.externalFrames | 0 | sinGolden |
-| `GDF` | S→C | `common/SocketManager.java:1780-1793` | map.objectFrames | 70 | ok |
-| `GDK` | S→C | `common/SocketManager.java:351-355` | map.loaded | 50 | ok |
-| `GDM` | S→C | `common/SocketManager.java:332-336` | map.data | 100 | ok |
+| `GDF` | S→C | `common/SocketManager.java:1780-1793` | map.objectFrames | 73 | ok |
+| `GDK` | S→C | `common/SocketManager.java:351-355` | map.loaded | 53 | ok |
+| `GDM` | S→C | `common/SocketManager.java:332-336` | map.data | 106 | ok |
 | `GDO` | S→C | `common/SocketManager.java:2125-2138` | map.groundObjects | 3 | ok |
 | `GDZ` | S→C | `common/SocketManager.java:1355-1368` | fight.zone | 0 | sinGolden |
 | `GF` | C→S | `game/GameClient.java:6332-6333` | basic.freeSoul | 0 | sinGolden |
-| `GI` | C→S | `game/GameClient.java:6342-6366` | game.extraInfo | 47 | ok |
+| `GI` | C→S | `game/GameClient.java:6342-6366` | game.extraInfo | 50 | ok |
 | `GIC` | S→C | `common/SocketManager.java:629-640` | fight.positionError, fight.positions | 18 | ok |
 | `GIE` | S→C | `common/SocketManager.java:1192-1235` | fight.effect | 4 | ok |
 | `GK` | C→S | `game/GameClient.java:7305` | move.ack, move.cancel | 45 | ok |
-| `GM` | S→C | `fight/Fight.java:211` | actor.list | 239 | ok |
+| `GM` | S→C | `fight/Fight.java:211` | actor.list | 251 | ok |
 
 ## mount
 
@@ -499,8 +500,8 @@ Resumen por familia: account: 5 ok/2 sinGolden/0 falta/9 excluido/0 desconocido;
 | `ErK` | S→C | `entity/exchange/CraftSecure.java:132-221` | exchange.coopMove | 2 | ok |
 | `Rb` | C→S | `game/GameClient.java:9707` | mount.buyPark | 2 | ok |
 | `Rc` | C→S | `game/GameClient.java:9771-9856` | mount.castrate | 1 | ok |
-| `Rd` | S→C | `common/SocketManager.java:229-255` | mount.description | 2 | ok |
-| `Rd` | C→S | `game/GameClient.java:9762` | mount.describe | 1 | ok |
+| `Rd` | S→C | `common/SocketManager.java:229-255` | mount.description | 3 | ok |
+| `Rd` | C→S | `game/GameClient.java:9762` | mount.describe | 2 | ok |
 | `Re` | S→C | `common/SocketManager.java:229-255` | mount.equipped | 7 | ok |
 | `Rf` | C→S | `game/GameClient.java:9771-9856` | mount.free | 1 | ok |
 | `Rn` | S→C | `common/SocketManager.java:229-255` | mount.name | 1 | ok |
@@ -550,11 +551,11 @@ Resumen por familia: account: 5 ok/2 sinGolden/0 falta/9 excluido/0 desconocido;
 | Prefijo | Dir | Java | Parser o emisor | Goldens | Estado |
 |---|---|---|---|---:|---|
 | `SB` | S→C | `common/SocketManager.java:1048-1051` | spell.boost | 0 | sinGolden |
-| `SB` | C→S | `game/GameClient.java:9936` | hud.upgradeSpell | 2 | ok |
+| `SB` | C→S | `game/GameClient.java:9936` | hud.upgradeSpell | 3 | ok |
 | `SC` | S→C | `fight/Fight.java:1956-1986` | spell.cooldown | 7 | ok |
 | `SD` | C→S | `game/GameClient.java:9936` | hud.downgradeSpell | 0 | sinGolden |
-| `SF` | S→C | `game/GameClient.java:10012` | spell.forget | 0 | sinGolden |
-| `SF` | C→S | `game/GameClient.java:9936` | hud.forgetSpell | 0 | sinGolden |
+| `SF` | S→C | `game/GameClient.java:10012` | spell.forget | 2 | ok |
+| `SF` | C→S | `game/GameClient.java:9936` | hud.forgetSpell | 3 | ok |
 | `SL` | S→C | `client/Player.java:2236-2263` | spell.launchedCooldown, spell.list, spell.option | 29 | ok |
 | `SLA` | S→C | `common/SocketManager.java:3003-3035` | spell.launchedCooldown, spell.list | 0 | sinGolden |
 | `SM` | S→C | `game/GameClient.java:10012` | spell.moved | 3 | ok |
@@ -562,7 +563,7 @@ Resumen por familia: account: 5 ok/2 sinGolden/0 falta/9 excluido/0 desconocido;
 | `SR` | S→C | `game/GameClient.java:10012` | spell.removed | 2 | ok |
 | `SR` | C→S | `game/GameClient.java:9983` | hud.removeSpell | 2 | ok |
 | `SUE` | S→C | `common/SocketManager.java:1162-1173` | spell.upgradeError | 1 | ok |
-| `SUK` | S→C | `common/SocketManager.java:1162-1173` | spell.upgradeOk | 1 | ok |
+| `SUK` | S→C | `common/SocketManager.java:1162-1173` | spell.upgradeOk | 3 | ok |
 
 ## zaap
 

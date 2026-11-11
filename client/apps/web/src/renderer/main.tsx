@@ -53,6 +53,7 @@ import { EncyclopediaHost } from "./panels/EncyclopediaHost";
 import { FightsHost } from "./panels/FightsHost";
 import { FmHost } from "./panels/FmHost";
 import { FriendsHost } from "./panels/FriendsHost";
+import { GameBeginHost } from "./panels/GameBeginHost";
 import { GladiatroolHost } from "./panels/GladiatroolHost";
 import { GmToolsHost } from "./panels/GmToolsHost";
 import { GuildHost } from "./panels/GuildHost";
@@ -349,6 +350,7 @@ async function start(): Promise<void> {
           <MarriageHost lang={lang} />
           <GmToolsHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <CinematicHost assetsBaseUrl={assetsBaseUrl} />
+          <GameBeginHost lang={lang} />
           <MountCertificateHost lang={lang} />
           <StorageHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <ZaapHost lang={lang} />

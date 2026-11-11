@@ -672,6 +672,13 @@ P2 (cosmético o de uso raro):
 - RESUELTO (9-nov-2026, sprint 47) H71 (P2), fight-turn: La esquiva de PA y PM del luchador llega en `GM` (campos 22 y 23, `packets/actor.ts:305`), pero `fighterTooltipData` corta a 5 resistencias (`apps/desktop/src/renderer/fight/fighterData.ts:117-120`); el Flash las enseña en la ficha del luchador Arreglo: Pasar los 7 valores y añadir esquiva PA y PM a `FighterTooltip`
 - RESUELTO (9-nov-2026, sprint 47) H72 (P2), conquest: Grado de alineación, puntos de honor y de deshonor llegan en `As` (`packets/stats.ts:29,81-86`) y solo se ve el nombre de la alineación (`CharacteristicsPanel.tsx:383-388`); el Flash los enseña en «Conquête et Traque» Arreglo: Bloque de alineación en la ficha de características con grado, honor y deshonor
 
+## Sprint 53: huecos de la auditoría
+
+Huecos que encontró la auditoría del sprint 53 (T1) y que el mismo sprint cierra; con su número, gravedad y cómo se probó.
+
+- RESUELTO (11-nov-2026, sprint 53; probado contra el Docker con `record-sprint53.ts signquest`: `GA03429` da la misión 29 (`Im054;29`), la segunda vez avisa de que ya se tiene y `GA034999999` no contesta; captura `document/sign-quest`; capturas `sprint53-parchment-quest` de `test:ui`) H73 (P1), DocumentParchment, `GA034`: «Ponerse en busca de…» de los pergaminos se pintaba como texto. Emisor `out.basic.signQuest`, intención `acceptDocumentQuest` (manda `GA034<misión>` y `dV`) y enlace como botón solo en pergaminos.
+- RESUELTO (11-nov-2026, sprint 53; probado contra el Docker con `record-sprint53.ts begin`: `dctest8` crea y borra `Dcnuevo`, el servidor manda `TB` justo antes de `AAK`; captura `tutorial/game-begin`; captura `sprint53-game-begin` de `test:ui`; la cinemática 8 sale sin sonido y con los subtítulos en francés del SWF, como las otras dos) H75 (P0 la línea, P2 la ventana), AskGameBegin y Cinematic, `TB`: parser, reducer `world.gameBegin`, cinemática `clips/cinematics/8.swf` (etapa `cinematics`, tope de 120 s), ventana de bienvenida con los `POPUP_GAME_BEGINNING_*` y música 129.
+
 ## Sprint 33: verificación
 
 - **`pipeline-rc` con recuentos de antes del pack 1.8.102:** 18 tests en rojo en 9 ficheros (`census.rc.test.ts`, `data-maps.rc.test.ts` y otros esperan, por ejemplo, 12.744 registros de `lang/es` y hay 16.119; 835 tiles y hay 947). También faltan en la Ally `kb_en_1141.swf`, `tools/pipeline/reference/out/spellops.txt` y el entorno de `langdump`. Actualizar las referencias al pack actual como se hizo con `verify/data.ts` el 21-oct-2026.

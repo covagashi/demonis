@@ -768,6 +768,11 @@ export {
 } from "./quests/questView";
 export { reduce } from "./reduce";
 export {
+  INTRO_CINEMATIC_ID,
+  INTRO_CINEMATIC_MAX_LEN,
+  NOOB_AREA_MUSIC_ID,
+} from "./reducers/gameBegin";
+export {
   BOOST_EFFECT_OF_STAT,
   BOOST_STAT_IDS,
   type BoostPreview,

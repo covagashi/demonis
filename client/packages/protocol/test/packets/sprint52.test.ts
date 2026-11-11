@@ -57,3 +57,18 @@ describe("sprint 52: acciones menores (T4, H51)", () => {
     expect(out.game.resetCharacter(38)).toBe("AR38");
   });
 });
+
+describe("sprint 53: bienvenida tras crear personaje (H75)", () => {
+  it("parses TB (common/SocketManager.java:2677-2679)", () => {
+    expect(parseServer("TB", DEFAULT_PARSE_CONTEXT)).toEqual({
+      kind: "tutorial.gameBegin",
+    });
+    expect(parseServer("TB1", DEFAULT_PARSE_CONTEXT).kind).toBe("malformed");
+  });
+
+  it("emits GA034<id> (dofus/aks/GameActions.as:21-25)", () => {
+    expect(out.basic.signQuest(61)).toBe("GA03461");
+    expect(() => out.basic.signQuest(0)).toThrow(RangeError);
+    expect(() => out.basic.signQuest(1.5)).toThrow(RangeError);
+  });
+});

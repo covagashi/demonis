@@ -9,6 +9,7 @@ import { serverTimeRequestDue, withServerTime } from "../state/serverTime";
 import type { SessionState } from "../state/types";
 import { refuse } from "./login";
 import type {
+  AcceptDocumentQuestIntent,
   AdminCommandIntent,
   CloseDocumentIntent,
   IgnorePlayerIntent,
@@ -164,6 +165,25 @@ export function closeDocumentIntent(
     result: { ok: true },
     state: { ...state, world: { ...state.world, document: null } },
     effects: [{ type: "send", line: out.basic.closeDocument() }],
+  };
+}
+
+/** Intención `acceptDocumentQuest` (sprint 53, H73): `GA034<misión>` y `dV`, como `DocumentParchment.onHref`. */
+export function acceptDocumentQuestIntent(
+  state: SessionState,
+  intent: AcceptDocumentQuestIntent,
+): IntentOutcome {
+  if (state.world.document === null) return refuse(state, "phase");
+  if (!Number.isSafeInteger(intent.questId) || intent.questId <= 0) {
+    return refuse(state, "invalid");
+  }
+  return {
+    result: { ok: true },
+    state: { ...state, world: { ...state.world, document: null } },
+    effects: [
+      { type: "send", line: out.basic.signQuest(intent.questId) },
+      { type: "send", line: out.basic.closeDocument() },
+    ],
   };
 }
 

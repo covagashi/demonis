@@ -32,18 +32,47 @@ export interface DocumentWindowProps {
   /** Documento abierto, o `null` si no se encuentra en el catálogo. */
   doc: DocumentEntry | null;
   onClose: () => void;
+  /**
+   * «Ponerse en busca de…» de un pergamino (`asfunction:onHref,34|<misión>`, sprint 53 H73;
+   * `DocumentParchment.onHref`). Solo los pergaminos enlazan: en el resto el `<a>` se aplana.
+   */
+  onQuestLink?: (questId: number) => void;
 }
+
+/** `asfunction:onHref,34|<misión>`: la acción 34 de `GameActions.sendActions`. */
+const QUEST_HREF = /^asfunction:onHref,34\|(\d+)$/u;
 
 const ALLOWED = new Set(["p", "b", "i", "u", "br", "font"]);
 
-function toNodes(node: Node, key: string): ReactNode {
+function toNodes(
+  node: Node,
+  key: string,
+  onQuestLink?: (questId: number) => void,
+): ReactNode {
   if (node.nodeType === Node.TEXT_NODE) return node.textContent;
   if (node.nodeType !== Node.ELEMENT_NODE) return null;
   const el = node as Element;
   const tag = el.tagName.toLowerCase();
   const children = Array.from(el.childNodes).map((c, i) =>
-    toNodes(c, `${key}.${i}`),
+    toNodes(c, `${key}.${i}`, onQuestLink),
   );
+  if (tag === "a" && onQuestLink !== undefined) {
+    const quest = QUEST_HREF.exec(el.getAttribute("href") ?? "");
+    if (quest !== null) {
+      const id = Number(quest[1]);
+      return createElement(
+        "button",
+        {
+          key,
+          type: "button",
+          className: styles.link,
+          "data-quest": id,
+          onClick: () => onQuestLink(id),
+        },
+        children,
+      );
+    }
+  }
   if (!ALLOWED.has(tag)) return createElement(Fragment, { key }, children);
   if (tag === "br") return createElement("br", { key });
   if (tag === "font") {
@@ -61,14 +90,22 @@ function toNodes(node: Node, key: string): ReactNode {
 }
 
 /** HTML de una página del Flash a nodos de React, sin `dangerouslySetInnerHTML`. */
-export function DocumentPage({ html }: { html: string }): ReactElement {
+export function DocumentPage({
+  html,
+  onQuestLink,
+}: {
+  html: string;
+  onQuestLink?: ((questId: number) => void) | undefined;
+}): ReactElement {
   const body = new DOMParser().parseFromString(
     `<body>${html}</body>`,
     "text/html",
   ).body;
   return (
     <div className={styles.page}>
-      {Array.from(body.childNodes).map((n, i) => toNodes(n, String(i)))}
+      {Array.from(body.childNodes).map((n, i) =>
+        toNodes(n, String(i), onQuestLink),
+      )}
     </div>
   );
 }
@@ -79,6 +116,7 @@ const cleanTitle = (title: string): string =>
 export function DocumentWindow({
   doc,
   onClose,
+  onQuestLink,
 }: DocumentWindowProps): ReactElement {
   const [page, setPage] = useState(0);
   const pages = doc?.pages ?? [];
@@ -133,7 +171,10 @@ export function DocumentWindow({
         ) : pages.length === 0 ? (
           <p>{cleanTitle(doc.title)}</p>
         ) : (
-          <DocumentPage html={pages[current] ?? ""} />
+          <DocumentPage
+            html={pages[current] ?? ""}
+            onQuestLink={doc.type === "parchment" ? onQuestLink : undefined}
+          />
         )}
       </article>
     </Window>

@@ -312,6 +312,8 @@ export type { FmHistoryProps, FmWindowProps } from "./panels/fm";
 export { FmHistory, FmWindow, formatModif, rarityOf } from "./panels/fm";
 export type { FriendsPanelProps } from "./panels/friends";
 export { FriendsPanel } from "./panels/friends";
+export type { GameBeginWindowProps } from "./panels/gameBegin";
+export { GameBeginWindow } from "./panels/gameBegin";
 export {
   buySlot as gladiatroolBuySlot,
   GLADIA_AWAIT_LATE_MS,

@@ -314,6 +314,7 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
     "craft": null,
     "crafterBook": null,
     "document": null,
+    "gameBegin": null,
     "gmConsole": [],
     "harvest": null,
     "houseDialog": null,

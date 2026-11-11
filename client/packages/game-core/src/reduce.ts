@@ -42,6 +42,7 @@ import {
   reduceExchangeShopResult,
   reduceExchangeStorageMove,
 } from "./reducers/exchange";
+import { reduceGameBegin } from "./reducers/gameBegin";
 import { reduceGmConsole, reduceWhoIs } from "./reducers/gm";
 import { reduceGuild } from "./reducers/guild";
 import {
@@ -283,6 +284,8 @@ function reducePacket(
       return reduceWhoIs(state, packet, now);
     case "tutorial.create":
       return tutorialLoading(state, packet.key, packet.id, now);
+    case "tutorial.gameBegin":
+      return reduceGameBegin(state);
     case "document.open":
       return { ...state, world: { ...state.world, document: packet.key } };
     case "document.close":
