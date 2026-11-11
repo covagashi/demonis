@@ -74,6 +74,9 @@ export const HOUSE_LANG_FAMILIES: readonly string[] = ["houses"];
  */
 export const QUEST_LANG_FAMILIES: readonly string[] = ["quests"];
 
+/** Lugares y planos de mazmorra del mapa del mundo (sprint 52, H63). */
+export const WORLD_MAP_LANG_FAMILIES: readonly string[] = ["hints", "dungeons"];
+
 export const DEFAULT_LOCALE = "es";
 
 /** Idioma de respaldo de las familias que faltan en el idioma pedido (A §5.3, INFERIDO). */

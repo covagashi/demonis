@@ -75,6 +75,25 @@ export function pushFightChatLine(
   };
 }
 
+/** Línea informativa local con un texto del lang (sprint 52: respuesta de `whois`). */
+export function pushInfoLangLine(
+  state: SessionState,
+  langText: ChatLangText,
+  now: number,
+): SessionState {
+  const v = fillLangText(langText.fallback, langText, () => null);
+  return {
+    ...state,
+    chat: push(state.chat, {
+      at: now,
+      channel: "",
+      kind: "info",
+      parts: [{ t: "text", v }],
+      langText,
+    }),
+  };
+}
+
 /** Línea informativa local (canal de información), para avisos que el Flash pinta en el chat. */
 export function pushInfoChatLine(
   state: SessionState,
@@ -123,12 +142,14 @@ export function fillLangText(
   template: string,
   langText: ChatLangText,
   collectorName: (first: number, last: number) => string | null,
+  areaName: (id: number) => string | null = () => null,
 ): string {
   return template
     .replace(/%(\d+)/g, (whole, n: string) => {
       const p = langText.params[Number(n) - 1];
       if (p === undefined) return whole;
       if (typeof p === "object") {
+        if ("area" in p) return areaName(p.area) ?? "?";
         const [first, last] = p.collector;
         return collectorName(first, last) ?? `${first},${last}`;
       }

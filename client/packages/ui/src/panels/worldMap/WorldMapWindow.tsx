@@ -6,6 +6,9 @@
  * ratón, las capas, «Buscar coordenadas» (solo mueve la vista) y «Centrar en mí». Sprint 29 T3: el
  * bloque «Ir a» (coordenadas y botón) llama a `onAutopilotTo` (`autopilotTo`, `YAP`), y el doble clic,
  * además de la marca, ofrece ir a esa casilla con el Autopilot (decisión del usuario, 23-oct-2026).
+ * Sprint 52 (H63): capa de lugares del lang `hints` con una casilla por categoría
+ * (`MapExplorer.as:165-230,330-394`), sus nombres al pasar el ratón, y dentro de una mazmorra el
+ * botón «Plano de la mazmorra» (`_btnDungeon`, `MapExplorer.as:395-492,576-590`).
  */
 
 import {
@@ -34,7 +37,11 @@ import {
   cellFromPoint,
   centerOn,
   clampZoom,
+  drawDungeonPlan,
   drawWorldMap,
+  dungeonRoomAt,
+  HINT_COLORS,
+  hintsAt,
   type Layers,
   VIEW_HEIGHT,
   VIEW_WIDTH,
@@ -54,8 +61,21 @@ export interface WorldMapWindowProps {
   onAutopilotTo?: (x: number, y: number) => AutopilotResult;
   /** Casilla marcada y centrada al abrir (enlace de posición del diario de misiones, sprint 29). */
   initialPin?: { x: number; y: number } | null;
+  /** URL del icono de un lugar (`icons/hints/<gfx>.svg`); sin ella los lugares van como puntos. */
+  hintIconUrl?: (gfx: number) => string;
+  /**
+   * Teletransporte de MJ (`BaM`, sprint 52): solo para una cuenta de MJ. Con ella, Ctrl + doble clic
+   * en una casilla la llama en vez de marcarla (`MapExplorer.as:736-745`).
+   */
+  onGmMove?: (x: number, y: number) => void;
   onClose: () => void;
 }
+
+/**
+ * Categorías de lugares apagadas, recordadas mientras la aplicación sigue abierta (el Flash las
+ * guarda en la opción `MapFilters`, todas encendidas por defecto).
+ */
+const hiddenHintCategories = new Set<number>();
 
 const DEFAULT_ZOOM = 0.75;
 
@@ -75,9 +95,16 @@ export function WorldMapWindow({
   onMark,
   onAutopilotTo,
   initialPin = null,
+  hintIconUrl,
+  onGmMove,
   onClose,
 }: WorldMapWindowProps): ReactElement {
-  const { model, me, quests } = view;
+  const { model, me, quests, hints, hintCategories, dungeon } = view;
+  // Solo las categorías con lugares en el continente (la 5, conquista, sale de los prismas).
+  const categories = useMemo(
+    () => hintCategories.filter((c) => hints.some((h) => h.category === c.id)),
+    [hintCategories, hints],
+  );
   const scale = useUiScale();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const home: Point = initialPin ??
@@ -90,11 +117,35 @@ export function WorldMapWindow({
   );
   const cameraRef = useRef(camera);
   cameraRef.current = camera;
-  const [layers, setLayers] = useState<Layers>({
+  const [layers, setLayers] = useState<Layers>(() => ({
     me: true,
     quests: true,
     names: true,
-  });
+    hints: new Set(
+      categories.map((c) => c.id).filter((id) => !hiddenHintCategories.has(id)),
+    ),
+  }));
+  // Dentro de una mazmorra el Flash abre el plano (`initData`, `MapExplorer.as:261-286`).
+  const [dungeonMode, setDungeonMode] = useState(dungeon !== null);
+  const showDungeon = dungeonMode && dungeon !== null;
+  // Iconos de los lugares: se cargan una vez y cada uno que llega repinta.
+  const icons = useRef(new Map<number, HTMLImageElement>());
+  const [iconsLoaded, setIconsLoaded] = useState(0);
+  const icon = useCallback(
+    (gfx: number): CanvasImageSource | null => {
+      if (hintIconUrl === undefined || typeof Image === "undefined")
+        return null;
+      let img = icons.current.get(gfx);
+      if (img === undefined) {
+        img = new Image();
+        img.onload = () => setIconsLoaded((n) => n + 1);
+        img.src = hintIconUrl(gfx);
+        icons.current.set(gfx, img);
+      }
+      return img.complete && img.naturalWidth > 0 ? img : null;
+    },
+    [hintIconUrl],
+  );
   const [hover, setHover] = useState<Point | null>(null);
   const [pin, setPin] = useState<Point | null>(initialPin);
   const [goX, setGoX] = useState(String(home.x));
@@ -118,9 +169,34 @@ export function WorldMapWindow({
     return () => clearInterval(timer);
   }, [layers.me, me]);
 
+  // `iconsLoaded` entra en la escena para repintar cuando llega un icono.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: iconsLoaded repinta al cargar un icono
   const scene = useMemo(
-    () => ({ model, camera, layers, me, quests, pin, hover, pulse }),
-    [model, camera, layers, me, quests, pin, hover, pulse],
+    () => ({
+      model,
+      camera,
+      layers,
+      me,
+      quests,
+      hints,
+      icon,
+      pin,
+      hover,
+      pulse,
+    }),
+    [
+      model,
+      camera,
+      layers,
+      me,
+      quests,
+      hints,
+      icon,
+      pin,
+      hover,
+      pulse,
+      iconsLoaded,
+    ],
   );
 
   const dpr = typeof window === "undefined" ? 1 : window.devicePixelRatio || 1;
@@ -139,8 +215,9 @@ export function WorldMapWindow({
       0,
       0,
     );
-    drawWorldMap(ctx, scene);
-  }, [scene, scale, dpr]);
+    if (showDungeon) drawDungeonPlan(ctx, dungeon, icon, hover);
+    else drawWorldMap(ctx, scene);
+  }, [scene, scale, dpr, showDungeon, dungeon, icon]);
 
   /** Punto del lienzo en píxeles lógicos (sin rect en jsdom se asume el tamaño lógico). */
   const logicalPoint = useCallback(
@@ -173,6 +250,7 @@ export function WorldMapWindow({
     if (canvas === null) return;
     const onWheel = (event: WheelEvent): void => {
       event.preventDefault();
+      if (showDungeonRef.current) return;
       zoomBy(
         event.deltaY < 0 ? 1 : -1,
         logicalPoint(event.clientX, event.clientY),
@@ -183,8 +261,11 @@ export function WorldMapWindow({
   }, [zoomBy, logicalPoint]);
 
   const drag = useRef<{ from: Point; ox: number; oy: number } | null>(null);
+  const showDungeonRef = useRef(showDungeon);
+  showDungeonRef.current = showDungeon;
 
   const onPointerDown = (event: ReactPointerEvent<HTMLCanvasElement>): void => {
+    if (showDungeon) return;
     drag.current = {
       from: logicalPoint(event.clientX, event.clientY),
       ox: cameraRef.current.ox,
@@ -194,6 +275,17 @@ export function WorldMapWindow({
   };
   const onPointerMove = (event: ReactPointerEvent<HTMLCanvasElement>): void => {
     const p = logicalPoint(event.clientX, event.clientY);
+    if (showDungeon) {
+      const room = dungeonRoomAt(dungeon, p.x, p.y);
+      setHover((prev) =>
+        room === null
+          ? null
+          : prev !== null && prev.x === room.x && prev.y === room.y
+            ? prev
+            : { x: room.x, y: room.y },
+      );
+      return;
+    }
     const d = drag.current;
     let cam = cameraRef.current;
     if (d !== null) {
@@ -209,8 +301,14 @@ export function WorldMapWindow({
     drag.current = null;
   };
   const onDoubleClick = (event: ReactPointerEvent<HTMLCanvasElement>): void => {
+    // `doubleClick` solo en el mapa del mundo (`MapExplorer.as:731-740`).
+    if (showDungeon) return;
     const p = logicalPoint(event.clientX, event.clientY);
     const cell = cellFromPoint(model, cameraRef.current, p.x, p.y);
+    if (event.ctrlKey && onGmMove !== undefined) {
+      onGmMove(cell.x, cell.y);
+      return;
+    }
     setPin(cell);
     onMark?.(cell.x, cell.y);
     setOffer(cell);
@@ -262,9 +360,29 @@ export function WorldMapWindow({
   const center = cellFromPoint(model, camera, VIEW_WIDTH / 2, VIEW_HEIGHT / 2);
   const percent = Math.round(camera.zoom * 100);
   const toggle =
-    (key: keyof Layers) =>
+    (key: "me" | "quests" | "names") =>
     (checked: boolean): void =>
       setLayers((prev) => ({ ...prev, [key]: checked }));
+  const toggleCategory =
+    (id: number) =>
+    (checked: boolean): void => {
+      if (checked) hiddenHintCategories.delete(id);
+      else hiddenHintCategories.add(id);
+      setLayers((prev) => {
+        const next = new Set(prev.hints);
+        if (checked) next.add(id);
+        else next.delete(id);
+        return { ...prev, hints: next };
+      });
+    };
+  const hoverHints =
+    hover === null || showDungeon
+      ? []
+      : hintsAt(hints, layers.hints, hover.x, hover.y);
+  const hoverRoom =
+    hover === null || !showDungeon
+      ? undefined
+      : dungeon.rooms.find((r) => r.x === hover.x && r.y === hover.y);
 
   return (
     <Window
@@ -311,7 +429,20 @@ export function WorldMapWindow({
             )}
           </div>
           <div className={styles.hover} data-testid="worldmap-hover">
-            {hover === null ? (
+            {showDungeon ? (
+              <>
+                <b>{dungeon.name}</b>
+                {hoverRoom !== undefined && (
+                  <small>
+                    {hoverRoom.name ??
+                      t("panels.worldMap.room", {
+                        x: hoverRoom.x,
+                        y: hoverRoom.y,
+                      })}
+                  </small>
+                )}
+              </>
+            ) : hover === null ? (
               <small>{t("panels.worldMap.hoverHint")}</small>
             ) : sub !== undefined && zone !== undefined ? (
               <>
@@ -324,6 +455,11 @@ export function WorldMapWindow({
                   </>
                 )}
                 <span>{`${hover.x}, ${hover.y}`}</span>
+                {hoverHints.map((h) => (
+                  <small key={`${h.gfx}:${h.name}`} data-testid="worldmap-hint">
+                    {h.name}
+                  </small>
+                ))}
               </>
             ) : (
               <>
@@ -348,6 +484,43 @@ export function WorldMapWindow({
             checked={layers.names}
             onCheckedChange={toggle("names")}
           />
+          {categories.length > 0 && (
+            <>
+              <h5 className={styles.heading}>{t("panels.worldMap.places")}</h5>
+              <div className={styles.categories} data-testid="worldmap-places">
+                {categories.map((c) => (
+                  <span
+                    key={c.id}
+                    className={styles.category}
+                    style={{
+                      ["--swatch" as string]: HINT_COLORS[c.color] ?? "#888",
+                    }}
+                  >
+                    <Checkbox
+                      label={c.name}
+                      checked={layers.hints.has(c.id)}
+                      onCheckedChange={toggleCategory(c.id)}
+                    />
+                  </span>
+                ))}
+              </div>
+            </>
+          )}
+          {dungeon !== null && (
+            <Button
+              size="s"
+              data-testid="worldmap-dungeon"
+              aria-pressed={showDungeon}
+              onClick={() => {
+                setHover(null);
+                setDungeonMode((on) => !on);
+              }}
+            >
+              {showDungeon
+                ? t("panels.worldMap.showWorld")
+                : t("panels.worldMap.showDungeon")}
+            </Button>
+          )}
           <h5 className={styles.heading}>{t("panels.worldMap.goTo")}</h5>
           <div className={styles.go}>
             <input

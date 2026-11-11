@@ -176,6 +176,17 @@ export async function stageShapesIcons(
           .sort((a, b) => Number(a[1]) - Number(b[1]))
           .map((m) => ({ name: m[0], out: `icons/states/${m[1]}.svg` })),
     },
+    {
+      // Sprint 52 (H63): iconos de los lugares del mapa del mundo y del plano de mazmorra
+      // (`MAP_HINTS_FILE`, `dofus/Constants.as:115`): un export por gfx del lang `hints` (`HI[].g`)
+      // y de `dungeons` (`DU[].m[].i`, 900 a 908).
+      rel: "clips/maps/hints.swf",
+      pick: (names) =>
+        names
+          .filter((n) => /^\d+$/.test(n))
+          .sort((a, b) => Number(a) - Number(b))
+          .map((n) => ({ name: n, out: `icons/hints/${n}.svg` })),
+    },
   ];
   for (const set of exportSets) {
     if (!want(set.rel)) continue;

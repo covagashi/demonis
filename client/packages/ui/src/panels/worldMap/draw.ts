@@ -6,6 +6,8 @@
 
 import type {
   WorldMapData,
+  WorldMapDungeon,
+  WorldMapHint,
   WorldMapMarker,
   WorldMapPlayer,
 } from "@dc/game-core";
@@ -53,7 +55,23 @@ export interface Layers {
   me: boolean;
   quests: boolean;
   names: boolean;
+  /** Categorías de lugares encendidas (`MapFilters` del Flash, todas por defecto). */
+  hints: ReadonlySet<number>;
 }
+
+/** Colores de las casillas de categoría del Flash (`<c>MapHintCheckButton`). */
+export const HINT_COLORS: Readonly<Record<string, string>> = {
+  Orange: "#E8892B",
+  Blue: "#3A78C0",
+  Green: "#4E9A3A",
+  Beige: "#C9AD7D",
+  Red: "#C0392B",
+  Violet: "#8A4FB0",
+  Yellow: "#E2C044",
+};
+
+/** Icono ya cargado de un lugar (`icons/hints/<gfx>.svg`), o `null` si aún no está. */
+export type HintIcon = (gfx: number) => CanvasImageSource | null;
 
 export interface Camera {
   /** Desplazamiento en píxeles lógicos de la casilla `(minX, minY)`. */
@@ -68,6 +86,8 @@ export interface Scene {
   layers: Layers;
   me: WorldMapPlayer | null;
   quests: readonly WorldMapMarker[];
+  hints: readonly WorldMapHint[];
+  icon: HintIcon;
   pin: { x: number; y: number } | null;
   hover: { x: number; y: number } | null;
   /** Fase del latido de la posición (0 si no se anima). */
@@ -256,6 +276,32 @@ export function drawWorldMap(
     }
   }
 
+  if (layers.hints.size > 0) {
+    // Tamaño del icono: el de una casilla, entre 14 y 28 px lógicos.
+    const size = Math.max(14, Math.min(28, z * 1.3));
+    for (const hint of scene.hints) {
+      if (!layers.hints.has(hint.category)) continue;
+      const x = sx(hint.x) + z / 2;
+      const y = sy(hint.y) + z / 2;
+      if (
+        x < -size ||
+        y < -size ||
+        x > VIEW_WIDTH + size ||
+        y > VIEW_HEIGHT + size
+      )
+        continue;
+      const img = scene.icon(hint.gfx);
+      if (img !== null) {
+        ctx.drawImage(img, x - size / 2, y - size / 2, size, size);
+      } else {
+        ctx.fillStyle = INK;
+        ctx.beginPath();
+        ctx.arc(x, y, 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+
   if (layers.quests) {
     for (const quest of scene.quests) {
       marker(
@@ -291,5 +337,102 @@ export function drawWorldMap(
     ctx.beginPath();
     ctx.arc(x, y, 13 + 3 * Math.sin(scene.pulse), 0, Math.PI * 2);
     ctx.stroke();
+  }
+}
+
+/** Lugares encendidos en la casilla `(x, y)`. */
+export function hintsAt(
+  hints: readonly WorldMapHint[],
+  enabled: ReadonlySet<number>,
+  x: number,
+  y: number,
+): WorldMapHint[] {
+  return hints.filter((h) => h.x === x && h.y === y && enabled.has(h.category));
+}
+
+const PARCHMENT = "#E7DCC0";
+const ROOM = "#B9A27A";
+const ROOM_CURRENT = "#EF6B27";
+
+/** Lado de la sala y origen del plano ajustado al lienzo (`initDungeonParchment`). */
+export function dungeonLayout(dungeon: WorldMapDungeon): {
+  side: number;
+  ox: number;
+  oy: number;
+  minX: number;
+  minY: number;
+} {
+  const xs = dungeon.rooms.map((r) => r.x);
+  const ys = dungeon.rooms.map((r) => r.y);
+  const minX = Math.min(...xs, dungeon.current.x);
+  const maxX = Math.max(...xs, dungeon.current.x);
+  const minY = Math.min(...ys, dungeon.current.y);
+  const maxY = Math.max(...ys, dungeon.current.y);
+  const cols = maxX - minX + 1;
+  const rows = maxY - minY + 1;
+  const side = Math.max(
+    12,
+    Math.min(64, (VIEW_WIDTH - 80) / cols, (VIEW_HEIGHT - 80) / rows),
+  );
+  return {
+    side,
+    ox: (VIEW_WIDTH - cols * side) / 2,
+    oy: (VIEW_HEIGHT - rows * side) / 2,
+    minX,
+    minY,
+  };
+}
+
+/** Sala bajo un punto del lienzo, o `null`. */
+export function dungeonRoomAt(
+  dungeon: WorldMapDungeon,
+  px: number,
+  py: number,
+): WorldMapDungeon["rooms"][number] | null {
+  const l = dungeonLayout(dungeon);
+  const x = Math.floor((px - l.ox) / l.side) + l.minX;
+  const y = Math.floor((py - l.oy) / l.side) + l.minY;
+  return dungeon.rooms.find((r) => r.x === x && r.y === y) ?? null;
+}
+
+/** Plano de mazmorra (`MapExplorer.as:395-492`): pergamino, salas de la planta y la actual. */
+export function drawDungeonPlan(
+  ctx: CanvasRenderingContext2D,
+  dungeon: WorldMapDungeon,
+  icon: HintIcon,
+  hover: { x: number; y: number } | null,
+): void {
+  const l = dungeonLayout(dungeon);
+  ctx.fillStyle = PARCHMENT;
+  ctx.fillRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
+  const at = (x: number, y: number) => ({
+    x: l.ox + (x - l.minX) * l.side,
+    y: l.oy + (y - l.minY) * l.side,
+  });
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = INK;
+  for (const room of dungeon.rooms) {
+    const p = at(room.x, room.y);
+    ctx.fillStyle = ROOM;
+    ctx.fillRect(p.x + 2, p.y + 2, l.side - 4, l.side - 4);
+    ctx.strokeRect(p.x + 2, p.y + 2, l.side - 4, l.side - 4);
+  }
+  const c = at(dungeon.current.x, dungeon.current.y);
+  ctx.strokeStyle = ROOM_CURRENT;
+  ctx.lineWidth = 3;
+  ctx.strokeRect(c.x + 1, c.y + 1, l.side - 2, l.side - 2);
+  for (const room of dungeon.rooms) {
+    if (room.icon === null) continue;
+    const img = icon(room.icon);
+    if (img === null) continue;
+    const p = at(room.x, room.y);
+    const s = l.side * 0.7;
+    ctx.drawImage(img, p.x + (l.side - s) / 2, p.y + (l.side - s) / 2, s, s);
+  }
+  if (hover !== null) {
+    const p = at(hover.x, hover.y);
+    ctx.strokeStyle = "#47382D88";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(p.x + 1, p.y + 1, l.side - 2, l.side - 2);
   }
 }

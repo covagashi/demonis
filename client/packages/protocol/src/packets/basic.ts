@@ -80,6 +80,31 @@ export interface DocumentClosePacket {
   kind: "document.close";
 }
 
+/**
+ * `TC<id>|<versión>`: empieza un minijuego del PNJ de pago (sprint 52, H17). El cliente carga el
+ * guion `<id>_<versión>` (`data/tutorials.json`, etapa `tutorials`) y al acabar contesta `TV`
+ * (`other/Action.java:1283-1287`, `dofus/aks/Tutorial.as:39-46`).
+ */
+export interface TutorialCreatePacket {
+  kind: "tutorial.create";
+  /** `<id>_<versión>`, la clave del guion. */
+  key: string;
+  id: number;
+}
+
+/**
+ * `BWK<cuenta>|<estado>|<nombre>|<área>`: respuesta a `BW` (sprint 52, H30). `estado` 1 = en el
+ * mundo, 2 = en pelea; `área` -1 si no se enseña (`game/GameClient.java:2549-2572`,
+ * `dofus/aks/Basics.as:476-516`).
+ */
+export interface BasicWhoIsPacket {
+  kind: "basic.whois";
+  account: string;
+  state: number;
+  name: string;
+  area: number;
+}
+
 export type BasicPacket =
   | BasicNoopPacket
   | BasicPongPacket
@@ -89,7 +114,9 @@ export type BasicPacket =
   | BasicDatePacket
   | BasicSwitchTicketPacket
   | DocumentOpenPacket
-  | DocumentClosePacket;
+  | DocumentClosePacket
+  | TutorialCreatePacket
+  | BasicWhoIsPacket;
 
 // common/SocketManager.java:1116-1126,2930-2933; client/Player.java:7547,7551
 function parseNoop(line: string): BasicNoopPacket {
@@ -159,7 +186,32 @@ function parseDocumentClose(line: string): DocumentClosePacket {
   return { kind: "document.close" };
 }
 
-/** Entradas de la familia (`BN`, `pong`, `qpong`, `rping`, `BAT`, `BT`, `BD`, `HS`, `dCK`, `dV`). */
+// common/SocketManager.java:2320-2323; game/GameClient.java:2549-2572
+function parseWhoIs(line: string): BasicWhoIsPacket {
+  const [account, state, name, area] = splitExact(
+    rest(line, "BWK"),
+    "|",
+    4,
+    "BWK",
+  );
+  return {
+    kind: "basic.whois",
+    account: account ?? "",
+    state: int(state, "BWK.state"),
+    name: name ?? "",
+    area: int(area, "BWK.area"),
+  };
+}
+
+// other/Action.java:1283-1287; dofus/aks/Tutorial.as:39-46
+function parseTutorialCreate(line: string): TutorialCreatePacket {
+  const [id, version] = splitExact(rest(line, "TC"), "|", 2, "TC");
+  const n = int(id, "TC.id");
+  if (!/^\d+$/u.test(version ?? "")) fail("TC: versión no válida");
+  return { kind: "tutorial.create", key: `${n}_${version}`, id: n };
+}
+
+/** Entradas de la familia (`BN`, `pong`, `qpong`, `rping`, `BAT`, `BT`, `BD`, `HS`, `dCK`, `dV`, `TC`). */
 export const BASIC_ENTRIES: readonly FamilyEntry<BasicPacket>[] = [
   {
     prefix: "BN",
@@ -222,5 +274,18 @@ export const BASIC_ENTRIES: readonly FamilyEntry<BasicPacket>[] = [
     kind: "document.close",
     source: "game/GameClient.java:3212-3218",
     parse: parseDocumentClose,
+  },
+  {
+    prefix: "BWK",
+    kind: "basic.whois",
+    source:
+      "common/SocketManager.java:2320-2323; game/GameClient.java:2549-2572",
+    parse: parseWhoIs,
+  },
+  {
+    prefix: "TC",
+    kind: "tutorial.create",
+    source: "other/Action.java:1283-1287",
+    parse: parseTutorialCreate,
   },
 ];

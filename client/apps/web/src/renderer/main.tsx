@@ -43,6 +43,7 @@ import { countSends } from "./net/countingTransport";
 import { createProtocolStats } from "./net/protocolStats";
 import { AchievementsHost } from "./panels/AchievementsHost";
 import { CharacterPanels } from "./panels/CharacterPanels";
+import { CinematicHost } from "./panels/CinematicHost";
 import { CrafterBookHost } from "./panels/CrafterBookHost";
 import { CraftHost } from "./panels/CraftHost";
 import { DialogHost } from "./panels/DialogHost";
@@ -53,12 +54,14 @@ import { FightsHost } from "./panels/FightsHost";
 import { FmHost } from "./panels/FmHost";
 import { FriendsHost } from "./panels/FriendsHost";
 import { GladiatroolHost } from "./panels/GladiatroolHost";
+import { GmToolsHost } from "./panels/GmToolsHost";
 import { GuildHost } from "./panels/GuildHost";
 import { HdvHost } from "./panels/HdvHost";
 import { HouseHost } from "./panels/HouseHost";
 import { InventoryPanels } from "./panels/InventoryPanels";
 import { ItemSheetHost } from "./panels/ItemSheetHost";
 import { LeagueHost } from "./panels/LeagueHost";
+import { MarriageHost } from "./panels/MarriageHost";
 import { MerchantHost } from "./panels/MerchantHost";
 import { MountCertificateHost } from "./panels/MountCertificateHost";
 import { MountHost } from "./panels/MountHost";
@@ -95,9 +98,11 @@ import {
   loadLang,
   PREGAME_LANG_FAMILIES,
   QUEST_LANG_FAMILIES,
+  WORLD_MAP_LANG_FAMILIES,
 } from "./session/lang";
 import { createLangSwitcher } from "./session/langSwitch";
 import { createSessionRegistry } from "./session/registry";
+import { attachTutorialDrivers } from "./session/tutorialDrivers";
 import { sessionTimerClock } from "./session/workerClock";
 import { AppShell } from "./shell/AppShell";
 import { attachContextMenuGuard, hasOpenGame } from "./shell/browserGuards";
@@ -108,6 +113,7 @@ import { UpdateNotice } from "./shell/UpdateNotice";
 import { createGameWatch } from "./telemetry/gameWatch";
 import { ActiveWorld } from "./world/ActiveWorld";
 import { PerfBadge } from "./world/PerfBadge";
+import { TutorialHost } from "./world/TutorialHost";
 
 const rootElement = document.getElementById("root");
 if (!rootElement) {
@@ -136,6 +142,7 @@ async function start(): Promise<void> {
     ...GUILD_LANG_FAMILIES,
     ...HOUSE_LANG_FAMILIES,
     ...QUEST_LANG_FAMILIES,
+    ...WORLD_MAP_LANG_FAMILIES,
   ];
   const bootLanguage = getSettings().general.language;
   const langSwitcher = createLangSwitcher({
@@ -204,6 +211,11 @@ async function start(): Promise<void> {
 
   // Serie de forjamagia (sprint 26): un conductor por sesión, con el reloj de la sesión.
   attachFmDrivers(registry, sessionClock(boot));
+  // Minijuegos del PNJ de pago (sprint 52): guion tras el `TC` y su reloj, con el de las sesiones.
+  attachTutorialDrivers(registry, timers, {
+    assetsBaseUrl,
+    language: () => getSettings().general.language,
+  });
 
   // Héroes (sprint 19, `docs/heroes.md` §9): no en modo réplica (su sesión no es `h1`).
   // Credenciales: `window.dc.secrets` y la memoria (contraseñas sin recordar y las del e2e).
@@ -299,6 +311,7 @@ async function start(): Promise<void> {
             options={<FightOptionsButton />}
           />
           <TurnIllustrationHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
+          <TutorialHost now={sessionNow} />
           {heroes === null ? null : (
             <HeroesTurnQueueSlot assetsBaseUrl={assetsBaseUrl} />
           )}
@@ -333,10 +346,13 @@ async function start(): Promise<void> {
           <FightsHost lang={lang} />
           <LevelUpHost />
           <MerchantHost lang={lang} />
+          <MarriageHost lang={lang} />
+          <GmToolsHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
+          <CinematicHost assetsBaseUrl={assetsBaseUrl} />
           <MountCertificateHost lang={lang} />
           <StorageHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <ZaapHost lang={lang} />
-          <WorldMapHost lang={lang} />
+          <WorldMapHost lang={lang} assetsBaseUrl={assetsBaseUrl} />
           <MountHost lang={lang} />
           <ParkHost lang={lang} />
           <CraftHost lang={lang} assetsBaseUrl={assetsBaseUrl} />

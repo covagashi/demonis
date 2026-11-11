@@ -52,12 +52,53 @@ export interface WorldMapMarker {
   label: string;
 }
 
+/** Lugar del lang `hints` (`HI`, `dofus/datacenter/Hint.as`): zaap, taller, banco, templo... */
+export interface WorldMapHint {
+  x: number;
+  y: number;
+  /** Icono: export `<gfx>` de `clips/maps/hints.swf` (`icons/hints/<gfx>.svg`). */
+  gfx: number;
+  name: string;
+  category: number;
+}
+
+/** Categoría de lugares (`HIC`): nombre y color de la casilla del filtro (`MapExplorer.as:178-193`). */
+export interface WorldMapHintCategory {
+  id: number;
+  name: string;
+  /** Nombre de color del Flash (`Orange`, `Blue`...), estilo `<c>MapHintCheckButton`. */
+  color: string;
+}
+
+/** Sala del plano de mazmorra (`DU[id].m[mapa]`, `MapExplorer.as:395-492`). */
+export interface WorldMapDungeonRoom {
+  mapId: number;
+  x: number;
+  y: number;
+  name: string | null;
+  /** Icono de la sala (900 a 908, en `hints.swf`); `null` sin icono. */
+  icon: number | null;
+}
+
+/** Plano de la mazmorra en la que está el personaje: las salas de su planta (`z`). */
+export interface WorldMapDungeon {
+  id: number;
+  name: string;
+  rooms: readonly WorldMapDungeonRoom[];
+  current: { x: number; y: number; name: string | null };
+}
+
 export interface WorldMapView {
   model: WorldMapData;
   /** `null` si no hay mapa o el lang no lo conoce. */
   me: WorldMapPlayer | null;
-  /** Misiones en curso: hasta el sprint 29 (Misiones) el estado no las tiene, así que va vacío. */
+  /** Objetivos con coordenadas de las misiones en curso (último `QS` de cada una). */
   quests: readonly WorldMapMarker[];
+  /** Lugares del continente (superárea 0), de todas las categorías. */
+  hints: readonly WorldMapHint[];
+  hintCategories: readonly WorldMapHintCategory[];
+  /** `null` fuera de una mazmorra del lang `dungeons`. */
+  dungeon: WorldMapDungeon | null;
 }
 
 /** Áreas que no son campo abierto (mazmorras e interiores), como `SKIP` de `worldmap.py`. */
@@ -201,14 +242,152 @@ function locatePlayer(
   return { mapId: state.map.id, x, y, name };
 }
 
-/** Vista del mapa del mundo: continente, posición del jugador y capa de misiones. */
+const hintsByLang = new WeakMap<
+  LangData,
+  {
+    hints: readonly WorldMapHint[];
+    categories: readonly WorldMapHintCategory[];
+  }
+>();
+
+/**
+ * Lugares del lang `hints` en el continente: las coordenadas salen del mapa (`MA.m[m]`) y solo
+ * quedan los de la superárea 0, como `drawHintsOnCategoryLayer` con `superAreaID` del mapa
+ * (`MapExplorer.as:352-394`, `Hint.as:28-58`).
+ */
+export function selectWorldMapHints(lang: LangData): {
+  hints: readonly WorldMapHint[];
+  categories: readonly WorldMapHintCategory[];
+} {
+  const hit = hintsByLang.get(lang);
+  if (hit !== undefined) return hit;
+  const ma = rec(rec(lang.maps)?.MA);
+  const h = rec(lang.hints);
+  const hints: WorldMapHint[] = [];
+  const list = Array.isArray(h?.HI) ? (h.HI as unknown[]) : [];
+  for (const raw of list) {
+    const e = rec(raw);
+    const mapId = num(e?.m);
+    const gfx = num(e?.g);
+    const category = num(e?.c);
+    if (mapId === null || gfx === null || category === null) continue;
+    const m = rec(rec(ma?.m)?.[String(mapId)]);
+    const x = num(m?.x);
+    const y = num(m?.y);
+    if (x === null || y === null) continue;
+    const sub = rec(rec(ma?.sa)?.[String(num(m?.sa))]);
+    const area = rec(rec(ma?.a)?.[String(num(sub?.a))]);
+    if (num(area?.sua) !== 0) continue;
+    hints.push({ x, y, gfx, name: str(e?.n) ?? "", category });
+  }
+  const categories: WorldMapHintCategory[] = Object.entries(rec(h?.HIC) ?? {})
+    .map(([id, raw]) => ({ id: Number(id), raw: rec(raw) }))
+    .filter((c) => Number.isInteger(c.id) && c.raw !== null)
+    .map((c) => ({
+      id: c.id,
+      name: str(c.raw?.n) ?? "",
+      color: str(c.raw?.c) ?? "",
+    }))
+    .sort((a, b) => a.id - b.id);
+  const out = { hints, categories };
+  hintsByLang.set(lang, out);
+  return out;
+}
+
+/** Mayor divisor común de las distancias entre salas: el plano de los Campos va de 10 en 10. */
+function gcd(a: number, b: number): number {
+  let x = Math.abs(a);
+  let y = Math.abs(b);
+  while (y !== 0) [x, y] = [y, x % y];
+  return x;
+}
+
+/** Plano de la mazmorra del mapa actual (`DofusMap.as:42-65`): salas de la misma planta. */
+export function selectWorldMapDungeon(
+  state: SessionState,
+  lang: LangData,
+): WorldMapDungeon | null {
+  if (state.map === null) return null;
+  const ma = rec(rec(lang.maps)?.MA);
+  const id = num(rec(rec(ma?.m)?.[String(state.map.id)])?.d);
+  if (id === null) return null;
+  const d = rec(rec(rec(lang.dungeons)?.DU)?.[String(id)]);
+  const rooms = rec(d?.m);
+  const here = rec(rooms?.[String(state.map.id)]);
+  if (d === null || rooms === null || here === null) return null;
+  const z = num(here.z) ?? 0;
+  const all: WorldMapDungeonRoom[] = [];
+  for (const [mapId, raw] of Object.entries(rooms)) {
+    const r = rec(raw);
+    const x = num(r?.x);
+    const y = num(r?.y);
+    if (x === null || y === null || (num(r?.z) ?? 0) !== z) continue;
+    all.push({
+      mapId: Number(mapId),
+      x,
+      y,
+      name: str(r?.n),
+      icon: num(r?.i),
+    });
+  }
+  let step = 0;
+  for (const r of all) step = gcd(gcd(step, r.x), r.y);
+  const k = step > 1 ? step : 1;
+  const scaled = all.map((r) => ({ ...r, x: r.x / k, y: r.y / k }));
+  return {
+    id,
+    name: str(d.n) ?? "",
+    rooms: scaled,
+    current: {
+      x: (num(here.x) ?? 0) / k,
+      y: (num(here.y) ?? 0) / k,
+      name: str(here.n),
+    },
+  };
+}
+
+/**
+ * Objetivos por cumplir de las misiones en curso con coordenadas en el lang (`Q.o[id].x/y`,
+ * `QuestObjective.as:65-72`). Cada misión aporta los de su último `QS`; las que no se han
+ * abierto en el diario aún no tienen detalle.
+ */
+export function selectWorldMapQuests(
+  state: SessionState,
+  lang: LangData,
+): readonly WorldMapMarker[] {
+  const list = state.quests.list;
+  if (list === null) return NO_QUESTS;
+  const q = rec(rec(lang.quests)?.Q);
+  const out: WorldMapMarker[] = [];
+  for (const entry of list) {
+    if (entry.done) continue;
+    const detail = state.quests.details.get(entry.id);
+    if (detail === undefined) continue;
+    const title = str(rec(q?.q)?.[String(entry.id)]) ?? String(entry.id);
+    for (const o of detail.objectives) {
+      if (o.done) continue;
+      const lo = rec(rec(q?.o)?.[String(o.id)]);
+      const x = num(lo?.x);
+      const y = num(lo?.y);
+      if (x === null || y === null) continue;
+      out.push({ x, y, label: title });
+    }
+  }
+  return out.length === 0 ? NO_QUESTS : out;
+}
+
+/** Vista del mapa del mundo: continente, posición, misiones, lugares y plano de mazmorra. */
 export function selectWorldMapView(
   state: SessionState,
   lang: LangData,
 ): WorldMapView {
+  const { hints, categories } = selectWorldMapHints(lang);
   return {
     model: selectWorldMap(lang),
     me: locatePlayer(state, lang),
-    quests: NO_QUESTS,
+    quests: selectWorldMapQuests(state, lang),
+    hints,
+    hintCategories: categories,
+    dungeon: selectWorldMapDungeon(state, lang),
   };
 }

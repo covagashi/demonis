@@ -26,7 +26,7 @@ citan `sprints/...` se refieren a esas versiones.
 | [49](sprint-49-gremio-casas-monturas.md) Gremio, casas y monturas | W11 | HECHO (10-nov) |
 | [50](sprint-50-combate.md) Combate | W11 | HECHO (10-nov) |
 | [51](sprint-51-hud-chat.md) HUD y chat | W11 | HECHO (10-nov) |
-| [52](sprint-52-mundo-contenido.md) Mundo y contenido | W11 | PENDIENTE |
+| [52](sprint-52-mundo-contenido.md) Mundo y contenido | W11 | HECHO (11-nov) |
 | [53](sprint-53-cierre-paridad.md) Cierre de la paridad y puerta de lanzamiento | W11 | PENDIENTE |
 
 Orden: 35 y 36; después 37 a 42 en cualquier orden (el 40 no depende de nada y el 41 solo del

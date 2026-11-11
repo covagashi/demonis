@@ -1,0 +1,37 @@
+/*
+ * Cinemática (sprint 52, H29): fondo negro sobre la zona del mapa (`_mcBackground`; el SWF mide lo
+ * que el mapa, 742 × 432 del escenario de 742 × 556) y el banner queda visible (`banner: true`).
+ */
+.root {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(1280 * var(--u));
+  height: calc(650 * var(--u));
+  z-index: var(--z-window);
+  display: grid;
+  place-items: center;
+  background: var(--c-black);
+}
+
+/* Absoluto: en la rejilla, `height: 100%` no se resuelve y el vídeo crecería con su proporción. */
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.loading {
+  position: absolute;
+  margin: 0;
+  font-size: calc(18 * var(--u));
+  color: var(--c-white);
+}
+
+.skip {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+}

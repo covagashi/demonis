@@ -9,11 +9,13 @@ import type { Intent } from "../intents/types";
 import type { LangData } from "../lang/types";
 import { NPC_ACTION_TALK, selectNpcActions } from "./npcActions";
 
-/** Acción solo de interfaz: `whisperTo` pone `/w <nombre> ` en la entrada del chat. */
-export interface MenuUiAction {
-  type: "whisperTo";
-  name: string;
-}
+/**
+ * Acción solo de interfaz: `whisperTo` pone `/w <nombre> ` en la entrada del chat;
+ * `chooseDirection` abre las flechas de orientación (`DirectionChooser`, sprint 52).
+ */
+export type MenuUiAction =
+  | { type: "whisperTo"; name: string }
+  | { type: "chooseDirection" };
 
 export interface MenuItem {
   id: string;
@@ -82,7 +84,28 @@ function emoteName(lang: LangData, id: number): string | null {
  * Menú del personaje propio: un gesto por entrada, «Sentarse» primero, en el orden de `eL`. En
  * pelea el servidor no admite gestos (`game/GameClient.java:6113-6114`).
  */
-function selfMenu(ctx: ActorMenuContext): MenuItem[] {
+function selfMenu(actor: Actor, ctx: ActorMenuContext): MenuItem[] {
+  // Sprint 52 (H51): tumba o, si no, orientación (`GameManager.as:1336-1345`).
+  const tomb = actor.wire.type === "player" && actor.wire.dead;
+  const own: MenuItem[] = tomb
+    ? [
+        {
+          id: "freeSoul",
+          label: langText(ctx.lang, "FREE_MY_SOUL") ?? "Liberar mi alma",
+          intent: { type: "freeSoul" },
+        },
+      ]
+    : ctx.inFight
+      ? []
+      : [
+          {
+            id: "direction",
+            label:
+              langText(ctx.lang, "CHANGE_DIRECTION") ??
+              "Cambiar su orientación",
+            ui: { type: "chooseDirection" },
+          },
+        ];
   const known = ctx.emotes ?? [];
   const ids = [
     ...known.filter((id) => id === EMOTE_SIT),
@@ -110,7 +133,13 @@ function selfMenu(ctx: ActorMenuContext): MenuItem[] {
     }
     return { id: itemId, label, intent: { type: "useEmote", emote: id } };
   });
-  return [...shop, ...emotes];
+  return [...shop, ...own, ...emotes];
+}
+
+/** Texto de `lang.lang[clave]`, o `null`. */
+function langText(lang: LangData, key: string): string | null {
+  const v = rec(lang.lang)?.[key];
+  return typeof v === "string" && v !== "" ? v : null;
 }
 
 /** Nombre de la habilidad (`lang.skills.SK[id].d`), o `Habilidad <id>`. */
@@ -176,7 +205,7 @@ function fightPlayerMenu(actor: Actor, ctx: ActorMenuContext): MenuItem[] {
 
 function playerMenu(actor: Actor, ctx: ActorMenuContext): MenuItem[] {
   if (actor.wire.type !== "player") return [];
-  if (actor.id === ctx.selfId) return selfMenu(ctx);
+  if (actor.id === ctx.selfId) return selfMenu(actor, ctx);
   const name = actor.wire.name;
   if (ctx.inFight) return fightPlayerMenu(actor, ctx);
   const invite: MenuItem = ctx.availableIntents.has("partyInvite")
@@ -214,6 +243,12 @@ function playerMenu(actor: Actor, ctx: ActorMenuContext): MenuItem[] {
     exchange,
     challenge,
     ...craftEntries(actor, ctx),
+    // Sprint 52 (H30): `WHOIS` (`BW<nombre>`, `GameManager.as:1358-1361`).
+    {
+      id: "whois",
+      label: langText(ctx.lang, "WHOIS") ?? "Informaciones",
+      intent: { type: "whoIs", name },
+    },
   ];
 }
 

@@ -116,12 +116,29 @@ export function reduceCellMark(
   );
 }
 
+/** `GDE`: fotograma del objeto externo de cada celda (`setObjectExternalFrame`, `GameIn.as:758-773`). */
+export function reduceExternalFrames(
+  state: SessionState,
+  packet: PacketOf<"map.externalFrames">,
+): SessionState {
+  const scene = state.world.mapScene;
+  const prev = scene.externalFrames ?? new Map<number, number>();
+  if (packet.entries.every((e) => prev.get(e.cell) === e.frame)) return state;
+  const externalFrames = new Map(prev);
+  for (const e of packet.entries) externalFrames.set(e.cell, e.frame);
+  return withScene(state, { ...scene, externalFrames });
+}
+
 /** Cada `GDM` corto vacía la escena: los paquetes del mapa nuevo llegan después. */
 export function clearMapSceneOnNewMap(state: SessionState): SessionState {
-  const { fightFlags, fightTeams, groundObjects, cellMarks } =
+  const { fightFlags, fightTeams, groundObjects, cellMarks, externalFrames } =
     state.world.mapScene;
   if (
-    fightFlags.size + fightTeams.size + groundObjects.size + cellMarks.size ===
+    fightFlags.size +
+      fightTeams.size +
+      groundObjects.size +
+      cellMarks.size +
+      (externalFrames?.size ?? 0) ===
     0
   ) {
     return state;

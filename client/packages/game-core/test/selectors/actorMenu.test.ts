@@ -38,6 +38,8 @@ describe("buildActorMenu", () => {
       "partyInvite",
       "exchange",
       "challenge",
+      // Sprint 52 (H30): «Informaciones» (`BW<nombre>`).
+      "whois",
     ]);
     const [whisper, invite, exchange, challenge] = menu;
     expect(whisper).toMatchObject({
@@ -133,6 +135,8 @@ describe("buildActorMenu", () => {
         "Modo mercante",
         { type: "merchantMode", confirm: false },
       ],
+      // Sprint 52 (H51): la orientación abre las flechas, no lleva intención.
+      ["direction", "Cambiar su orientación", undefined],
       ["sit", "Sentarse", { type: "useEmote", emote: 1 }],
       ["emote.3", "Aplaudir", { type: "useEmote", emote: 3 }],
       ["emote.7", "Gesto 7", { type: "useEmote", emote: 7 }],
@@ -142,6 +146,7 @@ describe("buildActorMenu", () => {
     expect(buildActorMenu(self, ctx()).map((m) => m.id)).toEqual([
       "store",
       "merchantMode",
+      "direction",
     ]);
   });
 

@@ -6,6 +6,7 @@
  * (`state/serverTime.ts`).
  */
 
+import type { TutorialState } from "../tutorial/types";
 import { type CraftSystemsState, createCraftSystemsState } from "./craft";
 import {
   type CraftersSystemsState,
@@ -31,7 +32,34 @@ export interface WorldSystemsState
   document: string | null;
   /** Tasa del modo mercante pendiente de confirmar (`Eq1|1|<tasa>`, sprint 47 H21). */
   merchantTax: number | null;
+  /** Minijuego del PNJ de pago en curso (`TC`, sprint 52 H17); `null` sin minijuego. */
+  tutorial: TutorialState | null;
+  /**
+   * Pregunta de boda al personaje (`GA;617;<A>;<A>,<B>,<sacerdote>`, sprint 52 H51): `refId` es el
+   * id que vuelve en `GA618`/`GA619` (`GameActionsEx.as:234-246`); `null` sin pregunta.
+   */
+  marriage: { refId: number; askedId: number; otherId: number } | null;
+  /**
+   * Respuestas de la consola de MJ (`BAT<nivel>|0||<texto>`, sprint 52 H30), las últimas
+   * `GM_CONSOLE_MAX` con un `seq` creciente (`dofus/aks/Basics.as:237-330`).
+   */
+  gmConsole: readonly GmConsoleLine[];
+  /**
+   * Cinemática en pantalla (`GA;2;<id>;<n>`, sprint 52 H29): `clips/cinematics/<n>.swf` en
+   * `cinematics/<n>.mp4` (`GameActionsEx.as:179-201`); `seq` distingue dos seguidas iguales.
+   */
+  cinematic: { id: number; seq: number } | null;
 }
+
+/** Línea de la consola de MJ: `level` 0 a 3 (`BAT`: info, error, aviso, MJ). */
+export interface GmConsoleLine {
+  seq: number;
+  at: number;
+  level: number;
+  text: string;
+}
+
+export const GM_CONSOLE_MAX = 300;
 
 export function createWorldSystemsState(): WorldSystemsState {
   return {
@@ -45,5 +73,9 @@ export function createWorldSystemsState(): WorldSystemsState {
     serverTime: createServerTimeState(),
     document: null,
     merchantTax: null,
+    tutorial: null,
+    marriage: null,
+    gmConsole: [],
+    cinematic: null,
   };
 }

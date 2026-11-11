@@ -33,6 +33,13 @@ export interface MapSceneState {
   fightList: readonly FightListEntry[] | null;
   /** Luchadores por pelea (`fD`). */
   fightDetails: ReadonlyMap<number, FightDetailsPacket["teams"]>;
+  /**
+   * Fotograma del objeto externo por celda (`GDE`, sprint 52 H51): el cercado lo manda cuando un
+   * dragopavo usa un objeto de crianza. En los SWF de esos objetos (`clips/items/93`) el fotograma
+   * pedido (4, el último: 2) es igual al primero (comprobado con ffdec en `93/10.swf`), así que el
+   * mundo no cambia la imagen; se guarda para que el estado siga al Flash.
+   */
+  externalFrames?: ReadonlyMap<number, number>;
 }
 
 export interface MapSceneSystemsState {

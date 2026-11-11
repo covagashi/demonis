@@ -6,7 +6,13 @@ import {
   type SessionState,
   selectCharacterList,
 } from "@dc/game-core";
-import { Button, t, useActiveSession, useActiveSessionDo } from "@dc/ui";
+import {
+  Button,
+  Dialog,
+  t,
+  useActiveSession,
+  useActiveSessionDo,
+} from "@dc/ui";
 import {
   type KeyboardEvent,
   type ReactElement,
@@ -122,6 +128,8 @@ export function CharacterSelectScreen(): ReactElement {
   const [selected, setSelected] = useState<number | null>(null);
   const [creating, setCreating] = useState(false);
   const [deleting, setDeleting] = useState<CharacterListItem | null>(null);
+  // Sprint 52 (H51): «Reiniciar» de un personaje muerto del modo heroico (`AR`).
+  const [resetting, setResetting] = useState<CharacterListItem | null>(null);
   const rowRef = useRef<HTMLDivElement>(null);
   const loading = characters === null;
 
@@ -307,6 +315,15 @@ export function CharacterSelectScreen(): ReactElement {
         >
           {t("characters.delete")}
         </Button>
+        {current?.dead === true && (
+          <Button
+            className={shared.secondary}
+            data-testid="character-reset"
+            onClick={() => setResetting(current)}
+          >
+            {t("characters.reset")}
+          </Button>
+        )}
         <Button
           className={shared.primary}
           disabled={current === null || current.dead}
@@ -315,6 +332,21 @@ export function CharacterSelectScreen(): ReactElement {
           {t("characters.play")}
         </Button>
       </div>
+
+      <Dialog
+        open={resetting !== null}
+        title={t("characters.reset")}
+        description={t("characters.resetQuestion")}
+        confirmLabel={t("characters.reset")}
+        tone="danger"
+        onCancel={() => setResetting(null)}
+        onConfirm={() => {
+          if (resetting !== null) {
+            send({ type: "resetCharacter", characterId: resetting.id });
+          }
+          setResetting(null);
+        }}
+      />
 
       {deleting !== null && (
         <DeleteDialog

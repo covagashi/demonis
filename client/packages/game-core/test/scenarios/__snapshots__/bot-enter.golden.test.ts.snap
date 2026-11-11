@@ -14238,11 +14238,13 @@ exports[`scenario bot-enter-dctest1 > scenario bot-enter-dctest1 matches snapsho
     },
   },
   "world": {
+    "cinematic": null,
     "codePad": null,
     "codeWrongCount": 0,
     "craft": null,
     "crafterBook": null,
     "document": null,
+    "gmConsole": [],
     "harvest": null,
     "houseDialog": null,
     "houseGuild": null,
@@ -14256,6 +14258,7 @@ exports[`scenario bot-enter-dctest1 > scenario bot-enter-dctest1 matches snapsho
       "fightTeams": [],
       "groundObjects": [],
     },
+    "marriage": null,
     "merchantTax": null,
     "mount": {
       "equipped": null,
@@ -14270,6 +14273,7 @@ exports[`scenario bot-enter-dctest1 > scenario bot-enter-dctest1 matches snapsho
       "offsetMs": null,
       "requestedAt": null,
     },
+    "tutorial": null,
     "zaap": null,
   },
   "worldEntry": {

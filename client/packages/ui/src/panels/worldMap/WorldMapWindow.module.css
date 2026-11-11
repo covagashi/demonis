@@ -120,3 +120,27 @@
   font-size: var(--fs-xs);
   color: var(--c-text-muted);
 }
+
+/* Sprint 52 (H63): casillas de las categorías de lugares, dos por fila, con su color. */
+.categories {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(2 * var(--u)) var(--space-2);
+}
+
+.category {
+  display: flex;
+  align-items: center;
+  gap: calc(4 * var(--u));
+  min-width: 0;
+  font-size: calc(11 * var(--u));
+}
+
+.category::before {
+  flex: none;
+  width: calc(8 * var(--u));
+  height: calc(8 * var(--u));
+  content: "";
+  background: var(--swatch);
+  border-radius: 50%;
+}

@@ -31,16 +31,20 @@ const VIEW: WorldMapView = {
   model: selectWorldMap(LANG),
   me: { mapId: 114, x: 14, y: -19, name: "Astrub (Ciudad de Astrub)" },
   quests: [],
+  hints: [],
+  hintCategories: [],
+  dungeon: null,
 };
 
 function mount(
   onMark = vi.fn(),
   onAutopilotTo?: (x: number, y: number) => AutopilotResult,
+  view: WorldMapView = VIEW,
 ): HTMLElement {
   render(
     <WindowManager store={memoryStore()}>
       <WorldMapWindow
-        view={VIEW}
+        view={view}
         onMark={onMark}
         {...(onAutopilotTo === undefined ? {} : { onAutopilotTo })}
         onClose={vi.fn()}
@@ -175,5 +179,63 @@ describe("WorldMapWindow", () => {
   it("WorldMapWindow without autopilot handler hides the Ir a block", () => {
     mount();
     expect(screen.queryByRole("button", { name: "Ir" })).toBeNull();
+  });
+
+  it("sprint 52 (H63): places layer shows a checkbox per category with places and their names on hover", () => {
+    const view: WorldMapView = {
+      ...VIEW,
+      hints: [
+        { x: 14, y: -19, gfx: 410, name: "Zaap de Astrub", category: 4 },
+        { x: 3, y: -19, gfx: 301, name: "Taller de herrero", category: 3 },
+      ],
+      hintCategories: [
+        { id: 3, name: "Talleres", color: "Green" },
+        { id: 4, name: "Varios", color: "Beige" },
+        { id: 5, name: "Territorios de conquista", color: "Red" },
+      ],
+    };
+    const canvas = mount(vi.fn(), undefined, view);
+    const places = screen.getByTestId("worldmap-places");
+    // La 5 no tiene lugares en el continente: no sale.
+    expect(places.textContent).toContain("Talleres");
+    expect(places.textContent).toContain("Varios");
+    expect(places.textContent).not.toContain("conquista");
+    fireEvent.pointerMove(canvas, pointOf(canvas, 14, -19));
+    expect(
+      screen.getAllByTestId("worldmap-hint").map((n) => n.textContent),
+    ).toEqual(["Zaap de Astrub"]);
+    // Apagar «Varios» quita el nombre del lugar.
+    fireEvent.click(screen.getByRole("checkbox", { name: "Varios" }));
+    fireEvent.pointerMove(canvas, pointOf(canvas, 13, -19));
+    fireEvent.pointerMove(canvas, pointOf(canvas, 14, -19));
+    expect(screen.queryAllByTestId("worldmap-hint")).toEqual([]);
+    fireEvent.click(screen.getByRole("checkbox", { name: "Varios" }));
+  });
+
+  it("sprint 52 (H63): inside a dungeon the window opens on the dungeon plan and toggles back", () => {
+    const view: WorldMapView = {
+      ...VIEW,
+      dungeon: {
+        id: 1,
+        name: "Mazmorra Jalató",
+        rooms: [
+          { mapId: 2073, x: 0, y: 0, name: "Sala 1", icon: 900 },
+          { mapId: 2074, x: 1, y: 0, name: "Sala 2", icon: null },
+        ],
+        current: { x: 1, y: 0, name: "Sala 2" },
+      },
+    };
+    mount(vi.fn(), undefined, view);
+    const hover = screen.getByTestId("worldmap-hover");
+    expect(hover.textContent).toContain("Mazmorra Jalató");
+    const toggle = screen.getByTestId("worldmap-dungeon");
+    expect(toggle.textContent).toBe("Mapa del mundo");
+    fireEvent.click(toggle);
+    expect(screen.getByTestId("worldmap-dungeon").textContent).toBe(
+      "Plano de la mazmorra",
+    );
+    expect(screen.getByTestId("worldmap-hover").textContent).not.toContain(
+      "Jalató",
+    );
   });
 });

@@ -162,6 +162,20 @@ export const EMIT_CASES: readonly EmitCase[] = [
     sample: "BABATP 8954 145",
   },
   {
+    name: "out.basic.tutorialEnd",
+    // Sprint 52 (H17): `TV<lista>[|<celda>|<dir>]`.
+    match: /^TV(\d)(?:\|(\d+)\|(\d+))?$/,
+    build: (m) =>
+      m[2] === undefined
+        ? out.basic.tutorialEnd(Number(g(m, 1)))
+        : out.basic.tutorialEnd(
+            Number(g(m, 1)),
+            Number(g(m, 2)),
+            Number(g(m, 3)),
+          ),
+    sample: "TV0|213|7",
+  },
+  {
     name: "out.basic.date",
     match: /^BD$/,
     build: () => out.basic.date(),

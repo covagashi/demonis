@@ -6,6 +6,9 @@
 export type ChatInputResult =
   | { kind: "send"; dest: string; text: string }
   | { kind: "setDefault"; dest: string }
+  /** Comando que no es un mensaje (sprint 52, H30): `/whois`, `/whoami`, `/away`, `/invisible`. */
+  | { kind: "command"; command: "whois"; name: string }
+  | { kind: "command"; command: "away" | "invisible" }
   | {
       kind: "error";
       reason: "unknownCommand" | "missingName" | "empty";
@@ -58,6 +61,18 @@ export function parseChatInput(
     const body = split[2] ?? "";
     if (body === "") return EMPTY;
     return { kind: "send", dest: split[1] ?? "", text: body };
+  }
+  // `ChatConsoleParser.as:197-206,355-360`.
+  if (command === "whoami")
+    return { kind: "command", command: "whois", name: "" };
+  if (command === "whois") {
+    const name = rest.trim().split(/\s+/u)[0] ?? "";
+    return name === ""
+      ? { kind: "error", reason: "missingName" }
+      : { kind: "command", command: "whois", name };
+  }
+  if (command === "away" || command === "invisible") {
+    return { kind: "command", command };
   }
   if (THINK.has(command)) {
     return rest === ""

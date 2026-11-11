@@ -186,6 +186,20 @@ abandono de `FightEnd.kt` solo mandaba el texto «Tu recaudador gana la victoria
 `record-sprint49.ts boosts collector`: `gITp+-10000|13;Dcdos;30;0;` y, tras el `GQ` de Dcdos, `gAS2o,z|-1|-1|2`
 (`fixtures/golden/guild/collector-defense.jsonl`, regrabado).
 
+
+## ~~La ruleta del bouftou (respuesta 1273) contesta «Sin dev»~~ RESUELTO (11-nov-2026, sprint 52)
+
+La acción 36 (`Demonis/02-game/src/other/Action.java:1249-1294`) cobra un minijuego de la tabla `tutoriel` y sale con
+«Pas dev» si no tiene acción de inicio (`:1265-1268`). La única respuesta que la usa, la 1273 del PNJ 408 del mapa 3336,
+paga la ruleta (`tutoriel` 30, o la 31 una vez de cada 200), que no tiene acción de inicio ni premios en la base, así que
+nunca se jugaba aunque su guion está en el retrocliente (`data/tutorials/30_7001010000.swf`). Además, al recibir `TV1`
+el premio vacío lanzaba una excepción (`game/GameClient.java:10210-10241`, `getReward().get(0).apply` sobre `null`).
+Arreglado en `server/game/src/other/Action.kt` (la acción de inicio es opcional) y
+`server/game/src/game/handler/TrollFairPackets.kt` (premio ausente o vacío: nada). Probado con `record-sprint52.ts`:
+`DR1646|1273` da `Im046;100` y `TC30|7001010000`; el cliente contesta `TV0|213|7` al acabar el guion o al abandonarlo, y
+el personaje vuelve a hablar con el PNJ (`DQ`; durante el minijuego, `ERES`) y a andar
+(`fixtures/golden/tutorial/roulette.jsonl`).
+
 ## ~~`OM` de equipar y desequipar no hace nada: bloque convertido en lambda sin invocar~~ RESUELTO (23-oct-2026, con permiso del usuario)
 
 Arreglado en `server/game/src/game/GameClient.kt:1505` con `run { }` (el bloque anónimo de `GameClient.java:9077`); `server/tools/audit/lambda-blocks.py` vigila ahora los bloques sueltos (era el único del servidor). E2E `sprint21 equip ring round trip` en verde. Texto original:

@@ -12,7 +12,12 @@ import { t } from "../../i18n";
 import { useShortcut } from "../../shortcuts/useShortcut";
 import { chatPrefill } from "./bus";
 import { ChatFilters, isGroupChecked } from "./ChatFilters";
-import { ChatInput, type ChatSmileys, type SayRequest } from "./ChatInput";
+import {
+  type ChatCommand,
+  ChatInput,
+  type ChatSmileys,
+  type SayRequest,
+} from "./ChatInput";
 import { ChatLog } from "./ChatLog";
 import styles from "./ChatPanel.module.css";
 import { ChatTabs } from "./ChatTabs";
@@ -28,6 +33,8 @@ export interface ChatPanelProps {
   /** Sin conexión: entrada deshabilitada. */
   connected?: boolean;
   onSay: (request: SayRequest) => IntentResult;
+  /** `/whois`, `/whoami`, `/away` e `/invisible` (sprint 52). */
+  onCommand?: (command: ChatCommand) => IntentResult;
   onSetChannel: (letter: string, on: boolean) => void;
   onPosition?: (x: number, y: number) => void;
   onInviteToParty?: (name: string) => void;
@@ -130,6 +137,7 @@ export function ChatPanel({
   ownName,
   connected = true,
   onSay,
+  onCommand,
   onSetChannel,
   onPosition,
   onInviteToParty,
@@ -336,6 +344,7 @@ export function ChatPanel({
           }
           return result;
         }}
+        {...(onCommand === undefined ? {} : { onCommand })}
         target={tabTarget(tab)}
         onChannelChange={(dest) => {
           const next = tabForChannel(dest);

@@ -42,6 +42,7 @@ import {
   reduceExchangeShopResult,
   reduceExchangeStorageMove,
 } from "./reducers/exchange";
+import { reduceGmConsole, reduceWhoIs } from "./reducers/gm";
 import { reduceGuild } from "./reducers/guild";
 import {
   reduceHdvHistory,
@@ -105,6 +106,7 @@ import {
   reduceActorAccessories,
   reduceActorEmote,
   reduceCellMark,
+  reduceExternalFrames,
   reduceFightDetails,
   reduceFightFlagAdd,
   reduceFightFlagRemove,
@@ -167,6 +169,7 @@ import { reduceSecureCraft } from "./state/secureCraft";
 import { reduceServerTime } from "./state/serverTime";
 import type { SessionState } from "./state/types";
 import { reduceWorldEntry } from "./state/worldEntry";
+import { tutorialLoading } from "./tutorial/engine";
 
 function reducePacket(
   state: SessionState,
@@ -249,6 +252,11 @@ function reducePacket(
       return reduceFightFlagRemove(state, packet);
     case "map.fightTeam":
       return reduceFightTeam(state, packet);
+    case "map.externalFrames":
+      return reduceExternalFrames(state, packet);
+    // `AC`: el Flash no lo atiende; lo que cambia llega con `SL`, `As` y `GM` (sprint 52).
+    case "char.classChanged":
+      return state;
     case "map.groundObjects":
       return reduceGroundObjects(state, packet);
     case "map.cellMark":
@@ -269,6 +277,12 @@ function reducePacket(
       return reduceSpellUpgradeError(state);
     case "spell.forget":
       return reduceSpellForget(state, packet);
+    case "basic.console":
+      return reduceGmConsole(state, packet, now);
+    case "basic.whois":
+      return reduceWhoIs(state, packet, now);
+    case "tutorial.create":
+      return tutorialLoading(state, packet.key, packet.id, now);
     case "document.open":
       return { ...state, world: { ...state.world, document: packet.key } };
     case "document.close":

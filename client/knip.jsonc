@@ -8,7 +8,15 @@
     "duplicates": "warn"
   },
   // Binarios del sistema que el pipeline y tools/rules-ref lanzan como procesos; `magick`, ImageMagick de parity-pairs (sprint 33).
-  "ignoreBinaries": ["php", "uv", "java", "javac", "magick"],
+  "ignoreBinaries": [
+    "php",
+    "uv",
+    "java",
+    "javac",
+    "magick",
+    "ffmpeg",
+    "ffprobe"
+  ],
   "ignore": [
     // Material de investigación y scripts de documentación, fuera del código.
     "docs/research/**",

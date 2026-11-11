@@ -109,3 +109,40 @@
   pointer-events: none;
   z-index: 2;
 }
+
+/* Sprint 52 (H51): flechas de orientación alrededor del personaje (`DirectionChooser`). */
+.world-direction {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.world-direction-ring {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.world-direction-arrow {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--c-white);
+  cursor: pointer;
+  background: var(--c-wood-600);
+  border: 2px solid var(--c-parch-200);
+  border-radius: 50%;
+  box-shadow: 0 2px 6px var(--c-shade-45);
+  transform: translate(-50%, -50%);
+}
+
+.world-direction-arrow:hover,
+.world-direction-arrow:focus-visible {
+  background: var(--c-accent);
+  outline: none;
+}

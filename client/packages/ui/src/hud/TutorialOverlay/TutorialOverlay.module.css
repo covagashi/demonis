@@ -1,0 +1,55 @@
+/* Capa del minijuego: no bloquea los clics del mapa salvo en el botón. */
+.root {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* `CenterText`: texto blanco con contorno negro y, con `background`, franja oscura. */
+.center {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  max-width: calc(560 * var(--u));
+  padding: calc(10 * var(--u)) calc(28 * var(--u));
+  font-size: calc(22 * var(--u));
+  font-weight: var(--fw-bold);
+  color: var(--c-white);
+  text-align: center;
+  text-shadow:
+    0 0 calc(3 * var(--u)) var(--c-shade-65),
+    0 var(--bw-1) 0 var(--c-shade-65);
+  transform: translate(-50%, -50%);
+}
+
+.center[data-background="true"] {
+  background: var(--c-shade-45);
+  border-radius: calc(8 * var(--u));
+}
+
+/* Cuenta atrás (`_ccChrono` del banner). */
+.chrono {
+  position: absolute;
+  top: calc(72 * var(--u));
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: calc(56 * var(--u));
+  height: calc(56 * var(--u));
+  font-size: calc(26 * var(--u));
+  font-weight: var(--fw-bold);
+  color: var(--c-white);
+  background: var(--c-wood-600);
+  border: var(--bw-3) solid var(--c-parch-200);
+  border-radius: 50%;
+  box-shadow: 0 calc(6 * var(--u)) calc(18 * var(--u)) var(--c-shade-45);
+  transform: translateX(-50%);
+}
+
+.cancel {
+  position: absolute;
+  top: calc(12 * var(--u));
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}

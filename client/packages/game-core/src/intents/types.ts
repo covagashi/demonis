@@ -13,6 +13,7 @@ import type { Effect } from "../session/autoReplies";
 import type { FmStopReason } from "../state/fm";
 import type { HeroTeamAction } from "../state/heroTeam";
 import type { GuildTabName, Language, SessionState } from "../state/types";
+import type { TutorialEvent, TutorialScript } from "../tutorial/types";
 
 export interface LoginIntent {
   type: "login";
@@ -123,6 +124,79 @@ export interface UseEmoteIntent {
 export interface UseSmileyIntent {
   type: "useSmiley";
   smiley: number;
+}
+
+/** Guion del minijuego ya cargado, o `null` si no se pudo leer (sprint 52, H17). */
+export interface TutorialStartIntent {
+  type: "tutorialStart";
+  /** Clave del `TC` (`<id>_<versión>`). */
+  key: string;
+  script: TutorialScript | null;
+  /** Aviso del chat cuando `script` es `null` (`NO_TUTORIALDATA_FILE`). */
+  errorText?: string;
+}
+
+/** `eD<dir>`: orientación del personaje (sprint 52, H51). */
+export interface SetDirectionIntent {
+  type: "setDirection";
+  dir: number;
+}
+
+/** `GF`: liberar el alma desde la tumba. */
+export interface FreeSoulIntent {
+  type: "freeSoul";
+}
+
+/** Respuesta a la pregunta de boda (`GA618`/`GA619`). */
+export interface AnswerMarriageIntent {
+  type: "answerMarriage";
+  accept: boolean;
+}
+
+/** Fin o salto de la cinemática (`onCinematicFinished`); no manda nada. */
+export interface CinematicEndIntent {
+  type: "cinematicEnd";
+}
+
+/** `BW<nombre>`: ¿quién es? (vacío: uno mismo). */
+export interface WhoIsIntent {
+  type: "whoIs";
+  name: string;
+}
+
+/** `BYA` o `BYI`: cambia el estado ausente o invisible. */
+export interface PlayerStateIntent {
+  type: "playerState";
+  state: "away" | "invisible";
+}
+
+/** `BaM<x>,<y>`: teletransporte de MJ a unas coordenadas. */
+export interface GmMoveIntent {
+  type: "gmMove";
+  x: number;
+  y: number;
+}
+
+/** `AR<id>`: reiniciar un personaje muerto del modo heroico. */
+export interface ResetCharacterIntent {
+  type: "resetCharacter";
+  characterId: number;
+}
+
+/** Paso del reloj del minijuego (`attachTutorialDriver`). */
+export interface TutorialTickIntent {
+  type: "tutorialTick";
+}
+
+/** Clic en una celda o un actor mientras dura el minijuego. */
+export interface TutorialClickIntent {
+  type: "tutorialClick";
+  event: TutorialEvent;
+}
+
+/** Abandono del minijuego (botón «Salir del modo guía» o cierre). */
+export interface TutorialCancelIntent {
+  type: "tutorialCancel";
 }
 
 /** Clic en una celda fuera de pelea (sprint 14, `intents/move.ts`). */
@@ -1270,6 +1344,18 @@ export type Intent =
   | RequestServerTimeIntent
   | UseEmoteIntent
   | UseSmileyIntent
+  | SetDirectionIntent
+  | FreeSoulIntent
+  | AnswerMarriageIntent
+  | ResetCharacterIntent
+  | WhoIsIntent
+  | CinematicEndIntent
+  | PlayerStateIntent
+  | GmMoveIntent
+  | TutorialStartIntent
+  | TutorialTickIntent
+  | TutorialClickIntent
+  | TutorialCancelIntent
   | SwitchCharacterIntent
   | CloseDocumentIntent
   | AttributeGiftIntent

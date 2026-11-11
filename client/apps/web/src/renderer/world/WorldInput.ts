@@ -534,6 +534,9 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
   };
 
   // ---- Eventos del mundo ----
+  const inTutorial = (): boolean =>
+    deps.getState()?.world?.tutorial?.phase === "running";
+
   const moveIntent = (cell: number): Intent =>
     deps.getIgnoreFastClicks?.() === false
       ? { type: "moveTo", cell, allowFast: true }
@@ -546,6 +549,11 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
       return;
     }
     if (e.button !== 0 || e.cellId === null) return;
+    // Sprint 52 (H17): en un minijuego el clic lo atiende el guion (`moveTo` manda `YAC` y no anda).
+    if (inTutorial()) {
+      deps.run(moveIntent(e.cellId));
+      return;
+    }
     // Sprint 47 (H19): las espadas de una pelea (`Gc+`) abren «Peleas del mapa» en vez de andar.
     const flags = deps.getState()?.world.mapScene.fightFlags;
     const cell = e.cellId;
@@ -597,6 +605,13 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
       return;
     }
     if (e.button === 1) return;
+    if (inTutorial()) {
+      deps.run({
+        type: "tutorialClick",
+        event: { code: "OBJECT_RELEASE", cell, objectId: null },
+      });
+      return;
+    }
     let menu: ReturnType<typeof selectObjectMenu>;
     try {
       menu = selectObjectMenu(state, deps.getLang(), cell, {
@@ -649,6 +664,14 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
         const fighter = fightState.fight.fighters.get(e.actorId);
         fightClick(fightState, fighter?.cell ?? e.cellId, 0);
       }
+      return;
+    }
+    // Sprint 52 (H17): `onSpriteRelease` en un minijuego solo avisa al guion (`DofusBattlefield.as:1544-1548`).
+    if (inTutorial()) {
+      deps.run({
+        type: "tutorialClick",
+        event: { code: "SPRITE_RELEASE", spriteId: e.actorId },
+      });
       return;
     }
     if (e.button === 2) {

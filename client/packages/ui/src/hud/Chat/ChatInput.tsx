@@ -1,6 +1,7 @@
 import {
   ANTIFLOOD_MS,
   autoCompleteName,
+  type ChatInputResult,
   type ChatItemRef,
   type IntentResult,
   parseChatInput,
@@ -26,10 +27,15 @@ export interface SayRequest {
   items?: ChatItemRef[];
 }
 
+/** Comando que no es un mensaje (`/whois`, `/whoami`, `/away`, `/invisible`, sprint 52). */
+export type ChatCommand = Extract<ChatInputResult, { kind: "command" }>;
+
 export interface ChatInputProps {
   sessionId: string;
   /** Envía con la intención `say`; el pegamento la despacha a la sesión. */
   onSay: (request: SayRequest) => IntentResult;
+  /** Comandos que no son mensajes; sin ella, «comando desconocido». */
+  onCommand?: (command: ChatCommand) => IntentResult;
   /** Línea local de error (comando desconocido, motivo del rechazo de `say`). */
   onLocalError: (message: string) => void;
   /** Sin conexión: la entrada queda deshabilitada. */
@@ -93,6 +99,7 @@ export function antifloodRemaining(
 export function ChatInput({
   sessionId,
   onSay,
+  onCommand,
   onLocalError,
   connected = true,
   isAdmin = false,
@@ -205,6 +212,18 @@ export function ChatInput({
       } else if (parsed.reason === "missingName") {
         onLocalError(t("hud.chat.error.missingName"));
       }
+      return;
+    }
+    if (parsed.kind === "command") {
+      if (onCommand === undefined) {
+        onLocalError(
+          t("hud.chat.error.unknownCommand", { command: parsed.command }),
+        );
+        return;
+      }
+      const result = onCommand(parsed);
+      if (result.ok) setValue("");
+      else onLocalError(t("hud.chat.error.generic"));
       return;
     }
     if (parsed.kind === "setDefault") {

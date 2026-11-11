@@ -151,3 +151,20 @@ compartido entre mapas se rasteriza una vez. El worker saca del banco cada tanda
 Pasada completa (152 mapas): `UV_THREADPOOL_SIZE=16 pnpm pipeline demonis-modern-terrain --jobs 12`.
 Sin `UV_THREADPOOL_SIZE` sharp codifica como mucho 4 páginas WebP a la vez y la pasada tarda más de
 una hora; los mapas se construyen de 6 en 6 (`MAP_LANES`).
+
+## Minijuegos y cinemáticas (sprint 52)
+
+Dos etapas sueltas, fuera de `all`:
+
+- `pnpm pipeline tutorials` (`src/data/tutorials.ts`): los 114 guiones de `RC/data/tutorials/*.swf` (SWF de datos que
+  asignan `mapID`, `rootBlocID`, `rootExitBlocID`, `canCancel` y `actions` sobre `this`) a
+  `assets-out/data/tutorials.json`, con los bloques de acción, espera y condición de `dofus/datacenter/Tutorial.as`. Los
+  textos `!LOCALIZEDSTRING<n>!` se quedan: los resuelve el cliente con el lang `scripts`. Imprime
+  `tutorials: 114 guiones, 0 errores`.
+- `pnpm pipeline cinematics` (`src/data/cinematics.ts`): las cinemáticas que manda el servidor (3 y 4, el teleférico) de
+  `RC/clips/cinematics/<n>.swf` a `assets-out/cinematics/<n>.mp4` e `index.json`. ffdec (`vendor/ffdec`) saca los
+  fotogramas en PNG y ffmpeg los codifica en H.264 a 20 fps (la velocidad de `loader.swf`). Necesita `ffmpeg` en el PATH.
+  Imprime `cinematics: 2 vídeos, 0 errores`.
+
+Los iconos de los lugares del mapa del mundo (`clips/maps/hints.swf`, un export por gfx) los saca `shapes-icons` a
+`assets-out/icons/hints/<gfx>.svg`.

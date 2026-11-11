@@ -8,9 +8,9 @@ Cruza los catálogos `server-packets.json` y `client-packets.json` (tablas de P 
 
 | Familia | ok | sinGolden | falta | excluido | desconocido | total |
 |---|---:|---:|---:|---:|---:|---:|
-| account | 5 | 1 | 0 | 10 | 0 | 16 |
-| basic | 9 | 3 | 0 | 11 | 0 | 23 |
-| char | 9 | 2 | 0 | 1 | 0 | 12 |
+| account | 5 | 2 | 0 | 9 | 0 | 16 |
+| basic | 18 | 2 | 0 | 3 | 0 | 23 |
+| char | 9 | 3 | 0 | 0 | 0 | 12 |
 | chat | 6 | 0 | 0 | 0 | 0 | 6 |
 | conquest | 0 | 0 | 0 | 15 | 0 | 15 |
 | demonis | 39 | 2 | 0 | 36 | 0 | 77 |
@@ -25,15 +25,15 @@ Cruza los catálogos `server-packets.json` y `client-packets.json` (tablas de P 
 | item | 18 | 3 | 0 | 9 | 0 | 30 |
 | job | 13 | 0 | 0 | 0 | 0 | 13 |
 | login | 1 | 0 | 0 | 0 | 0 | 1 |
-| map | 21 | 5 | 0 | 9 | 0 | 35 |
+| map | 21 | 9 | 0 | 5 | 0 | 35 |
 | mount | 22 | 3 | 0 | 0 | 0 | 25 |
 | party | 15 | 0 | 0 | 0 | 0 | 15 |
 | quest | 4 | 0 | 0 | 0 | 0 | 4 |
 | spell | 9 | 5 | 0 | 0 | 0 | 14 |
 | zaap | 9 | 0 | 0 | 4 | 0 | 13 |
-| **total** | 290 | 45 | 0 | 97 | 0 | 432 |
+| **total** | 299 | 50 | 0 | 83 | 0 | 432 |
 
-Resumen por familia: account: 5 ok/1 sinGolden/0 falta/10 excluido/0 desconocido; basic: 9 ok/3 sinGolden/0 falta/11 excluido/0 desconocido; char: 9 ok/2 sinGolden/0 falta/1 excluido/0 desconocido; chat: 6 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; conquest: 0 ok/0 sinGolden/0 falta/15 excluido/0 desconocido; demonis: 39 ok/2 sinGolden/0 falta/36 excluido/0 desconocido; dialog: 6 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; exchange: 26 ok/2 sinGolden/0 falta/0 excluido/0 desconocido; fight: 22 ok/11 sinGolden/0 falta/1 excluido/0 desconocido; friends: 15 ok/2 sinGolden/0 falta/0 excluido/0 desconocido; guild: 25 ok/1 sinGolden/0 falta/0 excluido/0 desconocido; heroes: 0 ok/2 sinGolden/0 falta/0 excluido/0 desconocido; house: 8 ok/1 sinGolden/0 falta/0 excluido/0 desconocido; info: 8 ok/2 sinGolden/0 falta/1 excluido/0 desconocido; item: 18 ok/3 sinGolden/0 falta/9 excluido/0 desconocido; job: 13 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; login: 1 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; map: 21 ok/5 sinGolden/0 falta/9 excluido/0 desconocido; mount: 22 ok/3 sinGolden/0 falta/0 excluido/0 desconocido; party: 15 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; quest: 4 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; spell: 9 ok/5 sinGolden/0 falta/0 excluido/0 desconocido; zaap: 9 ok/0 sinGolden/0 falta/4 excluido/0 desconocido.
+Resumen por familia: account: 5 ok/2 sinGolden/0 falta/9 excluido/0 desconocido; basic: 18 ok/2 sinGolden/0 falta/3 excluido/0 desconocido; char: 9 ok/3 sinGolden/0 falta/0 excluido/0 desconocido; chat: 6 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; conquest: 0 ok/0 sinGolden/0 falta/15 excluido/0 desconocido; demonis: 39 ok/2 sinGolden/0 falta/36 excluido/0 desconocido; dialog: 6 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; exchange: 26 ok/2 sinGolden/0 falta/0 excluido/0 desconocido; fight: 22 ok/11 sinGolden/0 falta/1 excluido/0 desconocido; friends: 15 ok/2 sinGolden/0 falta/0 excluido/0 desconocido; guild: 25 ok/1 sinGolden/0 falta/0 excluido/0 desconocido; heroes: 0 ok/2 sinGolden/0 falta/0 excluido/0 desconocido; house: 8 ok/1 sinGolden/0 falta/0 excluido/0 desconocido; info: 8 ok/2 sinGolden/0 falta/1 excluido/0 desconocido; item: 18 ok/3 sinGolden/0 falta/9 excluido/0 desconocido; job: 13 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; login: 1 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; map: 21 ok/9 sinGolden/0 falta/5 excluido/0 desconocido; mount: 22 ok/3 sinGolden/0 falta/0 excluido/0 desconocido; party: 15 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; quest: 4 ok/0 sinGolden/0 falta/0 excluido/0 desconocido; spell: 9 ok/5 sinGolden/0 falta/0 excluido/0 desconocido; zaap: 9 ok/0 sinGolden/0 falta/4 excluido/0 desconocido.
 
 ## account
 
@@ -41,7 +41,7 @@ Resumen por familia: account: 5 ok/1 sinGolden/0 falta/10 excluido/0 desconocido
 |---|---|---|---|---:|---|
 | `AB` | S→C | `common/SocketManager.java:3037-3090` | account.leaderInfo | 7 | ok |
 | `AB` | C→S | `game/GameClient.java:1961` | hud.boostStat | 1 | ok |
-| `AC` | S→C | `common/SocketManager.java:2935-2938` | - | 0 | excluido |
+| `AC` | S→C | `common/SocketManager.java:2935-2938` | char.classChanged | 0 | sinGolden |
 | `AEc` | C→S | `game/GameClient.java:1769-1774` | - | 0 | excluido |
 | `AEi` | C→S | `game/GameClient.java:859` | - | 0 | excluido |
 | `AI` | S→C | `common/SocketManager.java:2950-2953` | account.playedId | 7 | ok |
@@ -70,15 +70,15 @@ Resumen por familia: account: 5 ok/1 sinGolden/0 falta/10 excluido/0 desconocido
 | `BR` | C→S | `game/GameClient.java:2192` | - | 0 | excluido |
 | `BS` | C→S | - | chat.smiley | 1 | ok |
 | `BT` | S→C | `game/GameClient.java:2239-2248` | basic.serverTime | 3 | ok |
-| `BW` | C→S | `game/GameClient.java:2517` | - | 0 | excluido |
-| `BWK` | S→C | `common/SocketManager.java:2320-2324` | - | 0 | excluido |
-| `BYA` | C→S | `game/GameClient.java:2553` | - | 0 | excluido |
-| `BYI` | C→S | `game/GameClient.java:2553` | - | 0 | excluido |
-| `BaM` | C→S | `game/GameClient.java:2577` | - | 0 | excluido |
-| `TC` | S→C | `other/Action.java:1284` | - | 0 | excluido |
-| `TV` | C→S | `game/GameClient.java:10111` | - | 0 | excluido |
-| `eD` | S→C | `common/SocketManager.java:1419-1424` | actor.direction | 0 | sinGolden |
-| `eD` | C→S | `game/GameClient.java:6016` | - | 0 | excluido |
+| `BW` | C→S | `game/GameClient.java:2517` | basic.whoIs | 2 | ok |
+| `BWK` | S→C | `common/SocketManager.java:2320-2324` | basic.whois | 2 | ok |
+| `BYA` | C→S | `game/GameClient.java:2553` | basic.away | 2 | ok |
+| `BYI` | C→S | `game/GameClient.java:2553` | basic.invisible | 2 | ok |
+| `BaM` | C→S | `game/GameClient.java:2577` | basic.gmMove | 1 | ok |
+| `TC` | S→C | `other/Action.java:1284` | tutorial.create | 2 | ok |
+| `TV` | C→S | `game/GameClient.java:10111` | basic.tutorialEnd | 2 | ok |
+| `eD` | S→C | `common/SocketManager.java:1419-1424` | actor.direction | 2 | ok |
+| `eD` | C→S | `game/GameClient.java:6016` | basic.direction | 1 | ok |
 | `eL` | S→C | `common/SocketManager.java:1419-1424` | char.emotes | 8 | ok |
 | `eU` | C→S | `game/GameClient.java:6030` | basic.emote | 3 | ok |
 | `eUE` | S→C | `common/SocketManager.java:1419-1424` | - | 0 | excluido |
@@ -95,7 +95,7 @@ Resumen por familia: account: 5 ok/1 sinGolden/0 falta/10 excluido/0 desconocido
 | `ALf` | C→S | `game/GameClient.java:2090` | game.characterList | 0 | sinGolden |
 | `AP` | C→S | `game/GameClient.java:1862-1868` | game.requestRandomName | 1 | ok |
 | `AR` | S→C | `common/SocketManager.java:299-303` | account.restrictions | 8 | ok |
-| `AR` | C→S | `game/GameClient.java:2104` | - | 0 | excluido |
+| `AR` | C→S | `game/GameClient.java:2104` | game.resetCharacter | 0 | sinGolden |
 | `AS` | C→S | `game/GameClient.java:2115` | game.selectCharacter | 7 | ok |
 | `AT` | C→S | `game/GameClient.java:2132` | game.ticket | 9 | ok |
 | `AV` | C→S | `game/GameClient.java:2170` | game.regionalVersion | 8 | ok |
@@ -218,11 +218,11 @@ Resumen por familia: account: 5 ok/1 sinGolden/0 falta/10 excluido/0 desconocido
 
 | Prefijo | Dir | Java | Parser o emisor | Goldens | Estado |
 |---|---|---|---|---:|---|
-| `DC` | C→S | `game/GameClient.java:2898` | dialog.talk | 11 | ok |
-| `DCK` | S→C | `common/SocketManager.java:1466-1484` | dialog.create | 11 | ok |
-| `DQ` | S→C | `common/SocketManager.java:1466-1484` | dialog.question | 12 | ok |
-| `DR` | C→S | `game/GameClient.java:3001` | dialog.answer | 9 | ok |
-| `DV` | S→C | `common/SocketManager.java:1466-1484` | dialog.leave | 20 | ok |
+| `DC` | C→S | `game/GameClient.java:2898` | dialog.talk | 14 | ok |
+| `DCK` | S→C | `common/SocketManager.java:1466-1484` | dialog.create | 13 | ok |
+| `DQ` | S→C | `common/SocketManager.java:1466-1484` | dialog.question | 14 | ok |
+| `DR` | C→S | `game/GameClient.java:3001` | dialog.answer | 11 | ok |
+| `DV` | S→C | `common/SocketManager.java:1466-1484` | dialog.leave | 22 | ok |
 | `DV` | C→S | `game/GameClient.java:3146` | dialog.leave | 8 | ok |
 
 ## exchange
@@ -245,7 +245,7 @@ Resumen por familia: account: 5 ok/1 sinGolden/0 falta/10 excluido/0 desconocido
 | `EP` | C→S | `game/GameClient.java:5084` | exchange.payItem, exchange.payKamas | 6 | ok |
 | `EQ` | C→S | `game/GameClient.java:5108` | exchange.confirmMerchantMode | 0 | sinGolden |
 | `ER` | C→S | `game/GameClient.java:5396` | exchange.openMountInventory, exchange.openOwnStore, exchange.request +2 | 21 | ok |
-| `ERE` | S→C | `common/SocketManager.java:1595-1606` | exchange.requestError | 3 | ok |
+| `ERE` | S→C | `common/SocketManager.java:1595-1606` | exchange.requestError | 4 | ok |
 | `ERK` | S→C | `common/SocketManager.java:1595-1606` | exchange.request | 12 | ok |
 | `ES` | C→S | `game/GameClient.java:5800` | exchange.sell | 3 | ok |
 | `ESE` | S→C | `common/SocketManager.java:1486-1522` | exchange.sellError | 1 | ok |
@@ -382,7 +382,7 @@ Resumen por familia: account: 5 ok/1 sinGolden/0 falta/10 excluido/0 desconocido
 | `ILS` | S→C | `client/Player.java:2402-2403` | stats.regenStart | 9 | ok |
 | `IO` | S→C | `common/SocketManager.java:1947-1952` | info.objectSign | 24 | ok |
 | `IQ` | S→C | `common/SocketManager.java:1768-1772` | info.quantity | 1 | ok |
-| `Im` | S→C | `common/SocketManager.java:758-795` | info.message | 73 | ok |
+| `Im` | S→C | `common/SocketManager.java:758-795` | info.message | 79 | ok |
 | `M` | S→C | `common/SocketManager.java:2211-2243` | info.server | 4 | ok |
 | `dCK` | S→C | `area/map/entity/InteractiveObject.java:240` | document.open | 0 | sinGolden |
 | `dV` | C→S | `game/GameClient.java:3159` | basic.closeDocument | 0 | sinGolden |
@@ -450,16 +450,16 @@ Resumen por familia: account: 5 ok/1 sinGolden/0 falta/10 excluido/0 desconocido
 
 | Prefijo | Dir | Java | Parser o emisor | Goldens | Estado |
 |---|---|---|---|---:|---|
-| `GA` | S→C | `common/SocketManager.java:683-691` | fight.actionsEnd, fight.actionsStart, move.action | 188 | ok |
-| `GA001` | C→S | `game/GameClient.java:6636` | move.request | 39 | ok |
+| `GA` | S→C | `common/SocketManager.java:683-691` | fight.actionsEnd, fight.actionsStart, move.action | 194 | ok |
+| `GA001` | C→S | `game/GameClient.java:6636` | move.request | 40 | ok |
 | `GA034` | C→S | `game/GameClient.java:6800` | - | 0 | excluido |
 | `GA300` | C→S | `game/GameClient.java:6809` | fight.castSpell | 6 | ok |
 | `GA303` | C→S | `game/GameClient.java:6859` | fight.weaponAttack | 0 | sinGolden |
 | `GA500` | C→S | `game/GameClient.java:6879` | move.useObject | 40 | ok |
 | `GA507` | C→S | `game/GameClient.java:6906` | - | 0 | excluido |
 | `GA512` | C→S | `game/GameClient.java:6474-6478` | - | 0 | excluido |
-| `GA618` | C→S | `game/GameClient.java:6480-6497` | - | 0 | excluido |
-| `GA619` | C→S | `game/GameClient.java:6480-6497` | - | 0 | excluido |
+| `GA618` | C→S | `game/GameClient.java:6480-6497` | basic.acceptMarriage | 0 | sinGolden |
+| `GA619` | C→S | `game/GameClient.java:6480-6497` | basic.refuseMarriage | 0 | sinGolden |
 | `GA900` | C→S | `game/GameClient.java:6925` | fight.challenge | 1 | ok |
 | `GA901` | C→S | `game/GameClient.java:6968` | fight.acceptChallenge | 0 | sinGolden |
 | `GA902` | C→S | `game/GameClient.java:6990` | fight.refuseChallenge | 0 | sinGolden |
@@ -473,13 +473,13 @@ Resumen por familia: account: 5 ok/1 sinGolden/0 falta/10 excluido/0 desconocido
 | `GD` | C→S | `game/GameClient.java:6326-6328` | game.mapFull | 46 | ok |
 | `GDC` | S→C | `common/SocketManager.java:1393-1405` | map.cellOverride | 0 | sinGolden |
 | `GDD` | S→C | `game/GameClient.java:7308` | map.capabilities | 48 | ok |
-| `GDE` | S→C | `common/SocketManager.java:700-711` | - | 0 | excluido |
+| `GDE` | S→C | `common/SocketManager.java:700-711` | map.externalFrames | 0 | sinGolden |
 | `GDF` | S→C | `common/SocketManager.java:1780-1793` | map.objectFrames | 70 | ok |
-| `GDK` | S→C | `common/SocketManager.java:351-355` | map.loaded | 49 | ok |
-| `GDM` | S→C | `common/SocketManager.java:332-336` | map.data | 96 | ok |
+| `GDK` | S→C | `common/SocketManager.java:351-355` | map.loaded | 50 | ok |
+| `GDM` | S→C | `common/SocketManager.java:332-336` | map.data | 100 | ok |
 | `GDO` | S→C | `common/SocketManager.java:2125-2138` | map.groundObjects | 3 | ok |
 | `GDZ` | S→C | `common/SocketManager.java:1355-1368` | fight.zone | 0 | sinGolden |
-| `GF` | C→S | `game/GameClient.java:6332-6333` | - | 0 | excluido |
+| `GF` | C→S | `game/GameClient.java:6332-6333` | basic.freeSoul | 0 | sinGolden |
 | `GI` | C→S | `game/GameClient.java:6342-6366` | game.extraInfo | 47 | ok |
 | `GIC` | S→C | `common/SocketManager.java:629-640` | fight.positionError, fight.positions | 18 | ok |
 | `GIE` | S→C | `common/SocketManager.java:1192-1235` | fight.effect | 4 | ok |
@@ -586,10 +586,8 @@ Resumen por familia: account: 5 ok/1 sinGolden/0 falta/10 excluido/0 desconocido
 
 | Prefijo | Dir | Motivo | Firma |
 |---|---|---|---|
-| `AC` | S→C | Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»). | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
 | `AEc` | C→S | Respuesta de la ventana de edición de personaje, que solo se abre con `AE*` S→C; el Java no manda `AE*` en ningún sitio, así que no hay de dónde enviarlo. | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
 | `AEi` | C→S | Respuesta de la ventana de mimibiote, que solo se abre con `AEi` S→C (`DataProcessor.as:181`); el Java no manda `AE*` en ningún sitio. | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
-| `AR` | C→S | Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»). | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
 | `Ab` | S→C | Solo lo manda `ENVIAR_Ak_KAMAS_PDV_EXP_PJ`, cuya única llamada está comentada (Player.java:3594). | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
 | `Ai` | C→S | Identidad del cliente 1.43.7: método vacío en el servidor (GameClient.java:2101); P §6. | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
 | `Ak` | S→C | Solo lo manda `ENVIAR_Ak_KAMAS_PDV_EXP_PJ`, cuya única llamada está comentada (Player.java:3594). | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
@@ -599,11 +597,6 @@ Resumen por familia: account: 5 ok/1 sinGolden/0 falta/10 excluido/0 desconocido
 | `Aps` | C→S | El loader no lo envía: solo `Apc` y `Apk` desde la ficha (`StatsJob.as:727`). | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
 | `BK` | C→S | Sanción por palabra del cliente 1.43.7: el servidor solo responde BN (GameClient.java:2199-2201); P §6. | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
 | `BR` | C→S | Reporte de mensaje del cliente 1.43.7: el servidor lo ignora (GameClient.java:2205); P §6. | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
-| `BW` | C→S | Diferido (P2, H30): herramientas de MJ; hueco en docs/backlog.md («Sprint 32: huecos de paridad»). | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
-| `BWK` | S→C | Diferido (P2, H30): herramientas de MJ; hueco en docs/backlog.md («Sprint 32: huecos de paridad»). | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
-| `BYA` | C→S | Diferido (P2, H30): herramientas de MJ; hueco en docs/backlog.md («Sprint 32: huecos de paridad»). | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
-| `BYI` | C→S | Diferido (P2, H30): herramientas de MJ; hueco en docs/backlog.md («Sprint 32: huecos de paridad»). | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
-| `BaM` | C→S | Diferido (P2, H30): herramientas de MJ; hueco en docs/backlog.md («Sprint 32: huecos de paridad»). | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
 | `CA` | S→C | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7366) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
 | `CB` | S→C | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7366) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
 | `CB` | C→S | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7366) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
@@ -620,14 +613,10 @@ Resumen por familia: account: 5 ok/1 sinGolden/0 falta/10 excluido/0 desconocido
 | `Cb` | C→S | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7366) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
 | `Cp` | S→C | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7366) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
 | `GA034` | C→S | El loader no manda la acción 34: `sendActions` del AS2 solo usa 500, 507, 512, 618, 619, 900 a 903, 906, 909, 910, 912, 920 y 976. | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
-| `GA507` | C→S | Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»). | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
+| `GA507` | C→S | No aplica (sprint 52, H51): el loader solo lo manda desde el icono `HouseIndoor` (`HousesManager.as:100-114`), que abre el paquete `hI`, y el servidor nunca lo envía (búsqueda de `"hI` vacía en `server/game/src` y en `02-game/src`). El `case 507` del servidor (`game/GameClient.java:6564-6566`) queda sin disparador. | davian (por delegación, decisión por heurística de Claude), 11-nov-2026 |
 | `GA512` | C→S | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7366) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
-| `GA618` | C→S | Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»). | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
-| `GA619` | C→S | Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»). | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
 | `GA906` | C→S | Quitado a propósito: la agresión entre jugadores la quitó el sprint 40 por decisión del usuario (4-nov-2026); el servidor contesta un GA906 con un mensaje en vez de abrir combate. | davian, 4-nov-2026 (sprint 40) |
 | `GA912` | C→S | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7366) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
-| `GDE` | S→C | Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»). | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
-| `GF` | C→S | Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»). | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
 | `GP` | C→S | Quitado a propósito (sprint 50, pregunta 1; decisión 50-1): sin agresiones (sprint 40, decisión del usuario del 4-nov-2026) el modo JcJ solo cambia las alas y el honor, que la liga del sprint 45 sustituye por la división. | davian (por delegación, decisión por heurística de Claude), 10-nov-2026 |
 | `HT` | C→S | Paquete del cliente 1.43.7 sin manejador en el servidor: el `case 'H'` solo atiende `HS` (GameClient.java:309-315); P §6. El catálogo no tiene fila `HT`. | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
 | `I` | C→S | Ventana `Ir` del cliente 1.43.7: el servidor no hace nada (`case 'I': break`, GameClient.java:307-308); P §6. | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
@@ -636,12 +625,10 @@ Resumen por familia: account: 5 ok/1 sinGolden/0 falta/10 excluido/0 desconocido
 | `Of` | C→S | Diferido (P2, H38): objetos vivos; hueco en docs/backlog.md («Sprint 32: huecos de paridad»). | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
 | `Ol` | C→S | Diferido (P2, H38): objetos vivos; hueco en docs/backlog.md («Sprint 32: huecos de paridad»). | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
 | `Om` | C→S | El loader 1.43.7 no lo envía (búsqueda de `send("Om` en el AS2). | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
-| `OrM` | S→C | Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»). | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
+| `OrM` | S→C | No aplica (sprint 52, H51): el servidor no lo envía (búsqueda de `"OrM` vacía en `server/game/src` y en `02-game/src`; a `OrM` contesta `OrR` y `OrA`, `game/GameClient.java:8636-8656`) y el Flash no lo lee (`DataProcessor.as:608-618`, solo `OrA` y `OrR`). | davian (por delegación, decisión por heurística de Claude), 11-nov-2026 |
 | `Os` | C→S | Diferido (P2, H38): objetos vivos; hueco en docs/backlog.md («Sprint 32: huecos de paridad»). | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
 | `Ou` | C→S | El loader 1.43.7 no lo envía (búsqueda de `send("Ou` en el AS2). | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
 | `Ox` | C→S | Diferido (P2, H38): objetos vivos; hueco en docs/backlog.md («Sprint 32: huecos de paridad»). | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
-| `TC` | S→C | Diferido (P1, H17): minijuego del PNJ de pago; hueco en docs/backlog.md («Sprint 32: huecos de paridad»). | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
-| `TV` | C→S | Diferido (P1, H17): minijuego del PNJ de pago; hueco en docs/backlog.md («Sprint 32: huecos de paridad»). | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
 | `Wp` | S→C | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7366) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
 | `Wp` | C→S | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7366) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
 | `Ww` | S→C | Conquista y prismas (T3, propuesta de la pregunta 3 del sprint 32): el game no enseña prismas (`World.world.showPrismes` comentado en la entrada al mapa, GameClient.java:7366) y D §3.20 no cuenta la conquista entre las funciones de Demonis. `al` y `ZS` no entran aquí: llegan en cada entrada al juego y necesitan parser. | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
@@ -669,8 +656,7 @@ Resumen por familia: account: 5 ok/1 sinGolden/0 falta/10 excluido/0 desconocido
 | `bOC` | S→C | Panel de tienda, puntos y nombre heredado de 1.34 (GameClient.java:601-773, D §3.20): el loader 1.43.7 no manda ningún `w*` (búsqueda de `send("w` en el AS2) salvo `wc` desde la ruleta (`Items.as:33`), que Demonis no abre; sus respuestas `w`, `bOC`, `bV` y `bn` no llegan sin esas peticiones. | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
 | `bV` | S→C | Panel de tienda, puntos y nombre heredado de 1.34 (GameClient.java:601-773, D §3.20): el loader 1.43.7 no manda ningún `w*` (búsqueda de `send("w` en el AS2) salvo `wc` desde la ruleta (`Items.as:33`), que Demonis no abre; sus respuestas `w`, `bOC`, `bV` y `bn` no llegan sin esas peticiones. | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
 | `bn` | S→C | Panel de tienda, puntos y nombre heredado de 1.34 (GameClient.java:601-773, D §3.20): el loader 1.43.7 no manda ningún `w*` (búsqueda de `send("w` en el AS2) salvo `wc` desde la ruleta (`Items.as:33`), que Demonis no abre; sus respuestas `w`, `bOC`, `bV` y `bn` no llegan sin esas peticiones. | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
-| `eD` | C→S | Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»). | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
-| `eUE` | S→C | Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»). | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
+| `eUE` | S→C | No aplica (sprint 52, H51): `GAME_SEND_NO_EMOTE` (`common/SocketManager.java:2279-2282`) no tiene llamadas en `server/game/src` ni en `02-game/src`; un gesto desconocido se descarta sin respuesta (`game/GameClient.java:6106-6130`). | davian (por delegación, decisión por heurística de Claude), 11-nov-2026 |
 | `k` | C→S | Kolizeum del cliente 1.43.7: el servidor lo trata como no-op (GameClient.java:303-325); P §6. | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
 | `w` | S→C | Panel de tienda, puntos y nombre heredado de 1.34 (GameClient.java:601-773, D §3.20): el loader 1.43.7 no manda ningún `w*` (búsqueda de `send("w` en el AS2) salvo `wc` desde la ruleta (`Items.as:33`), que Demonis no abre; sus respuestas `w`, `bOC`, `bV` y `bn` no llegan sin esas peticiones. | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |
 | `wC` | C→S | Panel de tienda, puntos y nombre heredado de 1.34 (GameClient.java:601-773, D §3.20): el loader 1.43.7 no manda ningún `w*` (búsqueda de `send("w` en el AS2) salvo `wc` desde la ruleta (`Items.as:33`), que Demonis no abre; sus respuestas `w`, `bOC`, `bV` y `bn` no llegan sin esas peticiones. | davian (por delegación, decisión por heurística de Claude), 28-oct-2026 |

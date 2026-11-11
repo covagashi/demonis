@@ -3,6 +3,7 @@ import { pathToFileURL } from "node:url";
 
 import { stageCensus } from "./census/census";
 import { type PipelinePaths, resolvePaths } from "./config";
+import { stageCinematics } from "./data/cinematics";
 import { stageDemonisBestiary } from "./data/demonis-bestiary";
 import { stageDemonisGladiatrool } from "./data/demonis-gladiatrool";
 import { stageDemonisModernSpells } from "./data/demonis-modern-spells";
@@ -13,6 +14,7 @@ import { stageItemStatsExtra } from "./data/itemstats-extra";
 import { stageDataLang } from "./data/lang";
 import { stageLangTranslate } from "./data/lang-translate";
 import { stageDataMaps } from "./data/maps";
+import { stageTutorials } from "./data/tutorials";
 import { stageTextosFrances } from "./i18n/inventory";
 import { stagePublish } from "./manifest/publish";
 import { stageShapesArtworks } from "./shapes/artworks";
@@ -187,6 +189,10 @@ const STAGES: Record<string, Stage> = {
   "item-prices": async (paths) => (await stageItemPrices(paths)).code,
   // Sprint 47 (H16): carteles, libros y pistas de `dCK`.
   docs: async (paths) => (await stageDocs(paths)).code,
+  // Sprint 52 (H17): guiones de los minijuegos (TC).
+  tutorials: async (paths) => (await stageTutorials(paths)).code,
+  // Sprint 52 (H29): cinemáticas del servidor en MP4 (`GA;2`).
+  cinematics: async (paths) => (await stageCinematics(paths)).code,
   "itemstats-extra": async (paths) => (await stageItemStatsExtra(paths)).code,
   shapes: stageShapes,
   "shapes-tiles": async (paths, opts) =>

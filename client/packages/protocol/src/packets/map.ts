@@ -174,7 +174,19 @@ export interface MapCapabilitiesPacket {
   noTeleport: boolean;
 }
 
+/**
+ * `GDE|<celda>;<fotograma>[|...]`: fotograma del objeto externo de una celda (sprint 52, H51).
+ * Lo manda el cercado cuando un dragopavo come o duerme (`common/SocketManager.java:700-711`,
+ * `entity/mount/Mount.kt:820,837,957,978`, siempre fotograma 4); el Flash hace
+ * `setObjectExternalFrame` (`dofus/aks/extend/GameIn.as:758-773`).
+ */
+export interface MapExternalFramesPacket {
+  kind: "map.externalFrames";
+  entries: readonly { cell: number; frame: number }[];
+}
+
 export type MapPacket =
+  | MapExternalFramesPacket
   | MapDataPacket
   | MapDataFullPacket
   | MapLoadedPacket
@@ -248,6 +260,22 @@ function parseObjectFrames(line: string): MapObjectFramesPacket {
     );
   }
   return { kind: "map.objectFrames", entries };
+}
+
+// common/SocketManager.java:700-711; dofus/aks/extend/GameIn.as:758-773
+function parseExternalFrames(line: string): MapExternalFramesPacket {
+  const body = rest(line, "GDE");
+  if (!body.startsWith("|")) fail("GDE: se esperaba `|` tras el prefijo");
+  const entries: { cell: number; frame: number }[] = [];
+  for (const raw of body.slice(1).split("|")) {
+    if (raw === "") continue;
+    const [cell, frame] = splitExact(raw, ";", 2, "GDE");
+    entries.push({
+      cell: int(cell, "GDE.cell"),
+      frame: int(frame, "GDE.frame"),
+    });
+  }
+  return { kind: "map.externalFrames", entries };
 }
 
 function parseFlagSide(text: string, what: string): MapFightFlagSide {
@@ -392,6 +420,12 @@ export const MAP_ENTRIES: readonly FamilyEntry<MapPacket>[] = [
     kind: "map.loaded",
     source: "common/SocketManager.java:351-355",
     parse: parseLoaded,
+  },
+  {
+    prefix: "GDE",
+    kind: "map.externalFrames",
+    source: "common/SocketManager.java:700-711; entity/mount/Mount.kt:820",
+    parse: parseExternalFrames,
   },
   {
     prefix: "GDF",

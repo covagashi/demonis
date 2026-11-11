@@ -43,6 +43,16 @@ export function linePrefix(channel: string, senderName: string): string {
   }
 }
 
+/** Nombre del área `maps.MA.a[id].n`, o `null` (-1 o desconocida). */
+function areaName(lang: LangData, id: number): string | null {
+  if (id < 0) return null;
+  const maps = lang.maps as
+    | { MA?: { a?: Record<string, { n?: unknown }> } }
+    | undefined;
+  const n = maps?.MA?.a?.[String(id)]?.n;
+  return typeof n === "string" && n !== "" ? n : null;
+}
+
 const cache = new WeakMap<LangData, WeakMap<ChatLine, ChatLine>>();
 
 function resolveLine(line: ChatLine, lang: LangData): ChatLine {
@@ -56,6 +66,7 @@ function resolveLine(line: ChatLine, lang: LangData): ChatLine {
       (text.text(lt.key) ?? "") || lt.fallback,
       lt,
       (first, last) => text.collectorName(first, last),
+      (id) => areaName(lang, id) ?? text.text("UNKNOWN_AREA") ?? null,
     );
     return {
       ...line,

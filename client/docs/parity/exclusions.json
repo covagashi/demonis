@@ -432,12 +432,6 @@
     "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
-    "prefix": "AC",
-    "dir": "in",
-    "reason": "Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
     "prefix": "Apc",
     "dir": "out",
     "reason": "Diferido (P2, H47): reinicio de características; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
@@ -450,64 +444,10 @@
     "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   },
   {
-    "prefix": "BW",
-    "dir": "out",
-    "reason": "Diferido (P2, H30): herramientas de MJ; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "BWK",
-    "dir": "in",
-    "reason": "Diferido (P2, H30): herramientas de MJ; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "BYA",
-    "dir": "out",
-    "reason": "Diferido (P2, H30): herramientas de MJ; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "BYI",
-    "dir": "out",
-    "reason": "Diferido (P2, H30): herramientas de MJ; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "BaM",
-    "dir": "out",
-    "reason": "Diferido (P2, H30): herramientas de MJ; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "TC",
-    "dir": "in",
-    "reason": "Diferido (P1, H17): minijuego del PNJ de pago; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "TV",
-    "dir": "out",
-    "reason": "Diferido (P1, H17): minijuego del PNJ de pago; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "eD",
-    "dir": "out",
-    "reason": "Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
     "prefix": "eUE",
     "dir": "in",
-    "reason": "Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "AR",
-    "dir": "out",
-    "reason": "Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+    "reason": "No aplica (sprint 52, H51): `GAME_SEND_NO_EMOTE` (`common/SocketManager.java:2279-2282`) no tiene llamadas en `server/game/src` ni en `02-game/src`; un gesto desconocido se descarta sin respuesta (`game/GameClient.java:6106-6130`).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 11-nov-2026"
   },
   {
     "prefix": "GP",
@@ -536,8 +476,8 @@
   {
     "prefix": "OrM",
     "dir": "in",
-    "reason": "Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+    "reason": "No aplica (sprint 52, H51): el servidor no lo envía (búsqueda de `\"OrM` vacía en `server/game/src` y en `02-game/src`; a `OrM` contesta `OrR` y `OrA`, `game/GameClient.java:8636-8656`) y el Flash no lo lee (`DataProcessor.as:608-618`, solo `OrA` y `OrR`).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 11-nov-2026"
   },
   {
     "prefix": "Os",
@@ -554,37 +494,13 @@
   {
     "prefix": "GA507",
     "dir": "out",
-    "reason": "Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "GA618",
-    "dir": "out",
-    "reason": "Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "GA619",
-    "dir": "out",
-    "reason": "Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
+    "reason": "No aplica (sprint 52, H51): el loader solo lo manda desde el icono `HouseIndoor` (`HousesManager.as:100-114`), que abre el paquete `hI`, y el servidor nunca lo envía (búsqueda de `\"hI` vacía en `server/game/src` y en `02-game/src`). El `case 507` del servidor (`game/GameClient.java:6564-6566`) queda sin disparador.",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 11-nov-2026"
   },
   {
     "prefix": "GA906",
     "dir": "out",
     "reason": "Quitado a propósito: la agresión entre jugadores la quitó el sprint 40 por decisión del usuario (4-nov-2026); el servidor contesta un GA906 con un mensaje en vez de abrir combate.",
     "signedBy": "davian, 4-nov-2026 (sprint 40)"
-  },
-  {
-    "prefix": "GDE",
-    "dir": "in",
-    "reason": "Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
-  },
-  {
-    "prefix": "GF",
-    "dir": "out",
-    "reason": "Diferido (P2, H51): acciones menores del mundo; hueco en docs/backlog.md («Sprint 32: huecos de paridad»).",
-    "signedBy": "davian (por delegación, decisión por heurística de Claude), 28-oct-2026"
   }
 ]

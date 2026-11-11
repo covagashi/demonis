@@ -223,6 +223,16 @@ import {
   submitNicknameIntent,
 } from "./login";
 import {
+  answerMarriageIntent,
+  cinematicEndIntent,
+  freeSoulIntent,
+  gmMoveIntent,
+  playerStateIntent,
+  resetCharacterIntent,
+  setDirectionIntent,
+  whoIsIntent,
+} from "./minor";
+import {
   buyParkIntent,
   castrateMountIntent,
   closeParkDialogIntent,
@@ -285,6 +295,12 @@ import {
   removeSpellShortcutIntent,
   setItemShortcutIntent,
 } from "./shortcuts";
+import {
+  tutorialCancelIntent,
+  tutorialClickIntent,
+  tutorialStartIntent,
+  tutorialTickIntent,
+} from "./tutorial";
 import type { Intent, IntentOutcome } from "./types";
 import { closeZaapIntent, useZaapIntent, useZaapiIntent } from "./zaap";
 
@@ -561,6 +577,18 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   requestServerTime: true,
   useEmote: true,
   useSmiley: true,
+  tutorialStart: true,
+  setDirection: true,
+  freeSoul: true,
+  answerMarriage: true,
+  resetCharacter: true,
+  whoIs: true,
+  cinematicEnd: true,
+  playerState: true,
+  gmMove: true,
+  tutorialTick: true,
+  tutorialClick: true,
+  tutorialCancel: true,
   switchCharacter: true,
   closeDocument: true,
   ignorePlayer: true,
@@ -736,6 +764,30 @@ export function handleIntent(
       return useEmoteIntent(state, intent);
     case "useSmiley":
       return useSmileyIntent(state, intent);
+    case "setDirection":
+      return setDirectionIntent(state, intent);
+    case "freeSoul":
+      return freeSoulIntent(state, intent);
+    case "answerMarriage":
+      return answerMarriageIntent(state, intent);
+    case "resetCharacter":
+      return resetCharacterIntent(state, intent);
+    case "whoIs":
+      return whoIsIntent(state, intent);
+    case "cinematicEnd":
+      return cinematicEndIntent(state, intent);
+    case "playerState":
+      return playerStateIntent(state, intent);
+    case "gmMove":
+      return gmMoveIntent(state, intent);
+    case "tutorialStart":
+      return tutorialStartIntent(state, intent, now);
+    case "tutorialTick":
+      return tutorialTickIntent(state, intent, now);
+    case "tutorialClick":
+      return tutorialClickIntent(state, intent, now);
+    case "tutorialCancel":
+      return tutorialCancelIntent(state, intent, now);
     case "switchCharacter":
       return switchCharacterIntent(state, intent);
     case "closeDocument":

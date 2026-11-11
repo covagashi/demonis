@@ -58,5 +58,6 @@
   "ERROR_10": "Tu inventario está lleno: no es posible añadir más objetos.",
   "ERROR_12": "Vas demasiado cargado. Tira algunos objetos para poder moverte...",
   "ERROR_13": "Esta acción no está autorizada en este mapa.",
-  "ERROR_24": "El modo mercante solo se puede activar en una casilla vacía."
+  "ERROR_24": "El modo mercante solo se puede activar en una casilla vacía.",
+  "A_ASK_MARRIAGE_B": "¿%1, aceptas contraer matrimonio con %2?"
 }

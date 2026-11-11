@@ -16,7 +16,7 @@ import {
   useShortcut,
   WorldMapWindow,
 } from "@dc/ui";
-import { type ReactElement, useEffect, useMemo } from "react";
+import { type ReactElement, useCallback, useEffect, useMemo } from "react";
 
 import { setMapFlag } from "../hud/flagStore";
 import { setPanelOpen, togglePanel, useOpenPanels } from "./panelStore";
@@ -38,8 +38,10 @@ function useWorldMapShortcut(active: boolean): void {
 
 export function WorldMapHost({
   lang,
+  assetsBaseUrl,
 }: {
   lang: LangData;
+  assetsBaseUrl: string;
 }): ReactElement | null {
   const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
@@ -55,11 +57,16 @@ export function WorldMapHost({
     if (!open && hasPin && sessionId !== undefined)
       setWorldMapPin(sessionId, null);
   }, [open, hasPin, sessionId]);
-  // Solo cambia con el mapa: no se recalcula en cada paquete de la sesión.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: depende de `mapId`, no del estado entero
+  // Solo cambia con el mapa y el diario: no se recalcula en cada paquete de la sesión.
+  const quests = state?.quests;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: depende de `mapId` y del diario, no del estado entero
   const view = useMemo(
     () => (state === null || !open ? null : selectWorldMapView(state, lang)),
-    [open, mapId, lang],
+    [open, mapId, quests, lang],
+  );
+  const hintIconUrl = useCallback(
+    (gfx: number) => `${assetsBaseUrl}icons/hints/${gfx}.svg`,
+    [assetsBaseUrl],
   );
   if (!open || view === null || sessionId === undefined) return null;
   return (
@@ -67,6 +74,13 @@ export function WorldMapHost({
       key={`${sessionId}:${pin?.nonce ?? 0}`}
       view={view}
       initialPin={pin === null ? null : { x: pin.x, y: pin.y }}
+      hintIconUrl={hintIconUrl}
+      {...(state?.account?.isGm === true
+        ? {
+            onGmMove: (x: number, y: number) =>
+              void send({ type: "gmMove", x, y }),
+          }
+        : {})}
       onMark={(x, y) => setMapFlag(sessionId, { x, y })}
       onAutopilotTo={(x, y) => send({ type: "autopilotTo", x, y })}
       onClose={() => setPanelOpen("worldMap", false)}

@@ -120,7 +120,18 @@ export interface CharGameCreatedPacket {
   name: string;
 }
 
+/**
+ * `AC<clase>`: cambio de clase pagado en el panel (sprint 52, H51; `common/SocketManager.java:2935-2938`,
+ * `client/PlayerLook.kt:165`). El Flash no lo atiende (no hay `case "C"` bajo `A` en
+ * `DataProcessor.as:164-306`): lo que cambia lo traen los `SL`, `As` y `GM` que siguen.
+ */
+export interface CharClassChangedPacket {
+  kind: "char.classChanged";
+  classId: number;
+}
+
 export type CharPacket =
+  | CharClassChangedPacket
   | CharListPacket
   | CharCreatedPacket
   | CharCreateErrorPacket
@@ -255,7 +266,21 @@ function parseGameCreated(line: string): CharGameCreatedPacket {
 }
 
 /** Entradas de la familia (`ALK`, `AAK`, `AAE`, `ADE`, `ASK`, `ASE`, `GCK`). */
+// common/SocketManager.java:2935-2938
+function parseClassChanged(line: string): CharClassChangedPacket {
+  return {
+    kind: "char.classChanged",
+    classId: int(rest(line, "AC"), "AC.classId"),
+  };
+}
+
 export const CHAR_ENTRIES: readonly FamilyEntry<CharPacket>[] = [
+  {
+    prefix: "AC",
+    kind: "char.classChanged",
+    source: "common/SocketManager.java:2935-2938; client/PlayerLook.kt:165",
+    parse: parseClassChanged,
+  },
   {
     prefix: "ALK",
     kind: "char.list",

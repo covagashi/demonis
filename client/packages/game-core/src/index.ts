@@ -931,6 +931,15 @@ export {
   type GladiatroolSelection,
   selectGladiatrool,
 } from "./selectors/gladiatrool";
+// Sprint 52 (H30): herramientas de MJ.
+export {
+  foldText,
+  type GmItemRow,
+  type GmMonsterRow,
+  gmCommands,
+  selectGmItems,
+  selectGmMonsters,
+} from "./selectors/gmTools";
 export {
   type HdvBuyView,
   type HdvItemSetView,
@@ -1075,9 +1084,16 @@ export {
 } from "./selectors/worldFight";
 export {
   selectWorldMap,
+  selectWorldMapDungeon,
+  selectWorldMapHints,
+  selectWorldMapQuests,
   selectWorldMapView,
   type WorldMapCell,
   type WorldMapData,
+  type WorldMapDungeon,
+  type WorldMapDungeonRoom,
+  type WorldMapHint,
+  type WorldMapHintCategory,
   type WorldMapMarker,
   type WorldMapPlayer,
   type WorldMapView,
@@ -1440,7 +1456,12 @@ export type {
   SpouseState,
   StatsState,
 } from "./state/types";
-export { createWorldSystemsState, type WorldSystemsState } from "./state/world";
+export {
+  createWorldSystemsState,
+  GM_CONSOLE_MAX,
+  type GmConsoleLine,
+  type WorldSystemsState,
+} from "./state/world";
 export {
   createWorldEntryState,
   reduceWorldEntry,
@@ -1486,6 +1507,21 @@ export {
   type ReplayOptions,
   type ReplayTransport,
 } from "./transport/replay";
+// Sprint 52 (H17): minijuegos del PNJ de pago.
+export {
+  attachTutorialDriver,
+  localizeScript,
+  type TutorialBloc,
+  type TutorialCenterText,
+  type TutorialChrono,
+  type TutorialDriver,
+  type TutorialEvent,
+  type TutorialNext,
+  type TutorialScript,
+  type TutorialState,
+  tutorialTexts,
+  tutorialWakeAt,
+} from "./tutorial";
 export type {
   CreatureResolver,
   CreatureSource,

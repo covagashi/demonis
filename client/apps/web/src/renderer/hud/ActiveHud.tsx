@@ -269,6 +269,11 @@ export function ActiveHudLeft({
           generalWarned={generalWarned}
           onGeneralWarned={() => setSetting("chat.generalWarned", true)}
           onSay={(request) => send({ type: "say", ...request })}
+          onCommand={(command) =>
+            command.command === "whois"
+              ? send({ type: "whoIs", name: command.name })
+              : send({ type: "playerState", state: command.command })
+          }
           onSetChannel={(letter, on) =>
             void send({ type: "toggleChannel", letter, on })
           }

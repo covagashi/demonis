@@ -126,7 +126,7 @@ describe("panel shortcuts", () => {
   it("openWorldMap key toggles the world map", async () => {
     const source = fakeSource(world());
     await renderShell(source, fakeServices(), <div />, {
-      hudWindows: <WorldMapHost lang={EMPTY_LANG} />,
+      hudWindows: <WorldMapHost lang={EMPTY_LANG} assetsBaseUrl="/assets/" />,
     });
     press("openWorldMap");
     expect(isPanelOpen("worldMap")).toBe(true);

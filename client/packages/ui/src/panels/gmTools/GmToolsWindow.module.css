@@ -1,0 +1,126 @@
+/* Herramientas de MJ (sprint 52, H30). */
+.console,
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  height: calc(360 * var(--u));
+}
+
+.log {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: var(--space-2);
+  overflow-y: auto;
+  font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  font-size: calc(12 * var(--u));
+  color: var(--c-parch-100);
+  list-style: none;
+  background: var(--c-wood-800);
+  border-radius: calc(6 * var(--u));
+}
+
+.log li {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* `BAT<nivel>`: 1 error, 2 aviso. */
+.log li[data-level="1"] {
+  color: var(--c-danger-bg);
+}
+
+.log li[data-level="2"] {
+  color: var(--c-accent-soft);
+}
+
+.empty {
+  opacity: 0.7;
+}
+
+.row {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: calc(5 * var(--u)) var(--space-2);
+  font: inherit;
+  color: var(--c-text);
+  background: var(--c-parch-50);
+  border: var(--bw-1) solid var(--c-parch-400);
+  border-radius: calc(5 * var(--u));
+}
+
+.quantity {
+  width: calc(110 * var(--u));
+  padding: calc(5 * var(--u)) var(--space-2);
+  font: inherit;
+  background: var(--c-parch-50);
+  border: var(--bw-1) solid var(--c-parch-400);
+  border-radius: calc(5 * var(--u));
+}
+
+.split {
+  display: flex;
+  flex: 1;
+  gap: var(--space-2);
+  min-height: 0;
+}
+
+.list {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  background: var(--c-parch-50);
+  border: var(--bw-1) solid var(--c-parch-400);
+  border-radius: calc(5 * var(--u));
+}
+
+.pick {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: calc(4 * var(--u)) var(--space-2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-bottom: var(--bw-1) solid var(--c-parch-200);
+}
+
+.pick:hover,
+.pick[aria-pressed="true"] {
+  background: var(--c-parch-200);
+}
+
+.pick small {
+  opacity: 0.75;
+}
+
+.preview {
+  display: grid;
+  place-items: center;
+  width: calc(150 * var(--u));
+  background: var(--c-parch-100);
+  border-radius: calc(5 * var(--u));
+}
+
+.art {
+  max-width: 100%;
+  max-height: calc(220 * var(--u));
+}
+
+.error {
+  margin: 0;
+  font-size: calc(12 * var(--u));
+  color: var(--c-danger);
+}

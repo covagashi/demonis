@@ -194,6 +194,35 @@ function reduceGather(
   return next;
 }
 
+/**
+ * `GA;617;<A>;<A>,<B>,<sacerdote>`: el sacerdote pregunta a `A` si se casa con `B`
+ * (`common/SocketManager.java:2488-2494`, `game/world/World.java:1886-1900`). Solo abre la pregunta si `A`
+ * es el personaje (`GameActionsEx.as:234-246`); el bocadillo del sacerdote llega con su `cMK`.
+ */
+function reduceMarriageQuestion(
+  state: SessionState,
+  packet: PacketOf<"move.action">,
+): SessionState {
+  const [a, b] = packet.params.split(",").map(Number);
+  if (
+    packet.actorId === null ||
+    a === undefined ||
+    b === undefined ||
+    !Number.isInteger(a) ||
+    !Number.isInteger(b) ||
+    a !== state.character?.id
+  ) {
+    return state;
+  }
+  return {
+    ...state,
+    world: {
+      ...state.world,
+      marriage: { refId: packet.actorId, askedId: a, otherId: b },
+    },
+  };
+}
+
 export function reduceMoveAction(
   state: SessionState,
   packet: PacketOf<"move.action">,
@@ -217,8 +246,10 @@ export function reduceMoveAction(
       };
     case 1:
       return reduceMove(state, packet, now);
-    case 2:
+    case 2: {
       if (packet.actorId !== state.character?.id) return state;
+      // Con parámetro, la cinemática `<n>.swf` tapa el cambio de mapa (`GameActionsEx.as:179-201`).
+      const film = /^\d+$/u.test(packet.params) ? Number(packet.params) : null;
       return {
         ...state,
         map: null,
@@ -228,9 +259,23 @@ export function reduceMoveAction(
           acks: [],
           move: { ...state.pending.move, status: "idle", gaId: null },
         },
+        ...(film === null
+          ? {}
+          : {
+              world: {
+                ...state.world,
+                cinematic: {
+                  id: film,
+                  seq: (state.world.cinematic?.seq ?? 0) + 1,
+                },
+              },
+            }),
       };
+    }
     case 501:
       return reduceGather(state, packet, now);
+    case 617:
+      return reduceMarriageQuestion(state, packet);
     default:
       return state;
   }

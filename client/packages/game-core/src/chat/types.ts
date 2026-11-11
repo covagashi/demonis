@@ -39,8 +39,15 @@ export type ChatPart =
    */
   | { t: "guildCollectors"; v: string };
 
-/** Parámetro de un texto del lang: tal cual o el nombre de un recaudador (lang `names`). */
-export type ChatLangParam = string | number | { collector: [number, number] };
+/**
+ * Parámetro de un texto del lang: tal cual, el nombre de un recaudador (lang `names`) o el de un
+ * área (`maps.MA.a[id].n`; -1 o desconocida, `UNKNOWN_AREA`, sprint 52).
+ */
+export type ChatLangParam =
+  | string
+  | number
+  | { collector: [number, number] }
+  | { area: number };
 
 /**
  * Texto del lang de una línea local (sprint 49): `key` de `lang.lang` con sus `%1..%n`. `fallback`

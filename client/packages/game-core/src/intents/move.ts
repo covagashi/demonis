@@ -23,6 +23,7 @@ import { noteSkillSent } from "../state/house";
 import { stopAutopilot } from "../state/navigation";
 import { selectCanMoveAllDirections, selectMapGrid } from "../state/selectors";
 import type { SessionState } from "../state/types";
+import { tutorialEvent } from "../tutorial/engine";
 import { refuse } from "./login";
 import type {
   AttackGroupIntent,
@@ -45,6 +46,23 @@ export function moveToIntent(
     return refuse(state, "invalid");
   }
   if (state.fight !== null) return refuse(state, "fight");
+  // Sprint 52 (H17): durante un minijuego el clic manda `YAC` y lo atiende el guion, no se anda
+  // (`DofusBattlefield.as:1270-1288`).
+  if (state.world.tutorial?.phase === "running") {
+    const o = tutorialEvent(
+      state,
+      { code: "CELL_RELEASE", cell: intent.cell },
+      now,
+    );
+    return {
+      result: { ok: true, moved: false },
+      state: o.state,
+      effects: [
+        { type: "send", line: out.demonis.cancelAutopilot() },
+        ...o.effects,
+      ],
+    };
+  }
   if (state.map === null) return refuse(state, "busyMapChange");
   const grid = selectMapGrid(state);
   if (grid === null) return refuse(state, "noMap");

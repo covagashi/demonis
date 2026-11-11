@@ -177,8 +177,9 @@ describe("GameLayout", () => {
     expect(entries[2]).toContain("Añadir a amigos");
     expect(entries[3]).toContain("Añadir a enemigos");
     expect(entries[4]).toContain("Intercambiar");
-    // Ninguna entrada queda sin conectar: la última es «Desafiar».
-    expect(entries).toHaveLength(6);
+    // Ninguna entrada queda sin conectar: tras «Desafiar», «Informaciones» (sprint 52, `BW`).
+    expect(entries).toHaveLength(7);
+    expect(entries[6]).toContain("Informaciones");
     expect(entries.join(" ")).not.toContain("Disponible en");
     // Invitar al grupo despacha `partyInvite` por la sesión.
     await act(async () => {

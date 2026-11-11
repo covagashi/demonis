@@ -52,6 +52,7 @@ import { pushFightNotice } from "../hud/fightLog";
 import { itemIconLibrary } from "../panels/itemIcons";
 import { openWindow } from "../panels/windowStore";
 import { useFightSettings } from "../settings/useFightSettings";
+import { DirectionLayer } from "./DirectionLayer";
 import { HarvestLayer } from "./HarvestLayer";
 import { HouseDoorLayer } from "./HouseDoorLayer";
 import { recordSceneReady, recordShowSession } from "./showStats";
@@ -637,6 +638,7 @@ export function WorldHost({
       )}
       <HarvestLayer state={state} view={view} lang={lang} now={clock} />
       <HouseDoorLayer state={state} view={view} lang={lang} />
+      <DirectionLayer state={state} view={view} onIntent={onIntent} />
       {showPerf ? <PerfBadge stats={stats} /> : null}
       <SoftwareRenderNotice software={software} />
     </div>

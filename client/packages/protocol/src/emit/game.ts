@@ -50,6 +50,11 @@ export interface GameOut {
   /** `AS<id>` (`game/GameClient.java:1866-1868,2128-2143`). */
   selectCharacter(id: number): string;
   /**
+   * `AR<id>`: reinicia un personaje muerto del modo heroico (nivel 1, sin oficios ni equipo); el
+   * game reenvía la lista (sprint 52, H51; `game/GameClient.java:1833-1834`, `dofus/aks/Account.as:131-134`).
+   */
+  resetCharacter(id: number): string;
+  /**
    * `YSS1`: el cliente admite la casilla dedicada de piedra de alma (posición 17). Desde la
    * 1.8.102 el game ignora `GC` sin él (`game/GameClient.java:401-409,6395-6399`).
    */
@@ -146,6 +151,14 @@ function mapFull(): string {
   return "GD";
 }
 
+// game/GameClient.java:1833-1834; dofus/aks/Account.as:131-134
+function resetCharacter(id: number): string {
+  if (!Number.isSafeInteger(id) || id < 0) {
+    throw new RangeError(`AR.id: ${id}`);
+  }
+  return `AR${id}`;
+}
+
 export const game: GameOut = Object.freeze({
   ticket,
   regionalVersion,
@@ -158,6 +171,7 @@ export const game: GameOut = Object.freeze({
   deleteCharacter,
   requestRandomName,
   selectCharacter,
+  resetCharacter,
   soulStoneSlot,
   gameCreate,
   extraInfo,

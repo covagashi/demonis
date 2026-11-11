@@ -1052,6 +1052,101 @@ exports[`actor/enter.jsonl > matches snapshot 1`] = `
 ]
 `;
 
+exports[`basic/gm-tools.jsonl > matches snapshot 1`] = `
+[
+  {
+    "account": "Dctest2",
+    "area": -1,
+    "kind": "basic.whois",
+    "name": "Dcdos",
+    "state": 1,
+  },
+  {
+    "account": "Dctest1",
+    "area": 45,
+    "kind": "basic.whois",
+    "name": "Dcuno",
+    "state": 1,
+  },
+  {
+    "dir": 3,
+    "id": 38,
+    "kind": "actor.direction",
+  },
+  {
+    "dir": 3,
+    "id": 38,
+    "kind": "actor.direction",
+  },
+  {
+    "entries": [
+      {
+        "id": 37,
+        "params": [],
+        "type": 0,
+      },
+    ],
+    "kind": "info.message",
+  },
+  {
+    "entries": [
+      {
+        "id": 38,
+        "params": [],
+        "type": 0,
+      },
+    ],
+    "kind": "info.message",
+  },
+  {
+    "entries": [
+      {
+        "id": 50,
+        "params": [],
+        "type": 0,
+      },
+    ],
+    "kind": "info.message",
+  },
+  {
+    "entries": [
+      {
+        "id": 51,
+        "params": [],
+        "type": 0,
+      },
+    ],
+    "kind": "info.message",
+  },
+  {
+    "actorId": 38,
+    "gaId": null,
+    "kind": "move.action",
+    "params": "",
+    "type": 2,
+  },
+  {
+    "date": "0802221713",
+    "key": "4D557971337F4B64472E5B472A363235537E7B2961325E7D68535E29653D284F79647F6B3B47403947512C3D3C6924245A2D4D2F5D386E227F30772A78237151713F2E21496940765748232532627841383B27592C6A7F59365F61345660445B6258787E41453230442E444B4E246D26467845776F6C6E272071277C337F746B7F62303B3F3D7B2C576865492F52263F677938494352305825326276212621474C4A7153333F203F51306F683B3B5346523A253235492A787C6F5C79503B20585B5A223A474E473371555C6F53646C532A2F6D4F534F73286A407C75583557612E5C20683D724356",
+    "kind": "map.data",
+    "mapId": 10297,
+  },
+  {
+    "ambianceId": 17,
+    "backgroundId": 438,
+    "capabilities": 769,
+    "date": "0802221713",
+    "height": 17,
+    "kind": "map.dataFull",
+    "mapData": "HhaaeaaaaaHhaae6HaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaae6HaaaHhaae6ZaaaHhaaeaaaaaHhaaeaaaaaHhaae6HaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaae6HaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaa6IHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhqaeaaaqgHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaa6IHhGaeaaaaaHhaaeaaaaaHhaaeaaa7UHhGaeaaaaaHhaaeaaaaaHhGaeJgaaaHhGaeaaaaaHhGaeaaaaaHhGaeJgaaaHhGaeaaaaaHhWaeaaaaaHhGaeaaaaaHhGaeJgaaaHhGaeJgaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeJgaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhWae60aaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeJgaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGae6HaaaHhGaeaaaaaHhGaeaaaaaHhWaeaaaaaHhGaeaaaaaHhGaeJgaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGae6HaaaHhaaeaaa7eHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhWae61aaaHhGaeaaaaaHhGaeaaaaaHhGae6HaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaa6EGhaaeaaaaaHhaaeaaaaaHhGaeJgaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeJgaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaa6OGhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaa6IHhGaeaaaaaHhGaeaaaaaHhWaeJgaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaa6IHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaGhaaeaaa67HhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeJgaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhWae62aaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaa7dHhGaeaaaaaHhGaeJgaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGae6HaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaae6HaaaHhGaeaaaaaGhaaeaaaaaHhGaeaaaaaHhWaeaaaaaHhGaeaaaaaHhGaeaaaaaGhaaeaaaaaGhaaeaaa7AHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGae6Ha6IHhGaeaaaaaHhaaeaaaaaHhaaeaaa6SGhaaeaaaaaGhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaGhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaGhaaeaaaaaGhaaeaaa8qHhGaeaaaaaHhWae65aaaHhGaeaaaaaGhaaeaaaaaGhaaeaaa6KGhaaeaaaaaHhGaeaaaaaHhGaeaaaaaGhaaeaaaaaHhGaeaaaaaHhGaeJgaaaHhaaeaaa6GHhaaeaaaaaGhaae6HiaaHhGaeaaaaaHhGaeaaaaaHhWaeaaaaaHhGaeaaaaaGhaaeaaaaaGhaaeaaaaaHhaaeaaa6RHhGaeaaaaaHhiaeaadTyHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaa6EHhGaeoIa6IHhGaeaaaaaHhGaeaaaaaHhWaeaaaaaHhaaeaaa6VGhaaeaaaaaHhaaeaaaaaHhaaeaaaaaGhaae6HaaaHhGaeaaaaaHhGaeJgaaaHhGaeaaaaaHhaaeaaa6WHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeJgaaaHhGaeaaaaaHhGaeaaaaaHhGae6Ha6EHhaaeaaaaaHhaaeaaa7cHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeJgaaaHhGae6HiaaHhGaeaaaaaHhWae63aaaHhGaeaaaaaHhGaeaaaaaHhGaeaaa6IHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhWaeaaaaaHhGaeJgaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhGae6HaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhWaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeJgaaaHhGae6HaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhqaeqgaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhWae65iaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeJgaaaHhGaeaaaaaHhWaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeJgaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhWaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhWae61aaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGae6HaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhWaeaaaaaHhWaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGae6Ha6IHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhqae6ZaqgHhGaeaaaaaHhGaeaaaaaHhGaeaaa6IHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGae6HaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGae6HaaaHhaaeaaaaaHhaaeaaa6DHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaa7eHhaaeaaaaaHhaaeaaaaaHhGaeJgaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeJgaaaHhaaeaaaaaHhGaeaaaaaHhGaeJgaaaHhaaeaaa6TGhaaeaaa7fHhaaeaaa6FHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGae6HaaaHhGaeJgaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaae6HaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaa6IHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeJgaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGae6HaaaHhGaeJgaaaHhaaeaaaaaHhGae6HaaaHhGaeaaa6IHhqaeaaaqgHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaa7dHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeJgaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeJgaaaHhaaeaaaaaHhaaeaaaaaGhaaeaaaX4HhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaa",
+    "mapId": 10297,
+    "musicId": 129,
+    "outdoor": true,
+    "width": 15,
+  },
+]
+`;
+
 exports[`char/select-and-enter.jsonl > matches snapshot 1`] = `
 [
   {
@@ -49799,6 +49894,54 @@ exports[`friends/online-notice.jsonl > matches snapshot 1`] = `
     "kind": "job.publicCrafts",
     "skills": [],
     "visible": true,
+  },
+]
+`;
+
+exports[`game/cinematic.jsonl > matches snapshot 1`] = `
+[
+  {
+    "actorId": 38,
+    "gaId": 0,
+    "kind": "move.action",
+    "params": "agWfe4ee3feOheO",
+    "type": 1,
+  },
+  {
+    "actorId": 38,
+    "gaId": null,
+    "kind": "move.action",
+    "params": "",
+    "type": 2,
+  },
+  {
+    "date": "0807211116",
+    "key": "4C67597D6F4F593F753D5D5D5623587929415C26544C585962355077706E612A3B6477604A75712E26274229713B5927574A6E2C313F616A3B2D4D4F2952556455287B407F6C4A3A24333B726D206F5164543656554D5D3C2C2D442D3530593E487A3554476C7C755656233B6F5C4F46242E7265676C35793D334B61554963502F4F513D253235465A2F607348742F566D5C48367372354C2A7B3E4C5D74753E7A7845222D35707C41214947665C61753B4C6B5F3D277B64487C204E74",
+    "kind": "map.data",
+    "mapId": 6848,
+  },
+  {
+    "actorId": 38,
+    "gaId": null,
+    "kind": "move.action",
+    "params": "4",
+    "type": 2,
+  },
+  {
+    "ambianceId": 14,
+    "backgroundId": 212,
+    "capabilities": 776,
+    "date": "0807211116",
+    "height": 17,
+    "kind": "map.dataFull",
+    "mapData": "HhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhaaeaaazQHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhqaeaaaqgHhGaeaaaaaHhGaezAaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaapCHhGaeaaaaaHhGaezBaaaHhaaeaaaAuHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaapBHhGaeaaaaaHhGaeaaaaaHhGaezAaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaapBHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaezBaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaezAaaaGhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaezYaaaHhGaeaaaaaHhdKeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaGhaaeaaaaaHhaaeaaazUHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaGhaaeaaaaaHhGaem4aaaHhGaeaaaaaHhGaeaaaaaGhaaeaaaaaHhaaeaaaaaHhaaeAwaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhJLeaaaaaHhGaeaaaaaHhGaeaaaaaGhaaeaaaaaHhaaeaaazUHhGaeaaaaaHhGaeaaaaaGhaaeaaaaaHhaaeaaazUHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaezAaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhaaeaaazQGhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaGhaaeaaaaaHhaaeaaazUHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaGhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaazTHhaaezBaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaGhaaeaaaaaHhaaeaaazUHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeAxaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhdIeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaezYaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaezYaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhJLeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaem4aaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaazEHhGaezBaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaazSHhaaeaaaaaHhaaeaaazTHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaazCHhiaezAcAFHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaazNHhGaeaaaaaHhaaeaaazSHhaaeaaaaaHhaaeaaazCGhaaeaaaACHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhdHeaaaaaHhaaeaaaaaHhGaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaAqHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaazSHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhdKeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaAsHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeaaaaaHhaaeAyaaaHhaaeaaaaa",
+    "mapId": 6848,
+    "musicId": 118,
+    "outdoor": true,
+    "width": 15,
+  },
+  {
+    "kind": "map.loaded",
   },
 ]
 `;
@@ -123496,6 +123639,97 @@ exports[`stats/full-after-boost.jsonl > matches snapshot 1`] = `
     "rank": 0,
     "remaining": 3703616000,
     "xp": 0,
+  },
+]
+`;
+
+exports[`tutorial/roulette.jsonl > matches snapshot 1`] = `
+[
+  {
+    "actorId": -1,
+    "kind": "dialog.create",
+  },
+  {
+    "answers": [
+      1273,
+    ],
+    "args": [
+      "45150",
+    ],
+    "kind": "dialog.question",
+    "questionId": 1646,
+  },
+  {
+    "entries": [
+      {
+        "id": 46,
+        "params": [
+          "100",
+        ],
+        "type": 0,
+      },
+    ],
+    "kind": "info.message",
+  },
+  {
+    "kind": "dialog.leave",
+  },
+  {
+    "id": 30,
+    "key": "30_7001010000",
+    "kind": "tutorial.create",
+  },
+  {
+    "actorId": 38,
+    "gaId": 0,
+    "kind": "move.action",
+    "params": "advddJ",
+    "type": 1,
+  },
+  {
+    "actorId": -1,
+    "kind": "dialog.create",
+  },
+  {
+    "answers": [
+      1273,
+    ],
+    "args": [
+      "45200",
+    ],
+    "kind": "dialog.question",
+    "questionId": 1646,
+  },
+  {
+    "entries": [
+      {
+        "id": 46,
+        "params": [
+          "100",
+        ],
+        "type": 0,
+      },
+    ],
+    "kind": "info.message",
+  },
+  {
+    "kind": "dialog.leave",
+  },
+  {
+    "id": 30,
+    "key": "30_7001010000",
+    "kind": "tutorial.create",
+  },
+  {
+    "code": "S",
+    "kind": "exchange.requestError",
+  },
+  {
+    "actorId": 38,
+    "gaId": 1,
+    "kind": "move.action",
+    "params": "advddJ",
+    "type": 1,
   },
 ]
 `;

@@ -26,6 +26,10 @@ export {
   itemRarity,
   lineText,
 } from "./Chat";
+export {
+  CinematicOverlay,
+  type CinematicOverlayProps,
+} from "./CinematicOverlay";
 // Sprint 29 (T7)
 export type {
   CompanionBadgeProps,
@@ -73,3 +77,4 @@ export {
   QuickBar,
   SPELL_DRAG_TYPE,
 } from "./QuickBar";
+export { TutorialOverlay, type TutorialOverlayProps } from "./TutorialOverlay";

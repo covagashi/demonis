@@ -1,6 +1,6 @@
 # Sprint 52: mundo y contenido
 
-**Estado:** PENDIENTE (redactado el 10-nov-2026). Fase W11. **Depende de:** nada (sale del sprint 47,
+**Estado:** HECHO (11-nov-2026; informe en `reports/sprint-52.md`). Fase W11. **Depende de:** nada (sale del sprint 47,
 tareas T2 y T6).
 **Ejecutor:** OPUS para el minijuego del PNJ (T1) y las cinemáticas (T2), que salen de guiones AS2
 que hay que extraer y reproducir; SONNET para el resto.

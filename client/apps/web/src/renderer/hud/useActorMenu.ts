@@ -19,6 +19,8 @@ import {
 import { chatPrefill, type MenuEntry, t, useContextMenu } from "@dc/ui";
 import { useCallback, useEffect, useRef } from "react";
 
+import { setDirectionChooser } from "../world/directionStore";
+
 /** Entrada de `@dc/ui` para un `MenuItem` de `game-core`. */
 export function toMenuEntry(
   item: MenuItem,
@@ -35,6 +37,8 @@ export function toMenuEntry(
       if (item.intent !== undefined) run(item.intent);
       else if (item.ui?.type === "whisperTo") {
         chatPrefill(sessionId, `/w ${item.ui.name} `);
+      } else if (item.ui?.type === "chooseDirection") {
+        setDirectionChooser(sessionId);
       }
     },
   };

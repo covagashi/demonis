@@ -308,11 +308,13 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
   },
   "stats": null,
   "world": {
+    "cinematic": null,
     "codePad": null,
     "codeWrongCount": 0,
     "craft": null,
     "crafterBook": null,
     "document": null,
+    "gmConsole": [],
     "harvest": null,
     "houseDialog": null,
     "houseGuild": null,
@@ -326,6 +328,7 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
       "fightTeams": [],
       "groundObjects": [],
     },
+    "marriage": null,
     "merchantTax": null,
     "mount": {
       "equipped": null,
@@ -340,6 +343,7 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
       "offsetMs": null,
       "requestedAt": null,
     },
+    "tutorial": null,
     "zaap": null,
   },
   "worldEntry": {

@@ -162,6 +162,7 @@ export type {
   ChatInputProps,
   ChatLogProps,
   ChatPanelProps,
+  CinematicOverlayProps,
   CompanionBadgeProps,
   CompanionBadgeSign,
   FrigostSearchButtonProps,
@@ -185,6 +186,7 @@ export type {
   QuickBarProps,
   QuickBarSpellInfo,
   SayRequest,
+  TutorialOverlayProps,
 } from "./hud";
 export {
   AutopilotChip,
@@ -195,6 +197,7 @@ export {
   ChatInput,
   ChatLog,
   ChatPanel,
+  CinematicOverlay,
   CompanionBadge,
   chatInsertItem,
   chatPrefill,
@@ -217,6 +220,7 @@ export {
   QUICK_SET_DRAG_TYPE,
   QuickBar,
   SPELL_DRAG_TYPE,
+  TutorialOverlay,
 } from "./hud";
 export type { I18nKey, I18nParams, Language } from "./i18n";
 export {
@@ -318,6 +322,8 @@ export {
   type GladiatroolWindowProps,
   phaseLabel as gladiatroolPhaseLabel,
 } from "./panels/gladiatrool";
+export type { GmToolsWindowProps } from "./panels/gmTools";
+export { GmToolsWindow } from "./panels/gmTools";
 export type {
   GuildCreateWindowProps,
   GuildInviteDialogProps,
