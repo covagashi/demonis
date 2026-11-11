@@ -1,6 +1,6 @@
 # Sprint 53: cierre de la paridad y puerta de lanzamiento
 
-**Estado:** PARCIAL (11-nov-2026: todo hecho salvo la firma del usuario y `test:ui` en Windows y macOS; informe en `reports/sprint-53.md`). Redactado el 10-nov-2026. Fase W11. **Depende de:** sprints 47 a 52.
+**Estado:** HECHO (11-nov-2026; firma del usuario el mismo día: la interfaz vale si es funcional, las diferencias de diseño le dan igual. `test:ui` en Windows y macOS no aplica: el juego es solo web y las capturas las genera Chromium en Linux; la pasada a mano de navegadores sigue en `../docs/qa-release.md`. Informe en `reports/sprint-53.md`). Redactado el 10-nov-2026. Fase W11. **Depende de:** sprints 47 a 52.
 **Ejecutor:** OPUS para la auditoría y la firma (T1 y T5); SONNET para las pruebas reales y las
 capturas; HAIKU para la limpieza de documentación.
 

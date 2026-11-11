@@ -4,8 +4,8 @@ Orquestador: Opus 5.5. Ejecutores por tarea en cada sección y en los informes a
 
 ## Resumen (orquestador, 11-nov-2026)
 
-Estado: **PARCIAL**. Todo lo que no depende del usuario está hecho; falta la firma de la interfaz
-completa (pregunta 1) y `test:ui` en Windows y macOS (T5).
+Estado: **HECHO** (firmado por el usuario el 11-nov-2026: «con tal de que sea funcional me da igual las diferencias»;
+`test:ui` en Windows y macOS no aplica porque el juego es solo web). La VPS no llega hasta enero de 2027.
 
 | Tarea | Estado | Dónde |
 |---|---|---|
