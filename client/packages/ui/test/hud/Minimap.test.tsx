@@ -24,6 +24,16 @@ describe("Minimap", () => {
     expect(screen.getByText("4, -19")).toBeTruthy();
   });
 
+  it("Minimap: group member flag from IH carries the member name", () => {
+    const cells = selectMinimap(demoState(), DEMO_LANG, [
+      { x: 5, y: -19, kind: "group", label: "Dcdos" },
+    ]);
+    render(<Minimap sessionId="s1" cells={cells} />);
+    expect(
+      screen.getByTitle("Dcdos en 5, -19").getAttribute("data-marker"),
+    ).toBe("group");
+  });
+
   it("Minimap: double click on another cell asks for the autopilot", () => {
     const cells = selectMinimap(demoState(), DEMO_LANG, []);
     const onCellDoubleClick = vi.fn();

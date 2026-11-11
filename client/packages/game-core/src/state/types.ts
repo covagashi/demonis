@@ -359,6 +359,14 @@ export interface PartyLocation {
   name: string;
 }
 /**
+ * Bandera del mapa del mundo puesta por el servidor con `IH` (`Basics.aks_infos_highlightCoords` del
+ * Flash): fénix del fantasma (`phoenix`, `Player.java:6311`) o posición de un miembro del grupo
+ * (`group`, con su nombre como etiqueta, `MapExplorer.multipleSelect`).
+ */
+export type MapHighlight =
+  | { kind: "phoenix"; x: number; y: number }
+  | { kind: "group"; x: number; y: number; label: string };
+/**
  * Grupo (C4, sprint 20 T4, ampliado en el sprint 23 T2 sin renombrar nada). La brújula (`IC`) no
  * está aquí: sigue en `ChatState.compass`. Con solo una
  * invitación (`PIK` sin grupo) existe con `leaderId === null` y `members` vacío.
@@ -682,6 +690,11 @@ export interface PendingState {
 export type { Actor, FightState, WorldSystemsState };
 
 export interface SessionState {
+  /**
+   * Banderas del último `IH` (reemplaza la lista entera; `IH` vacío la deja en `[]`). Ausente hasta
+   * el primero. Vive fuera de `party` porque el fantasma las recibe sin grupo.
+   */
+  highlights?: readonly MapHighlight[];
   sessionId: SessionId;
   phase: Phase;
   account: AccountState | null;

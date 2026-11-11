@@ -131,6 +131,7 @@ import {
 } from "./reducers/mount";
 import {
   reduceInfoHighlight,
+  reduceInfoPhoenix,
   reducePartyCreate,
   reducePartyFollow,
   reducePartyInvite,
@@ -397,6 +398,8 @@ function reducePacket(
       return reducePartyFollow(state, packet);
     case "info.highlight":
       return reduceInfoHighlight(state, packet);
+    case "info.phoenix":
+      return reduceInfoPhoenix(state, packet);
     case "friends.list":
     case "friends.add":
     case "friends.addError":

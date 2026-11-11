@@ -18,28 +18,34 @@ export function parseGoldenFile(raw: string): FixtureRecord[] {
 
 /**
  * Registros `in` parseados en orden. El contexto es el por defecto salvo `exchangeType` (`ECK` hasta `EV`, sprint 22 T3) y `fighting`, que se deriva
- * del propio fichero como hace la sesión (`fight !== null`): pasa a `true` con un `GJK` y a
+ * del propio fichero y por sesión (`s`), como hace la sesión (`fight !== null`): pasa a `true` con un `GJK` y a
  * `false` con el `GDM` del mapa al que se vuelve (o con `GV`), no con `GE` (sprint 17).
  */
 export function parseInLines(
   records: readonly FixtureRecord[],
 ): { line: string; packet: ServerPacket }[] {
-  let fighting = false;
-  let exchangeType: number | undefined;
+  // Una captura puede mezclar varias sesiones (`s`: h1, h2, h3...); cada una tiene su propio
+  // estado de pelea e intercambio. Con uno global, el `GM` de mapa que recibe un espectador en
+  // el mapa se leería como `GM` de pelea porque otra sesión ya entró en ella.
+  const fightingBySession = new Map<string, boolean>();
+  const exchangeBySession = new Map<string, number>();
   const parsed: { line: string; packet: ServerPacket }[] = [];
   for (const r of records) {
     if (r.dir !== "in") continue;
+    const fighting = fightingBySession.get(r.s) ?? false;
+    const exchangeType = exchangeBySession.get(r.s);
     const ctx =
       exchangeType === undefined
         ? { ...DEFAULT_PARSE_CONTEXT, fighting }
         : { ...DEFAULT_PARSE_CONTEXT, fighting, exchangeType };
     const packet = parseServer(r.line, ctx);
     parsed.push({ line: r.line, packet });
-    if (packet.kind === "exchange.create") exchangeType = packet.type;
-    else if (packet.kind === "exchange.leave") exchangeType = undefined;
-    if (packet.kind === "fight.join") fighting = true;
+    if (packet.kind === "exchange.create")
+      exchangeBySession.set(r.s, packet.type);
+    else if (packet.kind === "exchange.leave") exchangeBySession.delete(r.s);
+    if (packet.kind === "fight.join") fightingBySession.set(r.s, true);
     else if (packet.kind === "map.data" || packet.kind === "fight.leave") {
-      fighting = false;
+      fightingBySession.set(r.s, false);
     }
   }
   return parsed;
@@ -54,6 +60,10 @@ export function parseInLines(
  */
 export const KNOWN_MALFORMED: Readonly<Record<string, readonly RegExp[]>> = {
   "fight/rejoin.jsonl": [/^"GM\|\+\d+;.*GM\.accessories\[12\]\[0\]/],
+  // Sprint 53: el defensor del recaudador recibe el `GM` de mapa (formato fuera de pelea, nivel en
+  // `alineación,0,grado,nivel+id`) antes de su `GV`, cuando su sesión aún está en pelea. Es el orden
+  // del servidor; la sesión descarta esa línea y el `GM` se repite después del `GDM`.
+  "guild/collector-defense.jsonl": [/^"GM\|\+\d+;.*GM\.level\[8\]/],
 };
 
 /** Descripcion de cada linea `in` que dio `malformed` (vacio = todo bien). */

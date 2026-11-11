@@ -210,6 +210,7 @@
   "hud.minimap": "Minimapa",
   "hud.minimap.cell": "Mapa {x}, {y}",
   "hud.minimap.flag": "Bandera en {x}, {y}",
+  "hud.minimap.group": "{name} en {x}, {y}",
   "hud.minimap.hero": "Héroe en {x}, {y}",
   "hud.mapInfo.coords": "Coordenadas: {x}, {y}",
   "hud.mapInfo.fight": "En combate",

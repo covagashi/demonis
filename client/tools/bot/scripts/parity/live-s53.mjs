@@ -30,7 +30,11 @@ export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 /** Abre Chromium a 1280x800 con la pasarela interceptada. Devuelve `{ browser, page, inject, lines }`. */
 export async function openApp() {
   const browser = await chromium.launch({
-    args: ["--use-angle=vulkan", "--enable-features=Vulkan", "--ignore-gpu-blocklist"],
+    args: [
+      "--use-angle=vulkan",
+      "--enable-features=Vulkan",
+      "--ignore-gpu-blocklist",
+    ],
   });
   const context = await browser.newContext({
     viewport: { width: 1280, height: 800 },
@@ -105,7 +109,10 @@ export async function settle(page, ms = 1500) {
 }
 
 export async function teleport(page, mapId, cell) {
-  const r = await act(page, { type: "adminCommand", command: `TP ${mapId} ${cell}` });
+  const r = await act(page, {
+    type: "adminCommand",
+    command: `TP ${mapId} ${cell}`,
+  });
   if (r !== "ok") throw new Error(`TP: ${r}`);
   for (let i = 0; i < 60; i++) {
     if ((await info(page))?.mapId === mapId) break;
@@ -205,7 +212,10 @@ export const STEPS = {
   async "crafter-book"({ page, inject }) {
     await inject(ECK14);
     await sleep(1500);
-    for (const j of [2, 11, 13, 14, 15, 16, 17, 18, 19, 20, 24, 25, 26, 27, 28, 31, 33, 36, 41, 43, 44, 45, 46, 47, 48, 49, 50, 56, 58, 62, 63, 64, 65]) {
+    for (const j of [
+      2, 11, 13, 14, 15, 16, 17, 18, 19, 20, 24, 25, 26, 27, 28, 31, 33, 36, 41,
+      43, 44, 45, 46, 47, 48, 49, 50, 56, 58, 62, 63, 64, 65,
+    ]) {
       await inject(
         `EJ+${j};38;Dcuno;3;7411;0;8;0;-1,-1,-1;,9aa,9a9,,;0,0`,
         `EJ+${j};39;Dcdos;1;10298;1;8;1;-1,-1,-1;,,,,;0,0`,
@@ -231,10 +241,9 @@ export const STEPS = {
     await inject("ECK3|2;27");
     await sleep(1500);
     await inject(
-      (await import("node:fs")).readFileSync(
-        join(process.env.HOME, ".cache/s53tmp/ycf.txt"),
-        "utf8",
-      ).trim(),
+      (await import("node:fs"))
+        .readFileSync(join(process.env.HOME, ".cache/s53tmp/ycf.txt"), "utf8")
+        .trim(),
     );
     await sleep(2500);
     await shot(page, "bank-craft");
@@ -255,8 +264,13 @@ export const STEPS = {
     await shot(page, "game-begin-cinematic");
     await page.getByRole("button", { name: "Pasar la animación" }).click();
     await sleep(600);
-    await dialogs(page).getByRole("button", { name: "Pasar la animación" }).click();
-    await page.getByRole("dialog").filter({ hasText: /ienvenid/u }).waitFor({ timeout: 30_000 });
+    await dialogs(page)
+      .getByRole("button", { name: "Pasar la animación" })
+      .click();
+    await page
+      .getByRole("dialog")
+      .filter({ hasText: /ienvenid/u })
+      .waitFor({ timeout: 30_000 });
     await sleep(1500);
     await shot(page, "game-begin");
     await closeAll(page);
@@ -312,34 +326,64 @@ export const STEPS = {
   },
   async "item-sheet"({ page }) {
     await panel(page, "inventory");
-    await page.getByRole("button", { name: "Sandalias del pío rosa" }).first().click({ button: "right" });
+    await page
+      .getByRole("button", { name: "Sandalias del pío rosa" })
+      .first()
+      .click({ button: "right" });
     await sleep(800);
     await shot(page, "_item-menu");
-    const names = await page.evaluate(() => [...document.querySelectorAll("[role=menuitem]")].map((e) => e.textContent));
+    const names = await page.evaluate(() =>
+      [...document.querySelectorAll("[role=menuitem]")].map(
+        (e) => e.textContent,
+      ),
+    );
     console.log("menú objeto", JSON.stringify(names));
-    await page.getByRole("menuitem", { name: /Ver la ficha/u }).first().click();
+    await page
+      .getByRole("menuitem", { name: /Ver la ficha/u })
+      .first()
+      .click();
     await sleep(1800);
     await shot(page, "item-sheet");
     await closeAll(page);
   },
   async "living-feed"({ page, inject }) {
-    await inject("OAKOb58a7~27~1~~64#1#7#0#1d7+0,3ca#0#0#2427,3cb#0#0#1,3cc#0#0#1,3cd#0#0#1,3ce#0#0#1,f186#64#0#0#0d0+0~100;");
+    await inject(
+      "OAKOb58a7~27~1~~64#1#7#0#1d7+0,3ca#0#0#2427,3cb#0#0#1,3cc#0#0#1,3cd#0#0#1,3ce#0#0#1,f186#64#0#0#0d0+0~100;",
+    );
     await panel(page, "inventory");
-    await page.getByRole("button", { name: /Amuleto del moskito|Amuleto/u }).last().click({ button: "right" });
+    await page
+      .getByRole("button", { name: /Amuleto del moskito|Amuleto/u })
+      .last()
+      .click({ button: "right" });
     await sleep(800);
-    const names = await page.evaluate(() => [...document.querySelectorAll("[role=menuitem]")].map((e) => e.textContent));
+    const names = await page.evaluate(() =>
+      [...document.querySelectorAll("[role=menuitem]")].map(
+        (e) => e.textContent,
+      ),
+    );
     console.log("menú vivo", JSON.stringify(names));
-    await page.getByRole("menuitem", { name: /Alimentar/u }).first().click();
+    await page
+      .getByRole("menuitem", { name: /Alimentar/u })
+      .first()
+      .click();
     await sleep(1500);
     await shot(page, "living-feed");
     await closeAll(page);
   },
   async "living-skin"({ page, inject }) {
-    await inject("OAKOb58a7~27~1~~64#1#7#0#1d7+0,3ca#0#0#2427,3cb#0#0#1,3cc#0#0#1,3cd#0#0#1,3ce#0#0#1,f186#64#0#0#0d0+0~100;");
+    await inject(
+      "OAKOb58a7~27~1~~64#1#7#0#1d7+0,3ca#0#0#2427,3cb#0#0#1,3cc#0#0#1,3cd#0#0#1,3ce#0#0#1,f186#64#0#0#0d0+0~100;",
+    );
     await panel(page, "inventory");
-    await page.getByRole("button", { name: /Amuleto del moskito|Amuleto/u }).last().click({ button: "right" });
+    await page
+      .getByRole("button", { name: /Amuleto del moskito|Amuleto/u })
+      .last()
+      .click({ button: "right" });
     await sleep(800);
-    await page.getByRole("menuitem", { name: /apariencia/u }).first().click();
+    await page
+      .getByRole("menuitem", { name: /apariencia/u })
+      .first()
+      .click();
     await sleep(1500);
     await shot(page, "living-skin");
     await closeAll(page);
@@ -348,15 +392,44 @@ export const STEPS = {
   },
   async "guild-tabs"({ page }) {
     await panel(page, "guild");
-    for (const [tab, id] of [["Casas", "guild-houses"], ["Cercados", "guild-farms"], ["Recaudadores", "guild-collectors"], ["Mejoras", "guild-boosts"]]) {
-      await dialogs(page).first().getByRole("tab", { name: new RegExp(tab, "u") }).or(dialogs(page).first().getByRole("button", { name: new RegExp(tab, "u") })).first().click();
+    for (const [tab, id] of [
+      ["Casas", "guild-houses"],
+      ["Cercados", "guild-farms"],
+      ["Recaudadores", "guild-collectors"],
+      ["Mejoras", "guild-boosts"],
+    ]) {
+      await dialogs(page)
+        .first()
+        .getByRole("tab", { name: new RegExp(tab, "u") })
+        .or(
+          dialogs(page)
+            .first()
+            .getByRole("button", { name: new RegExp(tab, "u") }),
+        )
+        .first()
+        .click();
       await sleep(1200);
       await shot(page, id);
     }
-    await dialogs(page).first().getByRole("tab", { name: /Miembros/u }).or(dialogs(page).first().getByRole("button", { name: /Miembros/u })).first().click();
+    await dialogs(page)
+      .first()
+      .getByRole("tab", { name: /Miembros/u })
+      .or(
+        dialogs(page)
+          .first()
+          .getByRole("button", { name: /Miembros/u }),
+      )
+      .first()
+      .click();
     await sleep(800);
-    await dialogs(page).first().getByRole("button", { name: "Acciones sobre Dcuno" }).click();
-    await page.getByRole("menuitem", { name: /rango y derechos|Ver/u }).first().click();
+    await dialogs(page)
+      .first()
+      .getByRole("button", { name: "Acciones sobre Dcuno" })
+      .click();
+    await page
+      .getByRole("menuitem", { name: /rango y derechos|Ver/u })
+      .first()
+      .click();
     await sleep(1500);
     await shot(page, "guild-member");
     await closeAll(page);
@@ -372,9 +445,16 @@ export const STEPS = {
     await page.locator('[data-panel="mount"]').click();
     await sleep(2000);
     await shot(page, "_mount");
-    const names = await page.evaluate(() => [...document.querySelectorAll("[role=dialog] button")].map((e) => e.getAttribute("aria-label") || e.textContent));
+    const names = await page.evaluate(() =>
+      [...document.querySelectorAll("[role=dialog] button")].map(
+        (e) => e.getAttribute("aria-label") || e.textContent,
+      ),
+    );
     console.log("montura", JSON.stringify(names));
-    await page.getByRole("button", { name: /Antepasados|Árbol|árbol|genealog/u }).first().click();
+    await page
+      .getByRole("button", { name: /Antepasados|Árbol|árbol|genealog/u })
+      .first()
+      .click();
     await sleep(1800);
     await shot(page, "mount-ancestors");
     await closeAll(page);
@@ -382,7 +462,11 @@ export const STEPS = {
   },
   async "options-comfort"({ page }) {
     await panel(page, "options");
-    await page.getByRole("tab", { name: /Confort|Comodidad|Juego/u }).first().click().catch(() => {});
+    await page
+      .getByRole("tab", { name: /Confort|Comodidad|Juego/u })
+      .first()
+      .click()
+      .catch(() => {});
     await sleep(800);
     await shot(page, "options-comfort");
     await closeAll(page);
@@ -390,7 +474,10 @@ export const STEPS = {
 
   async "fight-suite"({ page }) {
     const before = new Set((await info(page)).monsterGroups);
-    await act(page, { type: "adminCommand", command: "SPAWN 31,2,2;31,2,2;31,2,2" });
+    await act(page, {
+      type: "adminCommand",
+      command: "SPAWN 31,2,2;31,2,2;31,2,2",
+    });
     let g;
     for (let i = 0; i < 30 && g === undefined; i++) {
       g = (await info(page)).monsterGroups.find((x) => !before.has(x));
@@ -411,16 +498,24 @@ export const STEPS = {
     await sleep(400);
     await shot(page, "turn-illustration");
     await sleep(3500);
-    await page.getByRole("button", { name: /Intocable|reto/iu }).first().click({ timeout: 8000 }).then(async () => {
-      await sleep(1200);
-      await shot(page, "challenge");
-      await closeAll(page);
-    }).catch(() => console.log("sin reto pulsable"));
+    await page
+      .getByRole("button", { name: /Intocable|reto/iu })
+      .first()
+      .click({ timeout: 8000 })
+      .then(async () => {
+        await sleep(1200);
+        await shot(page, "challenge");
+        await closeAll(page);
+      })
+      .catch(() => console.log("sin reto pulsable"));
     await page.getByRole("button", { name: "Opciones del combate" }).click();
     await sleep(1000);
     await shot(page, "fight-options-turn");
     await closeAll(page);
-    await page.getByRole("button", { name: /^Larva Azul/u }).first().click();
+    await page
+      .getByRole("button", { name: /^Larva Azul/u })
+      .first()
+      .click();
     await sleep(1500);
     await shot(page, "fighter-info");
     await closeAll(page);
@@ -445,7 +540,10 @@ export const STEPS = {
       }
       await sleep(2500);
       const before = new Set((await info(other.page)).monsterGroups);
-      await act(page, { type: "adminCommand", command: "SPAWN 31,2,2;31,2,2;31,2,2" });
+      await act(page, {
+        type: "adminCommand",
+        command: "SPAWN 31,2,2;31,2,2;31,2,2",
+      });
       let g;
       for (let i = 0; i < 30 && g === undefined; i++) {
         g = (await info(other.page)).monsterGroups.find((x) => !before.has(x));
@@ -453,11 +551,24 @@ export const STEPS = {
       }
       await act(other.page, { type: "attackGroup", groupId: g });
       await sleep(2500);
-      const names = await page.evaluate(() => [...document.querySelectorAll("button")].map((b) => b.getAttribute("aria-label") || b.title || "").filter((x) => /pelea|espect|combate/iu.test(x)));
+      const names = await page.evaluate(() =>
+        [...document.querySelectorAll("button")]
+          .map((b) => b.getAttribute("aria-label") || b.title || "")
+          .filter((x) => /pelea|espect|combate/iu.test(x)),
+      );
       console.log("botones pelea", JSON.stringify(names));
-      await page.getByRole("button", { name: /Peleas|pelea del mapa|Ver las peleas|Espectar/iu }).first().click({ timeout: 8000 });
+      await page
+        .getByRole("button", {
+          name: /Peleas|pelea del mapa|Ver las peleas|Espectar/iu,
+        })
+        .first()
+        .click({ timeout: 8000 });
       await sleep(1500);
-      await page.getByRole("button", { name: "Ver luchadores" }).first().click().catch(() => {});
+      await page
+        .getByRole("button", { name: "Ver luchadores" })
+        .first()
+        .click()
+        .catch(() => {});
       await sleep(1500);
       await shot(page, "fights");
       await closeAll(page);
@@ -478,19 +589,41 @@ export const STEPS = {
     await panel(page, "options");
     await page.getByRole("button", { name: "Cambiar de personaje" }).click();
     await sleep(800);
-    const confirm = page.getByRole("dialog").getByRole("button", { name: /Cambiar de personaje|Aceptar|Sí|Confirmar/u });
+    const confirm = page.getByRole("dialog").getByRole("button", {
+      name: /Cambiar de personaje|Aceptar|Sí|Confirmar/u,
+    });
     if (await confirm.count()) await confirm.first().click();
     await waitPhase(page, "charPick", 40_000);
     await settle(page, 2500);
-    const names = await page.evaluate(() => [...document.querySelectorAll("button")].map((b) => b.getAttribute("aria-label") || b.textContent.trim()).filter(Boolean));
+    const names = await page.evaluate(() =>
+      [...document.querySelectorAll("button")]
+        .map((b) => b.getAttribute("aria-label") || b.textContent.trim())
+        .filter(Boolean),
+    );
     console.log("charPick", JSON.stringify(names));
     await shot(page, "_charpick");
     await shot(page, "gifts");
-    await page.getByRole("button", { name: /Crear personaje/u }).first().click();
+    await page
+      .getByRole("button", { name: /Crear personaje/u })
+      .first()
+      .click();
     await sleep(2500);
     await shot(page, "_create");
-    console.log("crear", JSON.stringify(await page.evaluate(() => [...document.querySelectorAll("button,summary,[role=button]")].map((b) => b.getAttribute("aria-label") || b.textContent.trim()).filter(Boolean))));
-    await page.locator("summary").first().click().catch(() => {});
+    console.log(
+      "crear",
+      JSON.stringify(
+        await page.evaluate(() =>
+          [...document.querySelectorAll("button,summary,[role=button]")]
+            .map((b) => b.getAttribute("aria-label") || b.textContent.trim())
+            .filter(Boolean),
+        ),
+      ),
+    );
+    await page
+      .locator("summary")
+      .first()
+      .click()
+      .catch(() => {});
     await sleep(1200);
     await shot(page, "create-spells");
   },
@@ -514,7 +647,9 @@ export async function run(ids) {
         if (attempt >= 4) throw err;
         console.log(`entrada fallida (${attempt}); reintento`);
         await sleep(10_000);
-        await app.page.goto(`${ORIGIN}/?test=1`, { waitUntil: "domcontentloaded" });
+        await app.page.goto(`${ORIGIN}/?test=1`, {
+          waitUntil: "domcontentloaded",
+        });
       }
     }
     await teleport(app.page, ASTRUB.map, ASTRUB.cell);

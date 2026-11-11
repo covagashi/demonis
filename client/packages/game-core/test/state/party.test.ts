@@ -100,6 +100,27 @@ describe("party reducers", () => {
     expect(s.party?.locations).toEqual([]);
   });
 
+  it("stores the ghost phoenix flags without a party and clears them on empty IH", () => {
+    // Player.java:6311 y :6328: IH con ALL_PHOENIX al morir, IH vacío al revivir.
+    let s = feedAll(worldState(), ["IH-11;-54|2;-12"]);
+    expect(s.party).toBeNull();
+    expect(s.highlights).toEqual([
+      { kind: "phoenix", x: -11, y: -54 },
+      { kind: "phoenix", x: 2, y: -12 },
+    ]);
+    s = feedAll(s, ["IH"]);
+    expect(s.highlights).toEqual([]);
+  });
+
+  it("replaces the flag list on every IH, as Basics.aks_infos_highlightCoords", () => {
+    let s = feedAll(partyOf(2), ["IH5;-3;7411;2;900;Otro0"]);
+    expect(s.highlights).toEqual([
+      { kind: "group", x: 5, y: -3, label: "Otro0" },
+    ]);
+    s = feedAll(s, ["IH1;1"]);
+    expect(s.highlights).toEqual([{ kind: "phoenix", x: 1, y: 1 }]);
+  });
+
   it("keeps the compass in ChatState, not in PartyState", () => {
     const s = feedAll(partyOf(2), ["IC5|-3"]);
     expect(s.chat.compass).toEqual({ x: 5, y: -3 });

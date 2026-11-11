@@ -1,6 +1,6 @@
 # Sprint 53: cierre de la paridad y puerta de lanzamiento
 
-**Estado:** PENDIENTE (redactado el 10-nov-2026). Fase W11. **Depende de:** sprints 47 a 52.
+**Estado:** PARCIAL (11-nov-2026: todo hecho salvo la firma del usuario y `test:ui` en Windows y macOS; informe en `reports/sprint-53.md`). Redactado el 10-nov-2026. Fase W11. **Depende de:** sprints 47 a 52.
 **Ejecutor:** OPUS para la auditoría y la firma (T1 y T5); SONNET para las pruebas reales y las
 capturas; HAIKU para la limpieza de documentación.
 
@@ -55,3 +55,10 @@ sprint o se abre el sprint 54 y la puerta de lanzamiento espera. `AS2/` abrevia
 
 1. Firma de la interfaz completa para abrir la publicación (sprint 43, VPS Netcup aún sin
    contratar).
+
+## Preguntas abiertas
+
+Decididas por heurística con el usuario ausente (11-nov-2026), en `../docs/decisions.md` (53-1 a 53-6):
+el `Ol` de Demonis (vincular o desvincular), `AC`, `Em` y `r` a `exclusions.json`, la confirmación de
+«Bloquear espectadores», las cinemáticas a pantalla completa, la barra de bonificaciones oculta en pelea y el
+diseño que se queda como la maqueta. Queda para el usuario la firma de la pregunta 1.

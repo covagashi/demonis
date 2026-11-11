@@ -62,6 +62,27 @@
   border-bottom: calc(5 * var(--u)) solid transparent;
 }
 
+/* Miembro del grupo (`IH`, `FLAG_MAP_GROUP` de `MiniMap.as:180`): la misma bandera, en azul. */
+.cell[data-marker="group"]::after {
+  content: "";
+  position: absolute;
+  left: calc(8 * var(--u));
+  top: calc(3 * var(--u));
+  width: calc(3 * var(--u));
+  height: calc(16 * var(--u));
+  background: var(--c-wood-600);
+}
+
+.cell[data-marker="group"]::before {
+  content: "";
+  position: absolute;
+  left: calc(11 * var(--u));
+  top: calc(3 * var(--u));
+  border-left: calc(10 * var(--u)) solid var(--c-info);
+  border-top: calc(5 * var(--u)) solid transparent;
+  border-bottom: calc(5 * var(--u)) solid transparent;
+}
+
 .coords {
   position: absolute;
   right: calc(4 * var(--u));

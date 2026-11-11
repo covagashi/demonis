@@ -96,4 +96,19 @@ describe("party packets", () => {
     expect(parse("IH")).toEqual({ kind: "info.highlight", locations: [] });
     expect(parse("IH1;2;3").kind).toBe("malformed");
   });
+
+  it("parses the ghost phoenix IH (x;y only) apart from the party IH", () => {
+    // Player.java:6311 + Constant.java:28 (ALL_PHOENIX): el fantasma recibe solo `<x>;<y>`.
+    expect(parse("IH-11;-54|2;-12|27;-33")).toEqual({
+      kind: "info.phoenix",
+      flags: [
+        { x: -11, y: -54 },
+        { x: 2, y: -12 },
+        { x: 27, y: -33 },
+      ],
+    });
+    // Mezclar las dos variantes en un paquete no existe en el Java.
+    expect(parse("IH1;2|5;-3;7411;2;101;Aeren").kind).toBe("malformed");
+    expect(parse("IH1;x").kind).toBe("malformed");
+  });
 });

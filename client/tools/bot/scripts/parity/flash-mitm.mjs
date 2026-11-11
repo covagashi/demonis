@@ -35,11 +35,13 @@ net
     flash = cli;
     const srv = net.connect(Number(TPORT), THOST);
     cli.on("data", (d) => {
-      for (const l of d.toString("utf8").split("\0")) if (l.trim()) log(`> ${l.trim()}`);
+      for (const l of d.toString("utf8").split("\0"))
+        if (l.trim()) log(`> ${l.trim()}`);
       srv.write(d);
     });
     srv.on("data", (d) => {
-      for (const l of d.toString("utf8").split("\0")) if (l.trim()) log(`< ${l.trim()}`);
+      for (const l of d.toString("utf8").split("\0"))
+        if (l.trim()) log(`< ${l.trim()}`);
       cli.write(d);
     });
     const end = () => {
@@ -51,7 +53,9 @@ net
     cli.on("error", end);
     srv.on("error", end);
   })
-  .listen(LISTEN, "127.0.0.1", () => console.log(`mitm ${LISTEN} -> ${THOST}:${TPORT}`));
+  .listen(LISTEN, "127.0.0.1", () =>
+    console.log(`mitm ${LISTEN} -> ${THOST}:${TPORT}`),
+  );
 
 const LOGIN_LISTEN = Number(arg("login-listen", "11135"));
 const [LHOST, LPORT] = arg("login-target", "127.0.0.1:1135").split(":");
@@ -60,10 +64,9 @@ net
     const srv = net.connect(Number(LPORT), LHOST);
     cli.on("data", (d) => srv.write(d));
     srv.on("data", (d) => {
-      const text = d.toString("utf8").replace(
-        new RegExp(`(AYK[^;\\0]*):${TPORT}`, "g"),
-        `$1:${LISTEN}`,
-      );
+      const text = d
+        .toString("utf8")
+        .replace(new RegExp(`(AYK[^;\\0]*):${TPORT}`, "g"), `$1:${LISTEN}`);
       cli.write(Buffer.from(text, "utf8"));
     });
     const end = () => {

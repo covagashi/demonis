@@ -28,7 +28,9 @@ try {
     timeoutMs: 15_000,
   });
   console.log("en colocación; espero", seconds, "s");
-  await new Promise((res) => bs.clock.setTimeout(res, seconds * 1000));
+  await new Promise<void>((res) =>
+    bs.clock.setTimeout(() => res(), seconds * 1000),
+  );
 } finally {
   bs.do({ type: "disconnect" });
   await h.close();

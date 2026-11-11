@@ -27,7 +27,7 @@ citan `sprints/...` se refieren a esas versiones.
 | [50](sprint-50-combate.md) Combate | W11 | HECHO (10-nov) |
 | [51](sprint-51-hud-chat.md) HUD y chat | W11 | HECHO (10-nov) |
 | [52](sprint-52-mundo-contenido.md) Mundo y contenido | W11 | HECHO (11-nov) |
-| [53](sprint-53-cierre-paridad.md) Cierre de la paridad y puerta de lanzamiento | W11 | PENDIENTE |
+| [53](sprint-53-cierre-paridad.md) Cierre de la paridad y puerta de lanzamiento | W11 | PARCIAL (11-nov; falta la firma del usuario y `test:ui` en Windows y macOS) |
 
 Orden: 35 y 36; después 37 a 42 en cualquier orden (el 40 no depende de nada y el 41 solo del
 35); el 46 (añadido el 5-nov) conviene antes de abrir; el 43 publica; el 44 y el 45 llegan tras abrir. Desde el 10-nov-2026 el

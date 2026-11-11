@@ -84,6 +84,21 @@ describe("selectWorldMap", () => {
     expect(selectWorldMapView({ ...state, map: null }, SMALL).me).toBeNull();
   });
 
+  it("selectWorldMapView turns the IH highlights into flags", () => {
+    const state = {
+      ...worldState(),
+      highlights: [
+        { kind: "phoenix", x: 2, y: -12 },
+        { kind: "group", x: 5, y: -3, label: "Aeren" },
+      ] as const,
+    };
+    expect(selectWorldMapView(state, SMALL).flags).toEqual([
+      { kind: "phoenix", x: 2, y: -12, label: null },
+      { kind: "group", x: 5, y: -3, label: "5,-3 (Aeren)" },
+    ]);
+    expect(selectWorldMapView(worldState(), SMALL).flags).toEqual([]);
+  });
+
   it("selectWorldMapView omits an area named null (Frigost)", () => {
     const base = worldState();
     const state = { ...base, map: base.map && { ...base.map, id: 20605 } };

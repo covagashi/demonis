@@ -40,6 +40,7 @@ import {
   drawDungeonPlan,
   drawWorldMap,
   dungeonRoomAt,
+  flagLabelsAt,
   HINT_COLORS,
   hintsAt,
   type Layers,
@@ -99,7 +100,7 @@ export function WorldMapWindow({
   onGmMove,
   onClose,
 }: WorldMapWindowProps): ReactElement {
-  const { model, me, quests, hints, hintCategories, dungeon } = view;
+  const { model, me, quests, hints, flags, hintCategories, dungeon } = view;
   // Solo las categorías con lugares en el continente (la 5, conquista, sale de los prismas).
   const categories = useMemo(
     () => hintCategories.filter((c) => hints.some((h) => h.category === c.id)),
@@ -179,6 +180,7 @@ export function WorldMapWindow({
       me,
       quests,
       hints,
+      flags,
       icon,
       pin,
       hover,
@@ -191,6 +193,7 @@ export function WorldMapWindow({
       me,
       quests,
       hints,
+      flags,
       icon,
       pin,
       hover,
@@ -379,6 +382,8 @@ export function WorldMapWindow({
     hover === null || showDungeon
       ? []
       : hintsAt(hints, layers.hints, hover.x, hover.y);
+  const hoverFlags =
+    hover === null || showDungeon ? [] : flagLabelsAt(flags, hover.x, hover.y);
   const hoverRoom =
     hover === null || !showDungeon
       ? undefined
@@ -458,6 +463,11 @@ export function WorldMapWindow({
                 {hoverHints.map((h) => (
                   <small key={`${h.gfx}:${h.name}`} data-testid="worldmap-hint">
                     {h.name}
+                  </small>
+                ))}
+                {hoverFlags.map((label) => (
+                  <small key={label} data-testid="worldmap-flag">
+                    {label}
                   </small>
                 ))}
               </>

@@ -493,6 +493,7 @@ export {
 export type { MoveActionPacket, MovePacket } from "./packets/move";
 export type {
   InfoHighlightPacket,
+  InfoPhoenixPacket,
   PartyCreatePacket,
   PartyFollowPacket,
   PartyInviteErrorPacket,

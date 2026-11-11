@@ -26,6 +26,12 @@ const EMPTY_KEYS = Array.from(
 function describe(cell: MinimapCell): string {
   if (cell.marker === "flag")
     return t("hud.minimap.flag", { x: cell.x, y: cell.y });
+  if (cell.marker === "group")
+    return t("hud.minimap.group", {
+      name: cell.markerLabel ?? "",
+      x: cell.x,
+      y: cell.y,
+    });
   if (cell.marker === "hero")
     return t("hud.minimap.hero", { x: cell.x, y: cell.y });
   return t("hud.minimap.cell", { x: cell.x, y: cell.y });

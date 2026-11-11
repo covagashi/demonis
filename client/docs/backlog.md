@@ -693,7 +693,7 @@ Huecos que encontró la auditoría del sprint 53 (T1) y que el mismo sprint cier
 - RESUELTO (11-nov-2026, sprint 53; `ui/test/panels/Sprint53W1.test.tsx` «E14») E14 (P2)
 - RESUELTO (11-nov-2026, sprint 53; `actorMenu.test.ts`, captura `sprint53-w2-own-menu`) H80 (P2)
 - RESUELTO (11-nov-2026, sprint 53; `FightsWindow.test.tsx` con reloj falso) H82 (P2)
-- RESUELTO (11-nov-2026, sprint 53; `sprint49.test.ts`, `Sprint49.test.tsx`; sin prueba real con el servidor, ver arriba) H84 (P1)
+- RESUELTO (11-nov-2026, sprint 53; `sprint49.test.ts`, `Sprint49.test.tsx`; probado contra el Docker con `record-sprint53-gold.ts`: el líder del gremio 2 pone el recaudador con `gH` y lo retira con `gF`, captura `guild/collector-place`) H84 (P1)
 - RESUELTO (11-nov-2026, sprint 53; `CharacterScreens.test.tsx`, captura `sprint53-w2-gifts`) E8 (P1)
 - RESUELTO (11-nov-2026, sprint 53; `ContextMenu.test.tsx`, captura `sprint53-w2-own-menu`) E9 (P1)
 - RESUELTO (11-nov-2026, sprint 53; `Sprint51.test.tsx`) E12 (P2)

@@ -88,7 +88,18 @@ export interface WorldMapDungeon {
   current: { x: number; y: number; name: string | null };
 }
 
+/** Bandera del servidor (`IH`): fénix del fantasma o miembro del grupo (`MapExplorer.multipleSelect`). */
+export interface WorldMapFlag {
+  kind: "phoenix" | "group";
+  x: number;
+  y: number;
+  /** Texto del tooltip; solo el grupo lo lleva (`<x>,<y> (<nombre>)`). */
+  label: string | null;
+}
+
 export interface WorldMapView {
+  /** Banderas del último `IH` (`Basics.aks_infos_highlightCoords`). */
+  flags: readonly WorldMapFlag[];
   model: WorldMapData;
   /** `null` si no hay mapa o el lang no lo conoce. */
   me: WorldMapPlayer | null;
@@ -383,6 +394,12 @@ export function selectWorldMapView(
 ): WorldMapView {
   const { hints, categories } = selectWorldMapHints(lang);
   return {
+    flags: (state.highlights ?? []).map((h) => ({
+      kind: h.kind,
+      x: h.x,
+      y: h.y,
+      label: h.kind === "group" ? `${h.x},${h.y} (${h.label})` : null,
+    })),
     model: selectWorldMap(lang),
     me: locatePlayer(state, lang),
     quests: selectWorldMapQuests(state, lang),

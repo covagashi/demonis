@@ -279,14 +279,15 @@ export function dump(
   since: number,
   sessions: readonly BotSession[] | undefined,
   rel: string,
-  opts: { filter?: (e: LineEntry) => boolean } = {},
+  opts: { filter?: (e: LineEntry) => boolean; keepAdmin?: boolean } = {},
 ): { file: string; lines: number; inLines: number } {
   const sel = entries(t, since, sessions).filter(
     (e) =>
-      !(
-        (e.dir === "out" && e.line.startsWith("BA")) ||
-        (e.dir === "in" && e.line.startsWith("BAT"))
-      ) &&
+      (opts.keepAdmin === true ||
+        !(
+          (e.dir === "out" && e.line.startsWith("BA")) ||
+          (e.dir === "in" && e.line.startsWith("BAT"))
+        )) &&
       (opts.filter === undefined || opts.filter(e)),
   );
   const t0 = sel[0]?.t ?? 0;

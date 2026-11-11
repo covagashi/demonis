@@ -32,6 +32,7 @@ const VIEW: WorldMapView = {
   me: { mapId: 114, x: 14, y: -19, name: "Astrub (Ciudad de Astrub)" },
   quests: [],
   hints: [],
+  flags: [],
   hintCategories: [],
   dungeon: null,
 };
@@ -179,6 +180,23 @@ describe("WorldMapWindow", () => {
   it("WorldMapWindow without autopilot handler hides the Ir a block", () => {
     mount();
     expect(screen.queryByRole("button", { name: "Ir" })).toBeNull();
+  });
+
+  it("sprint 53: IH flags show the group member name on hover and phoenix flags stay silent", () => {
+    const view: WorldMapView = {
+      ...VIEW,
+      flags: [
+        { kind: "group", x: 14, y: -19, label: "14,-19 (Aeren)" },
+        { kind: "phoenix", x: 3, y: -19, label: null },
+      ],
+    };
+    const canvas = mount(vi.fn(), undefined, view);
+    fireEvent.pointerMove(canvas, pointOf(canvas, 14, -19));
+    expect(
+      screen.getAllByTestId("worldmap-flag").map((n) => n.textContent),
+    ).toEqual(["14,-19 (Aeren)"]);
+    fireEvent.pointerMove(canvas, pointOf(canvas, 3, -19));
+    expect(screen.queryAllByTestId("worldmap-flag")).toEqual([]);
   });
 
   it("sprint 52 (H63): places layer shows a checkbox per category with places and their names on hover", () => {

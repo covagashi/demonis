@@ -1,6 +1,45 @@
 # Informe del sprint 53: cierre de la paridad y puerta de lanzamiento
 
-Las secciones T1, T4 y T5 las añaden sus ejecutores. Esta recoge T2 y T3 (Sonnet 5.5, `high`, 11-nov-2026).
+Orquestador: Opus 5.5. Ejecutores por tarea en cada sección y en los informes anexos (`sprint-53-t1.md`, `sprint-53-capturas.md`, `sprint-53-ui.md`, `sprint-53-w1.md`, `sprint-53-w2.md`).
+
+## Resumen (orquestador, 11-nov-2026)
+
+Estado: **PARCIAL**. Todo lo que no depende del usuario está hecho; falta la firma de la interfaz
+completa (pregunta 1) y `test:ui` en Windows y macOS (T5).
+
+| Tarea | Estado | Dónde |
+|---|---|---|
+| T1. Auditoría contra el Flash | Hecha: estática (`s53_t1a`, Opus), 44 pares nuevos Flash/navegador (`s53_t1b`), revisión final (`s53_t1c`, Opus). `panels-map.json`: 140 hecho, 0 parcial, 0 falta, 45 noAplica | `sprint-53-t1.md`, `sprint-53-capturas.md`, `docs/parity/review.md` |
+| Huecos nuevos de la auditoría | H73 a H85 y E6 a E14 resueltos en el mismo sprint (H75 era P0 por la línea `TB` en `unknown`) | `sprint-53-ui.md`, `sprint-53-w1.md`, `sprint-53-w2.md`, secciones H73 y H75 de abajo |
+| T2. Pruebas reales | Hecha: H04, H22, H38 (con `Ol`), H60, H67 y H25 | sección T2 |
+| T3. Capturas propias (H52) | Hecha | sección T3 |
+| T4. Caídas de caso del servidor | Hecha en dos pasadas: 2 caídas mal convertidas (`fallthrough.py`, 551 `switch`) y 8 ramas `when` con etiquetas fusionadas que en el Java no compartían cuerpo (`etiquetas.py`, 310 ramas), entre ellas `changeClasse` (devolvía un punto de hechizo de más por cada hechizo de nivel 1), `'I', 'H'` y `'R', 'W'` | `docs/server-issues.md` |
+| T5. Firma | `exclusions.json` solo con lo que el servidor no manda (79 filas, cada una con su cita; fuera `GA034`, `Apc`, `Apk` y los objetos vivos; dentro `AC`, `Em` y `r` con su motivo). `pnpm parity`: 433 filas, 354 ok, 0 sinGolden, 0 falta, 79 excluido, 0 desconocido. Goldens reales de 46 paquetes que no tenían. `test:ui` en Linux (abajo). Windows: el PC no responde por SSH (`No route to host`, 11-nov); macOS: a mano según `docs/qa-release.md` | secciones «Goldens de la T5» y «Fallos de las capturas de la T5» |
+
+Además, el minimapa pinta las banderas de los miembros del grupo del `IH` (`MiniMap.as:176-183`), que
+faltaba (test `Minimap: group member flag from IH carries the member name`, rojo primero:
+`Unable to find an element with the title: Dcdos en 5, -19`).
+
+### Checks finales
+
+- `pnpm check`: 494 ficheros, 4226 tests en verde.
+- `pnpm test:golden`: 9 ficheros, 54 tests en verde.
+- `cd server && ./gradlew build detekt`: `BUILD SUCCESSFUL` tras la segunda pasada de la T4.
+- `pnpm parity`: 0 falta, 0 desconocido, 0 sinGolden.
+- `pnpm test:ui` (Linux, Chromium, con el Docker reconstruido): catálogo 95 de 95 y Playwright 171 de 172; la que falló, `sprint48: bank craft`, cambió a propósito por E7 (solo las recetas que caben en las casillas a nivel 3), se regeneró tras mirar las dos imágenes y pasa (4 de 4 en su spec).
+- Backlog: ningún H abierto (H01 a H85 cerrados; H45 no aplica).
+
+### Para el usuario
+
+1. Firma de la interfaz completa para abrir la publicación (sprint 43, VPS aún sin contratar).
+2. `test:ui` en Windows (encender el PC o `ssh windows`) y la pasada a mano de macOS (`docs/qa-release.md`).
+3. Diseño que se dejó como la maqueta aprobada (lista en `sprint-53-t1.md`, «`diseño` que conviene enseñar al
+   usuario», puntos 1, 2, 3, 5 y 7): sin ilustraciones en documentos y bienvenida, «Cerrar» y «Genial» en la
+   ventana de nivel, la ilustración de la clase tapa texto en la creación, solo el mapa del mundo esquemático
+   (el Flash de Demonis deja elegir clásico o moderno) y listas en vez de cuadrículas en mercante, alimentar y
+   apariencia. Los puntos 4 y 6 se cambiaron para seguir al Flash.
+4. Las cinemáticas 3 y 4 (teleférico) también van a pantalla completa con las franjas del vídeo; si se prefiere
+   solo la 8, es una línea (decisión 53-4).
 
 ## T2. Pruebas reales pendientes
 
@@ -280,3 +319,88 @@ correspondientes, el snapshot del golden del protocolo, `docs/backlog.md` y `doc
   quiere el bloqueo con días habría que añadirlo al servidor.
 - `docs/parity/exclusions.json` y `docs/parity/protocol.md` no se regeneraron: T5 decide qué entradas de H38 (`Of`, `Os`, `Ox`,
   `Ol`, `OCK`) quedan.
+
+## Goldens de la T5 (regla 9)
+
+Grabados con `tools/bot/scripts/record-sprint53-gold.ts [paso ...]` contra el Docker de `server/` (pasos `charpick`, `fight`,
+`stats`, `marriage`, `store`, `misc`, `admin`, `guildtab`, `ghost`, `sign`, `gde`, `sla`, `collector`; `ac` no produce captura).
+Test: `packages/game-core/test/state/sprint53-gold.golden.test.ts` (36 pruebas: prefijos de cada captura, `kind` de cada línea
+entrante, emisores del cliente). `pnpm parity`: de 48 filas `sinGolden` a 2 (`AC` y `Em`, justificadas abajo). Cada paso devuelve el mundo
+(`restoreWorld` más las columnas `class`, `sexe`, `gfx`, `wife`, `seeSeller`..., los puntos de cuenta y los regalos).
+
+| Prefijo | Captura (`fixtures/golden/`) | Recorrido |
+| --- | --- | --- |
+| `HS` (dos sentidos), `ALf`, `r` (`rpong`), `AG`, `AR` | `account/charpick` | En el mundo `HS`; de vuelta en la lista `ALf`, `rpong1` (el servidor lo ignora, nunca manda `rping`: `GameHandler.java:129-139` comentado), regalo (289) con `AG289\|<id>` y `AR<id>`. |
+| `GA902`, `GA901`, `fN`, `fP`, `fH`, `fS`, `Go`, `fL`, `fD` (dos sentidos), `Gm`, `GR`, `GA303`, `GDZ`, `GDC` | `fight/duel-options` | Duelo Dcuno contra Dcdos con Dctres de espectador: reto rechazado y aceptado, las cuatro opciones dos veces, `fL`/`fD` desde Dctres, `Gm<id>;<celda>`, `GR1/0/1`, arco (88) con `GA303`, glifo 17 (`GDZ+`/`GDC` al lanzarlo y `GDZ-`/`GDC` al expirar a los tres turnos). `fP` no provoca `Go` (solo en grupo). |
+| `AN`, `Apk`, `Apc`, `SD`, `OAEL`, `OdE` | `char/progress` | Dctres: `LEVEL 31` (`AN31`), reiniciar características con y sin pergaminos, `SB141`/`SD141`, equipar un casco de nivel 40 con nivel 31 (`OAEL`), `Odx\|1` (guid ilegible, `OdE`; el cliente no lo manda: es la excepción del servidor, `GameClient.kt:1657`). |
+| `SB` | `item/class-set` | Dcuno equipa y quita el casco 8619 (panoplia de clase 81): `SB287;145;25`... y los mismos a 0. |
+| `GA618`, `GA619`, `FS`, `FJ` | `friends/marriage` | Dcdos pasa a mujer (BD). Dcuno en la 282 y Dcdos en la 297: aceptar y rechazar, aceptar y aceptar, `FL` (`FS<pareja>`), `FJS`, `FJC+`, `FJC-`. |
+| `Eq` (dos sentidos), `EQ` | `exchange/merchant-mode` | Dcdos: `ER6\|<id>`, `EMO+`, `EV`, `Eq` (`Eq1\|1\|2`), `EQ` (el servidor lo expulsa y queda de mercante hasta la restauración). |
+| `YHQE1` | `heroes/enable` | `YHQE1` tras entrar. |
+| `hV` | `house/close-dialog` | Casa 68: `GA500309;97` (`hCK`) y `hV` sin comprar. |
+| `Rs` | `mount/sell-park` | `Rs500000` en el cercado público 8743: `Rv` y `Im194` (cercado sin dueño). |
+| `BA`, `BAT2` | `basic/admin-console` | `PANEL_ADMIN` y `MAPA_PARAMETROS 777` (mismo valor que tenía el mapa): `BAT2\|0\|\|...`. La consola entera (el volcado normal la quita; opción `keepAdmin` en `sprint20-lib.ts`). Se quita la línea `ÑP777\|...` (sin parser). |
+| `gU` | `guild/open-tab` | Con el game parado se añade la acción 19 a la respuesta 203 de Rish Claymore (mapa 753, `npc_reponses_actions`) y se borra al acabar: `DC-1`, `DR100\|203`, `gUT`. Ningún objeto ni PNJ de la BD de pruebas la da (`objectsactions` tipo 19/26 es otra cosa). |
+| `GF` | `basic/free-soul` | `GF` de un personaje vivo (`GamePackets.kt:104`, `setGhost`): lo manda a su cementerio (`AR3K`, mapa 10342). |
+| `dCK` | `document/sign-open` | Mapa 7411, `moveTo` a la celda 230 (cartel 1531): `dCK139_0612131303`. |
+| `GDE` | `mount/park-move` | Cercado 8743: certificado 7811 al establo, al cercado (`Rp`), gesto `eU3`: `GDE\|603;4` (`Mount.moveMounts`). Se saca y se libera. |
+| `SLA` | `fight/cooldown-list` | `.groupe`, `.maitre` y `.oneWindows`; pelea contra tres larvas con Dcdos de esclavo: Dcuno juega su turno con su socket (`GA300144;<celda>`), y al empezar el turno siguiente de Dcdos llega `SLA39,144,82,6` (y 5). |
+| H84 `gH`, `gF` | `guild/collector-place` | Gremio 2 subido con el game parado (como en `loot`): `gIT`, `placeCollector` (`gH`, `GM` del recaudador, `gITM+1`, `gTS`) y `removeCollector` (`gF-10000`, `GM\|--10000`, `gTR`); el gremio y los recaudadores se devuelven. |
+
+### Dos que no tienen captura
+
+- `AC` (S→C): `wL<clase>` (único origen, `PanelPackets.kt:112-158` / `GameClient.java:710-751`; el cliente no tiene emisor) cobra los puntos
+  de la cuenta y cambia la clase en la BD, pero el servidor **no contesta nada** al bot (ni el `AC`, ni el mensaje «Te quedan...» que manda
+  antes, ni `bV`): se pierden las respuestas de ese paquete (la clase sí cambia). Parece que `changeClasse` (`PlayerLook.kt:122-200`,
+  Java `Player.java:7658-7703`) falla o cierra la conexión antes de vaciar el búfer. Sin traza en el log del game (los paquetes de Dctres no
+  se registran). Como `wL` tampoco lo emite el cliente, propongo moverla a `exclusions.json` con ese motivo o, mejor, arreglarlo en el servidor (no tocado).
+- `Em` (fila desnuda): todos los `Em*` del servidor son `EmK...` (`GAME_SEND_Em_PACKET` solo se llama con `"KO+..."`, `JobAction.kt:479,573`)
+  y esas líneas ya están en la fila `EmK` (44 goldens). Propongo moverla a `exclusions.json`: «fila redundante, cubierta por `EmK`».
+
+### Otras notas
+
+- `r` (`rpong`): el servidor no manda nunca `rping`, así que el cliente no lo emite; la captura es un envío forzado. Si se prefiere, mover a `exclusions.json`.
+- `GM\|GM\|+386;3;0;-10000;...` (recaudador recién puesto) y `IH` de `free-soul` llegan malformados al parser (`GM.lp`, `IH`): el primero parece un prefijo
+  duplicado del servidor (a revisar en `SocketManager.kt`), el segundo es el `IH` de un solo par; no afectan a `pnpm parity` ni a los tests.
+- El Docker lo compartió otro proceso en un momento (el game se reinició sin que lo hiciera este script); ninguna captura se vio afectada.
+- `tools/bot/scripts/sprint20-lib.ts`: `dump` acepta `keepAdmin`.
+
+### Checks de la T5
+
+- `pnpm parity`: 433 filas, 355 ok, 2 `sinGolden` (`AC`, `Em`), 76 excluido, 0 falta, 0 desconocido.
+- `pnpm test:golden`: 9 ficheros, 54 pruebas en verde.
+- `pnpm -r exec tsc --noEmit`: un error preexistente fuera de mis ficheros (`tools/bot/scripts/parity/hold-fight.ts:31`).
+- `pnpm check`: rojo por 2 errores de Biome preexistentes en ficheros ajenos (`packages/game-core/test/interactive/*`, `apps/web/...`); mis ficheros pasan `biome check`.
+
+## Fallos de las capturas de la T5
+
+`pnpm check` fallaba en `packages/protocol/test/golden/golden.test.ts` («in lines parse without malformed») con dos capturas nuevas. Los dos tests se pusieron primero en rojo (`party.test.ts` de protocolo y de `game-core`, y la propia suite golden).
+
+### 1. `basic/free-soul.jsonl`: `IH` de los fénix del fantasma
+
+- Causa: `IH` tiene dos formas en el Java. La del grupo (`common/SocketManager.java:2373-2377`, entradas `x;y;mapa;2;id;nombre`) y la del fantasma: `client/Player.java:6311` manda `"IH" + Constant.ALL_PHOENIX` (`kernel/Constant.java:28`, 14 entradas `x;y`) al morir, y `client/Player.java:6328` manda `IH` vacío al revivir.
+- Flash: ambas llegan a `Infos.onInfoCoordinatespHighlight` (`dofus/aks/Infos.as:55-90`), que guarda `{x, y, mapID, type, playerID, playerName}` en `Basics.aks_infos_highlightCoords` (se reemplaza la lista entera) y llama a `MapExplorer.multipleSelect`. Con solo `x;y`, `type` queda `NaN`, cae en `default` y pinta la bandera `FLAG_MAP_OTHERS` (rojo, igual que `FLAG_MAP_PHOENIX`) sin etiqueta. El grupo es `type` 2: bandera azul con `x,y (nombre)`.
+- Parser (`packages/protocol/src/packets/party.ts`): si todas las entradas tienen 2 campos devuelve `info.phoenix { flags: {x, y}[] }`; si no, exige 6 como antes (una mezcla sigue siendo `malformed`). La entrada de `PARTY_ENTRIES` declara `also: ["info.phoenix"]` y cita los dos orígenes Java.
+- Estado (`game-core`): nuevo `SessionState.highlights?: MapHighlight[]` (`phoenix` o `group` con etiqueta), fuera de `party` porque el fantasma no tiene grupo. Cualquier `IH` reemplaza la lista; `IH` vacío la deja en `[]`. `party.locations` se mantiene como estaba.
+- Mapa del mundo: `WorldMapView.flags` (`selectWorldMapView`), banderas rojas (fénix) y azules (grupo) en `drawWorldMap` y etiqueta `x,y (nombre)` al pasar el ratón (`worldmap-flag`); `WorldMapHost` recalcula la vista al cambiar `highlights`. Los colores son `FLAG_MAP_PHOENIX` 0xFF0000 y `FLAG_MAP_GROUP` 0x006699 (`dofus/Constants.as:190-191`).
+- No hecho: las banderas del minimapa del banner (`Basics.aks_infos_highlightCoords_clear` y `updateFlags` en el Flash). El minimapa del cliente solo pinta la bandera única de `flagStore`.
+
+### 2. `fight/duel-options.jsonl`: `GM|+414;1;0;39;Dcdos;8;80^100;0;0,0,0,69;...`
+
+- No es un bug del servidor ni un formato nuevo: es el `GM` de mapa de un jugador fuera de pelea (`client/Player.java:2642-2709`, `parseToGM`): tras el sexo va `alineación,0,grado,nivel+id` (`0,0,0,69` = nivel 30 + id 39), sin campo de nivel suelto. `ctx.fighting` lo leía con el formato de pelea (`Fighter.java:1716-1754`), que sí tiene el nivel en el campo 8.
+- Causa real: el harness de golden (`packages/protocol/test/golden/harness.ts`, `parseInLines`) llevaba `fighting` y `exchangeType` globales para todo el fichero, pero la captura mezcla sesiones (`s`: h1, h2, h3). Dctres (h3) es espectador en el mapa, no está en la pelea, pero heredaba el `fighting = true` del `GJK` de h2.
+- Arreglo: el harness lleva `fighting` y `exchangeType` por sesión (`s`). El parser del cliente no cambia.
+- Efecto en otra captura, `guild/collector-defense.jsonl`: con el estado por sesión sale a la luz que el servidor manda a Dcdos (defensor, aún en pelea en su sesión) el `GM` de mapa antes de su `GV` (líneas 67 y 68 de la captura). La sesión real también descartaría esa línea y el `GM` se repite tras el `GDM`. Se firma en `KNOWN_MALFORMED` como la de `fight/rejoin.jsonl`. Su instantánea cambia en una sola entrada (de `actor.list` a `malformed`).
+- Posible desorden del servidor, solo informativo: el `GM` de mapa llega antes del `GV` al salir de la pelea (`fight/Fight.java`, envíos de `GAME_SEND_GV_PACKET` en `:1633-1876` y `:4948`; Kotlin equivalente en `server/game/src`). No bloquea nada.
+
+### Checks
+
+- Rojo inicial: `vitest party.test.ts` (protocolo: `IH[0]: se esperaban 6 campos`; game-core: `highlights` indefinido) y `golden.test.ts` (`GM.level[8]`, `IH[0]`).
+- `pnpm check`: salida 0 (494 ficheros, 4225 pruebas). `pnpm test:golden`: 9 ficheros, 54 pruebas en verde. `pnpm -r exec tsc --noEmit`: limpio.
+- Instantáneas: `golden.test.ts.snap` regenerada y revisada (`free-soul`, `duel-options`, `collector-defense`); las de `packages/game-core/test/scenarios` no cambian (no hay `IH` en sus capturas).
+
+### Ficheros
+
+- Protocolo: `packages/protocol/src/packets/party.ts`, `src/index.ts`, `test/packets/party.test.ts`, `test/golden/harness.ts`, `test/golden/__snapshots__/golden.test.ts.snap`.
+- `game-core`: `src/state/types.ts`, `src/reducers/party.ts`, `src/reduce.ts`, `src/selectors/worldMap.ts`, `src/index.ts`, `test/state/party.test.ts`, `test/selectors/worldMap.test.ts`.
+- UI: `packages/ui/src/panels/worldMap/draw.ts`, `WorldMapWindow.tsx`, `test/panels/WorldMapWindow.test.tsx`; `apps/web/src/renderer/panels/WorldMapHost.tsx`.

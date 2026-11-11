@@ -460,5 +460,23 @@
     "dir": "out",
     "reason": "Quitado a propósito: la agresión entre jugadores la quitó el sprint 40 por decisión del usuario (4-nov-2026); el servidor contesta un GA906 con un mensaje en vez de abrir combate.",
     "signedBy": "davian, 4-nov-2026 (sprint 40)"
+  },
+  {
+    "prefix": "AC",
+    "dir": "in",
+    "reason": "Su único origen es `changeClasse` (`client/Player.java:7703`), al que solo se llega con `wL<clase>` (`game/GameClient.java:740-752`), del panel `w*` que el loader 1.43.7 no manda. El parser `char.classChanged` se queda por si acaso (sprint 52, H51).",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 11-nov-2026 (sprint 53)"
+  },
+  {
+    "prefix": "Em",
+    "dir": "in",
+    "reason": "Fila redundante: todo `Em*` que manda el servidor empieza por `EmK` (`common/SocketManager.java:1898-1945`, `job/JobAction.java`), y esas líneas ya cuentan en la fila `EmK` con sus goldens.",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 11-nov-2026 (sprint 53)"
+  },
+  {
+    "prefix": "r",
+    "dir": "out",
+    "reason": "El cliente solo manda `rpong` al recibir `rping`, y el servidor no lo manda nunca: el envío está comentado en `sessionIdle` (`game/GameHandler.java:128-138`). La captura `account/charpick` lo fuerza a mano; el parser se queda.",
+    "signedBy": "davian (por delegación, decisión por heurística de Claude), 11-nov-2026 (sprint 53)"
   }
 ]

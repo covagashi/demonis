@@ -10,6 +10,7 @@ import {
   COMPANION_MIN_LEVEL,
   companionSigns,
   type LangData,
+  type MinimapMarker,
   MOVABLE_BAR_MAX,
   QUICK_BAR_PAGE_SIZE,
   type QuickBarTab,
@@ -510,11 +511,15 @@ export function ActiveBanner({
     onToggle: (guid: number) => send({ type: "toggleCompanion", guid }),
   };
   const stats = state.stats;
-  const cells = selectMinimap(
-    state,
-    lang,
-    flag === null ? [] : [{ x: flag.x, y: flag.y, kind: "flag" }],
+  // Banderas de los miembros del grupo del último `IH` (`MiniMap.as:176-183`). Las del fénix
+  // (sin tipo en el `IH` de Demonis) no salen en el minimapa del Flash, solo en el mapa del mundo.
+  const markers: MinimapMarker[] = (state.highlights ?? []).flatMap((h) =>
+    h.kind === "group"
+      ? [{ x: h.x, y: h.y, kind: "group" as const, label: h.label }]
+      : [],
   );
+  if (flag !== null) markers.unshift({ x: flag.x, y: flag.y, kind: "flag" });
+  const cells = selectMinimap(state, lang, markers);
   return (
     <Banner
       key={state.sessionId}

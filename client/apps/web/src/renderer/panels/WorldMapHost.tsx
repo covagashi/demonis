@@ -59,10 +59,11 @@ export function WorldMapHost({
   }, [open, hasPin, sessionId]);
   // Solo cambia con el mapa y el diario: no se recalcula en cada paquete de la sesión.
   const quests = state?.quests;
+  const highlights = state?.highlights;
   // biome-ignore lint/correctness/useExhaustiveDependencies: depende de `mapId` y del diario, no del estado entero
   const view = useMemo(
     () => (state === null || !open ? null : selectWorldMapView(state, lang)),
-    [open, mapId, quests, lang],
+    [open, mapId, quests, highlights, lang],
   );
   const hintIconUrl = useCallback(
     (gfx: number) => `${assetsBaseUrl}icons/hints/${gfx}.svg`,

@@ -284,12 +284,15 @@ export function selectMapInfo(
   };
 }
 
-export type MinimapMarkerKind = "hero" | "flag";
+/** `group`: miembro del grupo del último `IH` (`MiniMap.as:176-183`, `FLAG_MAP_GROUP`). */
+export type MinimapMarkerKind = "hero" | "flag" | "group";
 
 export interface MinimapMarker {
   x: number;
   y: number;
   kind: MinimapMarkerKind;
+  /** Nombre que acompaña la bandera (`group`). */
+  label?: string;
 }
 
 export interface MinimapCell {
@@ -300,6 +303,7 @@ export interface MinimapCell {
   exists: boolean;
   current: boolean;
   marker?: MinimapMarkerKind;
+  markerLabel?: string;
 }
 
 export const MINIMAP_COLUMNS = 7;
@@ -335,7 +339,10 @@ export function selectMinimap(
         current: dx === 0 && dy === 0,
       };
       const marker = markers.find((m) => m.x === x && m.y === y);
-      if (marker !== undefined) cell.marker = marker.kind;
+      if (marker !== undefined) {
+        cell.marker = marker.kind;
+        if (marker.label !== undefined) cell.markerLabel = marker.label;
+      }
       cells.push(cell);
     }
   }

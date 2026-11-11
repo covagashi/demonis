@@ -82,9 +82,21 @@ export interface InfoHighlightPacket {
   locations: PartyLocationWire[];
 }
 
+/**
+ * `IH<x>;<y>|<x>;<y>...`: banderas de fénix que el servidor manda al fantasma al morir
+ * (`client/Player.java:6311`, `kernel/Constant.java:28` `ALL_PHOENIX`). Mismo prefijo que el `IH`
+ * del grupo, pero sin mapa, tipo, id ni nombre; el Flash lo lee con el mismo manejador
+ * (`Infos.onInfoCoordinatespHighlight`) y, al faltar `type`, pinta la bandera roja de «otros».
+ */
+export interface InfoPhoenixPacket {
+  kind: "info.phoenix";
+  flags: { x: number; y: number }[];
+}
+
 export type PartyPacket =
   | PartyFollowPacket
   | InfoHighlightPacket
+  | InfoPhoenixPacket
   | PartyInvitePacket
   | PartyInviteErrorPacket
   | PartyCreatePacket
@@ -196,9 +208,20 @@ function parseFollow(line: string): PartyFollowPacket {
 
 // common/SocketManager.java:2373-2377 (GAME_SEND_IH_PACKET); game/GameClient.java:9744-9760
 // El campo 4 vale siempre `2` (el servidor lo escribe fijo) y no se guarda.
-function parseHighlight(line: string): InfoHighlightPacket {
+// Variante del fantasma: `IH` + `ALL_PHOENIX` (client/Player.java:6311), entradas `<x>;<y>`.
+function parseHighlight(line: string): InfoHighlightPacket | InfoPhoenixPacket {
   const body = rest(line, "IH");
   if (body === "") return { kind: "info.highlight", locations: [] };
+  const entries = body.split("|");
+  if (entries.every((entry) => entry.split(";").length === 2)) {
+    return {
+      kind: "info.phoenix",
+      flags: entries.map((entry, i) => {
+        const f = entry.split(";");
+        return { x: int(f[0], `IH[${i}].x`), y: int(f[1], `IH[${i}].y`) };
+      }),
+    };
+  }
   return {
     kind: "info.highlight",
     locations: body.split("|").map((entry, i) => {
@@ -274,8 +297,9 @@ export const PARTY_ENTRIES: readonly FamilyEntry<PartyPacket>[] = [
   {
     prefix: "IH",
     kind: "info.highlight",
+    also: ["info.phoenix"],
     source:
-      "common/SocketManager.java:2373-2377; game/GameClient.java:9723,9740,9744-9760",
+      "common/SocketManager.java:2373-2377; game/GameClient.java:9723,9740,9744-9760; client/Player.java:6311,6328; kernel/Constant.java:28",
     parse: parseHighlight,
   },
 ];

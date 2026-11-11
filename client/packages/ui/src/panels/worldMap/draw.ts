@@ -7,6 +7,7 @@
 import type {
   WorldMapData,
   WorldMapDungeon,
+  WorldMapFlag,
   WorldMapHint,
   WorldMapMarker,
   WorldMapPlayer,
@@ -87,6 +88,8 @@ export interface Scene {
   me: WorldMapPlayer | null;
   quests: readonly WorldMapMarker[];
   hints: readonly WorldMapHint[];
+  /** Banderas del servidor (`IH`): fénix del fantasma y miembros del grupo. */
+  flags: readonly WorldMapFlag[];
   icon: HintIcon;
   pin: { x: number; y: number } | null;
   hover: { x: number; y: number } | null;
@@ -313,6 +316,16 @@ export function drawWorldMap(
       );
     }
   }
+  for (const flag of scene.flags) {
+    // `dofus.Constants.FLAG_MAP_PHOENIX` 0xFF0000 y `FLAG_MAP_GROUP` 0x006699.
+    marker(
+      ctx,
+      sx(flag.x) + z / 2,
+      sy(flag.y) + z / 2 - 10,
+      flag.kind === "phoenix" ? "#FF0000" : "#006699",
+      "⚑",
+    );
+  }
   if (scene.pin !== null) {
     marker(
       ctx,
@@ -338,6 +351,17 @@ export function drawWorldMap(
     ctx.arc(x, y, 13 + 3 * Math.sin(scene.pulse), 0, Math.PI * 2);
     ctx.stroke();
   }
+}
+
+/** Etiquetas de las banderas del servidor en la casilla `(x, y)` (solo el grupo lleva texto). */
+export function flagLabelsAt(
+  flags: readonly WorldMapFlag[],
+  x: number,
+  y: number,
+): string[] {
+  return flags.flatMap((f) =>
+    f.x === x && f.y === y && f.label !== null ? [f.label] : [],
+  );
 }
 
 /** Lugares encendidos en la casilla `(x, y)`. */

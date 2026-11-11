@@ -6,7 +6,12 @@
 
 import type { PacketOf } from "@dc/protocol";
 
-import type { PartyMember, PartyState, SessionState } from "../state/types";
+import type {
+  MapHighlight,
+  PartyMember,
+  PartyState,
+  SessionState,
+} from "../state/types";
 
 const EMPTY_PARTY: PartyState = {
   leaderId: null,
@@ -129,17 +134,38 @@ export function reducePartyFollow(
   };
 }
 
-/** `IH`: posiciones del grupo (vacío las borra). Sin grupo no toca el estado. */
+/**
+ * `IH` del grupo: posiciones de los miembros (vacío las borra). Sin grupo no toca `party`, pero la
+ * lista de banderas se reemplaza siempre, como `aks_infos_highlightCoords` en el Flash.
+ */
 export function reduceInfoHighlight(
   state: SessionState,
   packet: PacketOf<"info.highlight">,
 ): SessionState {
-  if (state.party === null) return state;
+  const highlights: readonly MapHighlight[] = packet.locations.map((l) => ({
+    kind: "group",
+    x: l.x,
+    y: l.y,
+    label: l.name,
+  }));
+  if (state.party === null) return { ...state, highlights };
   return {
     ...state,
+    highlights,
     party: {
       ...state.party,
       locations: packet.locations.map((l) => ({ ...l })),
     },
+  };
+}
+
+/** `IH` del fantasma (`ALL_PHOENIX`): banderas de fénix en el mapa del mundo. */
+export function reduceInfoPhoenix(
+  state: SessionState,
+  packet: PacketOf<"info.phoenix">,
+): SessionState {
+  return {
+    ...state,
+    highlights: packet.flags.map((f) => ({ kind: "phoenix", x: f.x, y: f.y })),
   };
 }
