@@ -23,6 +23,31 @@ export function selectEquipped(
   return equipped;
 }
 
+/** Posiciones de la barra de bonificaciones (`Buff.as:5-7`): 20 a 27 y 66 a 74 (tónicos). */
+const BUFF_POSITIONS_FIRST = 20;
+const BUFF_POSITIONS_LAST = 27;
+const BUFF_TONIC_FIRST = 66;
+const BUFF_TONIC_LAST = 74;
+
+/** `true` si `position` es de la barra de bonificaciones. */
+function isBuffPosition(position: number): boolean {
+  return (
+    (position >= BUFF_POSITIONS_FIRST && position <= BUFF_POSITIONS_LAST) ||
+    (position >= BUFF_TONIC_FIRST && position <= BUFF_TONIC_LAST)
+  );
+}
+
+/**
+ * Objetos de bonificación activos (sprint 53, H76; `Buff.as:45-103`): mutación, rol, maldición,
+ * bendición, PNJ seguidor y caramelo (posiciones 20 a 27, `kernel/Constant.java:75-80`) y tónicos
+ * (66 a 74, `Constant.java:82-91`), por posición. Ni el equipo (0 a 15) ni la mochila entran.
+ */
+export function selectBuffItems(state: SessionState): ItemInstance[] {
+  return [...state.inventory.items.values()]
+    .filter((item) => isBuffPosition(item.position))
+    .sort((a, b) => a.position - b.position || a.guid - b.guid);
+}
+
 export type BagSortKey = "name" | "level" | "quantity" | "rarity";
 
 export interface BagSort {

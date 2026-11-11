@@ -27,6 +27,7 @@ export function reduceFightEnd(
     phase: "ended",
     result,
     turn: null,
+    resultChallenges: fight.challenges,
   }));
   return pushEvent(
     withPendingFight(ended, { gameCreateDue: true, passQueued: false }),
@@ -47,6 +48,7 @@ export function clearEndedFight(state: SessionState): SessionState {
     fight: null,
     lastFightResult: state.fight.result,
     lastFightEnergyLost: state.fight.energyLost,
+    lastFightChallenges: state.fight.resultChallenges,
     actors: NO_ACTORS,
   };
 }

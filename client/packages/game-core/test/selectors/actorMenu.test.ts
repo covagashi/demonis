@@ -111,6 +111,35 @@ describe("buildActorMenu", () => {
     expect(ids(fight("active", 0))).toEqual([["whisper", undefined]]);
   });
 
+  it("sprint 53 (H78): offers Expulsar to another player only inside the own house", () => {
+    const target = actorOf(player({ id: 5 }));
+    const ids = (over: Partial<ActorMenuContext>) =>
+      buildActorMenu(target, ctx(over)).map((m) => m.id);
+    expect(ids({})).not.toContain("kickFromHouse");
+    expect(ids({ ownHouse: false })).not.toContain("kickFromHouse");
+    expect(ids({ ownHouse: true, inFight: true })).not.toContain(
+      "kickFromHouse",
+    );
+    const kick = buildActorMenu(target, ctx({ ownHouse: true })).find(
+      (m) => m.id === "kickFromHouse",
+    );
+    expect(kick).toMatchObject({
+      label: "Expulsar",
+      intent: { type: "leaveHouse", id: 5 },
+    });
+    // No se ofrece sobre el personaje propio ni sobre un PNJ.
+    expect(
+      buildActorMenu(actorOf(player({ id: 38 })), ctx({ ownHouse: true })).map(
+        (m) => m.id,
+      ),
+    ).not.toContain("kickFromHouse");
+    const missing = buildActorMenu(
+      target,
+      ctx({ ownHouse: true, availableIntents: new Set() }),
+    ).find((m) => m.id === "kickFromHouse");
+    expect(missing?.disabledReason).toBe("Disponible en breve");
+  });
+
   it("disables the party invite when the intent is not registered", () => {
     const menu = buildActorMenu(
       actorOf(player({ id: 5 })),

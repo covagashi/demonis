@@ -14,6 +14,7 @@ import {
   type MenuItem,
   type PlayerAction,
   type SessionState,
+  selectIndoorHouse,
   selectPlayerActions,
 } from "@dc/game-core";
 import { chatPrefill, type MenuEntry, t, useContextMenu } from "@dc/ui";
@@ -122,6 +123,7 @@ export function useActorMenu(
           emotes: state.worldEntry.emotes,
           publicCrafts: state.worldEntry.publicCrafts,
           guildName: state.social.guild?.name ?? null,
+          ownHouse: selectIndoorHouse(state, getLang())?.own === true,
           fight:
             state.fight == null
               ? null

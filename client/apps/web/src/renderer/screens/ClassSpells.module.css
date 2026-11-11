@@ -1,0 +1,48 @@
+/* Sprint 53 (H77): hechizos de la clase en la creación. */
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: calc(4 * var(--u));
+  margin-top: auto;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+}
+
+/* Diez por fila: los 21 hechizos de una clase caben en tres. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: calc(3 * var(--u));
+  max-height: calc(104 * var(--u));
+  overflow-y: auto;
+}
+
+.spell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 0;
+  font: inherit;
+  font-weight: var(--fw-bold);
+  color: var(--c-wood-600);
+  cursor: pointer;
+  background: var(--c-parch-50);
+  border: var(--bw-2) solid var(--c-wood-500);
+  border-radius: var(--radius-s);
+}
+
+.spell:hover {
+  border-color: var(--c-accent);
+}
+
+.spell[aria-pressed="true"] {
+  border-color: var(--c-accent);
+  box-shadow: 0 0 0 var(--bw-1) var(--c-accent);
+}

@@ -3,6 +3,8 @@ export type { AutopilotChipProps } from "./AutopilotChip";
 export { AutopilotChip } from "./AutopilotChip";
 export type { BannerProps } from "./Banner";
 export { Banner } from "./Banner";
+export type { BuffBarEntry, BuffBarProps } from "./BuffBar";
+export { BuffBar } from "./BuffBar";
 export type {
   ChatFiltersProps,
   ChatGroupId,

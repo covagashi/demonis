@@ -21,6 +21,7 @@ import { type ReactElement, useEffect, useRef } from "react";
 
 import { useItemIconResolver } from "../panels/itemIcons";
 import { useFightSettings } from "../settings/useFightSettings";
+import { challengeInfo } from "./fighterData";
 import {
   closeFightResult,
   openFightResult,
@@ -67,6 +68,9 @@ export function FightResultHost({
 
   if (state === null || result === null || !panel.open) return null;
   const view = selectFightResultView(result, state, lang);
+  // El objetivo del reto no se enseña en el resultado: solo nombre, icono y estado.
+  const challengeOf = (type: number) =>
+    challengeInfo(lang, type, null, assetsBaseUrl);
   const close = (): void => closeFightResult(sessionId);
   if (panel.mode === "compact" && view.me !== null) {
     return (
@@ -75,6 +79,7 @@ export function FightResultHost({
         sessionId={sessionId}
         view={view}
         itemIcon={itemIcon}
+        challengeInfo={challengeOf}
         onExpand={() => openFightResult(sessionId, "full")}
         onClose={close}
       />
@@ -86,6 +91,7 @@ export function FightResultHost({
       sessionId={sessionId}
       view={view}
       itemIcon={itemIcon}
+      challengeInfo={challengeOf}
       onCompact={() => openFightResult(sessionId, "compact")}
       onClose={close}
     />

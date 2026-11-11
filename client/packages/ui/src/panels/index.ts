@@ -5,6 +5,7 @@ export { InventoryPanel } from "./inventory";
 export type {
   ForgetSpellDialogProps,
   ForgetSpellRow,
+  SpellSheetBodyProps,
   SpellsPanelProps,
 } from "./spells";
-export { ForgetSpellDialog, SpellsPanel } from "./spells";
+export { ForgetSpellDialog, SpellSheetBody, SpellsPanel } from "./spells";

@@ -78,6 +78,7 @@ const win: FightResultView = {
   losers: [enemy],
   xpBar: aldebrand.xp,
   energyLost: null,
+  challenges: [],
 };
 
 const lose: FightResultView = {
@@ -143,6 +144,15 @@ const many: FightResultView = {
   losers: [],
 };
 
+const withChallenges: FightResultView = {
+  ...win,
+  challenges: [
+    { type: 1, status: "ok", xpBonus: 15, dropBonus: 15 },
+    { type: 2, status: "ko", xpBonus: 30, dropBonus: 30 },
+    { type: 3, status: "ok", xpBonus: 10, dropBonus: 10 },
+  ],
+};
+
 const full = (view: FightResultView): ReactElement => (
   <WindowManager>
     <Canvas>
@@ -167,7 +177,19 @@ export const ResultCompact = (): ReactElement => (
   </Canvas>
 );
 
+export const ResultCompactChallenges = (): ReactElement => (
+  <Canvas>
+    <FightResultCompact
+      sessionId="demo"
+      view={withChallenges}
+      onExpand={noop}
+      onClose={noop}
+    />
+  </Canvas>
+);
+
 export const ResultFull = (): ReactElement => full(win);
+export const ResultChallenges = (): ReactElement => full(withChallenges);
 export const ResultDefeat = (): ReactElement => full(lose);
 export const ResultAggression = (): ReactElement => full(aggression);
 export const ResultOnlyLosers = (): ReactElement =>

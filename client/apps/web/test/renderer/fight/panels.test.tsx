@@ -86,6 +86,12 @@ const result: FightResult = {
   ],
 };
 
+const placementFight = {
+  phase: "placement",
+  fighters: new Map(),
+  options: { lock: false, partyOnly: false, help: false, spectators: true },
+};
+
 function world(extra: Partial<SessionState> = {}): SessionState {
   return stateWith("world", {}, { character: me, ...extra });
 }
@@ -288,7 +294,7 @@ describe("FightPanels", () => {
   });
 
   it("FightOptionsButton: creatures checkbox changes the setting", async () => {
-    await mount(world({ fight: { phase: "placement" } as never }));
+    await mount(world({ fight: placementFight as never }));
     fireEvent.click(
       screen.getByRole("button", { name: "Opciones del combate" }),
     );
@@ -302,8 +308,59 @@ describe("FightPanels", () => {
     ).toBe("true");
   });
 
+  it("FightOptionsButton: only the initiator can block spectators, after confirming (H74)", async () => {
+    const fighter = (id: number, team: number) => ({
+      id,
+      team,
+      kind: "player",
+      summonedBy: null,
+    });
+    const fightOf = (spectators: boolean, ids: number[]) =>
+      ({
+        phase: "active",
+        spectator: false,
+        fighters: new Map(ids.map((id) => [id, fighter(id, 0)])),
+        options: { lock: false, partyOnly: false, help: false, spectators },
+      }) as never;
+    const open = (): void => {
+      fireEvent.click(
+        screen.getByRole("button", { name: "Opciones del combate" }),
+      );
+    };
+    // Un compañero que entró después no ve la casilla.
+    const joined = await mount(world({ fight: fightOf(true, [9, 1]) }));
+    open();
+    expect(
+      screen.queryByRole("checkbox", { name: "Bloquear espectadores" }),
+    ).toBeNull();
+    expect(joined.intents).toEqual([]);
+    cleanup();
+    // El iniciador la ve, y bloquear pide confirmación antes de mandar `fS`.
+    const source = await mount(world({ fight: fightOf(true, [1, 9]) }));
+    open();
+    const box = screen.getByRole("checkbox", { name: "Bloquear espectadores" });
+    expect(box.getAttribute("aria-checked")).toBe("false");
+    fireEvent.click(box);
+    expect(source.intents).toEqual([]);
+    fireEvent.click(screen.getByRole("button", { name: "Bloquear" }));
+    expect(source.intents).toEqual([
+      { type: "fightOption", option: "spectators" },
+    ]);
+    // Con los espectadores ya bloqueados, desmarcar no pregunta.
+    await act(async () => {
+      source.set(world({ fight: fightOf(false, [1, 9]) }));
+    });
+    const checked = screen.getByRole("checkbox", {
+      name: "Bloquear espectadores",
+    });
+    expect(checked.getAttribute("aria-checked")).toBe("true");
+    fireEvent.click(checked);
+    expect(source.intents).toHaveLength(2);
+    expect(screen.queryByTestId("block-spectators-dialog")).toBeNull();
+  });
+
   it("FightOptionsButton: the tactic entry toggles the mode and the fight end resets it", async () => {
-    const fighting = world({ fight: { phase: "placement" } as never });
+    const fighting = world({ fight: placementFight as never });
     const source = await mount(fighting);
     fireEvent.click(
       screen.getByRole("button", { name: "Opciones del combate" }),

@@ -209,6 +209,11 @@ export interface FightState {
    */
   energyLost: number | null;
   /**
+   * Retos de la pelea congelados al llegar el `GE` (sprint 53, H79): el Flash los copia entonces a
+   * `Game.results.challenges` (`GameIn.as:960`) y los enseña en «Bonus de retos».
+   */
+  resultChallenges: readonly FightChallenge[];
+  /**
    * Opciones de la pelea de mi equipo (`Go`, sprint 47 H20): bloqueada, solo grupo, ayuda pedida y
    * espectadores admitidos (este último es de toda la pelea).
    */

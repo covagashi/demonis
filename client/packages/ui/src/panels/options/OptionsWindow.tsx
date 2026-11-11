@@ -278,6 +278,7 @@ function graphicsRows(fullscreen: OptionsFullscreen | undefined): RowDef[] {
         ["transparentPlayers", "options.row.display.transparentPlayers"],
         ["showAllMonsters", "options.row.display.showAllMonsters"],
         ["dayNight", "options.row.display.dayNight"],
+        ["buffBar", "options.row.display.buffBar"],
         ["movableBar", "options.row.display.movableBar"],
       ] as const
     ).map(

@@ -69,6 +69,7 @@ export function createShellServices(opts: {
       return mountActorPreview(parent, look, { sprites, dir });
     },
     assets: {
+      baseUrl: assetsBaseUrl,
       loginSlides: LOGIN_BANNERS.map(
         (n) => `${assetsBaseUrl}loadingbanners/${n}.webp`,
       ),

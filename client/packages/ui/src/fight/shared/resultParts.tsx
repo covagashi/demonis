@@ -1,10 +1,12 @@
-import type { FightResultDrop } from "@dc/game-core";
-import type { ReactElement } from "react";
+import type { FightResultChallenge, FightResultDrop } from "@dc/game-core";
+import { type ReactElement, useState } from "react";
 
 import { type ItemRarity, ItemSlot } from "../../components/ItemSlot";
 import { Tooltip } from "../../components/Tooltip";
 import { formatNumber } from "../../format";
+import { HudTip } from "../../hud/HudTip";
 import { t } from "../../i18n";
+import type { FightChallengeInfo } from "../PlacementBar/ChallengeList";
 import styles from "./resultParts.module.css";
 
 /** Icono de relleno cuando la app no resuelve el del objeto (signo de interrogación). */
@@ -104,5 +106,98 @@ export function LootSlot({
         />
       </span>
     </Tooltip>
+  );
+}
+
+const CHALLENGE_STATUS_KEY = {
+  running: "fight.challenge.running",
+  ok: "fight.challenge.statusOk",
+  ko: "fight.challenge.statusKo",
+} as const;
+
+function challengeInitials(name: string): string {
+  return name
+    .split(/\s+/)
+    .filter((w) => w !== "")
+    .slice(0, 2)
+    .map((w) => Array.from(w)[0] ?? "")
+    .join("")
+    .toUpperCase();
+}
+
+function ChallengeGlyph({
+  icon,
+  name,
+}: {
+  icon: string | null | undefined;
+  name: string;
+}): ReactElement {
+  const [failed, setFailed] = useState(false);
+  if (icon === undefined || icon === null || failed) {
+    return <span aria-hidden="true">{challengeInitials(name)}</span>;
+  }
+  return (
+    <img src={icon} alt="" draggable={false} onError={() => setFailed(true)} />
+  );
+}
+
+/**
+ * «Bonus de retos» del resultado (sprint 53, H79; `GameResult.as:118-133`, `GameResultLight.as:
+ * 105-115`): el icono de cada reto de la pelea, en verde si se cumplió y en rojo y apagado si no,
+ * con su nombre, estado y bonus al pasar el ratón. Sin retos no se pinta.
+ */
+export function ResultChallenges({
+  challenges,
+  challengeInfo,
+  compact = false,
+}: {
+  challenges: readonly FightResultChallenge[];
+  challengeInfo?:
+    | ((type: number) => FightChallengeInfo | undefined)
+    | undefined;
+  compact?: boolean;
+}): ReactElement | null {
+  if (challenges.length === 0) return null;
+  return (
+    <div
+      className={styles.challenges}
+      data-fight="result-challenges"
+      data-compact={compact || undefined}
+    >
+      <span className={styles.challengesLabel}>
+        {t("fight.result.challengeBonus")}
+      </span>
+      <ul className={styles.challengeList}>
+        {challenges.map((challenge) => {
+          const info = challengeInfo?.(challenge.type);
+          const name = info?.name ?? `#${challenge.type}`;
+          const status = t(CHALLENGE_STATUS_KEY[challenge.status]);
+          return (
+            <li key={challenge.type}>
+              <Tooltip
+                content={
+                  <HudTip
+                    title={name}
+                    detail={`${status}. ${t("fight.placement.challengeBonus", {
+                      xp: challenge.xpBonus,
+                      drop: challenge.dropBonus,
+                    })}`}
+                  />
+                }
+              >
+                <span
+                  className={styles.challenge}
+                  data-status={challenge.status}
+                  data-challenge={challenge.type}
+                  {...{ role: "img", "aria-label": `${name}: ${status}` }}
+                >
+                  <ChallengeGlyph icon={info?.icon} name={name} />
+                </span>
+              </Tooltip>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }

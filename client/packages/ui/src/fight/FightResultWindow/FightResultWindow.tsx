@@ -10,7 +10,13 @@ import { Tooltip } from "../../components/Tooltip";
 import { Window } from "../../components/Window";
 import { formatNumber } from "../../format";
 import { t } from "../../i18n";
-import { formatDuration, LootSlot, lootKeys } from "../shared/resultParts";
+import type { FightChallengeInfo } from "../PlacementBar/ChallengeList";
+import {
+  formatDuration,
+  LootSlot,
+  lootKeys,
+  ResultChallenges,
+} from "../shared/resultParts";
 import styles from "./FightResultWindow.module.css";
 
 export interface FightResultWindowProps {
@@ -19,6 +25,8 @@ export interface FightResultWindowProps {
   view: FightResultView;
   /** URL del icono de un objeto; `null` = sin icono. */
   itemIcon?: (templateId: number) => string | null;
+  /** Nombre e icono de un reto (lang `fightChallenge`); sin él, `#<tipo>`. */
+  challengeInfo?: (type: number) => FightChallengeInfo | undefined;
   /** Botón `-`: vuelve a la compacta. */
   onCompact: () => void;
   onClose: () => void;
@@ -196,6 +204,7 @@ export function FightResultWindow({
   sessionId,
   view,
   itemIcon,
+  challengeInfo,
   onCompact,
   onClose,
   onReplay,
@@ -285,6 +294,10 @@ export function FightResultWindow({
             </span>
           )}
         </p>
+        <ResultChallenges
+          challenges={view.challenges}
+          challengeInfo={challengeInfo}
+        />
         {view.winners.length > 0 && (
           <Table
             heading={t("fight.result.winners")}

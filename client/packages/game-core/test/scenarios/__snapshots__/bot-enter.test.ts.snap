@@ -232,6 +232,7 @@ exports[`scenario synthetic bot-enter > scenario synthetic bot-enter matches sna
   "jobs": {
     "list": [],
   },
+  "lastFightChallenges": [],
   "lastFightEnergyLost": null,
   "lastFightResult": null,
   "link": {

@@ -183,6 +183,8 @@ describe("OptionsWindow", () => {
       "transparentPlayers",
       "showAllMonsters",
       "dayNight",
+      // Sprint 53 (H76): barra de objetos de bonificación.
+      "buffBar",
       "movableBar",
       "movableBarSize",
     ]);

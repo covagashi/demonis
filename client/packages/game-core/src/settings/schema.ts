@@ -40,6 +40,8 @@ export interface DisplaySettings {
   movableBar: boolean;
   /** Huecos de la barra móvil, 0 a 16 (`MovableBarSize`; el Flash empieza con 5). */
   movableBarSize: number;
+  /** Barra de objetos de bonificación (`Buff` del Flash, sprint 53; por defecto visible). */
+  buffBar: boolean;
 }
 
 export interface CombatSettings {
@@ -119,6 +121,7 @@ export const DEFAULT_SETTINGS: SettingsV1 = Object.freeze({
     softwareWarned: false,
     movableBar: false,
     movableBarSize: 5,
+    buffBar: true,
   }),
   combat: Object.freeze({
     fightAnimations: true,
@@ -210,6 +213,7 @@ export const SCALAR_CHECKS: Readonly<
     softwareWarned: bool,
     movableBar: bool,
     movableBarSize: intIn(0, 16),
+    buffBar: bool,
   },
   combat: {
     fightAnimations: bool,

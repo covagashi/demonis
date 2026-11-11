@@ -7,13 +7,15 @@
  * `showCell`), salvo al espectador.
  */
 
-import type { SessionState } from "@dc/game-core";
+import { type SessionState, selectIsFightInitiator } from "@dc/game-core";
 import {
   Checkbox,
+  Dialog,
   registerShortcutHandler,
   setSetting,
   t,
   useActiveSession,
+  useActiveSessionDo,
   useSettings,
 } from "@dc/ui";
 import { type ReactElement, useEffect, useRef, useState } from "react";
@@ -29,6 +31,12 @@ import {
 const selectInFight = (s: SessionState | null): boolean => s?.fight != null;
 const selectSpectator = (s: SessionState | null): boolean =>
   s?.fight?.spectator ?? false;
+/** Quien lanzó la pelea y no mira (sprint 53, H74): el único al que el servidor atiende `fS`. */
+const selectCanBlockSpectators = (s: SessionState | null): boolean =>
+  s !== null && selectIsFightInitiator(s);
+/** `Go` de espectadores: `true` = se admiten. */
+const selectSpectatorsAllowed = (s: SessionState | null): boolean =>
+  s?.fight?.options.spectators ?? true;
 const selectSessionId = (s: SessionState | null): string => s?.sessionId ?? "";
 
 export function FightOptionsButton(): ReactElement | null {
@@ -36,6 +44,10 @@ export function FightOptionsButton(): ReactElement | null {
   const spectator = useActiveSession(selectSpectator);
   const flagMode = useFightUi().mode.kind === "flag";
   const sessionId = useActiveSession(selectSessionId);
+  const canBlockSpectators = useActiveSession(selectCanBlockSpectators);
+  const spectatorsAllowed = useActiveSession(selectSpectatorsAllowed);
+  const send = useActiveSessionDo();
+  const [confirmBlock, setConfirmBlock] = useState(false);
   const { creaturesMode, lightEndFight } = useSettings().combat;
   const tactic = useTacticMode(sessionId);
   const [open, setOpen] = useState(false);
@@ -127,6 +139,17 @@ export function FightOptionsButton(): ReactElement | null {
               if (checked !== tactic) toggleTacticMode(sessionId);
             }}
           />
+          {canBlockSpectators && (
+            <Checkbox
+              label={t("fight.options.blockSpectators")}
+              checked={!spectatorsAllowed}
+              onCheckedChange={(checked) => {
+                // Bloquear expulsa a quien ya mira: se confirma (`FIGHT_OPTION_SPECTATOR`).
+                if (checked) setConfirmBlock(true);
+                else void send({ type: "fightOption", option: "spectators" });
+              }}
+            />
+          )}
           <Checkbox
             label="Resultado compacto"
             checked={lightEndFight}
@@ -136,6 +159,18 @@ export function FightOptionsButton(): ReactElement | null {
           />
         </div>
       )}
+      <Dialog
+        open={confirmBlock}
+        title={t("fight.options.blockSpectators.title")}
+        description={t("fight.options.blockSpectators.question")}
+        confirmLabel={t("fight.options.blockSpectators.confirm")}
+        onCancel={() => setConfirmBlock(false)}
+        onConfirm={() => {
+          setConfirmBlock(false);
+          void send({ type: "fightOption", option: "spectators" });
+        }}
+        popupProps={{ "data-testid": "block-spectators-dialog" }}
+      />
     </div>
   );
 }

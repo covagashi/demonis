@@ -877,6 +877,7 @@ export {
   selectEnemyCells,
   selectFight,
   selectFightPath,
+  selectIsFightInitiator,
   selectIsMyTurn,
   selectOccupiedCells,
   selectPlayedFighter,
@@ -898,6 +899,7 @@ export { type FightLogLine, fightLogLines } from "./selectors/fightLog";
 export { actorLangOf } from "./selectors/fightNames";
 export {
   type FightResultBar,
+  type FightResultChallenge,
   type FightResultDrop,
   type FightResultRow,
   type FightResultView,
@@ -1014,6 +1016,7 @@ export {
   type BagSort,
   type BagSortKey,
   selectBag,
+  selectBuffItems,
   selectEquipped,
 } from "./selectors/inventory";
 export {
