@@ -99,6 +99,9 @@ function numOr0(g: Record<string, Json>, k: string): number {
 function optBool(g: Record<string, Json>, k: string): boolean | null {
   const v = g[k];
   if (v === undefined) return null;
+  // Demonis 1.14.8 reexportó unos 3.800 mapas con 0 y 1 en lugar de false y true; el Flash
+  // los evalúa igual (AS1: 0 es falso, 1 es verdadero).
+  if (v === 0 || v === 1) return v === 1;
   if (typeof v !== "boolean") {
     throw new Error(`variable ${k} no es booleana (${JSON.stringify(v)})`);
   }

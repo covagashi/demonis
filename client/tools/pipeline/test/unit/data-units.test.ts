@@ -141,6 +141,32 @@ describe("data: maps", () => {
     ).toThrow(/bOutdoor/);
   });
 
+  it("buildMapRecord: the 1.14.8 maps write the can* flags as 0 and 1", () => {
+    // 10131_2109291738X.swf de la 1.14.8: canUseObject = 1.
+    const base = {
+      id: 10131,
+      width: 2,
+      height: 2,
+      backgroundNum: 0,
+      mapData: "a".repeat(10 * 7),
+    };
+    const on = buildMapRecord(
+      { ...base, canUseObject: 1 },
+      "10131_2109291738X",
+    );
+    const off = buildMapRecord(
+      { ...base, canUseObject: 0 },
+      "10131_2109291738X",
+    );
+    expect([on.record.canUseObject, off.record.canUseObject]).toEqual([
+      true,
+      false,
+    ]);
+    expect(() =>
+      buildMapRecord({ ...base, canUseObject: 2 }, "10131_2109291738X"),
+    ).toThrow(/canUseObject/);
+  });
+
   it("parseMapStem keeps the opaque date and detects the final X", () => {
     expect(parseMapStem("10000_0706131721X")).toEqual({
       id: 10000,

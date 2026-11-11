@@ -22,24 +22,24 @@ beforeAll(async () => {
 }, 600000);
 
 describe("data-maps", () => {
-  it("maps: 12744 files converted with 0 errors", () => {
+  it("maps: 16955 files converted with 0 errors", () => {
     expect(result.errors).toEqual([]);
-    expect(result.files).toBe(12744);
+    expect(result.files).toBe(16955);
     const outs = fs
       .readdirSync(path.join(paths.out, "maps"))
       .filter((f) => f !== "index.json");
-    expect(outs.length).toBe(12744);
+    expect(outs.length).toBe(16955);
     // un único aviso conocido: el mapa 7787 trae 3600 caracteres para 8x12
     expect(result.warnings.length).toBe(1);
     expect(result.warnings[0]).toContain("7787_0706131721X.swf");
   });
 
   it("maps: keyed and encrypted counts match research", () => {
-    expect(result.keyed).toBe(11611);
-    expect(result.unkeyed).toBe(1133);
-    expect(result.encrypted).toBe(9819);
-    expect(result.clearKeyed).toBe(1792);
-    expect(result.clearUnkeyed).toBe(1133);
+    expect(result.keyed).toBe(13908);
+    expect(result.unkeyed).toBe(3047);
+    expect(result.encrypted).toBe(10213);
+    expect(result.clearKeyed).toBe(3695);
+    expect(result.clearUnkeyed).toBe(3047);
     // y lo mismo contando los JSON, no solo el resumen de la etapa
     let keyed = 0;
     let encrypted = 0;
@@ -49,7 +49,7 @@ describe("data-maps", () => {
       if (r.keyed) keyed++;
       if (r.encrypted) encrypted++;
     }
-    expect([keyed, encrypted]).toEqual([11611, 9819]);
+    expect([keyed, encrypted]).toEqual([13908, 10213]);
   });
 
   it("maps: 10000_0706131721 fields", () => {
@@ -76,18 +76,24 @@ describe("data-maps", () => {
     expect(r.mapData.startsWith("771f2665")).toBe(true);
   });
 
-  it("maps: index lists 1253 ids with several dates", () => {
+  it("maps: index lists 1543 ids with several dates", () => {
     const index = readJson<Record<string, string[]>>(
       path.join(paths.out, "maps", "index.json"),
     );
-    expect(Object.keys(index).length).toBe(10595);
-    expect(Object.values(index).filter((d) => d.length > 1).length).toBe(1253);
+    expect(Object.keys(index).length).toBe(12580);
+    expect(Object.values(index).filter((d) => d.length > 1).length).toBe(1543);
     expect(index["10000"]).toEqual(["0706131721"]);
     // fechas ordenadas y sin repetir; una fecha de texto se conserva tal cual
     for (const d of Object.values(index)) {
       expect(d).toEqual([...new Set(d)].sort());
     }
     expect(index["14000"]).toContain("Serre du Royalmouth - Salle finale");
+    // la copia sin fecha `14000.swf` de la 1.14.8 no cuenta como otra fecha
+    expect(index["14000"]).toEqual([
+      "2112221623",
+      "221026f1140",
+      "Serre du Royalmouth - Salle finale",
+    ]);
   });
 
   it("maps: absent can* flags are null", () => {
@@ -105,8 +111,8 @@ describe("data-maps", () => {
         expect(v === null || typeof v === "boolean").toBe(true);
       }
     }
-    // 12744 - 12407 = 337 mapas sin canAggro/canChangeCharac
-    expect(nulls).toBe(337);
+    // Demonis 1.14.8 (11-nov-2026): 4419 mapas sin canAggro o canChangeCharac
+    expect(nulls).toBe(4419);
   });
 
   it("maps json equals python reference on a fixed sample of 200", () => {
@@ -157,7 +163,11 @@ describe("data-maps", () => {
         capabilities: g.capabilities,
         mapData,
       };
-      for (const k of cantOpt) expected[k] = k in g ? g[k] : null;
+      // la 1.14.8 escribe 0 y 1 en unos 3.800 mapas; el pipeline los pasa a booleano
+      for (const k of cantOpt) {
+        const v = g[k];
+        expected[k] = !(k in g) ? null : v === 0 || v === 1 ? v === 1 : v;
+      }
       const ts = readJson<unknown>(mapFile(stem));
       if (!isDeepStrictEqual(ts, expected)) different.push(name);
     }

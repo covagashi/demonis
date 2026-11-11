@@ -44,6 +44,8 @@ interface CacheEntry extends MapMeta {
   sha1: string;
 }
 
+const BARE_ID = /^\d+$/;
+
 const byName = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
 
 /**
@@ -80,6 +82,9 @@ export async function stageDataMaps(
   for (const name of names) {
     const rel = `data/maps/${name}`;
     const stem = name.slice(0, -".swf".length);
+    // Demonis 1.14.8 trae `<id>.swf` para las 65 salas de Frigost y Sakaï (14000 a 14064):
+    // son copias idénticas de `<id>_<fecha>.swf`, que ya se convierte.
+    if (BARE_ID.test(stem)) continue;
     const abs = path.join(mapsDir, name);
     try {
       parseMapStem(stem);

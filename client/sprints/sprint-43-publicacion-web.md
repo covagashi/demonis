@@ -81,6 +81,12 @@ Pippop publicado en una web, con el exe retirado del repositorio.
   `PIPPOP_DOMAIN=http://:8081` y comprobar de punta a punta que la pasarela recibe la IP real
   (`CF-Connecting-IP`) y que la IP de la VPS no se ve. Pasos en `../../server/docs/vps.md`, §5. No
   bloquea el cierre del resto del sprint.
+- **Última versión de Demonis** (decisión del usuario, 11-nov-2026): antes de contratar la VPS,
+  mirar si hay una versión de Demonis posterior a la 1.14.8 (el 11-nov upstream anunció una en
+  Discord). Si la hay, el usuario pasa el zip y se trae lo útil del servidor como en el S08
+  (`../../server/sprints/S08-upstream-1-14-8.md`): arreglos, conexiones a MariaDB, guardados
+  simultáneos y datos de Frigost; nada de dimensiones, Torre ni interfaz. Sin versión nueva, no
+  hay nada que hacer.
 
 ## Comprobaciones
 
