@@ -145,3 +145,10 @@
 .loot > * {
   margin-right: 0;
 }
+
+/* Sprint 53 (H79): fila «Bonus de retos» bajo las cajas. */
+.challenges {
+  position: absolute;
+  top: calc(46 * var(--u));
+  left: 0;
+}

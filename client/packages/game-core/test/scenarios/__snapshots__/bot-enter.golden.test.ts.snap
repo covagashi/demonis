@@ -2290,6 +2290,7 @@ exports[`scenario bot-enter-dctest1 > scenario bot-enter-dctest1 matches snapsho
       },
     ],
   },
+  "lastFightChallenges": [],
   "lastFightEnergyLost": null,
   "lastFightResult": null,
   "link": {

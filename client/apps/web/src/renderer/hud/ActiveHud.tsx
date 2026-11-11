@@ -18,6 +18,7 @@ import {
   SMILEY_COUNT,
   selectApMp,
   selectBannerSheet,
+  selectBuffItems,
   selectChatLines,
   selectChatNames,
   selectClaimableBadge,
@@ -34,6 +35,7 @@ import {
 import {
   AutopilotChip,
   Banner,
+  BuffBar,
   ChatPanel,
   chatPrefill,
   getSettings,
@@ -43,6 +45,7 @@ import {
   type QuickBarProps,
   quickSetIconUrl,
   setSetting,
+  showItemSheet,
   useActiveSession,
   useActiveSessionDo,
   useSetting,
@@ -741,6 +744,64 @@ export function ActiveMovableBar({
       onToggleCollapsed={() =>
         persist({ ...saved, collapsed: !saved.collapsed })
       }
+    />
+  );
+}
+
+/**
+ * Barra de objetos de bonificación (sprint 53, H76; `Buff.as`): `display.buffBar` la muestra (y el
+ * atajo `toggleBuffs`, `KeyManager.as:630-632`). Pulsar un objeto abre su ficha (`BuffInfos`). En
+ * pelea no se pinta: el borde derecho es de la línea de turnos.
+ */
+export function ActiveBuffBar({
+  lang,
+  assetsBaseUrl,
+}: {
+  lang: LangData;
+  assetsBaseUrl?: string;
+}): ReactElement | null {
+  const state = useActiveSession(selectState);
+  const shown = useSetting("display.buffBar");
+  const iconFor = useItemIconResolver(lang, assetsBaseUrl ?? "");
+  useShortcut(
+    "toggleBuffs",
+    () => {
+      setSetting("display.buffBar", !getSettings().display.buffBar);
+    },
+    { context: "world" },
+  );
+  const items = useMemo(
+    () => (state === null ? [] : selectBuffItems(state)),
+    [state],
+  );
+  if (
+    state === null ||
+    !shown ||
+    state.phase !== "world" ||
+    state.fight != null
+  ) {
+    return null;
+  }
+  return (
+    <BuffBar
+      sessionId={state.sessionId}
+      entries={items.map((item) => ({
+        guid: item.guid,
+        name: itemName(lang, item.templateId) ?? `#${item.templateId}`,
+        iconUrl: assetsBaseUrl === undefined ? null : iconFor(item.templateId),
+        position: item.position,
+        quantity: item.quantity,
+      }))}
+      onOpen={(guid) => {
+        const item = items.find((i) => i.guid === guid);
+        if (item === undefined) return;
+        showItemSheet({
+          templateId: item.templateId,
+          effects: item.effects,
+          quantity: item.quantity,
+          rarity: item.rarity.tier,
+        });
+      }}
     />
   );
 }

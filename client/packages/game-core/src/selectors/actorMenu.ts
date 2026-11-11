@@ -55,6 +55,11 @@ export interface ActorMenuContext {
    * (`DofusBattlefield.as:1900-1906`). Sin dato, ninguno.
    */
   guildName?: string | null;
+  /**
+   * El mapa es una casa propia (`selectIndoorHouse(...).own`, sprint 53, H78): «Expulsar» a otro
+   * jugador (`hQ<id>`, `GameManager.as:1408-1413`). Sin dato, no se ofrece.
+   */
+  ownHouse?: boolean;
 }
 
 type Rec = Readonly<Record<string, unknown>>;
@@ -233,6 +238,19 @@ function playerMenu(actor: Actor, ctx: ActorMenuContext): MenuItem[] {
           intent: { type: "requestTrade", playerId: actor.id },
         }
       : disabled("exchange", "Intercambiar", SOON);
+  // Sprint 53 (H78): en la casa propia, `hQ<id>` devuelve al visitante a la puerta.
+  const kickLabel = langText(ctx.lang, "KICKOFF") ?? "Expulsar";
+  const kickHouse: MenuItem[] = ctx.ownHouse
+    ? [
+        ctx.availableIntents.has("leaveHouse")
+          ? {
+              id: "kickFromHouse",
+              label: kickLabel,
+              intent: { type: "leaveHouse", id: actor.id },
+            }
+          : disabled("kickFromHouse", kickLabel, SOON),
+      ]
+    : [];
   return [
     {
       id: "whisper",
@@ -240,6 +258,7 @@ function playerMenu(actor: Actor, ctx: ActorMenuContext): MenuItem[] {
       ui: { type: "whisperTo", name },
     },
     invite,
+    ...kickHouse,
     exchange,
     challenge,
     ...craftEntries(actor, ctx),

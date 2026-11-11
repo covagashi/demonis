@@ -93,6 +93,7 @@ exports[`scenario fight-duel > scenario fight-duel replays to same state 1`] = `
       ],
       "placementEndsAt": null,
       "result": null,
+      "resultChallenges": [],
       "spectator": false,
       "spellCasts": [],
       "summons": null,
@@ -237,6 +238,7 @@ exports[`scenario fight-duel > scenario fight-duel replays to same state 1`] = `
         "stars": null,
         "type": 0,
       },
+      "resultChallenges": [],
       "spectator": false,
       "spellCasts": [
         [
@@ -366,6 +368,7 @@ exports[`scenario fight-duel > scenario fight-duel replays to same state 1`] = `
       ],
       "placementEndsAt": null,
       "result": null,
+      "resultChallenges": [],
       "spectator": false,
       "spellCasts": [],
       "summons": null,
@@ -467,6 +470,7 @@ exports[`scenario fight-duel > scenario fight-duel replays to same state 1`] = `
       ],
       "placementEndsAt": null,
       "result": null,
+      "resultChallenges": [],
       "spectator": false,
       "spellCasts": [],
       "summons": null,
@@ -611,6 +615,7 @@ exports[`scenario fight-duel > scenario fight-duel replays to same state 1`] = `
         "stars": null,
         "type": 0,
       },
+      "resultChallenges": [],
       "spectator": false,
       "spellCasts": [
         [
@@ -730,6 +735,7 @@ exports[`scenario fight-duel > scenario fight-duel replays to same state 1`] = `
       ],
       "placementEndsAt": null,
       "result": null,
+      "resultChallenges": [],
       "spectator": false,
       "spellCasts": [],
       "summons": null,
@@ -836,6 +842,7 @@ exports[`scenario fight-pvm > scenario fight-pvm replays to same state 1`] = `
       ],
       "placementEndsAt": 45842,
       "result": null,
+      "resultChallenges": [],
       "spectator": false,
       "spellCasts": [],
       "summons": null,
@@ -1003,6 +1010,15 @@ exports[`scenario fight-pvm > scenario fight-pvm replays to same state 1`] = `
         "stars": 0,
         "type": 0,
       },
+      "resultChallenges": [
+        {
+          "dropBonus": 30,
+          "status": "ok",
+          "targetId": null,
+          "type": 18,
+          "xpBonus": 30,
+        },
+      ],
       "spectator": false,
       "spellCasts": [
         [
@@ -1130,6 +1146,7 @@ exports[`scenario fight-pvm > scenario fight-pvm replays to same state 1`] = `
       ],
       "placementEndsAt": 45842,
       "result": null,
+      "resultChallenges": [],
       "spectator": false,
       "spellCasts": [],
       "summons": null,

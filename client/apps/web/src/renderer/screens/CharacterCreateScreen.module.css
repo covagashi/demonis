@@ -414,3 +414,10 @@ img.face {
 .dice circle {
   fill: var(--c-wood-600);
 }
+
+/* Sprint 53 (H77): ficha compacta del hechizo elegido; sin el relleno ni el borde de la ficha. */
+.spellSheet {
+  margin-top: var(--space-2);
+  /* Ocupa también el hueco del busto: la ficha tapa esa parte de la ilustración. */
+  margin-right: calc(-152 * var(--u));
+}

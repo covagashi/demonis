@@ -4,7 +4,14 @@ import type { CSSProperties, ReactElement } from "react";
 import { formatNumber } from "../../format";
 import { t } from "../../i18n";
 import { CANVAS_HEIGHT, CANVAS_WIDTH } from "../../scale";
-import { KamasIcon, LootSlot, lootKeys, XpIcon } from "../shared/resultParts";
+import type { FightChallengeInfo } from "../PlacementBar/ChallengeList";
+import {
+  KamasIcon,
+  LootSlot,
+  lootKeys,
+  ResultChallenges,
+  XpIcon,
+} from "../shared/resultParts";
 import styles from "./FightResultCompact.module.css";
 
 export interface FightResultCompactProps {
@@ -12,6 +19,8 @@ export interface FightResultCompactProps {
   /** `selectFightResultView(result, state, lang)`; usa `title` y `me`. */
   view: FightResultView;
   itemIcon?: (templateId: number) => string | null;
+  /** Nombre e icono de un reto (lang `fightChallenge`); sin él, `#<tipo>`. */
+  challengeInfo?: (type: number) => FightChallengeInfo | undefined;
   /** Botón `+`: abre la completa. */
   onExpand: () => void;
   onClose: () => void;
@@ -20,6 +29,8 @@ export interface FightResultCompactProps {
 /** Medidas del Flash (`GameResultLight`), en unidades lógicas 1:1. */
 const WIDTH = 392;
 const HEIGHT = 82;
+/** Con retos, una fila más bajo las cajas para «Bonus de retos». */
+const CHALLENGES_ROW = 28;
 const LOOT_SLOTS = 4;
 
 /** Con más de 10 caracteres el Flash baja el texto a 9 px. */
@@ -36,6 +47,7 @@ export function FightResultCompact({
   sessionId,
   view,
   itemIcon,
+  challengeInfo,
   onExpand,
   onClose,
 }: FightResultCompactProps): ReactElement {
@@ -43,7 +55,8 @@ export function FightResultCompact({
   const xp = formatNumber(me?.xp ?? 0);
   const kamas = formatNumber(me?.kamas ?? 0);
   const drops = me?.drops.slice(0, LOOT_SLOTS) ?? [];
-  const top = Math.max(12, Math.min(CANVAS_HEIGHT - 94, 280));
+  const height = HEIGHT + (view.challenges.length > 0 ? CHALLENGES_ROW : 0);
+  const top = Math.max(12, Math.min(CANVAS_HEIGHT - height - 12, 280));
   return (
     <section
       className={styles.panel}
@@ -54,7 +67,7 @@ export function FightResultCompact({
         left: `calc(${(CANVAS_WIDTH - WIDTH) / 2} * var(--u))`,
         top: `calc(${top} * var(--u))`,
         width: `calc(${WIDTH} * var(--u))`,
-        height: `calc(${HEIGHT} * var(--u))`,
+        height: `calc(${height} * var(--u))`,
       }}
     >
       <h2 className={styles.title}>{view.title}</h2>
@@ -111,6 +124,13 @@ export function FightResultCompact({
               {...(itemIcon === undefined ? {} : { itemIcon })}
             />
           ))}
+        </div>
+        <div className={styles.challenges}>
+          <ResultChallenges
+            challenges={view.challenges}
+            challengeInfo={challengeInfo}
+            compact
+          />
         </div>
       </div>
     </section>

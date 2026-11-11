@@ -71,6 +71,19 @@ export interface FightResultView {
    * `result` es el de esa pelea); `null` si no llegó.
    */
   energyLost: number | null;
+  /**
+   * Retos de la pelea tal como estaban al llegar el `GE` (sprint 53, H79; «Bonus de retos» de
+   * `GameResult.as:118-133` y `GameResultLight.as:105-115`); vacío si no hubo.
+   */
+  challenges: readonly FightResultChallenge[];
+}
+
+/** Un reto del resultado: su estado final y los bonus que daba. */
+export interface FightResultChallenge {
+  type: number;
+  status: "running" | "ok" | "ko";
+  xpBonus: number;
+  dropBonus: number;
 }
 
 type ResultLine = Exclude<FightResult["lines"][number], { kind: "chest" }>;
@@ -182,5 +195,25 @@ export function selectFightResultView(
         : result === state.lastFightResult
           ? state.lastFightEnergyLost
           : null,
+    challenges: frozenChallenges(result, state),
   };
+}
+
+/** Retos congelados del resultado: los de `FightState` si es el de la pelea en curso, o los copiados tras ella. */
+function frozenChallenges(
+  result: FightResult,
+  state: SessionState,
+): FightResultChallenge[] {
+  const source =
+    state.fight !== null && result === state.fight.result
+      ? state.fight.resultChallenges
+      : result === state.lastFightResult
+        ? state.lastFightChallenges
+        : [];
+  return source.map((c) => ({
+    type: c.type,
+    status: c.status,
+    xpBonus: c.xpBonus,
+    dropBonus: c.dropBonus,
+  }));
 }

@@ -11,6 +11,8 @@ export interface LoginSettings {
 }
 
 export interface ShellAssets {
+  /** Base de `assets-out` (iconos de hechizo de la creación, sprint 53); sin ella, sin iconos. */
+  baseUrl?: string;
   /** Ilustraciones del carrusel del login (`loadingbanners/`). */
   loginSlides: readonly string[];
   /** Arte de un servidor (`clips/artworks/servers/<id>.swf`); Pippop usa el del 2. */

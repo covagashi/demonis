@@ -157,6 +157,8 @@ export {
 export type {
   AutopilotChipProps,
   BannerProps,
+  BuffBarEntry,
+  BuffBarProps,
   ChatFiltersProps,
   ChatGroupId,
   ChatInputProps,
@@ -191,6 +193,7 @@ export type {
 export {
   AutopilotChip,
   Banner,
+  BuffBar,
   CHAT_CHANNELS,
   CHAT_GROUPS,
   ChatFilters,
@@ -237,6 +240,7 @@ export type {
   ForgetSpellDialogProps,
   ForgetSpellRow,
   InventoryPanelProps,
+  SpellSheetBodyProps,
   SpellsPanelProps,
 } from "./panels";
 export {
@@ -244,6 +248,7 @@ export {
   CharacteristicsPanel,
   ForgetSpellDialog,
   InventoryPanel,
+  SpellSheetBody,
   SpellsPanel,
 } from "./panels";
 export type {

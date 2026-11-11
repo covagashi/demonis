@@ -76,6 +76,7 @@ export function createInitialState(sessionId: SessionId): SessionState {
     fight: null,
     lastFightResult: null,
     lastFightEnergyLost: null,
+    lastFightChallenges: [],
     duel: null,
     stats: null,
     inventory: {
@@ -217,6 +218,7 @@ export function createFightState(fightKey: string): FightState {
     eventSeq: 0,
     result: null,
     energyLost: null,
+    resultChallenges: [],
     options: { lock: false, partyOnly: false, help: false, spectators: true },
   };
 }

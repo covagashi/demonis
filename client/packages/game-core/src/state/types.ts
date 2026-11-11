@@ -33,6 +33,7 @@ import type { DonationsState } from "./donations";
 import type { DualClassState } from "./dualClass";
 import type {
   DuelState,
+  FightChallenge,
   FightResult,
   FightState,
   PendingFightState,
@@ -695,6 +696,8 @@ export interface SessionState {
   lastFightResult: FightResult | null;
   /** `FightState.energyLost` de la última pelea, copiado junto a `lastFightResult`. */
   lastFightEnergyLost: number | null;
+  /** `FightState.resultChallenges` de la última pelea (sprint 53, H79). */
+  lastFightChallenges: readonly FightChallenge[];
   /** Reto a duelo pendiente en el que participa el personaje (`GA;900`). */
   duel: DuelState | null;
   stats: StatsState | null;

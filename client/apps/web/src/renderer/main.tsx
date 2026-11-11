@@ -35,7 +35,12 @@ import {
 import { HeroesPanelView } from "./heroes/HeroesPanelView";
 import { installHeroesDemo } from "./heroes/heroesDemo";
 import { createHeroSecrets } from "./heroes/heroSecrets";
-import { ActiveBanner, ActiveHudLeft, ActiveMovableBar } from "./hud/ActiveHud";
+import {
+  ActiveBanner,
+  ActiveBuffBar,
+  ActiveHudLeft,
+  ActiveMovableBar,
+} from "./hud/ActiveHud";
 import { LevelUpHost } from "./hud/LevelUpHost";
 import { LeagueNotices } from "./league/LeagueNotices";
 import { createBridgeTransport } from "./net/bridgeTransport";
@@ -295,6 +300,7 @@ async function start(): Promise<void> {
           <PartyHost assetsBaseUrl={assetsBaseUrl} />
         </>
       }
+      hudRight={<ActiveBuffBar lang={lang} assetsBaseUrl={assetsBaseUrl} />}
       hudBottom={
         <ActiveBanner
           lang={lang}

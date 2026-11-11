@@ -73,6 +73,7 @@ const view = (over: Partial<FightResultView> = {}): FightResultView => ({
   ],
   xpBar: own.xp,
   energyLost: null,
+  challenges: [],
   ...over,
 });
 
@@ -88,6 +89,97 @@ async function hover(el: HTMLElement): Promise<void> {
     vi.advanceTimersByTime(200);
   });
 }
+
+const CHALLENGES = [
+  { type: 2, status: "ok", xpBonus: 15, dropBonus: 15 },
+  { type: 7, status: "ko", xpBonus: 50, dropBonus: 50 },
+] as const;
+const challengeInfo = (type: number) => ({
+  name: type === 2 ? "Zombi" : "Pusilánime",
+  objective: "",
+  icon: null,
+});
+
+describe("Bonus de retos (sprint 53, H79)", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("the full window lists each challenge with its final state", async () => {
+    render(
+      wrap(
+        <FightResultWindow
+          sessionId="h1"
+          view={view({ challenges: CHALLENGES })}
+          challengeInfo={challengeInfo}
+          onCompact={() => {}}
+          onClose={() => {}}
+        />,
+      ),
+    );
+    const box = document.querySelector('[data-fight="result-challenges"]');
+    expect(box).not.toBeNull();
+    expect(
+      within(box as HTMLElement).getByText("Bonus de retos:"),
+    ).toBeTruthy();
+    const ok = screen.getByRole("img", { name: "Zombi: Reto cumplido" });
+    const ko = screen.getByRole("img", { name: "Pusilánime: Reto fallido" });
+    expect(ok.getAttribute("data-status")).toBe("ok");
+    expect(ko.getAttribute("data-status")).toBe("ko");
+    await hover(ko);
+    expect(screen.getAllByText(/\+50 % de experiencia/).length).toBeGreaterThan(
+      0,
+    );
+  });
+
+  it("the compact panel adds a row only when there are challenges", () => {
+    const { rerender } = render(
+      <FightResultCompact
+        sessionId="h1"
+        view={view()}
+        onExpand={() => {}}
+        onClose={() => {}}
+      />,
+    );
+    const panel = () =>
+      screen.getByRole("region", { name: "Victoria · Aldebrand" });
+    expect(panel().style.height).toBe("calc(82 * var(--u))");
+    expect(
+      document.querySelector('[data-fight="result-challenges"]'),
+    ).toBeNull();
+    rerender(
+      <FightResultCompact
+        sessionId="h1"
+        view={view({ challenges: CHALLENGES })}
+        challengeInfo={challengeInfo}
+        onExpand={() => {}}
+        onClose={() => {}}
+      />,
+    );
+    expect(panel().style.height).toBe("calc(110 * var(--u))");
+    expect(
+      screen.getByRole("img", { name: "Zombi: Reto cumplido" }),
+    ).toBeTruthy();
+    expect(screen.getByText("Bonus de retos:")).toBeTruthy();
+  });
+
+  it("paints no row without challenges in the full window", () => {
+    render(
+      wrap(
+        <FightResultWindow
+          sessionId="h1"
+          view={view()}
+          onCompact={() => {}}
+          onClose={() => {}}
+        />,
+      ),
+    );
+    expect(screen.queryByText("Bonus de retos:")).toBeNull();
+  });
+});
 
 describe("FightResultCompact", () => {
   beforeEach(() => {

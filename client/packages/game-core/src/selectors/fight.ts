@@ -49,6 +49,25 @@ export function selectPlayedTeam(state: SessionState): FightTeam | null {
   return fight.spectator ? null : fight.myTeam;
 }
 
+/**
+ * Quien lanzó la pelea (sprint 53, H74). El servidor solo hace caso de «Bloquear espectadores» al
+ * iniciador de su equipo (`fight/Fight.java:2910-2913`, `init0`/`init1`) y no lo manda en ningún
+ * paquete: es el primer jugador de su equipo en el orden de los `GM` de colocación, donde el
+ * iniciador va siempre el primero. `false` como espectador o fuera de pelea.
+ */
+export function selectIsFightInitiator(state: SessionState): boolean {
+  const { fight, character } = state;
+  if (fight === null || fight.spectator || character === null) return false;
+  const me = fight.fighters.get(character.id);
+  if (me === undefined) return false;
+  for (const f of fight.fighters.values()) {
+    if (f.team === me.team && f.kind === "player" && f.summonedBy === null) {
+      return f.id === character.id;
+    }
+  }
+  return false;
+}
+
 /** Mi turno: pelea activa y `turn.actorId` es la entidad jugada (`AI`/`Aa` incluidos). */
 export function selectIsMyTurn(state: SessionState): boolean {
   const { fight } = state;
