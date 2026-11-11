@@ -14,6 +14,13 @@ export interface ItemOut {
   obviFeed(guid: number, position: number, victimGuid: number): string;
   obviSkin(guid: number, position: number, skin: number): string;
   /**
+   * `Ol<guid>` (sprint 53, H38): vincula el objeto al personaje o lo desvincula si ya lo está
+   * (`game/GameClient.java:816-834`, despacho en `:8578-8579`). El Flash manda `Ol<id>,<0|1>,<días>`
+   * (`aks/Items.as:63-66`) solo en servidores Temporis (`ItemViewer.as:437-450`); Demonis lee todo
+   * lo que sigue a `Ol` como un guid (`Long.parseLong`), así que se manda el guid solo.
+   */
+  link(guid: number): string;
+  /**
    * `OM<guid>|<posición>[|<cantidad>]`; posición `-1` = mochila. La cantidad solo viaja si se da
    * (`game/GameClient.java:8772-8810`, `movementObject`).
    */
@@ -52,6 +59,7 @@ export const item: ItemOut = Object.freeze({
     `Of${wireInt(guid, "Of.guid")}|${wireInt(position, "Of.position")}|${wireInt(victimGuid, "Of.victim")}`,
   obviSkin: (guid: number, position: number, skin: number) =>
     `Os${wireInt(guid, "Os.guid")}|${wireInt(position, "Os.position")}|${wireInt(skin, "Os.skin")}`,
+  link: (guid: number) => `Ol${wireInt(guid, "Ol.guid")}`,
   move: (guid: number, position: number, quantity?: number) =>
     `OM${wireInt(guid, "OM.guid")}|${wireInt(position, "OM.position")}${
       quantity === undefined ? "" : `|${wireInt(quantity, "OM.quantity")}`

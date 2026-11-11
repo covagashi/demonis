@@ -128,6 +128,8 @@ export interface WorldViewOptions {
    * ella los objetos se dibujan como un saquito.
    */
   itemIconUrl?: (templateId: number) => string | null;
+  /** Sprint 53 (H25): avisa de que llegó un atlas de iconos (`itemIconUrl` ya puede dar la URL). */
+  subscribeItemIcons?: (listener: () => void) => () => void;
   /**
    * Sprint 50 (T5): SVG de las espadas de una pelea por clip (`icons/fights/<clip>.svg`, sacado de
    * `clips/sprites/<clip>.swf`) y, con `"flag"`, la bandera de `Gf` (`clips/flag.swf`). Sin ella se

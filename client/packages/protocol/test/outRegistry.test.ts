@@ -28,6 +28,7 @@ const MANUAL_SAMPLES: Readonly<Record<string, () => string>> = {
   "item.obviDissociate": () => out.item.obviDissociate(9, 1),
   "item.obviFeed": () => out.item.obviFeed(9, 1, 10),
   "item.obviSkin": () => out.item.obviSkin(9, 1, 3),
+  "item.link": () => out.item.link(9),
   "friends.followSpouse": () => out.friends.followSpouse(true),
   "exchange.openMountInventory": () => out.exchange.openMountInventory(),
   "exchange.requestCraft": () => out.exchange.requestCraft(12, 39, 27),

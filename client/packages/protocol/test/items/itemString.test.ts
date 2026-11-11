@@ -49,4 +49,29 @@ describe("item string table (sprint 21 T2)", () => {
     expect(effect?.p2).toBeUndefined();
     expect(effect?.p3).toBeUndefined();
   });
+
+  it("splits the living-object stats that the server glues without commas (sprint 53, H38)", () => {
+    // `GameObject.java:1152-1166`: la rama de 970 a 975 no pone `isFirst` a falso, así que un
+    // objeto sin otros efectos (el obvijevan de `ITEM 9255`) escribe 971 a 974 pegados.
+    const glued = "3cb#0#0#13cc#0#0#13cd#0#0#13ce#0#0#1";
+    const effects = parseItemEffects(glued);
+    expect(effects.map((e) => [e.id, e.p3])).toEqual([
+      [0x3cb, 1],
+      [0x3cc, 1],
+      [0x3cd, 1],
+      [0x3ce, 1],
+    ]);
+    const item = parseItemString(`b58a7~2427~1~~${glued}~0;`);
+    expect(item.guid).toBe(0xb58a7);
+    expect(item.effects).toHaveLength(4);
+    // Un valor de dos cifras y un 970 delante.
+    expect(
+      parseItemEffects("3ca#0#0#2a3cc#0#0#14").map((e) => [e.id, e.p3]),
+    ).toEqual([
+      [0x3ca, 0x2a],
+      [0x3cc, 0x14],
+    ]);
+    // Lo que no es ese defecto sigue siendo un error.
+    expect(() => parseItemEffects("76#1#2#3#4#5")).toThrow(/demasiados/);
+  });
 });

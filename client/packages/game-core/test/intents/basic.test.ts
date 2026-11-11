@@ -278,6 +278,13 @@ describe("living items (sprint 47, H38)", () => {
     expect(lines({ type: "obvi", action: "skin", guid: 1, skin: 3 })).toEqual([
       { type: "send", line: "Os1|6|3" },
     ]);
+    // `Ol` (sprint 53): vale para cualquier objeto, vivo o no, y manda solo el guid.
+    expect(lines({ type: "obvi", action: "link", guid: 2 })).toEqual([
+      { type: "send", line: "Ol2" },
+    ]);
+    expect(
+      handleIntent(s, { type: "obvi", action: "link", guid: 9 }, 0).result,
+    ).toEqual({ ok: false, reason: "notFound" });
     expect(
       handleIntent(s, { type: "obvi", action: "dissociate", guid: 2 }, 0)
         .result,

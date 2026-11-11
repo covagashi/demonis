@@ -148,7 +148,10 @@ export function isLivingItem(item: {
   return item.effects.some((e) => e.id === 970);
 }
 
-/** `Ox`/`Of`/`Os` (sprint 47, H38): solo con objetos vivos, fuera de pelea. */
+/**
+ * `Ox`/`Of`/`Os` (sprint 47, H38): solo con objetos vivos, fuera de pelea. `Ol` (sprint 53) sirve
+ * para cualquier objeto de la bolsa o equipado (`game/GameClient.java:816-834`).
+ */
 export function obviIntent(
   state: SessionState,
   intent: ObviIntent,
@@ -159,6 +162,7 @@ export function obviIntent(
   if (state.fight !== null) return refuse(state, "fight");
   const item = state.inventory.items.get(intent.guid);
   if (item === undefined) return refuse(state, "notFound");
+  if (intent.action === "link") return send(state, out.item.link(item.guid));
   if (!isLivingItem(item)) return refuse(state, "invalid");
   const pos = item.position;
   if (intent.action === "dissociate") {

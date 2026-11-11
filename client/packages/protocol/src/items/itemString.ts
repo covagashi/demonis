@@ -49,6 +49,24 @@ function optionalHex(
 }
 
 /**
+ * El Java escribe los textos 970 a 975 de un objeto vivo sin efectos pegados, sin coma entre uno
+ * y el siguiente (`object/GameObject.java:1152-1166`, bucle de `Stats.getMap()`: la rama de 970 a 975,
+ * como las de 615 y `STATS_TURN`, no pone `isFirst` a falso): `3cb#0#0#13cc#0#0#1`. El Flash lo lee con un `split` y se queda con lo que puede;
+ * aquí se separan en sus efectos. Un valor `v` seguido del siguiente `3c[a-f]#0#0#` se reparte con
+ * el valor más corto posible. Todo lo que no encaje por completo se deja intacto (y falla después).
+ */
+const GLUED_LIVING = /(3c[a-f])#0#0#([0-9a-f]+?)(?=3c[a-f]#0#0#|$)/g;
+
+function unglueLivingStats(chunk: string): string[] {
+  if (chunk.split("#").length <= 5) return chunk === "" ? [] : [chunk];
+  const parts = [...chunk.matchAll(GLUED_LIVING)];
+  if (parts.length < 2 || parts.map((m) => m[0]).join("") !== chunk) {
+    return [chunk];
+  }
+  return parts.map((m) => m[0]);
+}
+
+/**
  * Lista de efectos `<idHex>#<p1Hex>#<p2Hex>#<p3Hex o texto>[#<dados>]` separados por `,`
  * (`object/GameObject.java:867-874`, `parseStatsString`). Un parámetro vacío queda ausente; un segmento vacío entre comas se ignora. El
  * pseudoefecto `f186` se conserva aquí; `parseItemString` lo quita de `effects` y lo usa como
@@ -58,7 +76,10 @@ export function parseItemEffects(text: string, what = "effects"): ItemEffect[] {
   if (text === "") return [];
   // Un segmento vacío (`,,`) lo escribe el Java cuando un texto de stat no tiene clave conocida
   // (`GameObject.java:975-1010`, `parseNativeStatsString`): no es un efecto y se ignora.
-  const chunks = text.split(",").filter((chunk) => chunk !== "");
+  const chunks = text
+    .split(",")
+    .filter((chunk) => chunk !== "")
+    .flatMap(unglueLivingStats);
   return chunks.map((chunk, index): ItemEffect => {
     const w = `${what}[${index}]`;
     const parts = chunk.split("#");

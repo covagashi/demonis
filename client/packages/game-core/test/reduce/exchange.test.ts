@@ -129,6 +129,31 @@ describe("exchange reducer", () => {
     expect(exchangeOf(s).ready).toEqual({ local: false, distant: true });
   });
 
+  it("reads an EK without id as the other side, as the Flash does (sprint 53, H60)", () => {
+    // `GAME_SEND_EXCHANGE_OK(client, ok)` sin id es el lado del PNJ (`PlayerExchange.java:449-457,541-542`);
+    // `aks/Exchange.as:273-279` marca como lejano todo id distinto del propio, también el vacío.
+    let s = heroState(38, "Dcuno");
+    s = feed(reduce, s, ["ECK2|-1", "EK038", "EK0"]);
+    expect(exchangeOf(s).ready).toEqual({ local: false, distant: false });
+    s = feed(reduce, s, ["EK1"]);
+    expect(exchangeOf(s).ready).toEqual({ local: false, distant: true });
+    s = feed(reduce, s, ["EK138"]);
+    expect(exchangeOf(s).ready).toEqual({ local: true, distant: true });
+  });
+
+  it("shows the first item of an NPC trade, which the server sends with two fields (sprint 53, H60)", () => {
+    // `PlayerExchange.java:536-551`: el trueque con PNJ manda `EMKO+<guid>|<cantidad>` (sin rareza)
+    // también para un objeto nuevo; en el intercambio entre jugadores es `EMKO+<guid>|<cant>|<rareza>`.
+    let s = heroState(38, "Dcuno");
+    s = feed(reduce, s, ["ECK2|-1", "EMKO+743596|100"]);
+    expect([...exchangeOf(s).local.items]).toEqual([
+      [743596, { qty: 100, rarity: null }],
+    ]);
+    // Una cantidad nueva del mismo objeto sigue cambiando solo la cantidad.
+    s = feed(reduce, s, ["EMKO+743596|40"]);
+    expect(exchangeOf(s).local.items.get(743596)?.qty).toBe(40);
+  });
+
   it("resets ready on any move", () => {
     const open = feed(reduce, heroState(39, "Dcdos"), [
       "ERK40|39|1",

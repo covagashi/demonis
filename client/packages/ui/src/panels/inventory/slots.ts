@@ -58,3 +58,6 @@ export const SUPERTYPE_OF_CATEGORY: Readonly<
 
 /** Supertipo de consumibles: el doble clic los usa. */
 export const CONSUMABLE_SUPERTYPE = 6;
+
+/** Efecto 987 «Lié à» (`Constant.STATS_OWNER_1`): el objeto está vinculado a un personaje. */
+export const OWNER_EFFECT = 987;

@@ -291,6 +291,42 @@ describe("CellPins (sprint 47, H19 y H25)", () => {
   });
 });
 
+describe("CellPins icons (sprint 53, H25)", () => {
+  it("repaints the ground items when the icon atlas arrives", () => {
+    const map = loadWorldMap(7411);
+    const renderer = new MapRenderer(map, fakeTiles(), {
+      animate: false,
+      showGrid: false,
+      warn: () => {},
+    });
+    const asked: number[] = [];
+    let listener: (() => void) | undefined;
+    // El atlas del tipo se pide con la primera `url` (devuelve `null`) y avisa al llegar.
+    const pins = new CellPins(
+      renderer.layers().overlay,
+      map,
+      (templateId) => {
+        asked.push(templateId);
+        return null;
+      },
+      undefined,
+      (cb) => {
+        listener = cb;
+        return () => {
+          listener = undefined;
+        };
+      },
+    );
+    pins.set([{ kind: "item", cell: 120, templateId: 1234, park: false }]);
+    expect(asked).toEqual([1234]);
+    listener?.();
+    expect(asked).toEqual([1234, 1234]);
+    expect(pins.drawn()).toHaveLength(1);
+    pins.destroy();
+    expect(listener).toBeUndefined();
+  });
+});
+
 describe("fight sword clips (sprint 50, T5)", () => {
   const svg =
     '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="37.1" height="57.4" viewBox="0 0 37.1 57.4"><g transform="translate(18.5 45.5)"><use xlink:href="#x-a" width="37.1" height="18.9" transform="translate(-18.5 -7)"/><use xlink:href="#x-b"/></g><defs><use xlink:href="#x-c" id="x-a"/><use xlink:href="#x-d" id="x-b"/><g id="x-c" fill-rule="evenodd"><path d="M0 0"/></g><g id="x-d"><path fill="#c46000" d="M1 1"/></g></defs></svg>';

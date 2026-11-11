@@ -69,6 +69,7 @@ import {
   CONSUMABLE_SUPERTYPE,
   EQUIPMENT_SLOTS,
   type EquipSlotDef,
+  OWNER_EFFECT,
   SUPERTYPE_OF_CATEGORY,
 } from "./slots";
 
@@ -357,6 +358,15 @@ export function InventoryPanel({
         },
       );
     }
+    // `Ol<guid>` (sprint 53, H38): el servidor alterna el vínculo; el efecto 987 es «Lié à».
+    const linked = item.effects.some((e) => e.id === OWNER_EFFECT);
+    entries.push({
+      id: linked ? "unlink" : "link",
+      label: t(linked ? "inventory.action.unlink" : "inventory.action.link"),
+      disabled: inFight,
+      reason: t("inventory.fight"),
+      onSelect: () => run({ type: "obvi", action: "link", guid: item.guid }),
+    });
     const certificate = certificateMountId(item);
     if (certificate !== null && onViewMount !== undefined) {
       entries.push({

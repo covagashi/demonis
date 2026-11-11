@@ -731,6 +731,8 @@
   "inventory.action.obviFeed": "Nourrir l'objet vivant",
   "inventory.action.obviSkin": "Changer son apparence",
   "inventory.action.obviDissociate": "Dissocier l'objet vivant",
+  "inventory.action.link": "Lier à mon personnage",
+  "inventory.action.unlink": "Délier du personnage",
   "inventory.obvi.feedTitle": "Avec quoi le nourrir ?",
   "inventory.obvi.skinTitle": "Apparence de l'objet vivant",
   "inventory.obvi.skin": "Apparence",

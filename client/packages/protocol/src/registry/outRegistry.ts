@@ -176,6 +176,7 @@ export const OUT_REGISTRY: readonly OutRegistryEntry[] = Object.freeze([
   { path: "item.obviDissociate", prefix: "Ox", dir: "out" },
   { path: "item.obviFeed", prefix: "Of", dir: "out" },
   { path: "item.obviSkin", prefix: "Os", dir: "out" },
+  { path: "item.link", prefix: "Ol", dir: "out" },
   { path: "item.drop", prefix: "OD", dir: "out" },
   { path: "item.use", prefix: "OU", dir: "out" },
   { path: "item.quickSetEdit", prefix: "xE", dir: "out" },

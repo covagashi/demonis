@@ -63,6 +63,11 @@ docker compose logs -f game   # esperar a que el game se registre en el login
 - Desde el sprint 49 `tools/bot/scripts/record-sprint49.ts` hace eso solo: sube el gremio 2 a nivel 10 y 20 puntos con
   el game parado (`withGameStopped` de `tools/bot/src/flows/worldSnapshot.ts`), graba y al acabar devuelve la fila, borra
   sus recaudadores y restaura casas y cercados.
+- Desde el sprint 53 `tools/bot/scripts/record-sprint53.ts [forget|loot|obvi|npc|cert]` graba las pruebas reales de H04, H22,
+  H38, H60 y H67 (`fixtures/golden/spell/forget`, `exchange/collector-loot`, `item/obvi`, `exchange/npc-trade` y
+  `mount/certificate`). Con el game parado añade lo que el servidor de pruebas no tiene (la orden `UNLSPELL` en
+  `administration.commands`, el botín de un recaudador, un certificado de montura y `maxCollectors` del gremio 2) y al acabar
+  lo devuelve todo con `restoreWorld`.
 - Los e2e se ejecutan **en serie** (`--pool=forks --poolOptions.forks.singleFork`): el
   servidor es un recurso compartido.
 

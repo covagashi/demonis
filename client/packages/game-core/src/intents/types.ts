@@ -71,10 +71,13 @@ export interface ResetStatsIntent {
   type: "resetStats";
   keepScrolls: boolean;
 }
-/** Objeto vivo (sprint 47, H38): disociar, alimentar con `victimGuid` o cambiar a `skin`. */
+/**
+ * Objeto vivo (sprint 47, H38): disociar, alimentar con `victimGuid` o cambiar a `skin`. `link`
+ * (sprint 53) manda `Ol<guid>`: vincula el objeto al personaje o lo desvincula.
+ */
 export interface ObviIntent {
   type: "obvi";
-  action: "dissociate" | "feed" | "skin";
+  action: "dissociate" | "feed" | "skin" | "link";
   guid: number;
   victimGuid?: number;
   skin?: number;

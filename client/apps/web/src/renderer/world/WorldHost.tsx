@@ -305,6 +305,8 @@ export function WorldHost({
               return null;
             return itemIconLibrary(assetsBaseUrl).url(type, gfx);
           },
+          subscribeItemIcons: (listener) =>
+            itemIconLibrary(assetsBaseUrl).subscribe(listener),
           // Sprint 50 (T5): espadas de las peleas del mapa con el clip del Flash.
           fightClipUrl: (clip) => `${assetsBaseUrl}icons/fights/${clip}.svg`,
           // Sprint 51 (H34): caritas del chat sobre la cabeza.

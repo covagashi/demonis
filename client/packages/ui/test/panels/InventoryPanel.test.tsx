@@ -216,6 +216,34 @@ describe("InventoryPanel", () => {
     installSettingsStore(undefined);
   });
 
+  it("link entry sends Ol and flips to unlink with effect 987 (sprint 53, H38)", () => {
+    const onIntent = vi.fn((_: Intent): IntentResult => ({ ok: true }));
+    mount(makeState([item(11, 2, 0, -1, 1)]), onIntent);
+    fireEvent.contextMenu(
+      screen.getByRole("button", { name: "Pan de Amakna" }),
+    );
+    expect(
+      screen.queryByRole("menuitem", { name: "Desvincular del personaje" }),
+    ).toBeNull();
+    fireEvent.click(
+      screen.getByRole("menuitem", { name: "Vincular a mi personaje" }),
+    );
+    expect(onIntent).toHaveBeenCalledWith({
+      type: "obvi",
+      action: "link",
+      guid: 11,
+    });
+    document.body.innerHTML = "";
+    const bound = { ...item(12, 2, 0, -1, 1), effects: [{ id: 987 }] };
+    mount(makeState([bound as unknown as ItemInstance]), onIntent);
+    fireEvent.contextMenu(
+      screen.getByRole("button", { name: "Pan de Amakna" }),
+    );
+    expect(
+      screen.getByRole("menuitem", { name: "Desvincular del personaje" }),
+    ).toBeTruthy();
+  });
+
   it("confirmDropItem off drops a single item without asking", () => {
     const onIntent = vi.fn((_: Intent): IntentResult => ({ ok: true }));
     const store = createSettingsStore(undefined, createFakeClock());

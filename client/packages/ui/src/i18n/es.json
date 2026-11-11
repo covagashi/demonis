@@ -794,6 +794,8 @@
   "inventory.action.obviFeed": "Alimentar el objeto vivo",
   "inventory.action.obviSkin": "Cambiar su apariencia",
   "inventory.action.obviDissociate": "Disociar el objeto vivo",
+  "inventory.action.link": "Vincular a mi personaje",
+  "inventory.action.unlink": "Desvincular del personaje",
   "inventory.obvi.feedTitle": "¿Con qué lo alimentas?",
   "inventory.obvi.skinTitle": "Apariencia del objeto vivo",
   "inventory.obvi.skin": "Apariencia",

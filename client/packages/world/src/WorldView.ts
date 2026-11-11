@@ -733,6 +733,7 @@ export function createWorldView(
         current,
         options.itemIconUrl,
         options.fightClipUrl,
+        options.subscribeItemIcons,
       );
       markerOverlay = new ArchimonsterMarkers(
         built.layers().overlay,

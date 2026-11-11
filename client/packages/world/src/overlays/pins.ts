@@ -149,10 +149,18 @@ export class CellPins {
     private readonly map: WorldMapModel,
     private readonly itemIconUrl?: (templateId: number) => string | null,
     private readonly fightClipUrl?: (clip: number | "flag") => string,
+    /**
+     * Sprint 53 (H25): aviso de que llegó un atlas de iconos. `itemIconUrl` devuelve `null` hasta
+     * entonces (y pide el atlas), así que sin repintar el objeto se quedaría como saquito.
+     */
+    subscribeIcons?: (listener: () => void) => () => void,
   ) {
     this.root.eventMode = "none";
     parent.addChild(this.root);
+    this.unsubscribeIcons = subscribeIcons?.(() => this.redraw());
   }
+
+  private readonly unsubscribeIcons: (() => void) | undefined;
 
   set(pins: readonly WorldCellPin[]): void {
     this.pins = pins;
@@ -237,6 +245,7 @@ export class CellPins {
   }
 
   destroy(): void {
+    this.unsubscribeIcons?.();
     this.root.destroy({ children: true });
   }
 }

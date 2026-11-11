@@ -189,10 +189,14 @@ export function reduceExchangeLocalMove(
       const rarity = packet.rarity ?? items.get(packet.guid)?.rarity ?? null;
       items.set(packet.guid, { qty: packet.quantity, rarity });
     } else if (packet.op === "qty") {
+      // Con un objeto que aún no estaba (el primero del trueque con PNJ, de dos campos) se añade.
       const old = items.get(packet.guid);
-      if (old !== undefined) {
-        items.set(packet.guid, { ...old, qty: packet.quantity });
-      }
+      items.set(
+        packet.guid,
+        old === undefined
+          ? { qty: packet.quantity, rarity: null }
+          : { ...old, qty: packet.quantity },
+      );
     } else {
       items.delete(packet.guid);
     }
@@ -240,7 +244,11 @@ export function reduceExchangeDistantMove(
   };
 }
 
-/** `EK<1|0><id>`: marca el lado de ese id; sin id (otros tipos de intercambio) es el propio. */
+/**
+ * `EK<1|0><id>`: marca el lado de ese id. Sin id es el lado del PNJ (`PlayerExchange.java:449-457,541-542`,
+ * `GAME_SEND_EXCHANGE_OK(client, ok)` del trueque y de las mascotas): el Flash marca como lejano
+ * todo id distinto del propio, también el vacío (`aks/Exchange.as:273-279`).
+ */
 export function reduceExchangeReady(
   state: SessionState,
   packet: PacketOf<"exchange.ready">,
@@ -248,7 +256,7 @@ export function reduceExchangeReady(
   const exchange = state.exchange;
   if (exchange === null) return state;
   const mine =
-    packet.playerId === null || packet.playerId === state.character?.id;
+    packet.playerId !== null && packet.playerId === state.character?.id;
   const ready = mine
     ? { ...exchange.ready, local: packet.ready }
     : { ...exchange.ready, distant: packet.ready };
