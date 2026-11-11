@@ -3,8 +3,9 @@
  * `fixtures/scenarios/sprint21-character.jsonl` (Dcuno, MJ, id 38, mapa 10298) tras `GDD`, con
  * líneas añadidas.
  *
- * - `sprint53-game-begin.png`: `TB`; la cinemática de introducción (8) se salta y sale la ventana de
- *   bienvenida `AskGameBegin` con los textos `POPUP_GAME_BEGINNING_*`.
+ * - `sprint53-game-begin.png`: `TB`; la pantalla de carga que sustituye a la cinemática de
+ *   introducción (8) se quita sola y sale la ventana de bienvenida `AskGameBegin` con los textos
+ *   `POPUP_GAME_BEGINNING_*`.
  * - `sprint53-parchment-quest.png`: `dCK61_0802081743`, el pergamino con «Ir en busca de Noai»
  *   (`GA034`) pintado como enlace.
  *
@@ -85,23 +86,15 @@ async function still(page: Page): Promise<void> {
   await page.waitForTimeout(1500);
 }
 
-test("sprint53: TB plays the intro cinematic and then the welcome window", async () => {
+test("sprint53: TB shows the loading screen and then the welcome window", async () => {
   let launched: Launched | undefined;
   try {
     launched = await open(variant(["TB"]), false);
     const { page } = launched;
-    const cinematic = page.getByTestId("cinematic");
-    await expect(cinematic.locator("video")).toBeVisible({ timeout: 20000 });
-    await expect(page.getByTestId("game-begin")).toBeHidden();
-    // Saltarla pregunta antes (`LEAVE_CINEMATIC`).
-    await cinematic.getByRole("button", { name: "Pasar la animación" }).click();
-    await page
-      .getByRole("dialog")
-      .getByRole("button", { name: "Pasar la animación" })
-      .click();
-    await expect(cinematic).toBeHidden();
+    // Con el mapa ya cargado, la pantalla de carga dura lo mínimo (0,8 s) y se va sola.
+    await expect(page.getByTestId("cinematic")).toBeHidden({ timeout: 20000 });
     const welcome = page.getByTestId("game-begin");
-    await expect(welcome).toBeVisible();
+    await expect(welcome).toBeVisible({ timeout: 20000 });
     await expect(welcome).toContainText("Incarnam");
     await expectMapDrawn(page);
     await page.mouse.move(0, 0);

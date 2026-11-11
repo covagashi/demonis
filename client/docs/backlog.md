@@ -5,8 +5,8 @@
 Ideas, deudas y mejoras detectadas fuera de sprint. Todo `TODO` del código debe tener una
 línea aquí con contexto.
 
-- `clips/cinematics/*.swf` (40): se graban a vídeo, prioridad baja. Excluidos del censo del
-  sprint 05; se retoman cuando haga falta reproducir cinemáticas.
+- `clips/cinematics/*.swf` (40): no se convierten. Desde el 11-nov-2026 (decisión del usuario, 53-7
+  de `decisions.md`) el cliente muestra la pantalla de carga en lugar de las cinemáticas.
 - `clips/maps/*.swf` (5): mapa del mundo y pistas. Excluidos del censo del sprint 05; se
   retoman con un sprint de UI de mapa.
 - `data/docs/*.swf` (827) y `data/tutorials/*.swf` (114): no son datos en DoAction plano
@@ -619,7 +619,7 @@ P2 (cosmético o de uso raro):
 
 - RESUELTO (10-nov-2026, sprint 51) H27 (P2), `eUK` en el mundo: Animación del gesto del actor (tras H14).
 - RESUELTO (10-nov-2026, sprint 48; el Flash no dibuja icono: menú «Preguntar a» / «Invitar a» con las skills de `EW`, `docs/decisions.md` 48-1) H28 (P2), `EW` en el mundo: Icono de artesano público sobre el actor (tras H07).
-- RESUELTO (11-nov-2026, sprint 52: etapa `cinematics` a MP4 y `CinematicOverlay`, decisión 52-4) H29 (P2), Cinematic, `GA;2`: Cinemáticas (molino del pueblo brigandino).
+- SUSTITUIDO por la pantalla de carga (11-nov-2026, decisión 53-7). Antes RESUELTO (11-nov-2026, sprint 52: etapa `cinematics` a MP4 y `CinematicOverlay`, decisión 52-4) H29 (P2), Cinematic, `GA;2`: Cinemáticas (molino del pueblo brigandino).
 - RESUELTO (11-nov-2026, sprint 52: «Herramientas de MJ» con consola, objetos, monstruos y apariencia; `whois`, `/away`, `/invisible` y `BaM`, decisión 52-8) H30 (P2), Debug, ItemSummoner, ItemSelector, MonsterAndLookSelector, `BaM`, `BW`, `BWK`, `BYA`, `BYI`: Consola y herramientas de MJ, `whois`, ausente e invisible (el canal `@` del chat cubre parte).
 - RESUELTO (10-nov-2026, sprint 51) H31 (P2), MovableContainerBar: Barras de accesos móviles (`MOVABLEBAR*` sin registrar, sprint 30).
 - RESUELTO (10-nov-2026, sprint 51) H32 (P2), `hud/Banner`: Barra rápida con iniciales en vez de iconos de hechizo y objeto (backlog del sprint 21); sin botón de montura (solo tecla D).
@@ -697,8 +697,8 @@ Huecos que encontró la auditoría del sprint 53 (T1) y que el mismo sprint cier
 - RESUELTO (11-nov-2026, sprint 53; `CharacterScreens.test.tsx`, captura `sprint53-w2-gifts`) E8 (P1)
 - RESUELTO (11-nov-2026, sprint 53; `ContextMenu.test.tsx`, captura `sprint53-w2-own-menu`) E9 (P1)
 - RESUELTO (11-nov-2026, sprint 53; `Sprint51.test.tsx`) E12 (P2)
-- RESUELTO (11-nov-2026, sprint 53; `cinematics-subtitles.test.ts`, `cinematics.rc.test.ts`, `Sprint52.test.tsx`, capturas `sprint53-w2-cinematic`) E13 (P2)
-- RESUELTO (11-nov-2026, sprint 53; `Sprint52.test.tsx`, captura `sprint53-w2-cinematic`, `sprint52-cinematic`) Diseño 4: cinemática sin HUD
+- SUSTITUIDO por la pantalla de carga (11-nov-2026, decisión 53-7). Antes RESUELTO (11-nov-2026, sprint 53; `cinematics-subtitles.test.ts`, `cinematics.rc.test.ts`, `Sprint52.test.tsx`, capturas `sprint53-w2-cinematic`) E13 (P2)
+- SUSTITUIDO por la pantalla de carga (11-nov-2026, decisión 53-7). Antes RESUELTO (11-nov-2026, sprint 53; `Sprint52.test.tsx`, captura `sprint53-w2-cinematic`, `sprint52-cinematic`) Diseño 4: cinemática sin HUD
 - RESUELTO (11-nov-2026, sprint 53; `ForgetSpellDialog.test.tsx`, capturas `sprint53-w2-forget-1` y `-2`) Diseño 6: segunda confirmación al olvidar un hechizo
 - RESUELTO (11-nov-2026, sprint 53; capturas del carril w2) Capturas propias pendientes: olvidar hechizo, crear gremio, regalos, libro y cartel, «Ignorar a este jugador», derechos de casa de gremio, ventana de nivel y Combate de Opciones
 

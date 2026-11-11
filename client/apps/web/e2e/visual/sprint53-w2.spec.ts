@@ -261,53 +261,6 @@ test("sprint53-w2: options, Combate section", async () => {
   });
 });
 
-test("sprint53-w2: intro cinematic hides the HUD and shows the subtitle", async () => {
-  await withWorld(
-    ["TB"],
-    async (page) => {
-      const cinematic = page.getByTestId("cinematic");
-      await expect(cinematic.locator("video")).toBeVisible({ timeout: 20000 });
-      // Chromium sin códecs propietarios no decodifica H.264: se fija el reloj del vídeo en el
-      // segundo 3 (fotograma 61, subtítulo 1) para ver el texto sobre el negro.
-      await page.evaluate(() => {
-        const video = document.querySelector("video");
-        if (video !== null) {
-          Object.defineProperty(video, "currentTime", {
-            value: 3,
-            configurable: true,
-          });
-        }
-      });
-      await expect(page.getByTestId("cinematic-subtitle")).toContainText(
-        "En este Mundo",
-        { timeout: 10000 },
-      );
-      await still(page);
-      await expect(page).toHaveScreenshot("sprint53-w2-cinematic.png", shot);
-      // Segundo 150 (fotograma 3001): el subtítulo 7 al pie y el título 8 en el centro a la vez.
-      await page.evaluate(() => {
-        const video = document.querySelector("video");
-        if (video !== null) {
-          Object.defineProperty(video, "currentTime", {
-            value: 150,
-            configurable: true,
-          });
-        }
-      });
-      await expect(page.getByTestId("cinematic-title")).toContainText(
-        "Encuentra los Dofus",
-        { timeout: 10000 },
-      );
-      await still(page);
-      await expect(page).toHaveScreenshot(
-        "sprint53-w2-cinematic-end.png",
-        shot,
-      );
-    },
-    { drawn: false },
-  );
-});
-
 test("sprint53-w2: account gifts in their own window", async () => {
   requireAssets();
   const file = join(tempDir("dc-s53w2-"), "pregame.jsonl");

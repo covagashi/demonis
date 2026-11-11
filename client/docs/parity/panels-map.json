@@ -273,8 +273,8 @@
   },
   {
     "class": "Cinematic",
-    "note": "`GA;2` con las cinemáticas 3 y 4 en MP4 (H29) y la 8 de la bienvenida (H75); confirmación al saltar igual que el Flash (`Cinematic.as:118-123`). Subtítulos cortados en la 8: E13 resuelto (sprint 53).",
-    "ours": "hud/CinematicOverlay",
+    "note": "Desde el 11-nov-2026 (decisión 53-7 del usuario) no se reproduce el vídeo: `GA;2` (3 y 4, teleférico) y la 8 de la bienvenida muestran la pantalla de carga de entrar al juego hasta que hay mapa cargado. Antes, MP4 con subtítulos (H29, H75, E13).",
+    "ours": "apps/web/src/renderer/panels/CinematicHost.tsx",
     "screenshot": "fixtures/visual/parity/game-begin-cinematic.jpg",
     "sprint": 52,
     "status": "hecho"

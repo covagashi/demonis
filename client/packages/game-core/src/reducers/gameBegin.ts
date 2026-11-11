@@ -2,15 +2,14 @@
  * `TB`: bienvenida tras crear personaje (sprint 53, H75). El Flash para todos los sonidos, abre la
  * cinemática de introducción `clips/cinematics/8.swf` y, al acabar, `AskGameBegin` con la música
  * 129 (`dofus/aks/Tutorial.as:43-54`, `DataProcessor.as:1145-1146`). Aquí `world.cinematic` lleva
- * el vídeo y `world.gameBegin` recuerda que, al terminar, toca la ventana de bienvenida.
+ * la cinemática (el cliente web muestra una pantalla de carga en su lugar desde el 11-nov-2026) y
+ * `world.gameBegin` recuerda que, al terminar, toca la ventana de bienvenida.
  */
 
 import type { SessionState } from "../state/types";
 
 /** Cinemática de introducción (`Tutorial.INTRO_CINEMATIC_PATH`, `Tutorial.as:6`). */
-export const INTRO_CINEMATIC_ID = 8;
-/** Plazo máximo de la introducción, en segundos (`Tutorial.INTRO_CINEMATIC_MAX_LEN`, `Tutorial.as:7`). */
-export const INTRO_CINEMATIC_MAX_LEN = 120;
+const INTRO_CINEMATIC_ID = 8;
 /** Música de la zona de novatos (`Tutorial.NOOB_AREA_MUSIC_ID`, `Tutorial.as:10`). */
 export const NOOB_AREA_MUSIC_ID = 129;
 

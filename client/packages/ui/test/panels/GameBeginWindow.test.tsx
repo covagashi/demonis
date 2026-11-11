@@ -2,7 +2,6 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { memoryStore, WindowManager } from "../../src/components/Window";
-import { CinematicOverlay } from "../../src/hud/CinematicOverlay";
 import { DocumentWindow } from "../../src/panels/document";
 import { GameBeginWindow } from "../../src/panels/gameBegin";
 
@@ -69,21 +68,5 @@ describe("sprint 53: enlace de misión del pergamino (H73)", () => {
       screen.queryByRole("button", { name: "Ir en busca de Noai" }),
     ).toBeNull();
     expect(screen.getByText(/Ir en busca de Noai/u)).toBeTruthy();
-  });
-});
-
-describe("sprint 53: la introducción acaba a los 120 s (H75)", () => {
-  it("CinematicOverlay with maxSeconds calls onEnd once the time is up", () => {
-    vi.useFakeTimers();
-    try {
-      const onEnd = vi.fn();
-      render(<CinematicOverlay src="x.mp4" onEnd={onEnd} maxSeconds={120} />);
-      vi.advanceTimersByTime(119_000);
-      expect(onEnd).not.toHaveBeenCalled();
-      vi.advanceTimersByTime(1_500);
-      expect(onEnd).toHaveBeenCalledTimes(1);
-    } finally {
-      vi.useRealTimers();
-    }
   });
 });

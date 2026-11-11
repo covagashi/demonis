@@ -9,7 +9,8 @@
  * - `sprint52-places.png`: mapa del mundo con la capa «Lugares» y el nombre del lugar bajo el ratón.
  * - `sprint52-gm-console.png`: herramientas de MJ (Ctrl + º) con respuestas `BAT`.
  * - `sprint52-direction.png`: flechas de orientación del menú del personaje.
- * - `sprint52-cinematic.png`: el teleférico (`GA;2;38;4`), parado en un fotograma fijo.
+ * - `sprint52-cinematic.png`: el teleférico (`GA;2;38;4`): desde el 11-nov-2026, la pantalla de
+ *   carga en lugar del vídeo. La réplica no manda el mapa nuevo, así que se quita por el plazo máximo.
  */
 
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -183,25 +184,19 @@ test("sprint52: direction chooser", async () => {
   }
 });
 
-test("sprint52: cable car cinematic", async () => {
+test("sprint52: cable car shows the loading screen", async () => {
   let launched: Launched | undefined;
   try {
     launched = await open(variant(["GA;2;38;4"]), false);
     const { page } = launched;
-    const video = page.getByTestId("cinematic").locator("video");
-    await expect(video).toBeVisible({ timeout: 20000 });
-    // Fotograma fijo: a los 6 s el teleférico va por el cable.
-    await video.evaluate(
-      (v: HTMLVideoElement) =>
-        new Promise<void>((done) => {
-          v.pause();
-          v.addEventListener("seeked", () => done(), { once: true });
-          v.currentTime = 6;
-        }),
-    );
+    const loading = page.getByTestId("cinematic");
+    await expect(loading).toBeVisible({ timeout: 20000 });
+    await expect(loading.getByRole("status")).toBeVisible();
     await page.mouse.move(0, 0);
     await page.waitForTimeout(500);
     await expect(page).toHaveScreenshot("sprint52-cinematic.png", shot);
+    // Sin mapa nuevo (réplica), la pantalla se quita a los 15 s.
+    await expect(loading).toBeHidden({ timeout: 20000 });
   } finally {
     await closeApp(launched);
   }

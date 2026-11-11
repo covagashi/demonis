@@ -45,8 +45,9 @@ export interface WorldSystemsState
    */
   gmConsole: readonly GmConsoleLine[];
   /**
-   * Cinemática en pantalla (`GA;2;<id>;<n>`, sprint 52 H29): `clips/cinematics/<n>.swf` en
-   * `cinematics/<n>.mp4` (`GameActionsEx.as:179-201`); `seq` distingue dos seguidas iguales.
+   * Cinemática en pantalla (`GA;2;<id>;<n>`, sprint 52 H29; `GameActionsEx.as:179-201`): desde el
+   * 11-nov-2026 el cliente web muestra la pantalla de carga en lugar de `clips/cinematics/<n>.swf`;
+   * `seq` distingue dos seguidas iguales.
    */
   cinematic: { id: number; seq: number } | null;
   /**

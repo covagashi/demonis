@@ -28,11 +28,6 @@ export {
   itemRarity,
   lineText,
 } from "./Chat";
-export {
-  CinematicOverlay,
-  type CinematicOverlayProps,
-  type CinematicSubtitles,
-} from "./CinematicOverlay";
 // Sprint 29 (T7)
 export type {
   CompanionBadgeProps,

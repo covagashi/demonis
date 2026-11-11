@@ -1,0 +1,12 @@
+/*
+ * Pantalla de carga en lugar de la cinemática (11-nov-2026): cubre el escenario entero y el HUD,
+ * como hacía el vídeo (escenario de 1280 × 800).
+ */
+.root {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(1280 * var(--u));
+  height: calc(800 * var(--u));
+  z-index: var(--z-window);
+}

@@ -3,7 +3,6 @@ import { pathToFileURL } from "node:url";
 
 import { stageCensus } from "./census/census";
 import { type PipelinePaths, resolvePaths } from "./config";
-import { stageCinematics } from "./data/cinematics";
 import { stageDemonisBestiary } from "./data/demonis-bestiary";
 import { stageDemonisGladiatrool } from "./data/demonis-gladiatrool";
 import { stageDemonisModernSpells } from "./data/demonis-modern-spells";
@@ -192,7 +191,6 @@ const STAGES: Record<string, Stage> = {
   // Sprint 52 (H17): guiones de los minijuegos (TC).
   tutorials: async (paths) => (await stageTutorials(paths)).code,
   // Sprint 52 (H29): cinemáticas del servidor en MP4 (`GA;2`).
-  cinematics: async (paths) => (await stageCinematics(paths)).code,
   "itemstats-extra": async (paths) => (await stageItemStatsExtra(paths)).code,
   shapes: stageShapes,
   "shapes-tiles": async (paths, opts) =>

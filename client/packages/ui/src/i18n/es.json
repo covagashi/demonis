@@ -2670,9 +2670,6 @@
   "gm.monsters.summon": "Invocar el grupo",
   "gm.look.detail": "Apariencia {gfx}",
   "gm.look.apply": "Transformarme",
-  "cinematic.loading": "Cargando...",
-  "cinematic.skip": "Pasar la animación",
-  "cinematic.leave": "¿Estás seguro de querer interrumpir esta secuencia de animación?",
   "gameBegin.ok": "Aceptar",
   "gameBegin.title": "¡Bienvenido/a en DOFUS!",
   "gameBegin.subtitle": "¡Bienvenido(a) al Mundo de los Doce!"

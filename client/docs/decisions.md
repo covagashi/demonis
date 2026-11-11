@@ -383,6 +383,7 @@ No necesitan firma. El usuario puede cambiar cualquiera anotándolo en "Firmadas
 | 53 | 4 | (Diseño 4) Cinemáticas a pantalla completa | Las tres (3, 4 y 8) ocupan los 1280×800 y ocultan el HUD, como `Cinematic.as:160-163`; en la 3 y la 4 se ven las franjas del propio vídeo |
 | 53 | 5 | (H76) Barra de bonificaciones en pelea | Se oculta en pelea porque el borde derecho es de la línea de turnos; el Flash la deja visible |
 | 53 | 6 | (T1) Diseño distinto del Flash | Se quedan como la maqueta aprobada los puntos 1, 2, 3, 5 y 7 de `sprints/reports/sprint-53-t1.md`; se le enseñan al usuario al cerrar el sprint |
+| 53 | 7 | (11-nov-2026, después del cierre) Cinemáticas | Decisión del usuario: no se reproduce ningún vídeo. Las tres (3, 4 y 8) muestran la pantalla de carga de entrar al juego (`LoadingScreen`) sobre el escenario entero hasta que hay mapa cargado, al menos 0,8 s y como mucho 15 s (`apps/web/src/renderer/panels/CinematicHost.tsx`); `cinematicEnd` sigue igual, así que tras la introducción sale la bienvenida. Se retiran la etapa `cinematics` (ffdec y ffmpeg), `CinematicOverlay`, los subtítulos y sus tests. Sustituye a la 52-4 y a la 53-4 |
 
 ## Firmadas
 
