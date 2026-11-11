@@ -683,6 +683,13 @@ Huecos que encontró la auditoría del sprint 53 (T1) y que el mismo sprint cier
 - RESUELTO (11-nov-2026, sprint 53; captura `sprint53-create-spells`) H77 (P2), CreateCharacter y SpellViewerOnCreate: rejilla de iconos de los hechizos de la clase (`screens/ClassSpells.tsx`) y ficha compacta de nivel 1 del elegido (`SpellSheetBody` en modo `compact`). Cierra lo que H44 dejó.
 - RESUELTO (11-nov-2026, sprint 53; test en `test/selectors/actorMenu.test.ts`) H78 (P2), menú del actor, `hQ<id>`: «Expulsar» en `playerMenu` dentro de la casa propia, con la intención `leaveHouse` existente.
 - RESUELTO (11-nov-2026, sprint 53; test en `test/fight/resultChallenges.test.ts`, capturas `sprint53-result-full` y `sprint53-result-compact`) H79 (P2), GameResult y GameResultLight: «Bonus de retos» con el icono y el estado de cada reto en el resultado completo y el compacto (`FightState.resultChallenges`, congelado en el `GE` como `GameIn.as:960`). Cierra lo que H70 dejó anotado.
+- H80 (P2), menú propio sin «Dar bofetada». Abierto (sprint 53, T1); detalle en `sprints/reports/sprint-53-t1.md`.
+- H81 (P2), ficha del objeto vivo sin estado, nivel ni XP. Abierto (sprint 53, T1).
+- H82 (P2), lista de peleas del mapa sin duración. Abierto (sprint 53, T1).
+- H83 (P2), taller con cliente sin «Recetas». Abierto (sprint 53, T1).
+- H84 (P1), gremio sin «Poner un recaudador» (`gH`). Abierto (sprint 53, T1).
+- H85 (P1), tienda de mercante sin iconos ni ficha del objeto. Abierto (sprint 53, T1).
+- E6 a E14 (dos P1: E8 regalos tapados, E9 menú contextual cortado; el resto P2): errores de la comparación con el Flash del sprint 53, detalle en `sprints/reports/sprint-53-t1.md`. Abiertos.
 
 ## Sprint 33: verificación
 
