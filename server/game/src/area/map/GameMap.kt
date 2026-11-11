@@ -144,7 +144,7 @@ class GameMap {
 
     @get:JvmName("getMapDataProp")
     var mapData: String? = null
-    // Upstream 1.8.102 (GameMap.java:129).
+    // Upstream 1.14.8 (GameMap.java:132).
     private var modernTerrainFightCopy: Boolean = false
     fun isModernTerrainFightCopy(): Boolean = modernTerrainFightCopy
 
@@ -307,6 +307,13 @@ class GameMap {
 
     constructor(id: Short, date: String, w: Byte, h: Byte, key: String,
                 places: String, x: Byte, y: Byte, maxGroup: Byte, fixSize: Byte,
+                minSize: Byte, maxSize: Byte) :
+        this(id, date, w, h, key, places, x.toInt(), y.toInt(), maxGroup, fixSize, minSize, maxSize)
+
+    // Upstream 1.14.8 (GameMap.java:279): las coordenadas del mundo no caben en un byte con
+    // signo (las zonas modernas pasan de 127).
+    constructor(id: Short, date: String, w: Byte, h: Byte, key: String,
+                places: String, x: Int, y: Int, maxGroup: Byte, fixSize: Byte,
                 minSize: Byte, maxSize: Byte) {
         this.id = id
         this.date = date
@@ -314,8 +321,8 @@ class GameMap {
         this.h = h
         this.key = key
         this.places = places
-        this.x = x.toInt()
-        this.y = y.toInt()
+        this.x = x
+        this.y = y
         this.maxGroupNumb = maxGroup.toInt()
         this.maxSize = maxSize
         this.minSize = minSize
@@ -983,7 +990,7 @@ class GameMap {
         val cases = ArrayList<GameCase>()
 
         val map = GameMap(id, date, w, h, key, places)
-        // Upstream 1.8.102 (GameMap.java:884).
+        // Upstream 1.14.8 (GameMap.java:893).
         map.modernTerrainFightCopy = ModernTerrainCells.admits(this)
 
         for (gameCase in this.cases) {
@@ -1000,7 +1007,7 @@ class GameMap {
     }
 
     fun getMapCopyIdentic(): GameMap {
-        val map = GameMap(id, date, w, h, key, places, x.toByte(), y.toByte(), maxGroupNumb.toByte(), fixSize, minSize, maxSize)
+        val map = GameMap(id, date, w, h, key, places, x, y, maxGroupNumb.toByte(), fixSize, minSize, maxSize)
         val cases = this.cases.stream().map { entry -> GameCase(map, entry.id, entry.isWalkable(false), entry.isLoS(), entry.level, entry.slope, entry.isActivate(), (if (entry.getObject() == null) -1 else entry.getObject()!!.id)) }.collect(Collectors.toList())
         map.setCases(cases)
         return map

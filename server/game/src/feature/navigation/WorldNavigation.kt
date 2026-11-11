@@ -99,7 +99,7 @@ object WorldNavigation {
         return if (transitions == null) Collections.emptyList() else Collections.unmodifiableList(transitions)
     }
 
-    // Upstream 1.8.102 (WorldNavigation.java:118).
+    // Upstream 1.14.8 (WorldNavigation.java:118).
     /** Sortie unique et inconditionnelle relue ; ne vaut pas autorisation de déplacement. */
     fun previewTransition(map: GameMap?, cellId: Int): Transition? {
         if (map == null) return null
@@ -162,7 +162,8 @@ object WorldNavigation {
         )
         val bestCosts = HashMap<String, Int>()
         val previous = HashMap<String, RouteLink>()
-        val reachabilityCache = HashMap<String, Boolean>()
+        val reachabilityCache = HashMap<String, Set<Int>>()
+        val expandedComponents = HashMap<String, Int>()
         val heuristicCache = HashMap<Short, Int>()
 
         val start = RouteState(
@@ -195,9 +196,31 @@ object WorldNavigation {
             }
 
             val currentMap = World.world.getMap(state.mapId)
-            if (currentMap == null || currentMap.getCase(state.cellId) == null) {
+            val origin = currentMap?.getCase(state.cellId)
+            if (currentMap == null || origin == null) {
                 continue
             }
+
+            // Upstream 1.14.8 (WorldNavigation.java:221): el ejecutor local ya usa AutopilotPath y
+            // no el pathfinding voraz de antes. Se inunda una vez por componente conexa y
+            // consulta; todas las llegadas a esa componente ven las mismas salidas reales.
+            val localKey = state.mapId.toString() + ":" + state.cellId
+            val ordinaryOrigin = origin.isWalkable(true, true, -1) && origin.getFirstFighter() == null
+            var reachableCells = reachabilityCache[localKey]
+            if (reachableCells == null) {
+                val flooded = AutopilotPath.reachableCells(currentMap, state.cellId)
+                reachabilityCache[localKey] = flooded
+                if (ordinaryOrigin) {
+                    for (cell in flooded) reachabilityCache[state.mapId.toString() + ":" + cell] = flooded
+                }
+                reachableCells = flooded
+            }
+            if (reachableCells.isEmpty()) continue
+            val component = state.mapId.toString() + ":" +
+                if (ordinaryOrigin) Collections.min(reachableCells).toString() else "blocked:" + state.cellId
+            val expandedCost = expandedComponents[component]
+            if (expandedCost != null && expandedCost <= state.cost) continue
+            expandedComponents[component] = state.cost
 
             for (transition in getTransitions(state.mapId)) {
                 if (Thread.currentThread().isInterrupted() || System.nanoTime() >= deadlineNanos) {
@@ -207,13 +230,7 @@ object WorldNavigation {
                     return Collections.emptyList()
                 }
 
-                val reachabilityKey = state.mapId.toString() + ":" + state.cellId + ":" + transition.sourceCell
-                var reachable = reachabilityCache.get(reachabilityKey)
-                if (reachable == null) {
-                    reachable = isReachable(currentMap, state.cellId, transition.sourceCell)
-                    reachabilityCache.put(reachabilityKey, reachable)
-                }
-                if (!reachable) {
+                if (!reachableCells.contains(transition.sourceCell)) {
                     continue
                 }
 

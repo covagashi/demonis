@@ -70,7 +70,9 @@ class ExchangeClient private constructor() {
         if (connectFuture != null)
             connectFuture!!.cancel()
         connectFuture = null
-        ioConnector.dispose()
+        // Upstream 1.14.8 (ExchangeClient.java:80): lo puede llamar el propio callback del exchange
+        // tras un rechazo del registro; esperar a ese mismo hilo de E/S lo bloquearía.
+        ioConnector.dispose(false)
         logger.info("El cliente de exchange se ha detenido.")
     }
 
@@ -91,7 +93,8 @@ class ExchangeClient private constructor() {
                 while (Config.INSTANCE.isRunning && !INSTANCE!!.start()) {
                     try {
                         Thread.sleep(5000)
-                    } catch (ignored: InterruptedException) {
+                    } catch (interrupted: InterruptedException) {
+                        Thread.currentThread().interrupt()
                         return@Thread
                     }
                 }

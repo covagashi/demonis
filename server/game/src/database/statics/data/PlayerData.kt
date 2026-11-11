@@ -79,7 +79,7 @@ class PlayerData(dataSource: HikariDataSource) : AbstractDAO<Player>(dataSource)
                             RS.getString("canaux"), RS.getShort("map"), RS.getInt("cell"), RS.getString("objets"),
                             RS.getString("storeObjets"), RS.getInt("pdvper"), RS.getString("spells"), RS.getString("savepos"),
                             RS.getString("jobs"), RS.getInt("mountxpgive"), RS.getInt("mount"), RS.getInt("honor"),
-                            RS.getInt("deshonor"), RS.getInt("alvl"), RS.getString("zaaps"), RS.getByte("title"),
+                            RS.getInt("deshonor"), RS.getInt("alvl"), RS.getString("zaaps"), RS.getInt("title"),
                             RS.getInt("wife"), RS.getString("morphMode"), RS.getString("allTitle"), RS.getString("emotes"),
                             RS.getLong("prison"), false, RS.getString("parcho"), RS.getLong("timeDeblo"), RS.getBoolean("noall"),
                             RS.getString("deadInformation"), RS.getByte("needRestat"), RS.getLong("totalKills"), RS.getInt("isParcho")
@@ -140,7 +140,7 @@ class PlayerData(dataSource: HikariDataSource) : AbstractDAO<Player>(dataSource)
                             RS.getString("canaux"), RS.getShort("map"), RS.getInt("cell"), RS.getString("objets"),
                             RS.getString("storeObjets"), RS.getInt("pdvper"), RS.getString("spells"), RS.getString("savepos"),
                             RS.getString("jobs"), RS.getInt("mountxpgive"), RS.getInt("mount"), RS.getInt("honor"),
-                            RS.getInt("deshonor"), RS.getInt("alvl"), RS.getString("zaaps"), RS.getByte("title"),
+                            RS.getInt("deshonor"), RS.getInt("alvl"), RS.getString("zaaps"), RS.getInt("title"),
                             RS.getInt("wife"), RS.getString("morphMode"), RS.getString("allTitle"), RS.getString("emotes"),
                             RS.getLong("prison"), false, RS.getString("parcho"), RS.getLong("timeDeblo"), RS.getBoolean("noall"),
                             RS.getString("deadInformation"), RS.getByte("needRestat"), RS.getLong("totalKills"), RS.getInt("isParcho")
@@ -216,7 +216,7 @@ class PlayerData(dataSource: HikariDataSource) : AbstractDAO<Player>(dataSource)
                             RS.getString("canaux"), RS.getShort("map"), RS.getInt("cell"), RS.getString("objets"),
                             RS.getString("storeObjets"), RS.getInt("pdvper"), RS.getString("spells"), RS.getString("savepos"),
                             RS.getString("jobs"), RS.getInt("mountxpgive"), RS.getInt("mount"), RS.getInt("honor"),
-                            RS.getInt("deshonor"), RS.getInt("alvl"), RS.getString("zaaps"), RS.getByte("title"),
+                            RS.getInt("deshonor"), RS.getInt("alvl"), RS.getString("zaaps"), RS.getInt("title"),
                             RS.getInt("wife"), RS.getString("morphMode"), RS.getString("allTitle"), RS.getString("emotes"),
                             RS.getLong("prison"), false, RS.getString("parcho"), RS.getLong("timeDeblo"), RS.getBoolean("noall"),
                             RS.getString("deadInformation"), RS.getByte("needRestat"), RS.getLong("totalKills"), RS.getInt("isParcho")
@@ -315,7 +315,7 @@ class PlayerData(dataSource: HikariDataSource) : AbstractDAO<Player>(dataSource)
     }
 
     /** Unpublished character only; caller serializes character creation and holds the persistence fence.
-     * Upstream 1.8.102 (PlayerData.java:288-316). */
+     * Upstream 1.14.8 (PlayerData.java:288-316). */
     fun addWithRunicStarter(perso: Player?, starter: `object`.GameObject?): feature.runeshield.RuneShieldTransaction.Outcome {
         QuestPersistenceFence.assertExclusive()
         require(perso != null && starter != null && feature.runeshield.RuneShieldSystem.config().enabled
@@ -432,7 +432,7 @@ class PlayerData(dataSource: HikariDataSource) : AbstractDAO<Player>(dataSource)
                         p.setString(31, player.parseJobData())
                         p.setInt(32, player.mountXpGive)
                         p.setInt(33, if (player.mount != null) player.mount!!.id else -1)
-                        p.setByte(34, (player.get_title()))
+                        p.setInt(34, (player.get_title()))
                         p.setInt(35, player.wife)
                         p.setString(36, player.persistedMorph())
                         p.setString(37, player.allTitle)

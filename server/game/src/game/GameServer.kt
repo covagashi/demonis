@@ -1,5 +1,6 @@
 package game;
 
+import java.util.concurrent.TimeUnit
 import ch.qos.logback.classic.Level;
 import ch.qos.logback.classic.Logger;
 import client.Account;
@@ -68,18 +69,29 @@ class GameServer private constructor() {
         }
     }
 
+    // Upstream 1.14.8 (GameServer.java:84).
+    fun isListening(): Boolean = acceptor.isActive
+
     fun stop() {
         // Bug historique : la condition était inversée (`!acceptor.isActive()`) → le
         // cleanup  se hacía que cuando el acceptor no era actif. Resultado : el puerto
         // 5555 quedaba bound, IOException al próximo arranque "Address already in use".
-        // Orden correcto : cierra las sesiones, unbind del puerto, luego dispose de hilos.
+        // Upstream 1.14.8 (GameServer.java:88): el guardado ya terminó antes; un procesador de
+        // E/S caído no debe dejar la JVM viva para siempre cuando el puerto ya no escucha.
         if (acceptor.isActive) {
-            acceptor.managedSessions.values.stream()
-                    .filter { session -> session.isConnected || !session.isClosing }
-                    .forEach { session -> session.closeNow() }
+            val closing = acceptor.managedSessions.values.map { it.closeNow() }
+            acceptor.isCloseOnDeactivation = false
             acceptor.unbind()
-            acceptor.dispose()
+            val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5)
+            for (future in closing) {
+                val remaining = TimeUnit.NANOSECONDS.toMillis(deadline - System.nanoTime())
+                if (remaining <= 0 || !future.awaitUninterruptibly(remaining)) {
+                    log.warn("Una sesión de red no se cerró dentro del plazo del apagado.")
+                    break
+                }
+            }
         }
+        acceptor.dispose(false)
         World.sendWebhookInformationsServeur("El servidor está apagado por mantenimiento")
         log.info("El servidor de juego se ha detenido.")
     }

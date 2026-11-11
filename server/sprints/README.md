@@ -7,5 +7,5 @@ toquen únicamente el servidor. El plan está en `../../docs/hoja-de-ruta.md`.
 
 | Sprint | Qué | Estado |
 |---|---|---|
-| [S08](S08-upstream-1-14-8.md) Lo útil de Demonis 1.14.8: arreglos, rutas largas y datos de Frigost | PENDIENTE |
+| [S08](S08-upstream-1-14-8.md) Lo útil de Demonis 1.14.8: arreglos, rutas largas y datos de Frigost | PARCIAL (falta la T3, a la espera de la próxima versión) |
 | [S09](S09-panel-espanol.md) Panel de administración en español | HECHO |

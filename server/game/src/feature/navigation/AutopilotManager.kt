@@ -3,7 +3,6 @@ package feature.navigation
 import area.map.GameCase
 import area.map.GameMap
 import client.Player
-import common.PathFinding
 import game.world.World
 import kernel.Config
 import java.util.ArrayList
@@ -128,7 +127,7 @@ object AutopilotManager {
         }
 
         var pool: MutableList<GameMap> = if (outdoorCandidates.isEmpty()) safeCandidates else outdoorCandidates
-        // Upstream 1.8.102 (AutopilotManager.java:145).
+        // Upstream 1.14.8 (AutopilotManager.java:145).
         // Prefer the attested primary atlas surface, not its preconversion
         // duplicate. No IDs, conditional actions or persisted locations change.
         if (pool.stream().anyMatch { m -> feature.frigost.FrigostSurfaceIndex.isPrimary(m.getId().toInt()) }) {
@@ -213,6 +212,14 @@ object AutopilotManager {
         }
 
         val subAreaId = if (map.getSubArea() == null) -1 else map.getSubArea()!!.id
+        // Upstream 1.14.8 (AutopilotManager.java:229): las subzonas exteriores importadas
+        // conservan el bit4 histórico; solo la lista de superficie principal lo anula. Las
+        // mazmorras de verdad y los mapas interiores no cambian.
+        if (!(subAreaId >= FRIGOST_DUNGEON_SUBAREA_MIN && subAreaId <= FRIGOST_DUNGEON_SUBAREA_MAX) &&
+            map.getOutDoor() == 1 && feature.frigost.FrigostSurfaceIndex.isPrimary(map.getId().toInt())
+        ) {
+            return false
+        }
         return isAutopilotDungeon(subAreaId, java.lang.Boolean.TRUE == map.isDungeon())
     }
 
@@ -361,7 +368,7 @@ object AutopilotManager {
         val currentCell = player.getCurCell()!!.getId()
 
         session.pendingTransition = transition
-        // Upstream 1.8.102 (AutopilotManager.java:373).
+        // Upstream 1.14.8 (AutopilotManager.java:405), sin el plan de borde de BorderCrossing, que no se porta.
         MapPrefetch.hint(player, transition)
 
         if (currentCell == transition.sourceCell) {
@@ -369,8 +376,10 @@ object AutopilotManager {
             return
         }
 
-        val pathCells = PathFinding.getShortestPathBetween(map, currentCell, transition.sourceCell, 0)
-        val path = PathFinding.getShortestStringPathBetween(map, currentCell, transition.sourceCell, 0)
+        // Upstream 1.14.8 (AutopilotManager.java:412): camino local de AutopilotPath, el mismo que
+        // usa la búsqueda de rutas.
+        val pathCells = AutopilotPath.cells(map, currentCell, transition.sourceCell)
+        val path = AutopilotPath.encode(map, currentCell, pathCells)
 
         if (pathCells == null || pathCells.isEmpty() || path == null || path.isEmpty()) {
             removeSession(session, true, "sortie inaccessible")
@@ -506,7 +515,7 @@ object AutopilotManager {
 
     private fun removeSession(session: Session, notify: Boolean, reason: String?) {
         sessions.remove(session.player!!.getId())
-        // Upstream 1.8.102 (AutopilotManager.java:515).
+        // Upstream 1.14.8 (AutopilotManager.java:551).
         MapPrefetch.cancel(session.player)
         session.player.setBlockMovement(false)
         if (notify && reason != null) {

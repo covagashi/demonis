@@ -49,10 +49,10 @@ class ExchangeHandler : IoHandler {
 
     override fun sessionClosed(arg0: IoSession) {
         Console.instance!!.trace("eSession " + arg0.id + " closed")
-        if (arg0.getAttribute("client") is ExchangeClient) {
-            val client = arg0.getAttribute("client") as ExchangeClient
-            client.server!!.state = 0
-        }
+        // Upstream 1.14.8 (ExchangeHandler.java:58): el cliente va en el attachment, no en un
+        // atributo, así que antes nunca entraba aquí.
+        val client = arg0.attachment as? ExchangeClient
+        client?.server?.detachClient(client)
         this.setLogged(arg0, "sessionClosed")
     }
 

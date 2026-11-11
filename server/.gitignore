@@ -38,3 +38,6 @@ __pycache__/
 
 # Bouclier runique (S07): atestación de la política cargada, la escribe el game al arrancar.
 game/runtime/
+
+# Cerrojo de instancia del game (sprint S08, GameInstanceLock)
+**/management-control/game-instance.lock

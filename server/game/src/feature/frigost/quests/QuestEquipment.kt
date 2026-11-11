@@ -26,7 +26,7 @@ object QuestEquipment {
     fun displayedTitle(player: Player?): Int {
         if (player == null) return 0
         val selected = player.get_title()
-        if (selected.toInt() != 0) return selected.toInt()
+        if (selected != 0) return selected
         val item = worn(player)
         return if (item == null) 0 else QuestEquipmentTemplates.title(item.getTemplate().getId(), player.getSexe() != 0)
     }

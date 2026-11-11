@@ -112,6 +112,8 @@ class Config private constructor() {
     var ALL_EMOTE: Boolean = false
 
     var isSaving = false
+    // Upstream 1.14.8 (Config.java:94): lo leen el exchange y el hilo de apagado.
+    @Volatile
     var isRunning = false
 
     var ENCRYPT_PACKET: Boolean = false

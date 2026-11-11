@@ -129,9 +129,9 @@ fun Player.parseToGM(): String {
             str.append(3).append(";")
             set_title(2)
         } else {
-            if (get_title().toInt() == 2)
+            if (get_title() == 2)
                 set_title(0)
-            // Upstream 1.8.102 (Player.java:2691-2693): le rôle d'administration ne supprime pas l'aura de
+            // Upstream 1.14.8 (Player.java:2692-2694): le rôle d'administration ne supprime pas l'aura de
             // puissance. L'invisibilité conserve son masquage, même sans groupe de droits.
             str.append(Player.powerAura(this.getLevel(), this.get_size())).append(";")
         }
@@ -214,7 +214,7 @@ fun Player.getGMStuffString(): String {
             str.append(java.lang.Integer.toHexString((mimibiote).toInt()))
         } else {
             str.append(java.lang.Integer.toHexString(`object`.getTemplate().getId()))
-            // Upstream 1.8.102 (Player.java:2817-2818).
+            // Upstream 1.14.8 (Player.java:2818-2819).
             if (feature.runeshield.RuneShieldSystem.isRuneShield(`object`.getTemplate()))
                 str.append("~82~1~RSV2:").append(feature.runeshield.RuneShieldSystem.appearanceChoice(`object`))
         }

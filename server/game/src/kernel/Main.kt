@@ -50,7 +50,10 @@ class Main {
             return
         }
 
+        // Upstream 1.14.8 (Main.java:64): un apagado durante la carga no sigue arrancando.
+        if (!Config.INSTANCE.isRunning) return
         World.world.createWorld()
+        if (!Config.INSTANCE.isRunning) return
         FeatureRuntime.initialize()
         ManagementControl.INSTANCE.initialize()
         if (!GameServer.INSTANCE.start()) {
@@ -104,11 +107,17 @@ class Main {
     }
 
     private fun closeServer() {
+        // Upstream 1.14.8 (Main.java:109): se publica el apagado antes de cerrar los sockets,
+        // para que el exchange no reconecte, y solo se guarda si el game llegó a escuchar.
+        val wasRunning = Config.INSTANCE.isRunning
+        val saveWorld = wasRunning && GameServer.INSTANCE.isListening()
+        Config.INSTANCE.isRunning = false
+        if (wasRunning) GameServer.INSTANCE.setState(0)
+        ExchangeClient.INSTANCE?.stop()
         ManagementControl.INSTANCE.shutdown()
         FeatureRuntime.shutdown()
 
-        if (Config.INSTANCE.isRunning) {
-            GameServer.INSTANCE.setState(0)
+        if (saveWorld) {
             GameServer.INSTANCE.kickAll(true)
             WorldSave.cast(0)
             if (!Config.INSTANCE.HEROIC) {
@@ -118,7 +127,6 @@ class Main {
                 }*/
             }
             Database.getStatics().serverData.loggedZero()
-            //Config.isRunning = false
         }
         GameServer.INSTANCE.stop()
         logger.info("El servidor ahora está cerrado.")
@@ -175,6 +183,11 @@ class Main {
         @JvmStatic
         fun main(args: Array<String>) {
             Thread.setDefaultUncaughtExceptionHandler { t, e -> logger.error("Excepción no capturada en el hilo " + t.name, e) }
+            // Upstream 1.14.8 (Main.java:39).
+            if (!GameInstanceLock.acquire()) {
+                logger.error("Otro game sigue arrancado o apagándose en esta instalación.")
+                return
+            }
             Runtime.getRuntime().addShutdownHook(INSTANCE.shutdownThread)
             INSTANCE.start()
         }

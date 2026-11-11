@@ -13,6 +13,12 @@ object PacketHandler {
     @JvmStatic
     fun parser(client: ExchangeClient, packet: String) {
         try {
+            // Upstream 1.14.8 (PacketHandler.java:16): una conexión desplazada no habla por el servidor.
+            val current = client.server
+            if (current != null && current.client !== client) {
+                client.kick()
+                return
+            }
             when (packet[0]) {
                 'F' -> { // Libre posiciones
                     val freePlaces = Integer.parseInt(packet.substring(1))
@@ -41,9 +47,19 @@ object PacketHandler {
                                 if (server.key != key) {
                                     client.send("SKR#")
                                     client.kick()
+                                    return
                                 }
 
-                                server.client = client
+                                // Upstream 1.14.8 (PacketHandler.java:51).
+                                if (client.server != null && client.server !== server) {
+                                    client.kick()
+                                    return
+                                }
+                                if (!server.attachClient(client)) {
+                                    client.send("SKR#")
+                                    client.kick()
+                                    return
+                                }
                                 client.server = server
                                 server.freePlaces = freePlaces
                                 client.send("SKK#")

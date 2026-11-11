@@ -277,7 +277,7 @@ fun Fight.getGE(win: Int): String {
                     try {
                         val f = this.getCapturer().get(Formulas.getRandomValue(0, this.getCapturer().size - 1)) // Récupére un captureur al azar en la lista
                         if(f != null && f.getPlayer() != null) {
-                            // Upstream 1.8.102 (Fight.java:5491-5500): la piedra va en su casilla dedicada.
+                            // Upstream 1.14.8 (Fight.java:5516-5525): la piedra va en su casilla dedicada.
                             if(!feature.inventory.SoulStoneSlot.emptyStone(f.getPlayer()!!.getObjetByPos(Constant.ITEM_POS_PIERRE_AME))) {
                                 this.getCapturer().remove(f)
                                 continue
@@ -714,7 +714,7 @@ fun Fight.getGE(win: Int): String {
         /** Fin New Bonuses **/
 
         /** Winners **/
-        // Upstream 1.8.102 (Fight.java:5954-5956): prospección del grupo para el bouclier runique.
+        // Upstream 1.14.8 (Fight.java:5979-5981): prospección del grupo para el bouclier runique.
         var runicGroupProspecting = 0
         for (runicFighter in winners) if (runicFighter != null && runicFighter.getPlayer() != null && !runicFighter.isInvocation() && !runicFighter.isDouble())
             runicGroupProspecting = Math.min(Int.MAX_VALUE.toLong(), runicGroupProspecting.toLong() + Math.max(0, runicFighter.getPros())).toInt()
@@ -834,7 +834,7 @@ fun Fight.getGE(win: Int): String {
                     Collections.shuffle(temporary3)
                     val conquestFactor = World.world.getConquestBonusNew(player)
                     for (drop in temporary3) {
-                        // Upstream 1.8.102 (Fight.java:6082-6084).
+                        // Upstream 1.14.8 (Fight.java:6107-6109).
                         if (feature.runeshield.RuneShieldSystem.isRuneShield(drop.getObjectId())
                                 && (!feature.runeshield.RuneShieldSystem.config().enabled || !feature.runeshield.RuneShieldSystem.config().dropEnabled
                                 || this.getType() != Constant.FIGHT_TYPE_PVM || runicGroupProspecting < Math.max(drop.getCeil(), feature.runeshield.RuneShieldSystem.config().dropMinProspecting))) continue
@@ -1018,7 +1018,7 @@ fun Fight.getGE(win: Int): String {
                     }
                     nativeWon.putAll(objectsWon)
                     SmartLootEngine.apply(objectsWon, i, loosers, totalProspecting)
-                    // Upstream 1.8.102 (Fight.java:6280-6283): native eligibility only; SmartLoot cannot
+                    // Upstream 1.14.8 (Fight.java:6305-6308): native eligibility only; SmartLoot cannot
                     // originate or duplicate shields.
                     val runicNative = nativeWon.getOrDefault(feature.runeshield.RuneShieldConfig.TEMPLATE_ID, 0)
                     if (runicNative == 0) objectsWon.remove(feature.runeshield.RuneShieldConfig.TEMPLATE_ID)
@@ -1126,7 +1126,7 @@ fun Fight.getGE(win: Int): String {
                             player.setMascotte(entry.key)
                         } else {
 
-                            // Upstream 1.8.102 (Fight.java:6397-6405).
+                            // Upstream 1.14.8 (Fight.java:6422-6430).
                             if (feature.runeshield.RuneShieldSystem.isRuneShield(objectTemplate)) {
                                 if (this.getType() != Constant.FIGHT_TYPE_PVM || !feature.runeshield.RuneShieldSystem.config().enabled || !feature.runeshield.RuneShieldSystem.config().dropEnabled) continue
                                 val runicQuantity = nativeWon.getOrDefault(entry.key, 0)
@@ -1548,8 +1548,9 @@ fun Fight.getGE(win: Int): String {
             val objectsWon: MutableMap<Int, Int> = HashMap()
             if (collector.getPodsTotal() < collector.getMaxPod()) {
                 for (drop in temporary) {
-                    val jet = java.lang.Double.parseDouble(formatter.format(Math.random() * 100).replace(',', '.'))
-                            val chance = ((drop.getLocalPercent()).toInt() * (World.world.getGuild(collector.guildId).getStats(EffectConstant.STATS_ADD_PROS) / 100.0))
+                    // Upstream 1.14.8 (Fight.java:6875).
+                    val jet = Math.random() * 100
+                    val chance = CollectorDropPolicy.chance(drop.getLocalPercent(), guild.getStats(EffectConstant.STATS_ADD_PROS))
                     if (jet < chance) {
                         val objectTemplate = World.world.getObjTemplate(drop.getObjectId())
                         if (objectTemplate == null)

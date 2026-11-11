@@ -14,7 +14,10 @@ class Server(val id: Int, val key: String, val sub: Int) {
         }
     var freePlaces: Int = 0
     var ip: String? = null
+    // Upstream 1.14.8 (Server.java:19): volatile y escritura sincronizada.
+    @Volatile
     var client: ExchangeClient? = null
+        @Synchronized set
 
     init {
         servers[this.id] = this
@@ -23,6 +26,25 @@ class Server(val id: Int, val key: String, val sub: Int) {
     fun setFreePlaces() {
         val client = this.client ?: return
         client.send("F?#")
+    }
+
+    // Upstream 1.14.8 (Server.java:92): una segunda conexión del game no pisa a la primera
+    // mientras esta siga conectada.
+    @Synchronized
+    fun attachClient(candidate: ExchangeClient): Boolean {
+        val current = client
+        if (current != null && current !== candidate && current.ioSession.isConnected) return false
+        client = candidate
+        return true
+    }
+
+    // Upstream 1.14.8 (Server.java:98): el cierre de una sesión que ya no es la del servidor
+    // no lo deja a 0.
+    @Synchronized
+    fun detachClient(closed: ExchangeClient) {
+        if (client !== closed) return
+        client = null
+        state = 0
     }
 
     fun send(arg0: Any) {

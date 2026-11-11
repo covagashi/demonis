@@ -111,16 +111,16 @@ class PathFinding {
 
         // Dev By Arwase
         @JvmStatic
-        fun isValidCoordinate(map: GameMap, X: Int, Y: Int): Boolean {
-            val diff = Math.abs(map.getH() - map.getW())
-            val maxrange = map.getH() + map.getW()
-            if ((X + Y) >= 0 && ((X + Math.abs(Y)) <= (maxrange)) && Y <= X && Y > (-map.getW()) && Y < map.getH()) {
-                if (Y <= 0 && (X + Math.abs(Y)) > (maxrange - (diff * 2))) {
-                    return false
-                }
-                return true
-            }
-            return false
+        // Upstream 1.14.8 (PathFinding.java:126): mandan las celdas reales del mapa, también en
+        // los modernos de 595; la envolvente teórica de antes recortaba celdas válidas del borde.
+        fun isValidCoordinate(map: GameMap?, X: Int, Y: Int): Boolean {
+            if (map == null || map.getW() <= 0) return false
+            val w = map.getW().toLong()
+            val id = X.toLong() * w + Y.toLong() * (w - 1)
+            if (id < 0 || id > Int.MAX_VALUE || map.getCase(id.toInt()) == null) return false
+            // Una coordenada que da la vuelta sobre otra celda con el mismo id no vale.
+            val coord = GameCase.getCaseCoordonnee(map, id.toInt())
+            return coord.x == X && coord.y == Y
         }
 
 

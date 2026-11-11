@@ -79,7 +79,7 @@ private val log = LoggerFactory.getLogger("client.Player")
 
 class Player {
     companion object {
-    // Upstream 1.8.102 (Player.java:721-725): SQL IDs are allocated by MAX(id)+1. Serialize this existing
+    // Upstream 1.14.8 (Player.java:721-725): SQL IDs are allocated by MAX(id)+1. Serialize this existing
     // factory, and stop new allocations after an uncertain starter commit until restart/reconciliation.
     // (@Synchronized en el companion toma su monitor, no Player.class: la exclusión entre llamadas es la misma.)
     private var runicCreationUncertain = false
@@ -104,7 +104,7 @@ class Player {
         val perso = Player(Database.getStatics().playerData.getNextId(), name, -1, sexe, classe, color1, color2, color3, Config.INSTANCE.startKamas, ((Config.INSTANCE.startLevel - 1)), ((Config.INSTANCE.startLevel - 1) * 5), 10000, Config.INSTANCE.startLevel, World.world.getPersoXpMin(Config.INSTANCE.startLevel), 100, ModernClassRegistry.getPlayerGfxId(classe, sexe), (0).toByte(), compte.id, HashMap<Int, Int>(), (1).toByte(), (0).toByte(), (0).toByte(), "*#%!pi$:?", if (startMap != 0) (startMap).toShort() else Constant.getStartMap(ModernClassRegistry.getVisualFallbackClassId(classe)), if (startCell != 0) startCell else Constant.getStartCell(ModernClassRegistry.getVisualFallbackClassId(classe)),
                 //(6824).toShort(),
                 //224,
-                "", "", 100, "",(if (startMap != 0) (startMap).toShort() else Constant.getStartMap(ModernClassRegistry.getVisualFallbackClassId(classe))).toString()+ "," + if (startCell != 0) (startCell).toShort() else Constant.getStartCell(ModernClassRegistry.getVisualFallbackClassId(classe)), "", 0, -1, 0, 0, 0, z, (0).toByte(), 0, "0;0", "",if (Config.INSTANCE.ALL_EMOTE) "0;1;2;3;4;5;6;7;8;9;10;11;12;13;14;15;16;17;18;19;20;21" else "0", 0, true, "118,0;119,0;123,0;124,0;125,0;126,0", 0, false, "0,0,0,0", (0).toByte(), 0, 0)
+                "", "", 100, "",(if (startMap != 0) (startMap).toShort() else Constant.getStartMap(ModernClassRegistry.getVisualFallbackClassId(classe))).toString()+ "," + if (startCell != 0) (startCell).toShort() else Constant.getStartCell(ModernClassRegistry.getVisualFallbackClassId(classe)), "", 0, -1, 0, 0, 0, z, 0, 0, "0;0", "",if (Config.INSTANCE.ALL_EMOTE) "0;1;2;3;4;5;6;7;8;9;10;11;12;13;14;15;16;17;18;19;20;21" else "0", 0, true, "118,0;119,0;123,0;124,0;125,0;126,0", 0, false, "0,0,0,0", (0).toByte(), 0, 0)
         perso.emotes.add(1)
         job.DemonisJobs.ensureAll(perso)
         perso._sorts = Constant.getStartSorts(classe)
@@ -112,7 +112,7 @@ class Player {
             Constant.onLevelUpSpells(perso, a)
         perso._sortsPlaces = Constant.getStartSortsPlaces(classe)
         SocketManager.GAME_SEND_WELCOME(perso)
-        // Upstream 1.8.102 (Player.java:760-777): bouclier runique de inicio en la misma transacción.
+        // Upstream 1.14.8 (Player.java:760-777): bouclier runique de inicio en la misma transacción.
         if (feature.runeshield.RuneShieldSystem.config().enabled && feature.runeshield.RuneShieldSystem.config().starterEnabled) {
             val starter = feature.runeshield.RuneShieldSystem.createStarter(World.world.getObjTemplate(feature.runeshield.RuneShieldConfig.TEMPLATE_ID))
             feature.frigost.quests.QuestPersistenceFence.exclusive().use {
@@ -242,7 +242,7 @@ return (i2).toString()+ "|0"
         return java.lang.Integer.toHexString(idx)
     }
 
-    // Upstream 1.8.102 (Player.java:2711-2713).
+    // Upstream 1.14.8 (Player.java:2712-2714).
     @JvmStatic
     fun powerAura(level: Int, size: Int): Int = if (size <= 0 || level < 100) 0 else (if (level >= 200) 2 else 1)
 
@@ -391,7 +391,8 @@ return (i2).toString()+ "|0"
     //Inventario shortcut bar (1.43.7) : posición → objeto GUID
     @JvmField var _inventoryShortcuts: MutableMap<Int, Long> = HashMap()
     //Título
-    private var _title = 0.toByte()
+    // Upstream 1.14.8 (Player.java:247): el título es un entero, no un byte.
+    private var _title = 0
     //Matrimonio
     @JvmField var wife = 0
     private var _isOK = 0
@@ -503,7 +504,7 @@ return (i2).toString()+ "|0"
     @JvmField var totalKills = 0L
     @JvmField var exchangeAction: ExchangeAction<*>? = null
 
-    constructor(id: Int, name: String, groupe: Int, sexe: Int, classe: Int, color1: Int, color2: Int, color3: Int, kamas: Long, pts: Int, _capital: Int, energy: Int, level: Int, exp: Long, _size: Int, _gfxid: Int, alignement: Byte, account: Int, stats: MutableMap<Int, Int>, seeFriend: Byte, seeAlign: Byte, seeSeller: Byte, canaux: String, map: Short, cell: Int, stuff: String, storeObjets: String, pdvPer: Int, spells: String, savePos: String, jobs: String, mountXp: Int, mount: Int, honor: Int, deshonor: Int, alvl: Int, z: String, title: Byte, wifeGuid: Int, morphMode: String, allTitle: String?, emotes: String, prison: Long, isNew: Boolean, parcho: String, timeDeblo: Long, noall: Boolean, deadInformation: String, needRestat: Byte, totalKills: Long, isParcho: Int) {
+    constructor(id: Int, name: String, groupe: Int, sexe: Int, classe: Int, color1: Int, color2: Int, color3: Int, kamas: Long, pts: Int, _capital: Int, energy: Int, level: Int, exp: Long, _size: Int, _gfxid: Int, alignement: Byte, account: Int, stats: MutableMap<Int, Int>, seeFriend: Byte, seeAlign: Byte, seeSeller: Byte, canaux: String, map: Short, cell: Int, stuff: String, storeObjets: String, pdvPer: Int, spells: String, savePos: String, jobs: String, mountXp: Int, mount: Int, honor: Int, deshonor: Int, alvl: Int, z: String, title: Int, wifeGuid: Int, morphMode: String, allTitle: String?, emotes: String, prison: Long, isNew: Boolean, parcho: String, timeDeblo: Long, noall: Boolean, deadInformation: String, needRestat: Byte, totalKills: Long, isParcho: Int) {
             var stuff = stuff
         this.id = id
         this.noall = noall
@@ -1513,12 +1514,12 @@ return if (level >= 200) World.world.getPersoXpMin(200) else exp
         _isClone = isClone
     }
 
-    fun get_title(): Byte {
-        return (_title).toByte()
+    fun get_title(): Int {
+        return _title
     }
 
     fun set_title(i: Int) {
-        _title = (i).toByte()
+        _title = i
     }
 
     fun kick() {
