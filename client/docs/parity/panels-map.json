@@ -25,11 +25,11 @@
   },
   {
     "class": "AskGameBegin",
-    "note": "Inicio de tutorial o minijuego (`TC`); va con `Tutorial` (P1).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "Bienvenida tras crear personaje (`TB`, H75): cinemática 8, ventana con los `POPUP_GAME_BEGINNING_*` y música 129; sin las ilustraciones del Flash (diseño).",
+    "ours": "panels/gameBegin",
+    "screenshot": "fixtures/visual/parity/game-begin.jpg",
+    "sprint": 53,
+    "status": "hecho"
   },
   {
     "class": "AskLinkWarning",
@@ -41,11 +41,11 @@
   },
   {
     "class": "AskMainMenu",
-    "note": "Confirmación de salir o desconectar del menú principal (P1, con `MainMenu`).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "«Cambiar de personaje» y «Desconectar» en el pie de Opciones (H15); «Salir de Dofus» no aplica en el navegador.",
+    "ours": "panels/options",
+    "screenshot": "fixtures/visual/parity/main-menu.jpg",
+    "sprint": 47,
+    "status": "hecho"
   },
   {
     "class": "AskOk",
@@ -97,11 +97,11 @@
   },
   {
     "class": "AskYesNoIgnore",
-    "note": "Peticiones de intercambio, grupo, gremio y duelo sin la casilla «Ignorar a este jugador» (P2).",
+    "note": "Casilla «Ignorar a este jugador» en intercambio, grupo, gremio y taller (H36); los duelos no existen desde el sprint 40.",
     "ours": "components/Dialog",
     "screenshot": null,
-    "sprint": 22,
-    "status": "parcial"
+    "sprint": 47,
+    "status": "hecho"
   },
   {
     "class": "AskYesNoWithString",
@@ -121,11 +121,11 @@
   },
   {
     "class": "Banner",
-    "note": "Barra inferior; huecos en `review.md` (iconos de la barra rápida, botón de montura).",
+    "note": "Iconos de objeto en la barra rápida y botón «Montura» tras «Gremio» (H32, decisión 51-4).",
     "ours": "hud/Banner",
     "screenshot": null,
-    "sprint": 16,
-    "status": "parcial"
+    "sprint": 51,
+    "status": "hecho"
   },
   {
     "class": "BigStoreBuy",
@@ -153,19 +153,19 @@
   },
   {
     "class": "Buff",
-    "note": "Barra de estados del personaje: en pelea sí; sin conmutador `toggleBuffs` (P2).",
-    "ours": "fight/FightHud",
-    "screenshot": null,
-    "sprint": 18,
-    "status": "parcial"
+    "note": "Barra de objetos de bonificación (posiciones 20 a 27 y 66 a 74), opción `display.buffBar` y atajo `toggleBuffs` (H76). En el 32 estaba mal emparejada con los estados de pelea.",
+    "ours": "hud/BuffBar",
+    "screenshot": "fixtures/visual/parity/buff-bar.jpg",
+    "sprint": 53,
+    "status": "hecho"
   },
   {
     "class": "BuffInfos",
-    "note": "Detalle de un estado: tooltip del HUD de pelea.",
-    "ours": "fight/FightHud",
-    "screenshot": null,
-    "sprint": 18,
-    "status": "parcial"
+    "note": "Ficha del objeto de bonificación al pulsar la barra (`Buff.as:114-127`, H76): abre `ItemSheetWindow`.",
+    "ours": "hud/BuffBar",
+    "screenshot": "fixtures/visual/parity/buff-infos.jpg",
+    "sprint": 53,
+    "status": "hecho"
   },
   {
     "class": "CardsCollection",
@@ -201,11 +201,11 @@
   },
   {
     "class": "CenterText",
-    "note": "Textos centrados de pelea («¡Te toca!»); los de documento y conexión no existen (P2).",
+    "note": "«¡Que empiece el combate!», «¡Te toca!» y los textos de los minijuegos (`hud/TutorialOverlay`); el nombre de zona centrado es diseño (fijo en `MapInfo`).",
     "ours": "fight/FightHud",
     "screenshot": null,
-    "sprint": 18,
-    "status": "parcial"
+    "sprint": 52,
+    "status": "hecho"
   },
   {
     "class": "ChallengeMenu",
@@ -233,19 +233,19 @@
   },
   {
     "class": "ChooseFeed",
-    "note": "Alimentar objeto vivo (`Of`, P2).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "Alimentar objeto vivo (`Of`, H38). Lista sin filtro por tipo: E11 abierto (sprint 53).",
+    "ours": "panels/inventory",
+    "screenshot": "fixtures/visual/parity/living-feed.jpg",
+    "sprint": 47,
+    "status": "hecho"
   },
   {
     "class": "ChooseItemSkin",
-    "note": "Apariencia de objeto vivo (`Os`, P2).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "Apariencia del objeto vivo (`Os`, H38). Ofrece 1 a 20 sin mirar el nivel: E11 abierto (sprint 53).",
+    "ours": "panels/inventory",
+    "screenshot": "fixtures/visual/parity/living-skin.jpg",
+    "sprint": 47,
+    "status": "hecho"
   },
   {
     "class": "ChooseNickName",
@@ -273,11 +273,11 @@
   },
   {
     "class": "Cinematic",
-    "note": "Cinemáticas `GA;2` (molino del pueblo brigandino, `InteractiveObject.java:205`; P2, backlog del sprint 05).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "`GA;2` con las cinemáticas 3 y 4 en MP4 (H29) y la 8 de la bienvenida (H75); confirmación al saltar igual que el Flash (`Cinematic.as:118-123`). Subtítulos cortados en la 8: E13 abierto.",
+    "ours": "hud/CinematicOverlay",
+    "screenshot": "fixtures/visual/parity/game-begin-cinematic.jpg",
+    "sprint": 52,
+    "status": "hecho"
   },
   {
     "class": "Conquest",
@@ -289,91 +289,91 @@
   },
   {
     "class": "Craft",
-    "note": "Taller y recetas (`sprint24-craft`).",
+    "note": "Taller clásico y fabricación con bolsa y banco (`YCF`, H58; par `bank-craft`). La lista de recetas no se filtra por casillas: E7 abierto.",
     "ours": "panels/craft",
-    "screenshot": null,
+    "screenshot": "fixtures/visual/parity/bank-craft.jpg",
     "sprint": 24,
     "status": "hecho"
   },
   {
     "class": "CrafterCard",
-    "note": "Ficha de artesano del libro de oficios (`EJ`, P2).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "Ficha del artesano con «Mensaje privado» y «Localizar» (H39); sin retrato ni casillas de solo lectura (diseño).",
+    "ours": "panels/crafters",
+    "screenshot": "fixtures/visual/parity/crafter-card.jpg",
+    "sprint": 48,
+    "status": "hecho"
   },
   {
     "class": "CrafterList",
-    "note": "Libro de artesanos (`EJ`/`Ej`, P2).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "Libro de artesanos (`EJ`, `Ej`, `EJF`; skill 170), mismas columnas que el Flash.",
+    "ours": "panels/crafters",
+    "screenshot": "fixtures/visual/parity/crafter-book.jpg",
+    "sprint": 48,
+    "status": "hecho"
   },
   {
     "class": "CreateCharacter",
-    "note": "Comparación con `classes-modernes.png` hecha; falta la vista de hechizos de la clase (P2).",
+    "note": "Creación completa; hechizos de la clase en rejilla con ficha compacta (H77, cierra H44).",
     "ours": "screens/CharacterCreateScreen",
-    "screenshot": "Demonis/docs/screenshots/classes-modernes.png",
-    "sprint": 28,
-    "status": "parcial"
+    "screenshot": "fixtures/visual/parity/create-spells.jpg",
+    "sprint": 53,
+    "status": "hecho"
   },
   {
     "class": "CreateGuild",
-    "note": "Crear gremio con emblema (`gn`/`gC`): sin ventana (P1).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "`GuildCreateWindow`: nombre, fondo y símbolo con sus colores, `gC` y `gV` (H11).",
+    "ours": "panels/guild",
+    "screenshot": "fixtures/visual/parity/guild-create.jpg",
+    "sprint": 47,
+    "status": "hecho"
   },
   {
     "class": "Debug",
-    "note": "Consola de MJ (`openConsole` sin consumidor, P2).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "Consola de MJ (Ctrl + º) con `BAT` e historial (H30).",
+    "ours": "panels/gmTools",
+    "screenshot": "fixtures/visual/parity/gm-tools.jpg",
+    "sprint": 52,
+    "status": "hecho"
   },
   {
     "class": "Decraft",
-    "note": "Skill 181 abre el taller genérico, sin vista propia de rotura (P2).",
+    "note": "`DecraftWindow`: triturador (skill 181) con mesa de 8 y runas del fragmento (H48).",
     "ours": "panels/craft",
-    "screenshot": null,
-    "sprint": 24,
-    "status": "parcial"
+    "screenshot": "fixtures/visual/parity/decraft.jpg",
+    "sprint": 48,
+    "status": "hecho"
   },
   {
     "class": "DirectionChooser",
-    "note": "Elegir dirección para un gesto (`eD`, P2, con emotes).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "«Cambiar su orientación» del menú propio, `eD<dir>` (H51).",
+    "ours": "apps/web/world/DirectionLayer",
+    "screenshot": "fixtures/visual/parity/direction.jpg",
+    "sprint": 52,
+    "status": "hecho"
   },
   {
     "class": "DocumentBook",
-    "note": "Documento tipo libro (`dCK`, P1).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "Libro con páginas (`dCK`, `dV`, H16); sin la ilustración del libro abierto (diseño).",
+    "ours": "panels/document",
+    "screenshot": "fixtures/visual/parity/document-book.jpg",
+    "sprint": 47,
+    "status": "hecho"
   },
   {
     "class": "DocumentParchment",
-    "note": "Documento tipo pergamino (`dCK`, P1).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "Pergamino con enlace de misión `GA034` como botón (H73); sin la ilustración `##swf##` (diseño).",
+    "ours": "panels/document",
+    "screenshot": "fixtures/visual/parity/document-parchment.jpg",
+    "sprint": 53,
+    "status": "hecho"
   },
   {
     "class": "DocumentRoadSign",
-    "note": "Cartel de camino y pistas de caza (`dCK`, P1).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "Carteles de camino y pistas (`dCK`, H16); sin el dibujo del cartel de madera (diseño).",
+    "ours": "panels/document",
+    "screenshot": "fixtures/visual/parity/document-sign.jpg",
+    "sprint": 47,
+    "status": "hecho"
   },
   {
     "class": "EditPlayer",
@@ -393,27 +393,27 @@
   },
   {
     "class": "FightChallenge",
-    "note": "Retos visibles; sin «mostrar objetivo» (`Gdi`, P2).",
+    "note": "Ficha del reto con objetivo, bonus y «Ver el objetivo» (`Gdi`, H43).",
     "ours": "fight/PlacementBar",
-    "screenshot": null,
-    "sprint": 18,
-    "status": "parcial"
+    "screenshot": "fixtures/visual/parity/challenge.jpg",
+    "sprint": 50,
+    "status": "hecho"
   },
   {
     "class": "FightOptionButtons",
-    "note": "Bloquear pelea, solo grupo, ayuda y espectadores (`fN`/`fP`/`fH`/`fS`, `Go`; P1).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "Bloquear, solo grupo, ayuda y espectadores en la colocación (H20), «Enseñar una celda» (H43) y «Bloquear espectadores» en el turno (H74, `FightOptionsButton`).",
+    "ours": "fight/PlacementBar",
+    "screenshot": "fixtures/visual/parity/fight-options-turn.jpg",
+    "sprint": 53,
+    "status": "hecho"
   },
   {
     "class": "FightsInfos",
-    "note": "Lista de peleas del mapa y espectar (`fL`/`fD`, P1).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "Lista de peleas del mapa, detalle `fD`, espectar y unirse (H18, H19); sin la duración de la pelea en curso: H82.",
+    "ours": "panels/fights",
+    "screenshot": "fixtures/visual/parity/fights.jpg",
+    "sprint": 50,
+    "status": "parcial"
   },
   {
     "class": "FloatingTips",
@@ -449,51 +449,51 @@
   },
   {
     "class": "GameResult",
-    "note": "Resultado completo de pelea.",
+    "note": "Resultado completo con «Bonus de retos» (H79).",
     "ours": "fight/FightResultWindow",
-    "screenshot": null,
-    "sprint": 18,
+    "screenshot": "fixtures/visual/parity/fight-result-challenges.jpg",
+    "sprint": 53,
     "status": "hecho"
   },
   {
     "class": "GameResultLight",
-    "note": "Resultado compacto de Demonis.",
+    "note": "Resultado compacto de Demonis con «Bonus de retos» (H79).",
     "ours": "fight/FightResultCompact",
-    "screenshot": null,
-    "sprint": 18,
+    "screenshot": "fixtures/visual/parity/fight-result-challenges.jpg",
+    "sprint": 53,
     "status": "hecho"
   },
   {
     "class": "Gifts",
-    "note": "Regalos de cuenta en la elección de personaje (`Ag`/`AG`, P1).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "Regalos de cuenta (`Ag`, `AG`, H12). El bloque queda tapado por las fichas de personaje: E8 abierto. Caducidad: el servidor no la manda (noAplica).",
+    "ours": "screens/CharacterSelectScreen",
+    "screenshot": "fixtures/visual/parity/gifts.jpg",
+    "sprint": 47,
+    "status": "hecho"
   },
   {
     "class": "Guild",
-    "note": "Sin casas, cercados, mejoras ni defensa de recaudadores (P2).",
+    "note": "Casas, cercados, recaudadores, mejoras, notas y anuncio (H37, H61; pares `guild-houses`, `guild-farms`, `guild-collectors`, `guild-boosts`); sin «Poner un recaudador» (`gH`): H84.",
     "ours": "panels/guild",
-    "screenshot": null,
-    "sprint": 23,
+    "screenshot": "fixtures/visual/parity/guild-houses.jpg",
+    "sprint": 49,
     "status": "parcial"
   },
   {
     "class": "GuildHouseRights",
-    "note": "Derechos de casa de gremio (`hG`, P2).",
-    "ours": null,
+    "note": "`HouseGuildRights`: compartir la casa con el gremio y sus derechos (`hG`; decisión 49-5). Sin captura del Flash (sprint 53: casa compartida en BD).",
+    "ours": "panels/house",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 49,
+    "status": "hecho"
   },
   {
     "class": "GuildMemberInfos",
-    "note": "Derechos del miembro sí; rango y % de XP sin control (P2).",
+    "note": "`GuildMemberSheet`: rango, % de XP y derechos con un solo `gP` (H37).",
     "ours": "panels/guild",
-    "screenshot": null,
-    "sprint": 23,
-    "status": "parcial"
+    "screenshot": "fixtures/visual/parity/guild-member.jpg",
+    "sprint": 49,
+    "status": "hecho"
   },
   {
     "class": "HistoryViewerOnCreate",
@@ -529,11 +529,11 @@
   },
   {
     "class": "Inventory",
-    "note": "Capturas `sprint21-inventory` y `sprint29-rarity-slots`.",
+    "note": "Bolsa, equipo, objetos vivos y barra rápida (`sprint21-inventory`, `sprint29-rarity-slots`). Sin estado, nivel ni XP del objeto vivo (`LivingItemsViewer`): H81; efectos «null»: E10.",
     "ours": "panels/inventory",
     "screenshot": null,
-    "sprint": 21,
-    "status": "hecho"
+    "sprint": 47,
+    "status": "parcial"
   },
   {
     "class": "InventorySearch",
@@ -553,35 +553,35 @@
   },
   {
     "class": "ItemSelector",
-    "note": "Herramienta de MJ (`AdminManager.as`, P2).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "Selector de objeto de las herramientas de MJ (H30).",
+    "ours": "panels/gmTools",
+    "screenshot": "fixtures/visual/parity/gm-tools.jpg",
+    "sprint": 52,
+    "status": "hecho"
   },
   {
     "class": "ItemSummoner",
-    "note": "Herramienta de MJ para crear objetos (`AdminManager.as:826`, P2).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "Invocar objetos (`ITEM <id> <n>`, H30).",
+    "ours": "panels/gmTools",
+    "screenshot": "fixtures/visual/parity/gm-tools.jpg",
+    "sprint": 52,
+    "status": "hecho"
   },
   {
     "class": "ItemUtility",
-    "note": "Usos de un objeto: la enciclopedia lo cubre, sin acceso desde el menú del objeto (P2).",
-    "ours": "panels/encyclopedia",
-    "screenshot": null,
-    "sprint": 27,
-    "status": "parcial"
+    "note": "Recetas que lo crean y que lo usan (pestaña «Recetas asociadas», H48).",
+    "ours": "panels/item-sheet",
+    "screenshot": "fixtures/visual/parity/item-sheet.jpg",
+    "sprint": 48,
+    "status": "hecho"
   },
   {
     "class": "ItemViewer",
-    "note": "Ver un objeto desde el clic derecho: tooltip y ficha, sin ventana propia (P2).",
-    "ours": "panels/encyclopedia",
-    "screenshot": null,
-    "sprint": 27,
-    "status": "parcial"
+    "note": "Ficha de objeto desde el clic derecho, el menú y el chat (H48).",
+    "ours": "panels/item-sheet",
+    "screenshot": "fixtures/visual/parity/item-sheet.jpg",
+    "sprint": 48,
+    "status": "hecho"
   },
   {
     "class": "JoinFriend",
@@ -617,11 +617,11 @@
   },
   {
     "class": "MainMenu",
-    "note": "Menú principal: desconectar, cambiar de personaje (`HS`) y salir (P1).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "Desconectar y cambiar de personaje en el pie de Opciones (`HS`, H15); sin menú propio (diseño).",
+    "ours": "panels/options",
+    "screenshot": "fixtures/visual/parity/main-menu.jpg",
+    "sprint": 47,
+    "status": "hecho"
   },
   {
     "class": "MakeMimibiote",
@@ -643,7 +643,7 @@
     "class": "MapExplorer",
     "note": "Mapa del mundo (`sprint24-worldmap`).",
     "ours": "panels/worldMap",
-    "screenshot": null,
+    "screenshot": "fixtures/visual/parity/world-map-places.jpg",
     "sprint": 24,
     "status": "hecho"
   },
@@ -657,11 +657,11 @@
   },
   {
     "class": "MonsterAndLookSelector",
-    "note": "Herramienta de MJ (`AdminManager.as`, P2).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "Invocar monstruos (`SPAWN`) y apariencia (`MORPH`), H30.",
+    "ours": "panels/gmTools",
+    "screenshot": "fixtures/visual/parity/gm-tools.jpg",
+    "sprint": 52,
+    "status": "hecho"
   },
   {
     "class": "Mount",
@@ -673,11 +673,11 @@
   },
   {
     "class": "MountAncestorsViewer",
-    "note": "Árbol genealógico de la montura (P2).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "`MountAncestorsWindow`: árbol de 14 antepasados (H40).",
+    "ours": "panels/mount",
+    "screenshot": "fixtures/visual/parity/mount-ancestors.jpg",
+    "sprint": 49,
+    "status": "hecho"
   },
   {
     "class": "MountParkSale",
@@ -705,19 +705,19 @@
   },
   {
     "class": "MovableContainerBar",
-    "note": "Barras de accesos móviles (`MOVABLEBAR*` sin registrar, P2).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "Huecos 15 y siguientes, imán, plegado y posición por personaje (H31).",
+    "ours": "hud/MovableBar",
+    "screenshot": "fixtures/visual/parity/movable-bar.jpg",
+    "sprint": 51,
+    "status": "hecho"
   },
   {
     "class": "NpcDialog",
-    "note": "Sin etiquetas de respuesta (Fin, Oficio, Boda) porque el servidor no las manda (P2).",
+    "note": "Las etiquetas de respuesta no las manda el servidor (H45 no aplica).",
     "ours": "panels/dialog",
     "screenshot": null,
     "sprint": 22,
-    "status": "parcial"
+    "status": "hecho"
   },
   {
     "class": "NpcShop",
@@ -729,11 +729,11 @@
   },
   {
     "class": "Options",
-    "note": "Cuatro opciones ocultas sin consumidor (P2, backlog del sprint 30).",
+    "note": "Opciones con consumidor (H46); las de «Confort de jeu» de Demonis están en Combate. La captura nuestra es de otra pestaña.",
     "ours": "panels/options",
-    "screenshot": null,
-    "sprint": 30,
-    "status": "parcial"
+    "screenshot": "fixtures/visual/parity/options-comfort.jpg",
+    "sprint": 51,
+    "status": "hecho"
   },
   {
     "class": "Party",
@@ -769,35 +769,35 @@
   },
   {
     "class": "PlayerInfos",
-    "note": "Ficha de un luchador desde la línea de turnos; sin lista de efectos detallada (P2).",
-    "ours": "fight/FighterTooltip",
-    "screenshot": null,
-    "sprint": 18,
-    "status": "parcial"
+    "note": "Ficha del luchador con «Resistencias / Estados» y efectos (H42).",
+    "ours": "fight/FighterInfoWindow",
+    "screenshot": "fixtures/visual/parity/fighter-info.jpg",
+    "sprint": 50,
+    "status": "hecho"
   },
   {
     "class": "PlayerShop",
-    "note": "Comprar a un mercante (`ECK4`, `EL` sin interpretar; P1).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "Comprar a un mercante (`ER4`, `EB`, H21); sin iconos ni ficha del objeto elegido, aunque `EL` trae sus efectos: H85. «1 disponibles»: E14 abierto.",
+    "ours": "panels/merchant",
+    "screenshot": "fixtures/visual/parity/merchant-buy.jpg",
+    "sprint": 47,
+    "status": "parcial"
   },
   {
     "class": "PlayerShopModifier",
-    "note": "Preparar la tienda de mercante y modo mercante (`EP`, `EQ`, `Eq`; P1).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "Tienda propia y modo mercante (`ER6`, `EMO±`, `Eq`, `EQ`); sin ficha del objeto elegido: H85. Sin «Modificar» porque el Java descarta `EMO+` con cantidad 0 (`game/GameClient.java:4063-4068`).",
+    "ours": "panels/merchant",
+    "screenshot": "fixtures/visual/parity/merchant-own.jpg",
+    "sprint": 47,
+    "status": "parcial"
   },
   {
     "class": "PopupHexa",
-    "note": "Selector de color hexadecimal del emblema (P1, con `CreateGuild`).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "El selector de color nativo cubre el código hexadecimal (diseño).",
+    "ours": "panels/guild",
+    "screenshot": "fixtures/visual/parity/guild-create.jpg",
+    "sprint": 47,
+    "status": "hecho"
   },
   {
     "class": "PopupQuantity",
@@ -817,11 +817,11 @@
   },
   {
     "class": "PopupText",
-    "note": "Texto libre del miembro de gremio; sin uso en la ventana (P2).",
-    "ours": "panels/guild",
+    "note": "Solo la abre renombrar un rango (`GuildMemberInfos.as:356`, `gER`), que el Java ignora (`game/GameClient.java:8024-8034`).",
+    "ours": null,
     "screenshot": null,
-    "sprint": 23,
-    "status": "parcial"
+    "sprint": null,
+    "status": "noAplica"
   },
   {
     "class": "Quests",
@@ -849,11 +849,11 @@
   },
   {
     "class": "SecureCraft",
-    "note": "Taller de artesano público con cliente (P1).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "Taller con cliente: ingredientes, pago y prima (`ER12`, `ER13`, `EP`, `ErK`; H23); sin el libro «Recetas» del oficio: H83.",
+    "ours": "panels/secure-craft",
+    "screenshot": "fixtures/visual/parity/secure-craft.jpg",
+    "sprint": 48,
+    "status": "parcial"
   },
   {
     "class": "ServerInformations",
@@ -889,11 +889,11 @@
   },
   {
     "class": "SpellForget",
-    "note": "Olvidar un hechizo con el Dopeul (`SF`, P1).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "`ForgetSpellDialog`: hechizos de nivel 2 o más, `SF<id>` y `SF-1` (H04); un paso con tono de peligro (diseño).",
+    "ours": "panels/spells",
+    "screenshot": "fixtures/visual/parity/spell-forget.jpg",
+    "sprint": 47,
+    "status": "hecho"
   },
   {
     "class": "SpellInfos",
@@ -905,11 +905,11 @@
   },
   {
     "class": "SpellViewerOnCreate",
-    "note": "Hechizos de la clase en la creación (P2).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "`ClassSpells`: rejilla de iconos y ficha compacta de nivel 1 (H77).",
+    "ours": "screens/CharacterCreateScreen",
+    "screenshot": "fixtures/visual/parity/create-spells.jpg",
+    "sprint": 53,
+    "status": "hecho"
   },
   {
     "class": "Spells",
@@ -929,7 +929,7 @@
   },
   {
     "class": "StatsJob",
-    "note": "Ficha y oficios (`sprint21-characteristics`, `sprint21-jobs`); reinicio `Apc`/`Apk` sin botón (P2).",
+    "note": "Ficha y oficios (`sprint21-characteristics`, `sprint21-jobs`); reinicio `Apc`/`Apk` desde la ficha (H47, sprint 47).",
     "ours": "panels/characteristics",
     "screenshot": null,
     "sprint": 21,
@@ -937,7 +937,7 @@
   },
   {
     "class": "Storage",
-    "note": "Banco y cofres (`sprint22-bank`).",
+    "note": "Banco, cofre, montura y recaudador (`sprint22-bank`). Fuera del banco salen textos del banco: E6 abierto.",
     "ours": "panels/storage",
     "screenshot": null,
     "sprint": 22,
@@ -945,11 +945,11 @@
   },
   {
     "class": "StringCourse",
-    "note": "Nombre del actor al pasar el ratón (P2).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "Ilustración de quien empieza turno (decisión 51-5). Imagen rota si faltan artwork y retrato: E12 abierto.",
+    "ours": "fight/TurnIllustration",
+    "screenshot": "fixtures/visual/parity/turn-illustration.jpg",
+    "sprint": 51,
+    "status": "hecho"
   },
   {
     "class": "Subway",
@@ -985,11 +985,11 @@
   },
   {
     "class": "TaxCollectorStorage",
-    "note": "Recoger el botín de un recaudador (`ECK8`, `EL` sin interpretar; P1).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "Botín del recaudador (`ECK8`, `EMO-`, H22). Textos del banco en la ventana: E6 abierto.",
+    "ours": "panels/storage",
+    "screenshot": "fixtures/visual/parity/collector-loot.jpg",
+    "sprint": 47,
+    "status": "hecho"
   },
   {
     "class": "Temporis",
@@ -1001,7 +1001,7 @@
   },
   {
     "class": "Timeline",
-    "note": "Línea de turnos; sin centrar la cámara al pulsar (P2).",
+    "note": "Línea de turnos; centrar la cámara y conmutadores resueltos en el sprint 50 (H42).",
     "ours": "fight/TurnTimeline",
     "screenshot": null,
     "sprint": 18,
@@ -1025,11 +1025,11 @@
   },
   {
     "class": "Tutorial",
-    "note": "Tutorial o minijuego del PNJ (`TC`/`TV`, P1: sin respuesta el personaje queda en estado de tutorial).",
-    "ours": null,
+    "note": "Minijuego del PNJ de pago con el motor de guiones, `TC` y `TV` (H17, decisión 52-2). Sin captura del Flash (sprint 53).",
+    "ours": "hud/TutorialOverlay",
     "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "sprint": 52,
+    "status": "hecho"
   },
   {
     "class": "Waiting",
@@ -1076,8 +1076,8 @@
     "note": "Subcomponente de Banner.",
     "ours": "hud/Banner",
     "screenshot": null,
-    "sprint": 16,
-    "status": "parcial"
+    "sprint": 51,
+    "status": "hecho"
   },
   {
     "class": "banner.BannerGauge",
@@ -1121,11 +1121,11 @@
   },
   {
     "class": "chat.ChatReplacementPanelsManager",
-    "note": "Chat flotante; huecos en `review.md` (minimizar, historial de privados).",
+    "note": "Tres tamaños, historial de privados, autocompletado, caritas y bocadillos (H33, H34, H57).",
     "ours": "hud/Chat",
-    "screenshot": null,
-    "sprint": 16,
-    "status": "parcial"
+    "screenshot": "fixtures/visual/parity/chat-bubbles.jpg",
+    "sprint": 51,
+    "status": "hecho"
   },
   {
     "class": "chooseserver.ChooseServerListItem",
@@ -1137,11 +1137,11 @@
   },
   {
     "class": "crafterlist.CrafterListItem",
-    "note": "Subcomponente de CrafterList (P2).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "Subcomponente de CrafterList.",
+    "ours": "panels/crafters",
+    "screenshot": "fixtures/visual/parity/crafter-book.jpg",
+    "sprint": 48,
+    "status": "hecho"
   },
   {
     "class": "customset.CustomSet",
@@ -1161,19 +1161,19 @@
   },
   {
     "class": "fightsinfos.FightsInfosFightItem",
-    "note": "Subcomponente de FightsInfos (P1).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "Subcomponente de FightsInfos; sin duración: H82.",
+    "ours": "panels/fights",
+    "screenshot": "fixtures/visual/parity/fights.jpg",
+    "sprint": 47,
+    "status": "parcial"
   },
   {
     "class": "fightsinfos.FightsInfosPlayerItem",
-    "note": "Subcomponente de FightsInfos (P1).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "Subcomponente de FightsInfos (`fD`).",
+    "ours": "panels/fights",
+    "screenshot": "fixtures/visual/parity/fights.jpg",
+    "sprint": 47,
+    "status": "hecho"
   },
   {
     "class": "friends.FriendsConnectedItem",
@@ -1257,19 +1257,19 @@
   },
   {
     "class": "gifts.GiftItem",
-    "note": "Subcomponente de Gifts (P1).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "Subcomponente de Gifts.",
+    "ours": "screens/CharacterSelectScreen",
+    "screenshot": "fixtures/visual/parity/gifts.jpg",
+    "sprint": 47,
+    "status": "hecho"
   },
   {
     "class": "gifts.GiftsSprite",
-    "note": "Subcomponente de Gifts (P1).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "Subcomponente de Gifts (el personaje elegido recibe el regalo).",
+    "ours": "screens/CharacterSelectScreen",
+    "screenshot": "fixtures/visual/parity/gifts.jpg",
+    "sprint": 47,
+    "status": "hecho"
   },
   {
     "class": "inventory.ContainerBackground",
@@ -1353,11 +1353,11 @@
   },
   {
     "class": "playerinfos.PlayerInfosEffectsItem",
-    "note": "Efectos del luchador (P2).",
-    "ours": "fight/FighterTooltip",
-    "screenshot": null,
-    "sprint": 18,
-    "status": "parcial"
+    "note": "Efectos con icono, hechizo y turnos; sin «No desencantable», que Demonis no manda (decisión 50-5).",
+    "ours": "fight/FighterInfoWindow",
+    "screenshot": "fixtures/visual/parity/fighter-info.jpg",
+    "sprint": 50,
+    "status": "hecho"
   },
   {
     "class": "quests.QuestsObjectiveItem",
@@ -1401,11 +1401,11 @@
   },
   {
     "class": "spellforget.SpellForgetItem",
-    "note": "Subcomponente de SpellForget (P1).",
-    "ours": null,
-    "screenshot": null,
-    "sprint": null,
-    "status": "falta"
+    "note": "Subcomponente de SpellForget.",
+    "ours": "panels/spells",
+    "screenshot": "fixtures/visual/parity/spell-forget.jpg",
+    "sprint": 47,
+    "status": "hecho"
   },
   {
     "class": "spells.SpellsItem",
