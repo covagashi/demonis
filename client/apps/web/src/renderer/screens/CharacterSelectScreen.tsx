@@ -9,6 +9,7 @@ import {
 import {
   Button,
   Dialog,
+  ItemSlot,
   t,
   useActiveSession,
   useActiveSessionDo,
@@ -22,6 +23,7 @@ import {
   useState,
 } from "react";
 
+import { useItemIconResolver } from "../panels/itemIcons";
 import { useShell } from "../shell/ShellContext";
 import { ActorPreviewCanvas } from "./ActorPreviewCanvas";
 import { CharacterCreateScreen } from "./CharacterCreateScreen";
@@ -130,6 +132,12 @@ export function CharacterSelectScreen(): ReactElement {
   const [deleting, setDeleting] = useState<CharacterListItem | null>(null);
   // Sprint 52 (H51): «Reiniciar» de un personaje muerto del modo heroico (`AR`).
   const [resetting, setResetting] = useState<CharacterListItem | null>(null);
+  // Regalos (`Ag`): la ventana se abre al llegar y se puede reabrir mientras queden.
+  const [giftsOpen, setGiftsOpen] = useState(true);
+  const giftIcon = useItemIconResolver(
+    services.lang,
+    services.assets.baseUrl ?? "/assets/",
+  );
   const rowRef = useRef<HTMLDivElement>(null);
   const loading = characters === null;
 
@@ -257,40 +265,62 @@ export function CharacterSelectScreen(): ReactElement {
       </div>
 
       {account?.gifts != null && current !== null && (
-        <section
-          className={styles.gifts}
-          aria-label={t("characters.gifts.title")}
-        >
-          <h3>{account.gifts.title || t("characters.gifts.title")}</h3>
-          {account.gifts.text !== "" && <p>{account.gifts.text}</p>}
-          <ul>
-            {account.gifts.items.map((gift) => {
-              const name = itemTemplateOf(services.lang, gift.templateId)?.n;
-              return (
-                <li key={gift.templateId}>
-                  <span>
-                    {typeof name === "string" && name !== ""
-                      ? name
-                      : t("characters.gifts.item", { id: gift.templateId })}
-                    {gift.quantity > 1 ? ` ×${gift.quantity}` : ""}
-                  </span>
-                  <Button
-                    size="s"
-                    onClick={() =>
-                      send({
-                        type: "attributeGift",
-                        templateId: gift.templateId,
-                        characterId: current.id,
-                      })
-                    }
-                  >
-                    {t("characters.gifts.give", { name: current.name })}
-                  </Button>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
+        <>
+          {/* Sprint 53 (E8): ventana propia como el `Gifts` del Flash; en el flujo normal las
+              fichas absolutas tapaban la lista. */}
+          <Dialog
+            open={giftsOpen}
+            onCancel={() => setGiftsOpen(false)}
+            onConfirm={() => setGiftsOpen(false)}
+            title={account.gifts.title || t("characters.gifts.title")}
+            description={
+              account.gifts.text === "" ? undefined : account.gifts.text
+            }
+            confirmLabel={t("characters.gifts.close")}
+            hideConfirm
+            cancelLabel={t("characters.gifts.close")}
+            width={520}
+          >
+            <ul className={styles.giftList}>
+              {account.gifts.items.map((gift, i) => {
+                const name = itemTemplateOf(services.lang, gift.templateId)?.n;
+                const icon = giftIcon(gift.templateId);
+                return (
+                  // biome-ignore lint/suspicious/noArrayIndexKey: un mismo objeto puede repetirse
+                  <li key={`${gift.templateId}-${i}`}>
+                    <ItemSlot
+                      size="s"
+                      item={{
+                        icon: icon ?? "",
+                        marker: "?",
+                        quantity: gift.quantity,
+                      }}
+                      disabled
+                    />
+                    <span className={styles.giftName}>
+                      {typeof name === "string" && name !== ""
+                        ? name
+                        : t("characters.gifts.item", { id: gift.templateId })}
+                      {gift.quantity > 1 ? ` ×${gift.quantity}` : ""}
+                    </span>
+                    <Button
+                      size="s"
+                      onClick={() =>
+                        send({
+                          type: "attributeGift",
+                          templateId: gift.templateId,
+                          characterId: current.id,
+                        })
+                      }
+                    >
+                      {t("characters.gifts.give", { name: current.name })}
+                    </Button>
+                  </li>
+                );
+              })}
+            </ul>
+          </Dialog>
+        </>
       )}
 
       {account?.lastSelectError === true && (
@@ -306,6 +336,15 @@ export function CharacterSelectScreen(): ReactElement {
         >
           {t("characters.changeServer")}
         </Button>
+        {account?.gifts != null && (
+          <Button
+            className={shared.secondary}
+            data-testid="character-gifts"
+            onClick={() => setGiftsOpen(true)}
+          >
+            {t("characters.gifts.open")}
+          </Button>
+        )}
         <div className={shared.hint}>{t("characters.hint")}</div>
         <Button
           variant="danger"

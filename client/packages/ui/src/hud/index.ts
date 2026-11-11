@@ -31,6 +31,7 @@ export {
 export {
   CinematicOverlay,
   type CinematicOverlayProps,
+  type CinematicSubtitles,
 } from "./CinematicOverlay";
 // Sprint 29 (T7)
 export type {

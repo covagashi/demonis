@@ -1277,6 +1277,13 @@ export interface RemoveCollectorIntent {
   type: "removeCollector";
   collectorId: number;
 }
+/**
+ * `gH`: poner un recaudador en el mapa (sprint 53, H84; `Guild.as:86-89`, `GameClient.java:7666-7667,
+ * 7926-7960`). El servidor exige diez miembros, sitio y kamas; el cliente, el derecho y el cupo.
+ */
+export interface PlaceCollectorIntent {
+  type: "placeCollector";
+}
 /** `gTJ<id>` (`join: true`) o `gTV<id>`: apuntarse o dejar la defensa de un recaudador (H37). */
 export interface DefendCollectorIntent {
   type: "defendCollector";
@@ -1292,6 +1299,7 @@ export type GuildIntent =
   | TeleportGuildFarmIntent
   | TeleportGuildHouseIntent
   | RemoveCollectorIntent
+  | PlaceCollectorIntent
   | DefendCollectorIntent
   | OpenGuildTabIntent
   | RequestGuildInfoIntent

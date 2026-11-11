@@ -39,6 +39,8 @@ export interface GuildCollectorsPaneProps {
   collectorName?: ((first: number, last: number) => string | null) | undefined;
   /** Zona del mapa; sin ella solo se ven las coordenadas. */
   zoneOf?: ((mapId: number) => string | null) | undefined;
+  /** Kamas del personaje, para avisar antes de pedir el coste (`TaxCollectorsViewer.as:51-78`). */
+  kamas?: number | undefined;
   run: (intent: Intent) => IntentResult;
 }
 
@@ -53,12 +55,14 @@ export function GuildCollectorsPane({
   now,
   collectorName,
   zoneOf,
+  kamas = 0,
   run,
 }: GuildCollectorsPaneProps): ReactElement {
   const [removing, setRemoving] = useState<{
     id: number;
     name: string;
   } | null>(null);
+  const [hiring, setHiring] = useState<"confirm" | "poor" | null>(null);
   const collectors = guild.collectors;
   const waiting = collectors?.list.some((c) => c.state === 1) === true;
   const time = useNow(now, waiting);
@@ -71,6 +75,57 @@ export function GuildCollectorsPane({
       </p>
     );
   }
+  // «Poner un recaudador» (sprint 53, H84): activo con el derecho y cupo libre; el coste va en el
+  // globo y, al pulsar, una confirmación o el aviso de kamas (`TaxCollectorsViewer.as:41-78`).
+  const canHire =
+    can(guild.myRights, GUILD_RIGHTS.POSPERCO) &&
+    collectors.current < collectors.max;
+  const cost = new Intl.NumberFormat("es-ES", { useGrouping: "always" }).format(
+    collectors.cost,
+  );
+  const hireBar = (
+    <>
+      <div className={estate.actions}>
+        <Tooltip
+          side="top"
+          content={
+            <HudTip title={t("panels.guild.collector.hireCost", { cost })} />
+          }
+        >
+          <Button
+            size="s"
+            disabled={!canHire}
+            onClick={() =>
+              setHiring(collectors.cost < kamas ? "confirm" : "poor")
+            }
+          >
+            {t("panels.guild.collector.hire")}
+          </Button>
+        </Tooltip>
+      </div>
+      <Dialog
+        open={hiring === "confirm"}
+        onCancel={() => setHiring(null)}
+        onConfirm={() => {
+          run({ type: "placeCollector" });
+          setHiring(null);
+        }}
+        title={t("panels.guild.collector.hire")}
+        description={t("panels.guild.collector.hireText", { cost })}
+        confirmLabel={t("panels.guild.collector.hire")}
+      />
+      <Dialog
+        open={hiring === "poor"}
+        onCancel={() => setHiring(null)}
+        onConfirm={() => setHiring(null)}
+        title={t("panels.guild.collector.hire")}
+        description={t("panels.guild.collector.hireNoKamas")}
+        confirmLabel={t("panels.guild.collector.hireClose")}
+        hideConfirm
+        cancelLabel={t("panels.guild.collector.hireClose")}
+      />
+    </>
+  );
   const countLine = t("panels.guild.collector.count", {
     current: collectors.current,
     max: collectors.max,
@@ -81,6 +136,7 @@ export function GuildCollectorsPane({
       <div className={styles.empty}>
         <b>{t("panels.guild.collector.empty")}</b>
         <span>{countLine}</span>
+        {hireBar}
       </div>
     );
   }
@@ -240,6 +296,7 @@ export function GuildCollectorsPane({
         );
       })}
       <p className={styles.note}>{countLine}</p>
+      {hireBar}
       <Dialog
         open={removing !== null}
         onCancel={() => setRemoving(null)}

@@ -138,7 +138,23 @@ function selfMenu(actor: Actor, ctx: ActorMenuContext): MenuItem[] {
     }
     return { id: itemId, label, intent: { type: "useEmote", emote: id } };
   });
-  return [...shop, ...own, ...emotes];
+  // Sprint 53 (H80): «Dar bofetada» abre el menú fuera de pelea y sin tumba; manda `¡Ay!` al
+  // canal general (`GameManager.as:1330-1332`; `game/GameClient.java:2292`).
+  const slap: MenuItem[] =
+    tomb || ctx.inFight
+      ? []
+      : [
+          {
+            id: "slap",
+            label: langText(ctx.lang, "HIT_HIMSELF") ?? "Dar bofetada",
+            intent: {
+              type: "say",
+              channel: "*",
+              text: langText(ctx.lang, "SLAP_SENTENCE") ?? "¡Ay!",
+            },
+          },
+        ];
+  return [...slap, ...shop, ...own, ...emotes];
 }
 
 /** Texto de `lang.lang[clave]`, o `null`. */

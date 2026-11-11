@@ -1,5 +1,5 @@
 import { createInitialState, type SessionState } from "@dc/game-core";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { memoryStore, WindowManager } from "../../src/components/Window";
@@ -83,5 +83,52 @@ describe("FightsWindow", () => {
     expect(onIntent).toHaveBeenCalledWith({ type: "joinFight", fightId: 3 });
     fireEvent.click(screen.getByRole("button", { name: "Ver luchadores" }));
     expect(onIntent).toHaveBeenCalledWith({ type: "fightDetails", fightId: 3 });
+  });
+
+  it("sprint 53 (H82): shows the elapsed time of a started fight from the server clock", () => {
+    vi.useFakeTimers();
+    try {
+      const base = withFights();
+      const state: SessionState = {
+        ...base,
+        world: {
+          ...base.world,
+          // BT - reloj: el servidor va 5000 ms por delante del reloj local.
+          serverTime: { offsetMs: 5000, requestedAt: null },
+          mapScene: {
+            ...base.world.mapScene,
+            fightList: [
+              {
+                id: 3,
+                startedAt: 1_000_000,
+                teams: [
+                  { type: 0, alignment: null, count: 1 },
+                  { type: 1, alignment: 0, count: 2 },
+                ],
+              },
+            ],
+          },
+        },
+      };
+      // Hora del servidor = 1 000 000 + 125 000 => 02:05 de pelea.
+      vi.setSystemTime(1_120_000);
+      render(
+        <WindowManager store={memoryStore()}>
+          <FightsWindow
+            state={state}
+            lang={{}}
+            onIntent={vi.fn(() => ({ ok: true }) as const)}
+            onClose={vi.fn()}
+          />
+        </WindowManager>,
+      );
+      expect(screen.getByText(/Empezada · 02:05/u)).toBeTruthy();
+      act(() => {
+        vi.advanceTimersByTime(1000);
+      });
+      expect(screen.getByText(/Empezada · 02:06/u)).toBeTruthy();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

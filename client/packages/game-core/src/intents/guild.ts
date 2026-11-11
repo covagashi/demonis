@@ -24,6 +24,7 @@ import type {
   InviteToGuildIntent,
   KickFromGuildIntent,
   OpenGuildTabIntent,
+  PlaceCollectorIntent,
   RefuseGuildInviteIntent,
   RemoveCollectorIntent,
   RequestGuildInfoIntent,
@@ -362,6 +363,29 @@ export function teleportGuildHouseIntent(
     return refuse(state, "noRights");
   }
   return send(state, out.guild.teleportHouse(intent.houseId));
+}
+
+/**
+ * `gH` (`game/GameClient.java:7666-7667, 7926-7960`): con el derecho `POSPERCO` y sitio en el cupo
+ * del gremio (`TaxCollectorsViewer.as:41-49`). Los demás rechazos (diez miembros, mapa libre,
+ * kamas) los da el servidor por `Im113`, `Im182` o `Im1168;1`.
+ */
+export function placeCollectorIntent(
+  state: SessionState,
+  _intent: PlaceCollectorIntent,
+  _now: number,
+): IntentOutcome {
+  const blocked = free(state);
+  if (blocked !== null) return blocked;
+  const guild = state.social.guild;
+  if (guild === null) return refuse(state, "noGuild");
+  if (!can(guild.myRights, GUILD_RIGHTS.POSPERCO)) {
+    return refuse(state, "noRights");
+  }
+  const collectors = guild.collectors;
+  if (collectors === null) return refuse(state, "unavailable");
+  if (collectors.current >= collectors.max) return refuse(state, "limit");
+  return send(state, out.guild.placeCollector());
 }
 
 /**

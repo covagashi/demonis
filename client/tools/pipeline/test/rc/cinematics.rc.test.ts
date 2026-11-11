@@ -40,6 +40,22 @@ describe("cinematics (sprint 52, H29)", () => {
     });
   });
 
+  it("the intro keeps its subtitles out of the video and lists when each one lives (sprint 53, E13)", () => {
+    const index = readJson(
+      path.join(paths.out, "cinematics", "index.json"),
+    ) as Record<string, CinematicEntry>;
+    const spans = index["8"]?.subtitles ?? [];
+    expect(spans.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(spans[0]?.from).toBe(1);
+    expect(spans.filter((s) => s.center).map((s) => s.n)).toEqual([8]);
+    for (const span of spans) {
+      expect(span.to).toBeGreaterThanOrEqual(span.from);
+      expect(span.to).toBeLessThanOrEqual(3309);
+    }
+    expect(index["3"]?.subtitles).toBeUndefined();
+    expect(index["4"]?.subtitles).toBeUndefined();
+  });
+
   it("the MP4 has every frame of the SWF at the loader speed", () => {
     const probe = execFileSync("ffprobe", [
       "-v",

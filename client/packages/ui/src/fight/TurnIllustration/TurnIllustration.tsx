@@ -29,8 +29,13 @@ export function TurnIllustration({
   portrait = null,
   team,
 }: TurnIllustrationProps): ReactElement {
-  const [failed, setFailed] = useState(false);
-  const src = !failed && artwork !== null ? artwork : portrait;
+  // Sprint 53 (E12): artwork, retrato e iniciales; cada imagen que falla pasa a la siguiente.
+  const [failed, setFailed] = useState<readonly string[]>([]);
+  const src =
+    [artwork, portrait].find(
+      (candidate): candidate is string =>
+        candidate !== null && !failed.includes(candidate),
+    ) ?? null;
   return (
     <div
       className={styles.root}
@@ -46,7 +51,7 @@ export function TurnIllustration({
             src={src}
             alt=""
             draggable={false}
-            onError={() => setFailed(true)}
+            onError={() => setFailed((list) => [...list, src])}
           />
         ) : (
           <span className={styles.initials}>{name.slice(0, 2)}</span>

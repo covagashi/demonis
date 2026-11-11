@@ -141,6 +141,33 @@ describe("sprint 49: recaudadores (T2)", () => {
   });
 });
 
+describe("sprint 53 (H84): poner un recaudador", () => {
+  const free = "gITM+0;2;1100";
+  it("sends gH with POSPERCO and a free slot, and refuses without them", () => {
+    const s = feed(reduce, inGuild(), [free]);
+    const placed = handleIntent(s, { type: "placeCollector" }, 0);
+    expect(lines(placed.effects)).toEqual(["gH"]);
+    // Cupo lleno (`gITM+1;1;...`).
+    const full = feed(reduce, inGuild(), [COLLECTORS_IDLE]);
+    expect(handleIntent(full, { type: "placeCollector" }, 0).result).toEqual({
+      ok: false,
+      reason: "limit",
+    });
+    // Sin el derecho (derechos 2, solo mejoras).
+    const noRight = feed(reduce, worldState(), [
+      "gSJajajaja|7|8w33x|b|0|2",
+      free,
+    ]);
+    expect(handleIntent(noRight, { type: "placeCollector" }, 0).result).toEqual(
+      { ok: false, reason: "noRights" },
+    );
+    // Sin la lista de recaudadores aún (`gITM`) no se sabe el cupo.
+    expect(
+      handleIntent(inGuild(), { type: "placeCollector" }, 0).result,
+    ).toEqual({ ok: false, reason: "unavailable" });
+  });
+});
+
 describe("sprint 49: cercados y casas del gremio (T1)", () => {
   it("teleports to a listed farm and to a house with the teleport right", () => {
     const s = feed(reduce, inGuild(), [

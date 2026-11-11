@@ -15,6 +15,9 @@
   border-radius: calc(10 * var(--u));
   box-shadow: var(--shadow-popover);
   outline: none;
+  /* Sprint 53 (E9): el menú propio (unas 25 entradas) no sale de la ventana; se desplaza. */
+  max-height: var(--available-height);
+  overflow-y: auto;
 }
 
 .title {

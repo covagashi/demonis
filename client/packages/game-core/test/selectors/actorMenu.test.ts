@@ -158,6 +158,8 @@ describe("buildActorMenu", () => {
     const self = actorOf(player({ id: 38 }));
     const menu = buildActorMenu(self, ctx({ lang, emotes: [3, 1, 7] }));
     expect(menu.map((m) => [m.id, m.label, m.intent])).toEqual([
+      // Sprint 53 (H80): «Dar bofetada» es la primera entrada (`GameManager.as:1330-1332`).
+      ["slap", "Dar bofetada", { type: "say", channel: "*", text: "¡Ay!" }],
       ["store", "Mi tienda", { type: "openOwnStore" }],
       [
         "merchantMode",
@@ -173,6 +175,7 @@ describe("buildActorMenu", () => {
     const inFight = buildActorMenu(self, ctx({ emotes: [1], inFight: true }));
     expect(inFight[0]?.disabledReason).toBe("No disponible en pelea");
     expect(buildActorMenu(self, ctx()).map((m) => m.id)).toEqual([
+      "slap",
       "store",
       "merchantMode",
       "direction",

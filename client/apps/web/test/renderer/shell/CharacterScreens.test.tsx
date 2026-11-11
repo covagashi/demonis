@@ -1,7 +1,13 @@
 // @vitest-environment jsdom
 import type { AccountState } from "@dc/game-core";
 import { DEFAULT_PARSE_CONTEXT, parseServer } from "@dc/protocol";
-import { act, cleanup, fireEvent, screen } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  screen,
+  within,
+} from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { fakeSource, renderShell, stateWith } from "./harness";
@@ -83,6 +89,38 @@ describe("CharacterSelectScreen", () => {
     expect(screen.getByRole("alert").textContent).toBe(
       "Ese personaje no pertenece a la cuenta.",
     );
+  });
+});
+
+describe("CharacterSelectScreen: regalos (sprint 53, E8)", () => {
+  const gifts = {
+    title: "",
+    text: "",
+    items: [
+      { templateId: 311, quantity: 5 },
+      { templateId: 1, quantity: 1 },
+    ],
+  };
+
+  it("lists the gifts in a dialog of their own, gives them and can reopen it", async () => {
+    const source = fakeSource(charPick({ gifts }));
+    await renderShell(source);
+    const dialog = screen.getByRole("dialog", { name: "Regalos de la cuenta" });
+    const give = within(dialog).getAllByRole("button", { name: "Dar a Dcuno" });
+    expect(give).toHaveLength(2);
+    expect(within(dialog).getByText(/×5/u)).toBeTruthy();
+    fireEvent.click(give[0] as HTMLElement);
+    expect(source.intents).toEqual([
+      { type: "attributeGift", templateId: 311, characterId: 38 },
+    ]);
+    fireEvent.click(within(dialog).getByRole("button", { name: "Cerrar" }));
+    expect(
+      screen.queryByRole("dialog", { name: "Regalos de la cuenta" }),
+    ).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Regalos" }));
+    expect(
+      screen.getByRole("dialog", { name: "Regalos de la cuenta" }),
+    ).toBeTruthy();
   });
 });
 

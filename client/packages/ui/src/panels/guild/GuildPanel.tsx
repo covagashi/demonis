@@ -679,6 +679,7 @@ export function GuildPanel({
       now={now}
       collectorName={collectorName}
       zoneOf={(mapId) => mapInfo?.(mapId)?.zone ?? null}
+      kamas={state.inventory.kamas}
       run={run}
     />
   );

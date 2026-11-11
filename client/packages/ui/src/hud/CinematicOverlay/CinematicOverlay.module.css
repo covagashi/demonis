@@ -1,13 +1,14 @@
 /*
- * Cinemática (sprint 52, H29): fondo negro sobre la zona del mapa (`_mcBackground`; el SWF mide lo
- * que el mapa, 742 × 432 del escenario de 742 × 556) y el banner queda visible (`banner: true`).
+ * Cinemática (sprint 52, H29): fondo negro sobre el escenario entero. Sprint 53 (diseño 4): el
+ * Flash la lleva a pantalla completa y oculta el HUD (`Cinematic.as:160-163` lo devuelve al
+ * acabar), así que cubre también el banner (escenario de 1280 × 800).
  */
 .root {
   position: absolute;
   top: 0;
   left: 0;
   width: calc(1280 * var(--u));
-  height: calc(650 * var(--u));
+  height: calc(800 * var(--u));
   z-index: var(--z-window);
   display: grid;
   place-items: center;
@@ -34,4 +35,28 @@
   position: absolute;
   top: var(--space-3);
   right: var(--space-3);
+}
+
+/* Subtítulo (sprint 53, E13): sobre el pie del vídeo, con `\n` como salto (`getSubtitle`). */
+.subtitle {
+  position: absolute;
+  bottom: calc(70 * var(--u));
+  left: 50%;
+  max-width: calc(1080 * var(--u));
+  margin: 0;
+  font-size: calc(26 * var(--u));
+  font-weight: var(--fw-bold);
+  line-height: 1.25;
+  color: var(--c-white);
+  text-align: center;
+  text-shadow: 0 calc(2 * var(--u)) calc(4 * var(--u)) var(--c-black);
+  white-space: pre-line;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* `_tfCenterTitle`: a media altura del vídeo (270 de 560 px en el SWF). */
+.center {
+  top: 48%;
+  bottom: auto;
 }
