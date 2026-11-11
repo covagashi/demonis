@@ -47,7 +47,9 @@ class BasicsPackets(private val client: GameClient) {
             'M' -> {
                 tchat(packet)
             }
-            'R', 'W' -> {
+            // GameClient.java:2222-2223: `case 'R': break;` va aparte del 'W' (antes `'R', 'W'` hacía whois con "R...")
+            'R' -> {}
+            'W' -> {
                 whoIs(packet)
             }
             'S' -> {

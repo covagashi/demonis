@@ -220,6 +220,47 @@ Ya replicaban la caída el `case 9052` de `ConditionParser.haveNPC` (`common/Con
 `Function.java:4903` (`fight/ia/util/Function.kt`, queda en `-1000`), el `case 'E'` de `GameClient.java:1795`
 (`game/handler/AccountPackets.kt`, un `Af` tras cada `AE`) y el `case 26` de `Constant.tpCim` (`kernel/Constant.kt`).
 
+## ~~Ramas `when` del Kotlin que juntaban etiquetas que en el Java no compartían cuerpo~~ RESUELTO (11-nov-2026, sprint 53, T4, segunda pasada)
+
+La primera pasada solo buscaba caídas. Esta busca el otro error de conversión: etiquetas que el Kotlin junta (`a, b ->`)
+cuando en el Java el primer `case` tenía su propio `break` (o al revés, `case` apilados que el Kotlin separa). Script
+`server/tools/fallthrough/etiquetas.py` (`cd server && python3 -I tools/fallthrough/etiquetas.py game/src login/src --
+../Demonis/02-game/src ../Demonis/01-login`): 310 ramas Kotlin con varias etiquetas (números, cadenas, caracteres y
+constantes, también en varias líneas) y 340 grupos de `case` apilados del Java. Cada rama se busca en los métodos Java del
+mismo nombre y, si el método cambió, en los `switch` del fichero Java del mismo nombre; el inverso mira los grupos Java
+con varias etiquetas contra las ramas Kotlin del mismo método. Se revisó a mano cada diferencia: 8 errores reales (más el
+de `changeClasse`, ya arreglado antes), el resto falsos positivos (código solo Kotlin como `RegisterHttp.statusOf`, o
+`default` apilado sin cuerpo propio como `Formulas.getWeightByStat` y `RoublardBombManager.bombVisualForSpell`).
+
+| Kotlin | Java | Error | Efecto |
+| --- | --- | --- | --- |
+| `client/PlayerLook.kt` `changeClasse` | `Player.java:7676-7680` (`case 1: break; case 2: point = 1;`) | `1, 2 -> point = 1` | el hechizo de nivel 1 devolvía un punto al cambiar de clase (ya arreglado) |
+| `game/GameClient.kt` `'I', 'H'` | `GameClient.java:310-311` (`case 'I': break;`) | `'I'` ejecutaba el cambio de personaje | un paquete `IS...` expulsaba al cliente como `HS` |
+| `game/handler/BasicsPackets.kt` `'R', 'W'` | `GameClient.java:2222-2223` (`case 'R': break;`) | `'R'` hacía whois | un paquete `R...` lanzaba `whoIs` |
+| `game/world/World.kt` `getPotentialBlackItem` (`0, 1`) | `World.java:3244-3245` | `case 0` no hace nada y el 1 suma 5 | con dificultad 0 el rango de nivel crecía 5 de más (0 debía quedar en 0) |
+| `World.kt` `getPotentialMount` | `World.java:3268-3269` | igual, `boostdiff` inicial 1 | con dificultad 0 el multiplicador de la probabilidad era 5 en vez de 1 |
+| `World.kt` `getPotentialRuneReini` | `World.java:3311-3312` | igual | igual |
+| `area/map/labyrinth/PigDragon.kt` `close` (rama `262`) | `PigDragon.java:83-94` | el mapa `9393` estaba escrito `9373` | el `9373` («bas», `:97`) cerraba la casilla 248 y el `9393` no cerraba nada |
+| `object/ObjectTemplate.kt` (cuatro `createNewItem...`: `:498`, `:567`, `:644`, `:1106`) | `ObjectTemplate.java:497`, `:572`, `:654`, `:1127` (`case 8` con el cuerpo de 1 a 7) | faltaba el tipo 8 | los objetos de tipo 8 no copiaban su resistencia (`Stat`) al crearse |
+| `command/CommandAdmin.kt` `command2` (`90, 89, 88, ... 36`) | `CommandAdmin.java:6494-6509` (apilados con `default`) | rama vacía | esos comandos no contestaban; ahora dicen «Comando inútil» como el `default` |
+
+Cada arreglo lleva un comentario con el `archivo:línea` del Java. Los dos de `World` y `PigDragon` además estaban
+duplicando etiquetas (`9373` dos veces en el mismo `when`, que Kotlin acepta sin avisar).
+
+## Notas del sprint 53 sobre `GM|GM|` y `AC` (sin cambios en el servidor)
+
+1. **`GM|GM|+...` al poner un recaudador.** `SocketManager.java:2118-2123` antepone `GM|` a `Collector.parseGM`, que ya
+   empieza por `GM|` (`entity/Collector.java:73-75`). Es comportamiento del Java original, copiado igual en el Kotlin; el
+   cliente lo acepta (sprint 53).
+2. **`AC` solo sale de `wL<clase>`.** El cambio de clase con puntos de la tienda (`GameClient.java:740-752`) es el único
+   origen de `AC` (`Player.java:7703`, `GAME_SEND_AC_CHANGE_CLASSE`). El loader 1.43.7 no manda `w*`, así que `AC` no
+   llega en el juego normal. Una prueba del bot del sprint 53 mandó `wL` sin recibir respuesta: no es un error de
+   conversión. `PanelPackets.kt:112-160` hace lo mismo que `GameClient.java:706-751`: sale en silencio si `isDispo`
+   falla, y con una cuenta sin puntos suficientes (`prix.prix-changement-classe = 1000` en `docker/game.config.properties`,
+   `mode.azuriom=false`, puntos en `Account.oldpoints`) solo manda un mensaje de chat «Te faltan <b>N</b>PB...» y vuelve.
+   Además `changeClasse` (`PlayerLook.kt`) rechaza la misma clase y las clases no jugables con un mensaje. Para ver `AC`
+   hay que dar al bot al menos 1000 `oldpoints` y pedir una clase jugable distinta de la suya.
+
 ## ~~`OM` de equipar y desequipar no hace nada: bloque convertido en lambda sin invocar~~ RESUELTO (23-oct-2026, con permiso del usuario)
 
 Arreglado en `server/game/src/game/GameClient.kt:1505` con `run { }` (el bloque anónimo de `GameClient.java:9077`); `server/tools/audit/lambda-blocks.py` vigila ahora los bloques sueltos (era el único del servidor). E2E `sprint21 equip ring round trip` en verde. Texto original:

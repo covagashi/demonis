@@ -6287,8 +6287,7 @@ class CommandAdmin(player: Player) : AdminUser(player) {
                 }
             }
 
-            90, 89, 88, 87, 84, 82, 68, 67, 65, 63, 62, 55, 45, 40, 36 -> {
-            }
+            // CommandAdmin.java:6494-6509: estos `case` apilados comparten cuerpo con `default` ("Commande inutile")
             else -> {
             {
             }

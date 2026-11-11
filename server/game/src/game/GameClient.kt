@@ -516,7 +516,9 @@ class GameClient {
             'z' -> {
                 parseZonePacket(packet)
             }
-            'I', 'H' -> {
+            // GameClient.java:310-311: `case 'I': break;` va aparte del 'H' (antes `'I', 'H'` ejecutaba el cambio de personaje con "IS...")
+            'I' -> {}
+            'H' -> {
                 // 1.43.7 : "HS" = pide de switch personaje (askCharacterSwitchTicket).
                 // Se guarda el personaje y se expulsa el cliente — él deberá repasser por el login.
                 if (packet.length >= 2 && packet[1] == 'S') {

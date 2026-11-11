@@ -495,7 +495,7 @@ open class ObjectTemplate {
                     val Stat: MutableMap<Int, String> = HashMap<Int, String>()
                     when (this.getType()) {
 
-                        1, 2, 3, 4, 5, 6, 7 -> {
+                        1, 2, 3, 4, 5, 6, 7, 8 -> {  // ObjectTemplate.java:490-498: el case 8 comparte cuerpo
                             if( this.getStrTemplate() !="" || !StringUtils.isEmpty(this.getStrTemplate()) || !StringUtils.isBlank(this.getStrTemplate()) ){
                                 val splitted: List<String> = getStrTemplate().javaSplit(",")
                                 for (s in splitted) {
@@ -564,7 +564,7 @@ open class ObjectTemplate {
                 val Stat: MutableMap<Int, String> = HashMap<Int, String>()
                 when (getType()) {
 
-                    1, 2, 3, 4, 5, 6, 7 -> {
+                    1, 2, 3, 4, 5, 6, 7, 8 -> {  // ObjectTemplate.java:565-573: el case 8 comparte cuerpo
 
                         if( this.getStrTemplate() !="" || !StringUtils.isEmpty(this.getStrTemplate()) || !StringUtils.isBlank(this.getStrTemplate()) ) {
                             val splitted: List<String> = getStrTemplate().javaSplit(",")
@@ -641,7 +641,7 @@ open class ObjectTemplate {
                     val Stat: MutableMap<Int, String> = HashMap<Int, String>()
                     when (getType()) {
 
-                        1, 2, 3, 4, 5, 6, 7 -> {
+                        1, 2, 3, 4, 5, 6, 7, 8 -> {  // ObjectTemplate.java:647-655: el case 8 comparte cuerpo
                             if( this.getStrTemplate() !="" || !StringUtils.isEmpty(this.getStrTemplate()) || !StringUtils.isBlank(this.getStrTemplate()) ) {
                                 val splitted: List<String> = getStrTemplate().javaSplit(",")
                                 for (s in splitted) {
@@ -1103,7 +1103,7 @@ open class ObjectTemplate {
                     val Stat: MutableMap<Int, String> = HashMap<Int, String>()
                     when (this.getType()) {
 
-                        1, 2, 3, 4, 5, 6, 7 -> {
+                        1, 2, 3, 4, 5, 6, 7, 8 -> {  // ObjectTemplate.java:1120-1128: el case 8 comparte cuerpo
                             if( this.getStrTemplate() !="" || !StringUtils.isEmpty(this.getStrTemplate()) || !StringUtils.isBlank(this.getStrTemplate()) ){
                                 val splitted: List<String> = getStrTemplate().javaSplit(",")
                                 for (s in splitted) {

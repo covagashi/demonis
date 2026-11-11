@@ -138,7 +138,10 @@ fun Player.changeClasse(clase: Int): Boolean {
     for (sort in this._sorts.values) {
         var point = 0
         when (sort.level){
-            1, 2 -> {
+            // Player.java:7676-7680: el nivel 1 no devuelve puntos (`case 1: break`) y el 2 devuelve uno.
+            1 -> {
+            }
+            2 -> {
                 point =1
             }
             3 -> {

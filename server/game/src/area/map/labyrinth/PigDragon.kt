@@ -81,7 +81,7 @@ object PigDragon {
                 close(map, 306.toShort())
             262 -> {// Izquierda
                 when (map.id.toInt()) {
-                    9371, 9374, 9390, 9375, 9391, 9376, 9392, 9377, 9378, 9373, 9379, 9394 -> // alto
+                    9371, 9374, 9390, 9375, 9391, 9376, 9392, 9377, 9378, 9393, 9379, 9394 -> // alto (PigDragon.java:83-94: 9393, no 9373; el 9373 es "bas" en :97)
                         close(map, 248.toShort())
                     9373, 9385, 9386, 9388, 9389 -> // bajo
                         close(map, 277.toShort())

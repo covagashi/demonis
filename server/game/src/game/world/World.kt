@@ -2958,7 +2958,9 @@ fun getNextIDPrisme(): Int {
         val array = ArrayList<ObjectTemplate>()
         var boostdiff = 0
         when (fightdifficulty){
-            0, 1 ->
+            // World.java:3244-3245: `case 0: break;` (no comparte cuerpo con el 1; boostdiff se queda como estaba)
+            0 -> {}
+            1 ->
                 boostdiff = 5
             2 ->
                 boostdiff = 10
@@ -2979,7 +2981,9 @@ fun getNextIDPrisme(): Int {
         val level = level_
         var boostdiff = 1
         when (fightdifficulty){
-            0, 1 ->
+            // World.java:3244-3245: `case 0: break;` (no comparte cuerpo con el 1; boostdiff se queda como estaba)
+            0 -> {}
+            1 ->
                 boostdiff = 5
             2 ->
                 boostdiff = 10
@@ -3016,7 +3020,9 @@ fun getNextIDPrisme(): Int {
         val level = level_
         var boostdiff = 1
         when (fightdifficulty){
-            0, 1 ->
+            // World.java:3244-3245: `case 0: break;` (no comparte cuerpo con el 1; boostdiff se queda como estaba)
+            0 -> {}
+            1 ->
                 boostdiff = 5
             2 ->
                 boostdiff = 10
