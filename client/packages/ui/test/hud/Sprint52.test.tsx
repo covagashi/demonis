@@ -149,4 +149,48 @@ describe("sprint 52: cinemáticas (T2, H29)", () => {
     if (video !== null && video !== undefined) fireEvent.ended(video);
     expect(onEnd).toHaveBeenCalledTimes(2);
   });
+
+  it("sprint 53 (E13): paints SUB.<id>.<n> over the video by frame, with line breaks", async () => {
+    const { CinematicOverlay } = await import("../../src/hud/CinematicOverlay");
+    const texts: Record<number, string> = {
+      1: "En este Mundo, existen 6 talismanes\nque encierran poder.",
+      2: "",
+      3: "Encuentra los Dofus",
+    };
+    render(
+      <CinematicOverlay
+        src="/assets/cinematics/8.mp4"
+        onEnd={vi.fn()}
+        subtitles={{
+          fps: 20,
+          spans: [
+            { n: 1, from: 1, to: 20 },
+            { n: 2, from: 21, to: 40 },
+            { n: 3, from: 10, to: 30, center: true },
+          ],
+          text: (n) => texts[n] ?? null,
+        }}
+      />,
+    );
+    const video = screen.getByTestId("cinematic").querySelector("video");
+    const at = async (seconds: number): Promise<void> => {
+      Object.defineProperty(video, "currentTime", {
+        value: seconds,
+        configurable: true,
+      });
+      await act(async () => {
+        await new Promise((r) => setTimeout(r, 40));
+      });
+    };
+    await at(0.5);
+    expect(screen.getByTestId("cinematic-subtitle").textContent).toBe(texts[1]);
+    // El fotograma 21 (1 s) es del subtítulo 2, que está vacío: nada que pintar.
+    expect(screen.getByTestId("cinematic-title").textContent).toBe(texts[3]);
+    await at(1.05);
+    expect(screen.queryByTestId("cinematic-subtitle")).toBeNull();
+    // El campo del centro vive a la vez que el del pie (fotogramas 10 a 30).
+    expect(screen.getByTestId("cinematic-title").textContent).toBe(texts[3]);
+    await at(5);
+    expect(screen.queryByTestId("cinematic-subtitle")).toBeNull();
+  });
 });

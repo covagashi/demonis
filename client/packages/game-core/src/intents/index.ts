@@ -158,6 +158,7 @@ import {
   inviteToGuildIntent,
   kickFromGuildIntent,
   openGuildTabIntent,
+  placeCollectorIntent,
   refuseGuildInviteIntent,
   removeCollectorIntent,
   requestGuildInfoIntent,
@@ -411,6 +412,7 @@ export type {
   OpenNpcShopIntent,
   PartyInviteIntent,
   PassTurnIntent,
+  PlaceCollectorIntent,
   QuickSetCreateIntent,
   QuickSetDeleteIntent,
   QuickSetEquipIntent,
@@ -537,6 +539,7 @@ const INTENT_REGISTRY: Record<Intent["type"], true> = {
   teleportGuildFarm: true,
   teleportGuildHouse: true,
   removeCollector: true,
+  placeCollector: true,
   defendCollector: true,
   openGuildTab: true,
   houseGuild: true,
@@ -946,6 +949,8 @@ export function handleIntent(
       return teleportGuildFarmIntent(state, intent, now);
     case "teleportGuildHouse":
       return teleportGuildHouseIntent(state, intent, now);
+    case "placeCollector":
+      return placeCollectorIntent(state, intent, now);
     case "removeCollector":
       return removeCollectorIntent(state, intent, now);
     case "defendCollector":

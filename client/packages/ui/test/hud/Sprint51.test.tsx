@@ -161,4 +161,23 @@ describe("sprint 51: ilustración del turno (resto de H50)", () => {
       "/a/mini/10.webp",
     );
   });
+
+  it("sprint 53 (E12): when the portrait fails too it falls back to the initials", () => {
+    render(
+      <TurnIllustration
+        name="Dcuno"
+        level={42}
+        team={0}
+        artwork="/a/big/10.webp"
+        portrait="/a/mini/10.webp"
+      />,
+    );
+    const root = screen.getByRole("status", { name: "Turno de Dcuno" });
+    const first = root.querySelector("img");
+    if (first !== null) fireEvent.error(first);
+    const second = root.querySelector("img");
+    if (second !== null) fireEvent.error(second);
+    expect(root.querySelector("img")).toBeNull();
+    expect(root.textContent).toContain("Dc");
+  });
 });

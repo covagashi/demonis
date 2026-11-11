@@ -11,10 +11,11 @@ import type {
   LangData,
   SessionState,
 } from "@dc/game-core";
-import { type ReactElement, useEffect } from "react";
+import { type ReactElement, useEffect, useState } from "react";
 
 import { Button } from "../../components/Button";
 import { Window } from "../../components/Window";
+import { formatDuration } from "../../fight/shared/resultParts";
 import { t } from "../../i18n";
 import { monsterName } from "../hdv/hdvText";
 import styles from "./FightsWindow.module.css";
@@ -25,6 +26,8 @@ export interface FightsWindowProps {
   lang: LangData;
   onIntent: (intent: Intent) => IntentResult;
   onClose: () => void;
+  /** Reloj local en ms (para la duración de las peleas); por omisión `Date.now`. */
+  now?: () => number;
 }
 
 type FightListEntry = NonNullable<
@@ -42,11 +45,14 @@ function FightRow({
   state,
   lang,
   onIntent,
+  serverMs,
 }: {
   fight: FightListEntry;
   state: SessionState;
   lang: LangData;
   onIntent: (intent: Intent) => IntentResult;
+  /** Hora del servidor (escala de `BT`) o `null` si aún no ha llegado. */
+  serverMs: number | null;
 }): ReactElement {
   const scene = state.world.mapScene;
   const flag = scene.fightFlags.get(fight.id);
@@ -58,7 +64,9 @@ function FightRow({
         <small>
           {fight.startedAt === null
             ? t("fights.placement")
-            : t("fights.started")}
+            : serverMs === null
+              ? t("fights.started")
+              : `${t("fights.started")} · ${formatDuration(serverMs - fight.startedAt)}`}
         </small>
       </div>
       <div className={styles.teams}>
@@ -131,11 +139,25 @@ export function FightsWindow({
   lang,
   onIntent,
   onClose,
+  now = Date.now,
 }: FightsWindowProps): ReactElement {
   // biome-ignore lint/correctness/useExhaustiveDependencies: se pide al abrir
   useEffect(() => {
     onIntent({ type: "listFights" });
+    // Sin `BT` no hay duración: se pide la hora (como mucho un `BD` por minuto).
+    if (state.world.serverTime.offsetMs === null) {
+      onIntent({ type: "requestServerTime" });
+    }
   }, []);
+  // Sprint 53 (H82): `fL` trae el inicio con el desfase de zona del servidor, igual que `BT`; el
+  // Flash resta ambos (`Fights.as:83-86`). Se refresca cada segundo mientras la ventana esté abierta.
+  const [, setTick] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setTick((n) => n + 1), 1000);
+    return () => clearInterval(id);
+  }, []);
+  const offset = state.world.serverTime.offsetMs;
+  const serverMs = offset === null ? null : now() + offset;
   const list = state.world.mapScene.fightList;
   return (
     <Window
@@ -168,6 +190,7 @@ export function FightsWindow({
               state={state}
               lang={lang}
               onIntent={onIntent}
+              serverMs={serverMs}
             />
           ))}
         </ul>

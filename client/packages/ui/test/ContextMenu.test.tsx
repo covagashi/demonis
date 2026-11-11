@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { type ReactElement, useEffect } from "react";
@@ -74,5 +76,15 @@ describe("ContextMenu", () => {
     expect(onTalk).toHaveBeenCalledTimes(1);
     await flush();
     expect(screen.queryByRole("menu")).toBeNull();
+  });
+
+  it("sprint 53 (E9): the popup never grows past the viewport and scrolls", () => {
+    const css = readFileSync(
+      join(__dirname, "../src/components/ContextMenu/ContextMenu.module.css"),
+      "utf8",
+    );
+    const popup = /\.popup\s*\{([^}]*)\}/u.exec(css)?.[1] ?? "";
+    expect(popup).toMatch(/max-height:\s*var\(--available-height/u);
+    expect(popup).toMatch(/overflow-y:\s*auto/u);
   });
 });

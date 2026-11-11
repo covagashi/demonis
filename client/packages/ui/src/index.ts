@@ -165,6 +165,7 @@ export type {
   ChatLogProps,
   ChatPanelProps,
   CinematicOverlayProps,
+  CinematicSubtitles,
   CompanionBadgeProps,
   CompanionBadgeSign,
   FrigostSearchButtonProps,

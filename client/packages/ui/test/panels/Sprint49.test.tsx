@@ -185,6 +185,75 @@ describe("sprint 49: pestañas del gremio", () => {
     });
   });
 
+  it("sprint 53 (H84): hires a collector after the cost confirmation", () => {
+    const onIntent = vi.fn<(i: Intent) => IntentResult>(ok);
+    const base = guildState({
+      collectors: { current: 0, max: 2, cost: 1100, list: [], receivedAt: 0 },
+    });
+    const withKamas = (kamas: number): SessionState => ({
+      ...base,
+      inventory: { ...base.inventory, kamas },
+    });
+    const { unmount } = render(
+      <WindowManager store={memoryStore()}>
+        <ContextMenuProvider>
+          <GuildPanel
+            state={withKamas(500)}
+            onIntent={onIntent}
+            tabRequest={{ tab: "collectors", seq: 1 }}
+            onClose={() => {}}
+          />
+        </ContextMenuProvider>
+      </WindowManager>,
+    );
+    // Sin kamas: aviso de error y nada que mandar (`TaxCollectorsViewer.as:51-78`).
+    fireEvent.click(
+      screen.getByRole("button", { name: "Poner un recaudador" }),
+    );
+    expect(
+      screen.getByText("No tienes suficientes kamas para poner un recaudador."),
+    ).toBeTruthy();
+    expect(onIntent).not.toHaveBeenCalledWith({ type: "placeCollector" });
+    unmount();
+    wrap(
+      <GuildPanel
+        state={withKamas(5000)}
+        onIntent={onIntent}
+        tabRequest={{ tab: "collectors", seq: 1 }}
+        onClose={() => {}}
+      />,
+    );
+    fireEvent.click(
+      screen.getByRole("button", { name: "Poner un recaudador" }),
+    );
+    const dialog = screen.getByRole("dialog", { name: "Poner un recaudador" });
+    expect(dialog.textContent).toContain("1.100 kamas");
+    fireEvent.click(
+      within(dialog).getByRole("button", { name: "Poner un recaudador" }),
+    );
+    expect(onIntent).toHaveBeenCalledWith({ type: "placeCollector" });
+  });
+
+  it("sprint 53 (H84): the hire button is off without the right or without room", () => {
+    const base = guildState({
+      collectors: { current: 2, max: 2, cost: 1100, list: [], receivedAt: 0 },
+    });
+    wrap(
+      <GuildPanel
+        state={base}
+        onIntent={vi.fn<(i: Intent) => IntentResult>(ok)}
+        tabRequest={{ tab: "collectors", seq: 1 }}
+        onClose={() => {}}
+      />,
+    );
+    const button = screen.getByRole("button", { name: "Poner un recaudador" });
+    expect(button.getAttribute("aria-disabled")).toBe("true");
+    fireEvent.click(button);
+    expect(
+      screen.queryByRole("dialog", { name: "Poner un recaudador" }),
+    ).toBeNull();
+  });
+
   it("lists farms and houses and teleports with Ir", () => {
     const onIntent = vi.fn<(i: Intent) => IntentResult>(ok);
     const state = guildState({

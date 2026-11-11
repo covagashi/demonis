@@ -36,7 +36,12 @@ export const ACTOR_LANG_FAMILIES: readonly string[] = [
 export const PREGAME_LANG_FAMILIES: readonly string[] = ["servers", "classes"];
 
 /** Familias del HUD (sprint 16): mapas (zona, coordenadas y minimapa) y hechizos (nombres). */
-export const HUD_LANG_FAMILIES: readonly string[] = ["maps", "spells"];
+export const HUD_LANG_FAMILIES: readonly string[] = [
+  "maps",
+  "spells",
+  // Subtítulos de las cinemáticas (`SUB.<id>.<n>`, sprint 53 E13).
+  "subtitles",
+];
 
 /** Familias de los paneles del personaje (sprint 21): textos de efectos (hechizos y objetos). */
 export const CHARACTER_LANG_FAMILIES: readonly string[] = [
