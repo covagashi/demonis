@@ -10,7 +10,13 @@ import {
 
 import { t } from "../../i18n";
 import { useUiScale } from "../../scale";
-import { centeredPosition, clampWindowPosition, type Point } from "./geometry";
+import {
+  centeredPosition,
+  clampWindowPosition,
+  dragWindowPosition,
+  fitWindowPosition,
+  type Point,
+} from "./geometry";
 import styles from "./Window.module.css";
 import { useWindowManager } from "./WindowManager";
 
@@ -71,17 +77,27 @@ export function Window({
   const moved = useRef(false);
   const saved = manager.layout[id];
   const [pos, setPos] = useState<Point>(() =>
-    clampWindowPosition(
-      saved ?? initialPosition ?? centeredPosition(width, height ?? 0),
+    fitWindowPosition(
+      clampWindowPosition(
+        saved ?? initialPosition ?? centeredPosition(width, height ?? 0),
+        width,
+      ),
       width,
+      height ?? 0,
     ),
   );
 
   // La posición guardada puede llegar después del montaje (lectura asíncrona del almacén).
   useEffect(() => {
     if (saved !== undefined && !moved.current)
-      setPos(clampWindowPosition(saved, width));
-  }, [saved, width]);
+      setPos(
+        fitWindowPosition(
+          clampWindowPosition(saved, width),
+          width,
+          height ?? 0,
+        ),
+      );
+  }, [saved, width, height]);
 
   const { register } = manager;
   useEffect(() => register(id, () => onCloseRef.current()), [register, id]);
@@ -104,13 +120,16 @@ export function Window({
     const start = { x: event.clientX, y: event.clientY };
     const origin = pos;
     let last = origin;
+    // Alto real en unidades lógicas (las ventanas de alto automático no lo traen en `height`).
+    const measured = (rootRef.current?.offsetHeight ?? 0) / scale;
     const move = (e: PointerEvent): void => {
-      last = clampWindowPosition(
+      last = dragWindowPosition(
         {
           x: origin.x + (e.clientX - start.x) / scale,
           y: origin.y + (e.clientY - start.y) / scale,
         },
         width,
+        height ?? measured,
       );
       moved.current = true;
       setPos(last);

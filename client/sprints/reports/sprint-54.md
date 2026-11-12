@@ -166,10 +166,11 @@ y con el tiempo por defecto fallaron por el límite de 5 s pruebas de rendimient
   `dctest9`), y esos dos tests la usan: `sprint03` y `sprint04` dan 9 de 9 contra el Docker. Tests del bot: 121 de 121.
 - **Equipos modestos**: medir los fps del mundo en el modo bajo con la capa nueva (hace falta el equipo de pocas prestaciones).
 - **Firefox y Safari a mano** (`docs/qa-release.md`).
-- **Ventanas sobre el HUD**: las ventanas de la derecha cubren la columna de botones y el grupo de sistema (el inventario por defecto, por
-  ejemplo), de modo que el mismo botón no las cierra. Es el contrato (las ventanas no cambian de sitio) y se cierran con su «Cerrar» o su
-  atajo; si se quiere evitar, bastaría limitar el área de arrastre y de colocación inicial de las ventanas a 1280 menos 76. Decisión del
-  usuario.
+- **Ventanas sobre el HUD**: resuelto (decisión del usuario, 12-nov: «como mejor veas»). Las ventanas se abren y se arrastran
+  dentro de una zona segura sin la columna de botones (76 a la derecha) ni la barra (86 abajo): `fitWindowPosition` y
+  `dragWindowPosition` en `packages/ui/src/components/Window/geometry.ts`. Por la izquierda pueden seguir saliendo en parte del lienzo;
+  el retrato puede quedar debajo de las ventanas de la izquierda (la Ficha ya muestra sus datos). 15 capturas de ventanas regeneradas
+  y revisadas.
 - **`MapTitle` con `fight`**: el componente conserva la pastilla «En combate» (y su historia de Ladle) aunque la app ya no la usa desde la T7.
   Se puede borrar en el sprint 55.
 - **Franjas del `Backdrop` con mapas pequeños**: arreglado en `906d9a47`. La copia se toma del rectángulo del mapa (`camera.maskRect()`),

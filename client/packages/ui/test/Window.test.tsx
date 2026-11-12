@@ -8,6 +8,11 @@ import {
   Window,
   WindowManager,
 } from "../src/components/Window";
+import {
+  fitWindowPosition,
+  HUD_SAFE_BOTTOM,
+  HUD_SAFE_RIGHT,
+} from "../src/components/Window/geometry";
 
 function fakeStore(
   initial?: unknown,
@@ -55,6 +60,28 @@ function Closable({
 }
 
 describe("Window", () => {
+  it("Window: opens and drags inside the HUD safe area (sprint 54)", () => {
+    // La columna de botones (76 a la derecha) y la barra (86 abajo) quedan libres.
+    expect(fitWindowPosition({ x: 1000, y: 600 }, 300, 200)).toEqual({
+      x: 1280 - HUD_SAFE_RIGHT - 300,
+      y: 800 - HUD_SAFE_BOTTOM - 200,
+    });
+    expect(fitWindowPosition({ x: -40, y: -10 }, 300, 200)).toEqual({
+      x: 0,
+      y: 0,
+    });
+    // Más grande que la zona: arriba a la izquierda.
+    expect(fitWindowPosition({ x: 300, y: 300 }, 1250, 780)).toEqual({
+      x: 0,
+      y: 0,
+    });
+    // Alto desconocido: solo la cabecera cuenta.
+    expect(fitWindowPosition({ x: 10, y: 790 }, 300)).toEqual({
+      x: 10,
+      y: 800 - HUD_SAFE_BOTTOM,
+    });
+  });
+
   it("Window: drag keeps header inside canvas", () => {
     expect(clampWindowPosition({ x: -1000, y: -50 }, 300)).toEqual({
       x: -260,
@@ -82,9 +109,10 @@ describe("Window", () => {
     drag(header, [150, 110], [150 - 2000, 110 - 2000]);
     expect(dialog.style.left).toBe("calc(-260 * var(--u))");
     expect(dialog.style.top).toBe("calc(0 * var(--u))");
+    // Sprint 54: no entra en la columna de la derecha (76) ni en la barra de abajo (86).
     drag(header, [0, 0], [5000, 5000]);
-    expect(dialog.style.left).toBe("calc(1240 * var(--u))");
-    expect(dialog.style.top).toBe("calc(762 * var(--u))");
+    expect(dialog.style.left).toBe("calc(904 * var(--u))");
+    expect(dialog.style.top).toBe("calc(676 * var(--u))");
   });
 
   it("Window: persists position under ui.layout", async () => {

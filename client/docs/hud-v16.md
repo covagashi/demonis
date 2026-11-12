@@ -17,7 +17,8 @@ móvil y mando, opcional con ratón.
 - Todo el HUD va en la capa `--z-hud` que deja pasar los clics salvo en sus piezas
   (`GameLayout.module.css`, `.overlay > * > * { pointer-events: auto }`). Ninguna pieza nueva puede ser
   un contenedor a pantalla completa que capture el ratón.
-- Las ventanas (`--z-window`) no cambian de sitio.
+- Las ventanas (`--z-window`) se abren y se arrastran dentro de una zona segura sin la columna de botones (76 a la derecha) ni la
+  barra (86 abajo); ver `fitWindowPosition` y `dragWindowPosition` en `packages/ui/src/components/Window/geometry.ts`.
 - Unidades: siempre `calc(N * var(--u))` con N en px lógicos de la maqueta; colores, solo tokens.
 
 ## 2. Estilo
