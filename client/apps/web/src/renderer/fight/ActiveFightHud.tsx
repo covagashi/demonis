@@ -15,7 +15,6 @@ import {
   selectPlayedFighter,
   selectPlayedId,
   selectPlayedTeam,
-  selectTimeline,
   selectTurnDurationMs,
 } from "@dc/game-core";
 import {
@@ -40,12 +39,13 @@ import { useCenterText } from "./centerText";
 import {
   buffCounts,
   challengeInfo,
-  effectChips,
   fighterTooltipData,
-  portraitUrl,
+  timelinePortraits,
+  timelineRows,
 } from "./fighterData";
 import { openFighterInfo } from "./fighterInfoStore";
 import { fightCommands, useFightUi } from "./fightUi";
+import { forgetRound, observeRound } from "./roundCounter";
 import { resetTacticMode } from "./tacticStore";
 
 const selectState = (s: SessionState | null): SessionState | null => s;
@@ -80,8 +80,9 @@ export function ActiveFightHud({
     [send, sessionId, now],
   );
 
+  // En la colocación aún no hay `GTL`: la línea enseña a los luchadores por equipos (T7).
   const rows = useMemo(
-    () => (state === null ? [] : selectTimeline(state, lang)),
+    () => (state === null ? [] : timelineRows(state, lang)),
     [state, lang],
   );
   const counts = useMemo(
@@ -89,7 +90,8 @@ export function ActiveFightHud({
     [state, lang],
   );
   const portrait = useCallback(
-    (row: Parameters<typeof portraitUrl>[1]) => portraitUrl(assetsBaseUrl, row),
+    (row: Parameters<typeof timelinePortraits>[1]) =>
+      timelinePortraits(assetsBaseUrl, row),
     [assetsBaseUrl],
   );
 
@@ -102,6 +104,13 @@ export function ActiveFightHud({
   useEffect(() => {
     if (sessionId !== null && !inFight) resetTacticMode(sessionId);
   }, [sessionId, inFight]);
+
+  // «Ronda N» (T7): la cuenta se olvida al acabar la pelea.
+  const scene = fight === null ? null : `${sessionId}|${fight.fightKey}`;
+  useEffect(() => {
+    if (scene === null) return;
+    return () => forgetRound(scene);
+  }, [scene]);
 
   // Sprint 47 (H70): una línea en el chat cuando un reto se cumple (`GdOK`) o falla (`GdKO`).
   const challengeStatus = useRef(new Map<string, string>());
@@ -139,37 +148,10 @@ export function ActiveFightHud({
     [...fight.fighters.values()].some(
       (f) => !f.dead && f.kind === "player" && f.id !== playedId && !f.ready,
     );
-  const names = new Map(rows.map((r) => [r.id, r.name]));
-
-  let centerText: string | null = center?.text ?? null;
-  let centerTone: "mine" | "neutral" = center?.tone ?? "mine";
-  if (
-    centerText === null &&
-    fight.phase === "placement" &&
-    !fight.spectator &&
-    !ready &&
-    fight.myTeam !== null
-  ) {
-    // Las casillas propias son siempre azules (maqueta v10; `placementStyle` de `@dc/world`).
-    centerText = t("fight.placement.hintBlue");
-    centerTone = "mine";
-  }
-
-  // Retos (`Gd`) con su objetivo: la colocación y, desde el sprint 47 (H70), el turno. El objetivo
-  // lleva su nivel y el icono sale del lang (sprint 50, H43; `FightChallengeData.as`).
-  const levels = new Map(rows.map((r) => [r.id, r.level]));
-  const challengeInfoOf = (type: number) => {
-    const challenge = fight.challenges.find((c) => c.type === type);
-    const id = challenge?.targetId ?? null;
-    const name = id === null ? undefined : names.get(id);
-    const target =
-      id === null || name === undefined
-        ? null
-        : t("fight.challenge.target", { name, level: levels.get(id) ?? 0 });
-    return challengeInfo(lang, type, target, assetsBaseUrl);
-  };
-  const showChallengeTarget = (type: number) =>
-    run({ type: "fightChallengeTarget", challengeType: type });
+  // Sprint 54 (T7): el aviso «Colócate en una casilla azul» lo da ahora el aviso contextual sobre
+  // la casilla (`FightHintLayer`); el texto central queda para «¡Que empiece!» y «¡Te toca!».
+  const centerText: string | null = center?.text ?? null;
+  const centerTone: "mine" | "neutral" = center?.tone ?? "mine";
   const placement: FightHudProps["placement"] =
     fight.phase === "placement"
       ? {
@@ -181,8 +163,6 @@ export function ActiveFightHud({
           ready,
           waiting,
           now,
-          challengeInfo: challengeInfoOf,
-          onShowChallengeTarget: showChallengeTarget,
           onReady: (next) => run({ type: "fightReady", ready: next }),
           onLeave: () => run({ type: "leaveFight" }),
           options: {
@@ -196,17 +176,31 @@ export function ActiveFightHud({
   const turn = fight.turn;
   // Acotada a 60000 ms en un solo sitio (`selectTurnDurationMs`; `GTS<id>|1662832157`).
   const turnDurationMs = selectTurnDurationMs(state);
+  const ownTeam = selectPlayedTeam(state);
+  const round = observeRound({
+    scene: `${state.sessionId}|${fight.fightKey}`,
+    phase: fight.phase,
+    turnSerial: fight.turnSerial,
+    actorId: turn?.actorId ?? null,
+    turnOrder: fight.turnOrder,
+  });
   const timeline: FightHudProps["timeline"] =
-    fight.phase === "placement"
+    rows.length === 0
       ? null
       : {
           rows,
+          label:
+            fight.phase === "placement"
+              ? t("fight.turn.placement")
+              : round === null
+                ? t("fight.timeline.fight")
+                : t("fight.timeline.round", { round }),
           turnStartedAt: turn?.startedAt ?? null,
           turnDurationMs,
           now,
           buffCounts: counts,
           portrait,
-          ownTeam: selectPlayedTeam(state),
+          ownTeam,
           // Sprint 50 (H42): con un hechizo elegido apunta al luchador; si no, centra la cámara y
           // abre su ficha (`TimelineItem.onRelease`). El ratón encima enseña su ficha flotante.
           onSelect: (id) => {
@@ -217,17 +211,29 @@ export function ActiveFightHud({
           onHover: (id) => fightCommands.hoverFighter(id),
         };
 
+  const currentRow = rows.find((r) => r.current);
   const controls: FightHudProps["controls"] =
-    fight.phase === "active" && !fight.spectator
+    fight.phase === "active"
       ? {
-          myTurn: selectIsMyTurn(state),
+          myTurn: !fight.spectator && selectIsMyTurn(state),
           passing: state.pending.fight.passQueued,
           turnStartedAt: turn?.startedAt ?? null,
           turnDurationMs,
           now,
-          weaponActive: ui.mode.kind === "weapon",
+          current:
+            currentRow === undefined
+              ? null
+              : {
+                  name: currentRow.hidden ? "?" : currentRow.name,
+                  side:
+                    ownTeam === null
+                      ? null
+                      : currentRow.team === ownTeam
+                        ? "own"
+                        : "rival",
+                },
+          spectator: fight.spectator,
           onPassTurn: () => fightCommands.passTurn(),
-          onWeapon: () => fightCommands.toggleWeapon(),
         }
       : null;
 
@@ -243,26 +249,16 @@ export function ActiveFightHud({
       key={state.sessionId}
       sessionId={state.sessionId}
       phase={fight.phase}
-      challenges={{
-        challenges: fight.challenges,
-        challengeInfo: challengeInfoOf,
-        onShowTarget: showChallengeTarget,
-      }}
       placement={placement}
       timeline={timeline}
       centerText={centerText}
       centerTone={centerTone}
       controls={controls}
       {...(options === undefined ? {} : { options })}
-      effects={playedId === null ? [] : effectChips(state, lang, playedId)}
       {...(fight.spectator
         ? {}
         : { onLeave: () => run({ type: "leaveFight" }) })}
-      tooltip={
-        tooltipData === null || hover === null
-          ? null
-          : { data: tooltipData, screen: hover.screen }
-      }
+      tooltip={tooltipData === null ? null : { data: tooltipData }}
     />
   );
 }

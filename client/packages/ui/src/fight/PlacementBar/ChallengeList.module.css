@@ -1,0 +1,206 @@
+.challenges {
+  display: flex;
+  gap: calc(6 * var(--u));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.challengeBox {
+  position: relative;
+}
+
+.challenge {
+  position: relative;
+  display: grid;
+  padding: 0;
+  cursor: pointer;
+  place-items: center;
+  width: calc(40 * var(--u));
+  height: calc(40 * var(--u));
+  overflow: hidden;
+  background: var(--c-parch-100);
+  border: var(--bw-2) solid var(--c-wood-600);
+  border-radius: calc(9 * var(--u));
+  box-shadow: var(--shadow-raised);
+}
+
+.challenge[data-status="ok"] {
+  border-color: var(--c-ok);
+}
+
+.challenge[data-status="ko"] {
+  border-color: var(--c-danger);
+  opacity: 0.6;
+}
+
+.challengeIcon {
+  width: calc(32 * var(--u));
+  height: calc(32 * var(--u));
+  object-fit: contain;
+}
+
+.challenge:hover,
+.challenge[aria-expanded="true"] {
+  filter: brightness(1.08);
+}
+
+.viewer {
+  position: absolute;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: calc(230 * var(--u));
+  padding: var(--space-3);
+  color: var(--c-text);
+  background: var(--c-parch-50);
+  border: var(--bw-3) solid var(--c-wood-600);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-popover);
+}
+
+.challengeBox[data-viewer="below"] .viewer {
+  top: calc(46 * var(--u));
+}
+
+.challengeBox[data-viewer="above"] .viewer {
+  bottom: calc(46 * var(--u));
+}
+
+.viewerHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.viewerTitle {
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+}
+
+.viewerClose {
+  padding: 0 var(--space-1);
+  font-size: var(--fs-m);
+  line-height: 1;
+  color: var(--c-text-muted);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.viewerName {
+  font-size: var(--fs-m);
+}
+
+.viewerText {
+  margin: 0;
+  font-size: var(--fs-s);
+}
+
+.viewerBonus {
+  display: flex;
+  gap: var(--space-4);
+  margin: 0;
+  font-size: var(--fs-s);
+}
+
+.viewerBonus dt {
+  color: var(--c-text-muted);
+}
+
+.viewerBonus dd {
+  margin: 0;
+  font-weight: var(--fw-bold);
+}
+
+.viewerStatus {
+  margin: 0;
+  font-size: var(--fs-s);
+}
+
+.viewerStatus[data-status="ok"] {
+  color: var(--c-ok);
+}
+
+.viewerStatus[data-status="ko"] {
+  color: var(--c-danger);
+}
+
+.challengeInitials {
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  color: var(--c-wood-600);
+}
+
+/* Sprint 54 (maqueta v16b, `.cards .chip`): el reto como chip de la columna de estado. */
+.challengeBox[data-variant="chip"] .challenges {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.chip {
+  display: flex;
+  gap: calc(8 * var(--u));
+  align-items: center;
+  padding: calc(5 * var(--u)) calc(6 * var(--u)) calc(5 * var(--u))
+    calc(10 * var(--u));
+  font-family: var(--font-ui);
+  font-size: var(--fs-s);
+  color: var(--c-parch-50);
+  white-space: nowrap;
+  cursor: pointer;
+  background: var(--c-hud-glass);
+  border: var(--bw-1) solid var(--c-hud-line);
+  border-radius: calc(16 * var(--u));
+}
+
+.chip:hover,
+.chip[aria-expanded="true"] {
+  background: var(--c-hud-slot);
+}
+
+.chip[data-status="ok"] {
+  border-color: var(--c-ok);
+}
+
+.chip[data-status="ko"] {
+  border-color: var(--c-hp-ring-light);
+  opacity: 0.7;
+}
+
+.chipIcon {
+  display: grid;
+  place-items: center;
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+  overflow: hidden;
+  background: var(--c-parch-100);
+  border-radius: calc(5 * var(--u));
+}
+
+.chipIcon .challengeIcon {
+  width: calc(18 * var(--u));
+  height: calc(18 * var(--u));
+}
+
+.chipIcon .challengeInitials {
+  font-size: calc(8 * var(--u));
+}
+
+.chipBonus {
+  padding: calc(2 * var(--u)) calc(8 * var(--u));
+  font-size: var(--fs-xs);
+  color: var(--c-white);
+  background: var(--c-accent);
+  border-radius: calc(10 * var(--u));
+}
+
+.chip[data-status="ko"] .chipBonus {
+  background: var(--c-wood-800);
+}
+
+.challengeBox[data-variant="chip"] .viewer {
+  top: calc(36 * var(--u));
+}

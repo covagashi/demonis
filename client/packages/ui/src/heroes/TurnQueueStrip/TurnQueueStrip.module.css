@@ -1,11 +1,11 @@
 /*
- * Cola de turnos del equipo (sprint 20, T11 paso 4): 32 de alto, centrada arriba del mundo, con el
- * fondo de la línea de turnos de la pelea (`--c-wood-950-70`, maqueta v10). Va en la capa de
- * pelea, que no recibe el ratón: solo los retratos lo reciben.
+ * Cola de turnos del equipo (sprint 20, T11 paso 4): 32 de alto, centrada en el mundo bajo la línea
+ * de turnos y «¡Te toca!» (sprint 54, T7: `top 150`). Va en la capa de pelea, que no recibe el
+ * ratón: solo los retratos lo reciben.
  */
 .strip {
   position: absolute;
-  top: var(--space-2);
+  top: calc(150 * var(--u));
   left: 50%;
   display: flex;
   align-items: center;

@@ -1,16 +1,23 @@
 /**
- * Botón de opciones de pelea (sprint 18, T6): cuadrado de 34, con una casilla «Modo criaturas»
- * (`combat.creaturesMode`: activa 1, apaga 0; el umbral fino está en Opciones), «Modo táctico» (sprint 34, T3:
- * `tacticStore`) y otra con el modo del resultado.
- * Va en el hueco `options` de `FightHud` (T5), junto a la bandera «Abandonar». Solo se ve en pelea.
- * Sprint 50 (H43): a su izquierda, «Enseñar una celda» (`FightOptionButtons._btnFlag`, atajo
- * `showCell`), salvo al espectador.
+ * Botones cuadrados de la pelea (sprint 54, T7; maqueta v16b `.fx .sq`), al final de la fila de
+ * «Abandonar» (hueco `options` de `FightHud`): modo táctico (sprint 34, `tacticStore`), rejilla
+ * (`display.showGrid`), información de los luchadores (la ficha del sprint 50, H42, del jugado; solo
+ * en el turno), «Enseñar una celda» (sprint 50, H43: `FightOptionButtons._btnFlag`, atajo `showCell`,
+ * salvo al espectador) y el último, «Opciones del combate», con lo menos usado en un desplegable:
+ * modo criaturas (`combat.creaturesMode`: activa 1, apaga 0; el umbral fino está en Opciones),
+ * jugadores en transparencia (`display.transparentPlayers`), bloquear espectadores (solo quien lanzó
+ * la pelea, sprint 53 H74) y el resultado compacto. Solo se ve en pelea.
  */
 
-import { type SessionState, selectIsFightInitiator } from "@dc/game-core";
+import {
+  type SessionState,
+  selectIsFightInitiator,
+  selectPlayedId,
+} from "@dc/game-core";
 import {
   Checkbox,
   Dialog,
+  FightSquareButton,
   registerShortcutHandler,
   setSetting,
   t,
@@ -21,6 +28,11 @@ import {
 import { type ReactElement, useEffect, useRef, useState } from "react";
 
 import styles from "./FightOptionsButton.module.css";
+import {
+  closeFighterInfo,
+  openFighterInfo,
+  useFighterInfo,
+} from "./fighterInfoStore";
 import { fightCommands, useFightUi } from "./fightUi";
 import {
   resetTacticMode,
@@ -31,6 +43,8 @@ import {
 const selectInFight = (s: SessionState | null): boolean => s?.fight != null;
 const selectSpectator = (s: SessionState | null): boolean =>
   s?.fight?.spectator ?? false;
+const selectActive = (s: SessionState | null): boolean =>
+  s?.fight?.phase === "active";
 /** Quien lanzó la pelea y no mira (sprint 53, H74): el único al que el servidor atiende `fS`. */
 const selectCanBlockSpectators = (s: SessionState | null): boolean =>
   s !== null && selectIsFightInitiator(s);
@@ -38,17 +52,30 @@ const selectCanBlockSpectators = (s: SessionState | null): boolean =>
 const selectSpectatorsAllowed = (s: SessionState | null): boolean =>
   s?.fight?.options.spectators ?? true;
 const selectSessionId = (s: SessionState | null): string => s?.sessionId ?? "";
+/** Ficha que abre «Información de los luchadores»: la del jugado o, al espectador, la del turno. */
+const selectInfoTarget = (s: SessionState | null): number | null =>
+  s === null
+    ? null
+    : (selectPlayedId(s) ??
+      s.fight?.turn?.actorId ??
+      s.fight?.turnOrder[0] ??
+      null);
 
 export function FightOptionsButton(): ReactElement | null {
   const inFight = useActiveSession(selectInFight);
   const spectator = useActiveSession(selectSpectator);
+  const active = useActiveSession(selectActive);
   const flagMode = useFightUi().mode.kind === "flag";
   const sessionId = useActiveSession(selectSessionId);
   const canBlockSpectators = useActiveSession(selectCanBlockSpectators);
   const spectatorsAllowed = useActiveSession(selectSpectatorsAllowed);
+  const infoTarget = useActiveSession(selectInfoTarget);
+  const infoOpen = useFighterInfo(sessionId) !== null;
   const send = useActiveSessionDo();
   const [confirmBlock, setConfirmBlock] = useState(false);
-  const { creaturesMode, lightEndFight } = useSettings().combat;
+  const settings = useSettings();
+  const { creaturesMode, lightEndFight } = settings.combat;
+  const { showGrid, transparentPlayers } = settings.display;
   const tactic = useTacticMode(sessionId);
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -91,53 +118,67 @@ export function FightOptionsButton(): ReactElement | null {
   if (!inFight) return null;
   return (
     <div ref={root} className={styles.root} data-fight="options">
-      {!spectator && (
-        <button
-          type="button"
-          className={styles.button}
-          data-fight="show-cell"
-          aria-pressed={flagMode}
-          aria-label={t("fight.showCell")}
-          title={t("fight.showCell.help")}
-          onClick={() => fightCommands.showCell()}
-        >
-          <svg viewBox="0 0 20 20" aria-hidden="true">
-            <path d="M3 14.5 10 11l7 3.5-7 3.5z" fill="none" />
-            <path d="M10 2v7M7 6.5 10 9.5 13 6.5" fill="none" />
-          </svg>
-        </button>
+      <FightSquareButton
+        icon="tactic"
+        label={t("fight.options.tactic")}
+        pressed={tactic}
+        onClick={() => toggleTacticMode(sessionId)}
+        data={{ "data-fight": "tactic" }}
+      />
+      <FightSquareButton
+        icon="grid"
+        label={t("fight.options.grid")}
+        pressed={showGrid}
+        onClick={() => setSetting("display.showGrid", !showGrid)}
+        data={{ "data-fight": "grid" }}
+      />
+      {active && infoTarget !== null && (
+        <FightSquareButton
+          icon="info"
+          label={t("fight.options.info")}
+          pressed={infoOpen}
+          onClick={() =>
+            infoOpen
+              ? closeFighterInfo(sessionId)
+              : openFighterInfo(sessionId, infoTarget)
+          }
+          data={{ "data-fight": "fighter-info-toggle" }}
+        />
       )}
-      <button
-        type="button"
-        className={styles.button}
-        aria-label="Opciones del combate"
-        aria-expanded={open}
-        title="Opciones del combate"
+      {!spectator && (
+        <FightSquareButton
+          icon="flag"
+          label={t("fight.showCell")}
+          detail={t("fight.showCell.help")}
+          pressed={flagMode}
+          onClick={() => fightCommands.showCell()}
+          data={{ "data-fight": "show-cell" }}
+        />
+      )}
+      <FightSquareButton
+        icon="more"
+        label={t("fight.options.more")}
+        expanded={open}
         onClick={() => setOpen((v) => !v)}
-      >
-        <svg viewBox="0 0 20 20" aria-hidden="true">
-          <circle cx="10" cy="10" r="3" />
-          <path d="M10 1.5v3M10 15.5v3M1.5 10h3M15.5 10h3M4 4l2.1 2.1M13.9 13.9 16 16M16 4l-2.1 2.1M6.1 13.9 4 16" />
-        </svg>
-      </button>
+      />
       {open && (
         <div
           className={styles.menu}
-          {...{ role: "group", "aria-label": "Opciones del combate" }}
+          {...{ role: "group", "aria-label": t("fight.options.more") }}
         >
           <Checkbox
-            label="Modo criaturas"
+            label={t("fight.options.creatures")}
             checked={creaturesMode > 0}
             onCheckedChange={(checked) =>
               setSetting("combat.creaturesMode", checked ? 1 : 0)
             }
           />
           <Checkbox
-            label={t("fight.options.tactic")}
-            checked={tactic}
-            onCheckedChange={(checked) => {
-              if (checked !== tactic) toggleTacticMode(sessionId);
-            }}
+            label={t("fight.options.transparency")}
+            checked={transparentPlayers}
+            onCheckedChange={(checked) =>
+              setSetting("display.transparentPlayers", checked)
+            }
           />
           {canBlockSpectators && (
             <Checkbox
@@ -151,7 +192,7 @@ export function FightOptionsButton(): ReactElement | null {
             />
           )}
           <Checkbox
-            label="Resultado compacto"
+            label={t("fight.options.compactResult")}
             checked={lightEndFight}
             onCheckedChange={(checked) =>
               setSetting("combat.lightEndFight", checked)

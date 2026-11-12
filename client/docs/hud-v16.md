@@ -134,9 +134,8 @@ Detalles:
   `toggleMinimap`); `display.showCoords` lo oculta. Un clic en el nombre alterna el minimapa. Atajo
   nuevo `toggleMinimap` (`N`). Minimapa plegado por defecto (`display.minimapOpen`, `false`; el contrato
   decía `hud.minimap.open`), `top 58`, centrado, 200 por 150 en `--c-hud-glass`. En pelea el nombre se
-  oculta (la línea de turnos ocupa ese sitio) y el minimapa no se pinta; queda solo la pastilla «En
-  combate» (la que tenía `MapInfo`), a la izquierda del grupo de sistema (`right 176, top 18`); la T7
-  decide si se queda. Autopilot (con «Cancelar» en pastilla naranja), «Peleas del mapa» (con el
+  oculta (la línea de turnos ocupa ese sitio) y el minimapa no se pinta; la T6 dejaba solo la pastilla «En
+  combate» (la que tenía `MapInfo`) y la T7 la quita: la línea de turnos ya dice que estás en pelea. Autopilot (con «Cancelar» en pastilla naranja), «Peleas del mapa» (con el
   contador rojo) y Fouiller (solo en Frigost) son chips de la `StatusColumn` (`left 18, top 150`, hueco
   6; `--c-hud-glass`, borde `--c-hud-line`, radio 16, texto `--c-parch-50`), sin cambiar su
   comportamiento (`autopilotCancel`, abrir la lista de peleas, `.fouiller`).
@@ -153,7 +152,11 @@ Detalles:
 | Registro de pelea | `ChatFeed` encima de esa fila (`bottom 136`) |
 | Avisos | colocación («Clic: colocarte aquí / Intro: Listo») y objetivo del hechizo (nombre, PV, hechizo, coste, alcance, daño, «Clic: lanzar / Clic der.: cancelar») |
 
-`docs/fight-ui.md` se actualiza con esto. La lógica de `apps/web/src/renderer/fight/` no cambia.
+`docs/fight-ui.md` se actualiza con esto (§13, T7 hecha). La lógica de `apps/web/src/renderer/fight/` no cambia.
+Decisiones de la T7: «Ronda N» se cuenta en la app (el protocolo no la manda; «Combate» si no se vio el
+primer turno); los retos y los efectos del jugado van como chips arriba de la `StatusColumn`; la ficha del
+luchador sale siempre fija en `right 76, top 76`; el aviso de la colocación enseña la tecla de `passTurn`
+(F1) y no Intro, que es del chat; el daño del aviso de hechizo son los efectos del grado del lang.
 
 ## 5. Ventanas (T8)
 

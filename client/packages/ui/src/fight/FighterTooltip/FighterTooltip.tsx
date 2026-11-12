@@ -2,7 +2,6 @@ import type { ReactElement } from "react";
 
 import { gaugeRatio } from "../../components/Gauge";
 import { t } from "../../i18n";
-import { useUiScale } from "../../scale";
 import styles from "./FighterTooltip.module.css";
 
 /** Chip de un efecto activo (buff o debuff) con los turnos que quedan. */
@@ -38,43 +37,25 @@ export interface FighterTooltipData {
 export interface FighterTooltipProps {
   sessionId: string;
   data: FighterTooltipData;
-  /** Px CSS relativos al lienzo del mundo (`WorldEvent.screen` del `actorHover`). */
-  screen: { x: number; y: number };
 }
 
-/** Ancho lógico de la ficha (maqueta v10, `.cb-card`) y del mundo. */
-const CARD_W = 230;
-const WORLD_W = 1280;
-const OFFSET = 16;
-
-const ELEMENTS = [
-  { key: "neutral", tone: "neutral" },
-  { key: "earth", tone: "earth" },
-  { key: "fire", tone: "fire" },
-  { key: "water", tone: "water" },
-  { key: "air", tone: "air" },
-] as const;
+const ELEMENTS = ["neutral", "earth", "fire", "water", "air"] as const;
 
 function sign(value: number): "positive" | "negative" | "zero" {
   return value > 0 ? "positive" : value < 0 ? "negative" : "zero";
 }
 
 /**
- * Ficha flotante de un luchador al pasar el ratón (sprint 18, T5; maqueta v10 `.cb-card`): nombre
- * y nivel, barra de vida del color de su equipo, PV, PA y PM, las 5 resistencias (positivas en
- * rojo y negativas en verde, D §3.18, como Demonis), estados por nombre y chips de efectos. No
- * captura el ratón.
+ * Ficha de un luchador al pasar el ratón por él o por su retrato de la línea de turnos (sprint 54,
+ * T7; maqueta v16b `.fcard`): tarjeta clara fija a la izquierda de la columna de botones (`right 76,
+ * top 76`) con el nombre, el nivel y el equipo, la barra de vida del color de su lado con los PV,
+ * PA y PM en pastillas, las esquivas, las 5 resistencias (positivas en rojo y negativas en verde,
+ * D §3.18, como Demonis), los estados por nombre y los chips de efectos. No captura el ratón.
  */
 export function FighterTooltip({
   sessionId,
   data,
-  screen,
 }: FighterTooltipProps): ReactElement {
-  const scale = useUiScale();
-  const x = screen.x / scale;
-  const y = screen.y / scale;
-  const flip = x + OFFSET + CARD_W > WORLD_W;
-  const left = flip ? x - OFFSET - CARD_W : x + OFFSET;
   const hpKnown = data.hp !== null && data.hpMax !== null;
   return (
     <div
@@ -86,10 +67,6 @@ export function FighterTooltip({
         data.ally === undefined ? undefined : data.ally ? "own" : "rival"
       }
       role="tooltip"
-      style={{
-        left: `calc(${Math.max(0, left)} * var(--u))`,
-        top: `calc(${y + OFFSET} * var(--u))`,
-      }}
     >
       <b className={styles.name}>{data.name}</b>
       <span className={styles.level}>
@@ -98,16 +75,16 @@ export function FighterTooltip({
           ? null
           : ` · ${t(data.ally ? "fight.tooltip.ally" : "fight.tooltip.enemy")}`}
       </span>
-      <div className={styles.bar}>
-        <i
-          className={styles.barFill}
-          style={{
-            width: `${hpKnown ? gaugeRatio(data.hp ?? 0, data.hpMax ?? 0) * 100 : 0}%`,
-          }}
-        />
-      </div>
-      <div className={styles.kv}>
-        <span data-stat="hp">
+      <div className={styles.life}>
+        <div className={styles.bar}>
+          <i
+            className={styles.barFill}
+            style={{
+              width: `${hpKnown ? gaugeRatio(data.hp ?? 0, data.hpMax ?? 0) * 100 : 0}%`,
+            }}
+          />
+        </div>
+        <span className={styles.hp} data-stat="hp">
           {hpKnown
             ? t("fight.tooltip.hp", {
                 hp: data.hp ?? 0,
@@ -115,37 +92,48 @@ export function FighterTooltip({
               })
             : t("fight.tooltip.hpUnknown")}
         </span>
-        {data.ap !== null && (
-          <span data-stat="ap">{t("fight.tooltip.ap", { ap: data.ap })}</span>
-        )}
-        {data.mp !== null && (
-          <span data-stat="mp">{t("fight.tooltip.mp", { mp: data.mp })}</span>
-        )}
       </div>
+      {(data.ap !== null || data.mp !== null || data.dodge !== undefined) && (
+        <div className={styles.kv}>
+          {data.ap !== null && (
+            <b className={styles.pill} data-stat="ap">
+              {t("fight.tooltip.ap", { ap: data.ap })}
+            </b>
+          )}
+          {data.mp !== null && (
+            <b className={styles.pill} data-stat="mp">
+              {t("fight.tooltip.mp", { mp: data.mp })}
+            </b>
+          )}
+          {data.dodge !== undefined && (
+            <span className={styles.dodge} data-stat="dodge">
+              {t("fight.tooltip.dodge", {
+                ap: data.dodge.ap,
+                mp: data.dodge.mp,
+              })}
+            </span>
+          )}
+        </div>
+      )}
       {data.resists.length > 0 && (
         <ul className={styles.resists} aria-label={t("fight.tooltip.resists")}>
           {ELEMENTS.map((element, i) => {
             const value = data.resists[i] ?? 0;
-            const name = t(`fight.element.${element.key}`);
+            const name = t(`fight.element.${element}`);
             return (
               <li
-                key={element.key}
+                key={element}
                 className={styles.resist}
-                data-element={element.key}
+                data-element={element}
                 data-sign={sign(value)}
+                data-name={name}
                 title={t("fight.tooltip.resist", { name, value })}
               >
-                <i className={styles.dot} data-tone={element.tone} />
                 {value} %
               </li>
             );
           })}
         </ul>
-      )}
-      {data.dodge !== undefined && (
-        <p className={styles.states} data-stat="dodge">
-          {t("fight.tooltip.dodge", { ap: data.dodge.ap, mp: data.dodge.mp })}
-        </p>
       )}
       {data.states.length > 0 && (
         <p className={styles.states} title={t("fight.tooltip.states")}>

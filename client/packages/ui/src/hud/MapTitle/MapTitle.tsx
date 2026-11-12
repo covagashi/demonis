@@ -26,8 +26,9 @@ export interface MapTitleProps {
  * Nombre del mapa y coordenadas arriba en el centro (sprint 54, T6; maqueta v16b `.maptitle`): texto
  * blanco con sombra, sin caja, y un clic abre o cierra el minimapa. Fuera de pelea lleva la zona
  * (con la subárea entre paréntesis) y debajo las coordenadas; en pelea el nombre se oculta, porque
- * ese sitio es de la línea de turnos, y solo queda la pastilla «En combate» (la T7 decide si se
- * queda). Sustituye a `MapInfo` (sprint 16).
+ * ese sitio es de la línea de turnos. La pastilla «En combate» (`fight`) sigue aquí, pero desde la
+ * T7 `FloatingHud` no la pide: la línea de turnos ya dice que estás en pelea. Sustituye a `MapInfo`
+ * (sprint 16).
  */
 export function MapTitle({
   sessionId,

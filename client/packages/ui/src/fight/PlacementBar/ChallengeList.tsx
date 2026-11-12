@@ -5,7 +5,7 @@ import { Button } from "../../components/Button";
 import { Tooltip } from "../../components/Tooltip";
 import { HudTip } from "../../hud/HudTip";
 import { t } from "../../i18n";
-import styles from "./PlacementBar.module.css";
+import styles from "./ChallengeList.module.css";
 
 /** Datos de un reto para su tarjeta y su tooltip (lang `fightChallenge`, lo resuelve la app). */
 export interface FightChallengeInfo {
@@ -166,13 +166,14 @@ function ChallengeViewer({
  * Retos de la pelea (`Gd`): icono, nombre, objetivo y bonus; en verde o rojo según `GdOK`/`GdKO`.
  * Lo usan la colocación y, desde el sprint 47 (H70), el HUD del turno. Desde el sprint 50 (H43)
  * pulsar uno abre su ficha (`viewer` dice hacia dónde: debajo arriba a la izquierda, encima en la
- * barra de colocación).
+ * barra de colocación). Desde el sprint 54 (T7) va como chips en la columna de estado (`FightStatus`).
  */
 export function ChallengeList({
   challenges,
   challengeInfo,
   onShowTarget,
   viewer = "below",
+  variant = "icon",
 }: {
   challenges: PlacementView["challenges"];
   challengeInfo?:
@@ -180,12 +181,21 @@ export function ChallengeList({
     | undefined;
   onShowTarget?: ((type: number) => void) | undefined;
   viewer?: "below" | "above";
+  /**
+   * `icon` (por defecto): cuadrado con el icono. `chip` (sprint 54, maqueta v16b `.cards .chip`):
+   * chip de la columna de estado con «Reto: <nombre>» y el bonus en una pastilla naranja.
+   */
+  variant?: "icon" | "chip";
 }): ReactElement | null {
   const [open, setOpen] = useState<number | null>(null);
   if (challenges.length === 0) return null;
   const opened = challenges.find((c) => c.type === open);
   return (
-    <div className={styles.challengeBox} data-viewer={viewer}>
+    <div
+      className={styles.challengeBox}
+      data-viewer={viewer}
+      data-variant={variant}
+    >
       <ul
         className={styles.challenges}
         aria-label={t("fight.placement.challenges")}
@@ -214,7 +224,9 @@ export function ChallengeList({
               >
                 <button
                   type="button"
-                  className={styles.challenge}
+                  className={
+                    variant === "chip" ? styles.chip : styles.challenge
+                  }
                   data-status={challenge.status}
                   data-challenge={challenge.type}
                   aria-label={name}
@@ -225,7 +237,26 @@ export function ChallengeList({
                     )
                   }
                 >
-                  <ChallengeIcon icon={info?.icon} name={name} />
+                  {variant === "chip" ? (
+                    <>
+                      <span className={styles.chipIcon}>
+                        <ChallengeIcon icon={info?.icon} name={name} />
+                      </span>
+                      <span>{t("fight.challenge.chip", { name })}</span>
+                      <span className={styles.chipBonus}>
+                        {challenge.xpBonus === challenge.dropBonus
+                          ? t("fight.challenge.chipBonus", {
+                              bonus: challenge.xpBonus,
+                            })
+                          : t("fight.challenge.chipBonusSplit", {
+                              xp: challenge.xpBonus,
+                              drop: challenge.dropBonus,
+                            })}
+                      </span>
+                    </>
+                  ) : (
+                    <ChallengeIcon icon={info?.icon} name={name} />
+                  )}
                 </button>
               </Tooltip>
             </li>

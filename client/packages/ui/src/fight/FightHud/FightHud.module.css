@@ -5,117 +5,55 @@
   pointer-events: none;
 }
 
+/* Línea de turnos centrada arriba (maqueta v16b `.tl`, `top 16`). */
 .top {
   position: absolute;
-  /* Debajo de la pastilla «En combate» de `MapInfo` (sprint 16). */
-  top: calc(52 * var(--u));
-  right: var(--space-3);
+  top: calc(16 * var(--u));
+  right: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
 }
 
-/* Texto central (maqueta `.cb-banner`): no bloquea clics. */
+/* «¡Te toca!» bajo la línea (`.cbig`, `top 110`): no bloquea clics. */
 .center {
   position: absolute;
-  top: calc(120 * var(--u));
-  left: 50%;
-  padding: calc(10 * var(--u)) calc(34 * var(--u));
-  font-size: calc(22 * var(--u));
+  top: calc(110 * var(--u));
+  right: 0;
+  left: 0;
+  text-align: center;
+  pointer-events: none;
+}
+
+.centerPill {
+  display: inline-block;
+  padding: calc(5 * var(--u)) calc(18 * var(--u));
+  font-family: var(--font-ui);
+  font-size: calc(15 * var(--u));
   font-weight: var(--fw-bold);
   color: var(--c-white);
   white-space: nowrap;
-  text-shadow: 0 var(--bw-1) 0 var(--c-shade-30);
-  background: var(--c-wood-600);
-  border: var(--bw-3) solid var(--c-parch-200);
-  border-radius: calc(14 * var(--u));
-  box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) var(--c-shade-45);
-  transform: translateX(-50%);
-  pointer-events: none;
-  animation: banner-in var(--t-med) ease-out;
+  background: var(--c-wood-800);
+  border: var(--bw-2) solid var(--c-white);
+  border-radius: calc(18 * var(--u));
+  box-shadow: 0 var(--bw-2) calc(8 * var(--u)) var(--c-shade-45);
+  animation: pill-in var(--t-med) ease-out;
 }
 
-.center[data-tone="mine"] {
-  background: linear-gradient(var(--c-accent-soft), var(--c-accent));
+.centerPill[data-tone="mine"] {
+  background: var(--c-accent);
 }
 
-@keyframes banner-in {
+@keyframes pill-in {
   from {
     opacity: 0;
-    transform: translate(-50%, calc(-10 * var(--u))) scale(0.9);
+    transform: translateY(calc(-8 * var(--u))) scale(0.92);
   }
 }
 
-.corner {
-  position: absolute;
-  right: var(--space-4);
-  bottom: calc(44 * var(--u));
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: calc(10 * var(--u));
-}
-
-.effects {
-  display: flex;
-  gap: calc(6 * var(--u));
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  pointer-events: auto;
-}
-
-/* Chip de efecto de la maqueta (`.cbf`). */
-.effect {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: calc(36 * var(--u));
-  height: calc(36 * var(--u));
-  background: var(--c-danger);
-  border: var(--bw-2) solid var(--c-light-80);
-  border-radius: calc(9 * var(--u));
-  box-shadow: 0 var(--bw-2) calc(6 * var(--u)) var(--c-shade-45);
-}
-
-.effect[data-positive] {
-  background: var(--c-ok-strong);
-}
-
-.effectIcon {
-  width: calc(28 * var(--u));
-  height: calc(28 * var(--u));
-}
-
-.effectArrow {
-  font-size: var(--fs-m);
-  font-style: normal;
-  color: var(--c-white);
-}
-
-.effectTurns {
-  position: absolute;
-  right: calc(-5 * var(--u));
-  bottom: calc(-5 * var(--u));
-  display: grid;
-  place-items: center;
-  min-width: calc(17 * var(--u));
-  height: calc(17 * var(--u));
-  padding: 0 calc(3 * var(--u));
-  font-size: calc(10 * var(--u));
-  color: var(--c-white);
-  background: var(--c-wood-950);
-  border: var(--bw-1) solid var(--c-light-55);
-  border-radius: var(--radius-pill);
-}
-
-.flags {
-  display: flex;
-  gap: calc(6 * var(--u));
-  pointer-events: auto;
-}
-
-/* Sprint 47 (H70): retos durante el turno, arriba a la izquierda como en el Flash. */
-.challenges {
-  position: absolute;
-  top: var(--space-3);
-  left: var(--space-3);
-  pointer-events: auto;
+@media (prefers-reduced-motion: reduce) {
+  .centerPill {
+    animation: none;
+  }
 }

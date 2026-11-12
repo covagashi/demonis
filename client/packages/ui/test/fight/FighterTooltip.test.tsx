@@ -22,9 +22,7 @@ const DATA: FighterTooltipData = {
 
 describe("FighterTooltip", () => {
   it("FighterTooltip: resist colors", () => {
-    const { container } = render(
-      <FighterTooltip sessionId="h1" data={DATA} screen={{ x: 100, y: 80 }} />,
-    );
+    const { container } = render(<FighterTooltip sessionId="h1" data={DATA} />);
     const signs = Array.from(
       container.querySelectorAll<HTMLElement>("[data-element]"),
     ).map((el) => [el.dataset.element, el.dataset.sign, el.textContent]);
@@ -52,7 +50,6 @@ describe("FighterTooltip", () => {
       <FighterTooltip
         sessionId="h1"
         data={{ ...DATA, hp: null, hpMax: null, resists: [] }}
-        screen={{ x: 1250, y: 80 }}
       />,
     );
     expect(container.textContent).toContain("? PV");
@@ -62,7 +59,7 @@ describe("FighterTooltip", () => {
   it("FighterTooltip: life bar by relation to the played team", () => {
     const side = (data: FighterTooltipData) => {
       const { container, unmount } = render(
-        <FighterTooltip sessionId="h1" data={data} screen={{ x: 1, y: 1 }} />,
+        <FighterTooltip sessionId="h1" data={data} />,
       );
       const el = container.querySelector<HTMLElement>(
         '[data-fight="fighter-tooltip"]',

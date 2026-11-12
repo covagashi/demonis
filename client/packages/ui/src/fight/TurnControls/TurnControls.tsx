@@ -1,10 +1,8 @@
 import type { ReactElement } from "react";
 
-import { Button } from "../../components/Button";
-import { Tooltip } from "../../components/Tooltip";
-import { HudTip } from "../../hud/HudTip";
 import { t } from "../../i18n";
-import { FightClock, useNow } from "../FightClock";
+import { useNow } from "../FightClock";
+import { TurnButton } from "../TurnButton";
 import styles from "./TurnControls.module.css";
 
 export interface TurnControlsProps {
@@ -17,27 +15,22 @@ export interface TurnControlsProps {
   turnDurationMs: number | null;
   /** Reloj de la sesión; por defecto `Date.now`. */
   now?: () => number;
-  /** Icono del arma equipada; `null` = puño. */
-  weaponIcon?: string | null;
-  /** El modo de interacción es `weapon`. */
-  weaponActive: boolean;
+  /**
+   * Quien juega el turno, para la pastilla («Larva Azul · 18 s») y el color del anillo en el turno
+   * ajeno; `side` es su lado respecto al jugado (`null` para el espectador).
+   */
+  current?: { name: string; side: "own" | "rival" | null } | null;
+  /** Espectador: el botón sale gris y no hace nada. */
+  spectator?: boolean;
   onPassTurn: () => void;
-  /** Entra en modo `weapon` (o vuelve a `move` si ya lo estaba). */
-  onWeapon: () => void;
-}
-
-function FistIcon(): ReactElement {
-  return (
-    <svg viewBox="0 0 20 20" aria-hidden="true" className={styles.fist}>
-      <path d="M5 8.5V6.2a1.4 1.4 0 0 1 2.8 0V8h.4V5.4a1.4 1.4 0 0 1 2.8 0V8h.4V5.9a1.4 1.4 0 0 1 2.8 0V8.6h.2a1.4 1.4 0 0 1 2.6.7v2.5a6 6 0 0 1-6 6H9.6A4.6 4.6 0 0 1 5 13.2Z" />
-    </svg>
-  );
 }
 
 /**
- * Turno (sprint 18, T5; maqueta v10 «Mi turno», abajo a la derecha del mundo): botón redondo
- * «Arma», reloj del turno con los segundos y «Pasar turno» (deshabilitado fuera de mi turno con el
- * tooltip «No es tu turno»; «Pasando…» con `passTurn` en cola).
+ * Turno (sprint 54, maqueta v16b `.turn`; sustituye a los controles del sprint 18): botón redondo
+ * de 92 abajo a la derecha con el tiempo como anillo y una pastilla encima. En mi turno, naranja
+ * «Pasar turno» («Pasando…» con `passTurn` en cola); en el ajeno, gris «Esperando» y deshabilitado
+ * (su nombre accesible sigue siendo «Pasar turno», con «No es tu turno» al pasar el ratón). El arma
+ * es la primera casilla de la barra de hechizos (T3).
  */
 export function TurnControls({
   sessionId,
@@ -46,10 +39,9 @@ export function TurnControls({
   turnStartedAt,
   turnDurationMs,
   now = Date.now,
-  weaponIcon = null,
-  weaponActive,
+  current = null,
+  spectator = false,
   onPassTurn,
-  onWeapon,
 }: TurnControlsProps): ReactElement {
   const running = turnStartedAt !== null && turnDurationMs !== null;
   const time = useNow(now, running);
@@ -57,59 +49,42 @@ export function TurnControls({
     turnStartedAt === null || turnDurationMs === null
       ? null
       : Math.max(0, turnStartedAt + turnDurationMs - time);
-  const disabled = !myTurn || passing;
-  const pass = (
-    <Button
-      variant="confirm"
-      size="l"
-      className={styles.pass}
-      disabled={disabled}
-      data-passing={passing || undefined}
-      onClick={onPassTurn}
-    >
-      {passing ? t("fight.controls.passing") : t("fight.controls.passTurn")}
-    </Button>
-  );
+  const seconds = remaining === null ? null : Math.ceil(remaining / 1000);
+  const mine = myTurn && !spectator;
+  const who = mine ? t("fight.turn.mine") : (current?.name ?? null);
+  const pill =
+    who === null
+      ? null
+      : seconds === null
+        ? who
+        : t("fight.turn.pill", { who, seconds });
   return (
     <div
       className={styles.controls}
       data-session={sessionId}
       data-fight="turn-controls"
-      data-turn={myTurn ? "mine" : "other"}
+      data-turn={mine ? "mine" : "other"}
+      title={mine ? undefined : t("fight.controls.notMyTurn")}
     >
-      <Tooltip
-        content={
-          <HudTip
-            title={t("fight.controls.weapon")}
-            detail={t("fight.controls.weaponHint")}
-          />
+      <TurnButton
+        tone={mine ? "mine" : "off"}
+        label={
+          mine
+            ? passing
+              ? t("fight.controls.passing")
+              : t("fight.controls.passTurn")
+            : t("fight.turn.waiting")
         }
-      >
-        <button
-          type="button"
-          className={styles.weapon}
-          aria-label={t("fight.controls.weapon")}
-          aria-pressed={weaponActive}
-          aria-disabled={!myTurn || undefined}
-          onClick={() => {
-            if (myTurn) onWeapon();
-          }}
-        >
-          {weaponIcon === null ? (
-            <FistIcon />
-          ) : (
-            <img className={styles.weaponIcon} src={weaponIcon} alt="" />
-          )}
-        </button>
-      </Tooltip>
-      <FightClock remainingMs={remaining} totalMs={turnDurationMs} />
-      {myTurn ? (
-        pass
-      ) : (
-        <Tooltip content={<HudTip title={t("fight.controls.notMyTurn")} />}>
-          {pass}
-        </Tooltip>
-      )}
+        {...(mine ? {} : { accessibleLabel: t("fight.controls.passTurn") })}
+        pill={pill}
+        icon="pass"
+        remainingMs={remaining}
+        totalMs={turnDurationMs}
+        ring={mine || current?.side == null ? "white" : current.side}
+        disabled={!mine || passing}
+        onClick={onPassTurn}
+        data={passing ? { "data-passing": "true" } : {}}
+      />
     </div>
   );
 }

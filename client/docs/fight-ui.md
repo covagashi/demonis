@@ -1,5 +1,11 @@
 # Contrato de presentación de la pelea (sprint 18)
 
+> **Sprint 54 (T7).** La disposición y el aspecto de la capa de combate son ahora los de la maqueta v16b
+> (`docs/hud-v16.md` §4); están en la sección 13. Lo de las secciones 1 a 12 sobre modos, marcas,
+> efectos, invariantes y lógica sigue valiendo: la T7 no cambió la lógica de `apps/web/src/renderer/fight/`
+> ni de `game-core`. Lo que en ellas se dice de posiciones (línea de turnos arriba a la derecha, controles
+> abajo a la derecha con el botón «Arma», ficha junto al ratón) queda sustituido por la sección 13.
+
 Cómo se ve y se maneja una pelea: modos de interacción del mundo, marcas de celdas, escena de pelea
 del mundo, secuenciador de efectos, estado inmediato frente a presentado, mensajes de pelea, modo
 Criaturas, invariantes V1 a V5 y las firmas exactas que implementa cada tarea del sprint 18 (T2 a T7).
@@ -27,6 +33,7 @@ sprint 17), `docs/CONTRACTS.md` C4, C6, C7 y C8, y `packages/world/README.md`. E
 | Componentes de UI de pelea | `packages/ui/src/fight/<Componente>/` | T1 stubs con props, T5 y T6 | hecho |
 | `QuickBar.mode` y `QuickBar.availability` | `packages/ui/src/hud/QuickBar/QuickBar.tsx` | T1 props, T5 comportamiento | hecho |
 | Modos de interacción y montaje | `apps/web/src/renderer/world/WorldInput.ts`, `apps/web/src/renderer/fight/` (texto central en `centerText.ts`) | T5 | hecho |
+| Capa de combate del HUD flotante (sprint 54) | `packages/ui/src/fight/{FightHud,TurnTimeline,TurnControls,TurnButton,PlacementBar,FightActions,FightStatus,FighterTooltip}/`, `apps/web/src/renderer/fight/{ActiveFightHud,FightOptionsButton,FightStatusHost,FightHintLayer,roundCounter}.ts(x)` | Sprint 54, T7 | hecho (§13) |
 
 ## 2. Modos de interacción del mundo en pelea
 
@@ -452,3 +459,31 @@ los tipos.
 | 1 | Duración del clip de turno (`highlight.swf`) | Bajo | `extraClip` `turn` de 1000 ms; se ajusta con las capturas del Flash de T4 |
 | 2 | ¿El reducer quita el actor de un muerto antes de que acabe la animación? | Bajo | La vista retiene el `actor.removed` mientras haya `casterAnim`/`remove` del actor en cola (§5), así que da igual el orden del reducer |
 | 3 | Mutantes en modo Criaturas: el sprint dice «sin cambio», pero `FighterKind` no los distingue en pelea | Bajo | Se tratan por su clase; si T3 o T7 ven un mutante en pelea, `selectWorldFight` les da `none` con la marca que tenga su `GM` |
+
+## 13. Disposición del sprint 54 (maqueta v16b)
+
+Coordenadas lógicas del lienzo de 1280 × 800 (`calc(N * var(--u))`). La capa (`FightHud`, hueco
+`hud-fight`) no recibe el ratón; solo sus piezas. Atributos de prueba: los `data-fight` de siempre
+(`hud`, `turn-timeline`, `turn-controls`, `placement-bar`, `fighter-tooltip`, `challenges`,
+`challenge-viewer`, `options`) y los nuevos `actions` (fila de abajo a la izquierda), `status` (retos y
+efectos), `tactic`, `grid`, `fighter-info-toggle` y `show-cell`.
+
+| Pieza | Componente | Sitio y aspecto |
+|---|---|---|
+| Línea de turnos | `TurnTimeline` (`label`, `portrait` con varias URL) | Centrada, `top 16`. «Ronda N» (o «Colocación», o «Combate» si no se sabe la ronda) y un retrato redondo de 54 por luchador vivo (70 el del turno, con brillo `--c-accent` y el reloj del turno como arco `--c-accent-glow`), anillo de vida en `--c-team-own` / `--c-team-rival` (por índice al espectador), nombre debajo y bonus («+N», `--c-ok`) y malus («−N», `--c-hp-ring`) en pastillas. Punto naranja en el jugado; `data-controllable` en las invocaciones controlables; «?» en los invisibles; los muertos salen (`selectTimeline`). 12 a la vista; con más, flechas. En la colocación la línea sale con los luchadores por equipos (`timelineRows`: el selector de siempre con el orden de `fighters`, porque aún no hay `GTL`) |
+| Retratos | `timelinePortraits` (`fighterData.ts`) | Por orden: `artworks/faces/<gfx>.webp` (recortada en la cabeza si es un personaje), la ruta de `selectTimeline` (cabeza de clase, retrato de Demonis o del bestiario) y `artworks/big/<gfx>.webp`; si fallan todas, las iniciales |
+| Ronda | `roundCounter.ts` | El protocolo no la manda: se cuenta en la app cada vez que el turno vuelve a un luchador anterior en `turnOrder` (los turnos saltados de un héroe inactivo suman sus vueltas). Si la sesión no vio el primer turno, `null` y la línea dice «Combate» |
+| «¡Te toca!» y «¡Que empiece el combate!» | `FightHud` (`centerText.ts` sin cambios) | Pastilla bajo la línea, `top 110`: naranja la propia, madera la neutra; mismas duraciones (1,2 s y 2 s). El aviso fijo «Colócate en una casilla azul» se quita: lo da el aviso de la casilla |
+| Ilustración del turno | `TurnIllustration` | `top 196`, bajo «¡Te toca!» y la cola de Héroes; misma duración y el mismo ajuste (`combat.turnIllustration`, `toggleTurnIllustration`) |
+| Cola de turnos de Héroes | `TurnQueueStrip` | `top 150`, bajo la línea de turnos (antes arriba del todo, donde ahora va la línea) |
+| Botón de turno | `TurnButton` en `TurnControls` y `PlacementBar` | `right 16, bottom 8`, redondo de 92 con el tiempo como anillo (`FightClock` en variante `ring`, `role="timer"` con `data-seconds`) y una pastilla encima. Mi turno: naranja «Pasar turno» («Pasando…» en cola), pastilla «Tu turno · 23 s», anillo blanco. Turno ajeno: gris «Esperando», deshabilitado (su nombre accesible sigue siendo «Pasar turno»), pastilla «<nombre> · 18 s» y anillo del color del lado de quien juega. Colocación: verde «Listo» o gris «No listo» (alterna como antes), pastilla «Colocación · 28 s» («Colocación» en duelo, sin anillo; «Esperando a los demás…» si ya estás listo). Espectador: gris y sin efecto |
+| Fila de acciones | `FightActionRow`, `LeaveButton`, `FightSquareButton` | `left 12, bottom 86`, sobre la barra: pastilla roja «Abandonar» (mismo diálogo de confirmación) y botones cuadrados de 36 en `--c-hud-glass` con su nombre en tarjeta clara al pasar el ratón y `--c-accent` si están activos. En la colocación, primero Bloquear, Solo grupo (inerte sin grupo), Pedir ayuda y Espectadores (`PlacementBar`). Luego los de la app (`FightOptionsButton`): Modo táctico, Rejilla (`display.showGrid`), Información de los luchadores (abre o cierra la ficha del sprint 50 del jugado, o del que juega al espectador; solo en el turno), Enseñar una celda (salvo al espectador) y «Opciones del combate», un desplegable con lo menos usado: Modo criaturas, Jugadores en transparencia (`display.transparentPlayers`), Bloquear espectadores (solo el iniciador) y Resultado compacto. El espectador no tiene «Abandonar» |
+| Retos y efectos del jugado | `FightStatus` en `StatusColumn` (`FloatingHud.fightStatus`, `FightStatusHost`) | Bajo el retrato (`left 18, top 150`), primero de la columna: cada reto como chip «Reto: <nombre>» con el bonus en una pastilla naranja (borde verde si se cumple, apagado si falla; un clic abre su ficha con «Ver el objetivo»), y debajo los efectos del jugado en casillas de 30 con sus turnos. En la colocación y en el turno. Las líneas del chat al cumplirse o fallar un reto siguen en `ActiveFightHud` |
+| Ficha del luchador | `FighterTooltip` | Fija a la izquierda de la columna de botones (`right 76, top 76`), en `--c-hud-pop`: nombre, nivel y lado, barra de vida con los PV, PA y PM en pastillas (`--c-ap`, `--c-ok`), esquivas, las 5 resistencias con su elemento debajo (positivas en rojo, negativas en verde), estados y efectos. Sale al pasar el ratón por un retrato de la línea o por el luchador en el mundo, como antes |
+| Avisos | `FightHintLayer` (en `WorldHost`, con `display.contextHints`) y `ContextHint` (acepta un aviso ya armado, `ContextHintContent`) | Colocación: sobre una casilla azul libre (de tu equipo, sin nadie, si aún no estás listo), «Colocación · Casilla azul libre» con «Clic: Colocarte aquí» y la tecla de `passTurn` para «Listo» (F1 por defecto: Intro es del chat desde la T5). Hechizo preparado sobre un luchador: «<nombre> · PV / PV máx.», «<hechizo> · N PA · alcance N» y hasta dos efectos del grado tal como los da el lang (el cliente no calcula el daño final, así que no se inventa), con «Clic: Lanzar <hechizo>» y «Clic der.: Cancelar». No cambian la entrada del mundo |
+| Barra de hechizos | `QuickBar` (T3) | El arma es su primera casilla; `TurnControls` ya no tiene botón «Arma». En la colocación (sin arma) también recorta las casillas vacías del final para dejar sitio al botón de turno |
+| Nombre del mapa | `MapTitle` (T6) | En pelea no se pinta nada: la línea de turnos ya dice que estás en pelea, así que se quita la pastilla «En combate» (decisión de la T7) |
+| Resultado, duelo y espectador | `FightResultCompact` / `FightResultWindow`, `DuelDialog` | Sin cambios: el compacto va centrado a `top 280` y la ventana y el duelo son ventanas centradas; no chocan con la capa nueva |
+
+Historias de Ladle: `Fight/HUD` (`Placement`, `TurnMine`, `TurnOther`, `ManyFighters`, `Spectator`,
+`Controlled`, `PlacementWaiting`, `PlacementDuel`, `Passing`).

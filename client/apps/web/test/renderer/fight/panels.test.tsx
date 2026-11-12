@@ -6,7 +6,12 @@ import {
   type FightState,
   type SessionState,
 } from "@dc/game-core";
-import { createSettingsStore, installSettingsStore, setSetting } from "@dc/ui";
+import {
+  createSettingsStore,
+  getSettings,
+  installSettingsStore,
+  setSetting,
+} from "@dc/ui";
 import {
   act,
   cleanup,
@@ -366,14 +371,12 @@ describe("FightPanels", () => {
   it("FightOptionsButton: the tactic entry toggles the mode and the fight end resets it", async () => {
     const fighting = world({ fight: placementFight as never });
     const source = await mount(fighting);
-    fireEvent.click(
-      screen.getByRole("button", { name: "Opciones del combate" }),
-    );
+    // Sprint 54 (T7): el modo táctico es un botón cuadrado de la fila de pelea (interruptor).
     const box = (): HTMLElement =>
-      screen.getByRole("checkbox", { name: "Modo táctico" });
-    expect(box().getAttribute("aria-checked")).toBe("false");
+      screen.getByRole("button", { name: "Modo táctico" });
+    expect(box().getAttribute("aria-pressed")).toBe("false");
     fireEvent.click(box());
-    expect(box().getAttribute("aria-checked")).toBe("true");
+    expect(box().getAttribute("aria-pressed")).toBe("true");
     expect(isTacticMode(fighting.sessionId)).toBe(true);
     fireEvent.click(box());
     expect(isTacticMode(fighting.sessionId)).toBe(false);
@@ -412,14 +415,25 @@ describe("FightPanels", () => {
       />,
     );
     await act(async () => {});
-    fireEvent.click(
-      screen.getByRole("button", { name: "Opciones del combate" }),
-    );
-    fireEvent.click(screen.getByRole("checkbox", { name: "Modo táctico" }));
+    fireEvent.click(screen.getByRole("button", { name: "Modo táctico" }));
     expect(isTacticMode(fighting.sessionId)).toBe(true);
     await act(async () => {
       source.set(world());
     });
     expect(isTacticMode(fighting.sessionId)).toBe(false);
+  });
+
+  it("FightOptionsButton: the grid square writes the display setting", async () => {
+    const fight: FightState = {
+      ...createFightState("1"),
+      phase: "active",
+    };
+    await mount(world({ fight }));
+    const grid = screen.getByRole("button", { name: "Rejilla" });
+    const before = getSettings().display.showGrid;
+    fireEvent.click(grid);
+    expect(getSettings().display.showGrid).toBe(!before);
+    fireEvent.click(grid);
+    expect(getSettings().display.showGrid).toBe(before);
   });
 });

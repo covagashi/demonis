@@ -1,16 +1,18 @@
-/* Ficha del luchador de la maqueta v10 (`.cb-card`). */
+/* Ficha del luchador de la maqueta v16b (`.fcard`): a la izquierda de la columna de botones. */
 .card {
   position: absolute;
+  top: calc(76 * var(--u));
+  right: calc(76 * var(--u));
   z-index: 1;
   display: flex;
   flex-direction: column;
   width: calc(230 * var(--u));
-  padding: calc(10 * var(--u)) var(--space-3);
+  padding: calc(9 * var(--u)) calc(12 * var(--u));
+  font-family: var(--font-ui);
   font-size: var(--fs-s);
   color: var(--c-text);
-  background: var(--c-parch-50-92);
-  border: var(--bw-2) solid var(--c-wood-600);
-  border-radius: var(--radius-l);
+  background: var(--c-hud-pop);
+  border-radius: calc(10 * var(--u));
   box-shadow: var(--shadow-popover);
   pointer-events: none;
   --team: var(--c-wood-600);
@@ -24,7 +26,7 @@
   --team: var(--c-team-1);
 }
 
-/* Con equipo propio: el propio azul y el rival rojo (maqueta v10); sin él, por índice. */
+/* Con equipo propio: el propio azul y el rival rojo; sin él (espectador), por índice. */
 .card[data-side="own"] {
   --team: var(--c-team-own);
 }
@@ -35,19 +37,25 @@
 
 .name {
   font-size: var(--fs-m);
-  color: var(--c-wood-600);
 }
 
 .level {
+  font-size: var(--fs-xs);
   color: var(--c-text-muted);
 }
 
+.life {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: calc(6 * var(--u));
+  align-items: center;
+  margin-top: calc(6 * var(--u));
+}
+
 .bar {
-  height: calc(9 * var(--u));
-  margin: calc(5 * var(--u)) 0;
+  height: calc(8 * var(--u));
   overflow: hidden;
   background: var(--c-parch-300);
-  border: var(--bw-1) solid var(--c-wood-500);
   border-radius: var(--radius-pill);
 }
 
@@ -57,29 +65,58 @@
   background: var(--team);
 }
 
-.kv {
-  display: flex;
-  gap: calc(10 * var(--u));
-  font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+.hp {
+  font-size: var(--fs-xs);
+  white-space: nowrap;
 }
 
+/* PA y PM en pastillas (`.fcard .st b`) y la esquiva al lado. */
+.kv {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(6 * var(--u)) calc(10 * var(--u));
+  align-items: center;
+  margin-top: calc(5 * var(--u));
+  font-size: var(--fs-xs);
+}
+
+.pill {
+  padding: 0 calc(6 * var(--u));
+  color: var(--c-white);
+  background: var(--c-ap);
+  border-radius: calc(8 * var(--u));
+}
+
+.pill[data-stat="mp"] {
+  background: var(--c-ok);
+}
+
+.dodge {
+  color: var(--c-text);
+}
+
+/* Resistencias (`.fcard .res`): la cifra en negrita y el elemento debajo. */
 .resists {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: calc(3 * var(--u));
+  gap: calc(4 * var(--u));
   margin: calc(6 * var(--u)) 0 0;
   padding: 0;
   list-style: none;
 }
 
 .resist {
-  padding: var(--bw-2) 0;
-  font-size: calc(10 * var(--u));
+  font-size: var(--fs-xs);
   font-weight: var(--fw-bold);
   text-align: center;
-  background: var(--c-parch-200);
-  border-radius: calc(4 * var(--u));
+}
+
+.resist::after {
+  display: block;
+  font-size: calc(10 * var(--u));
+  font-weight: normal;
+  color: var(--c-text-muted);
+  content: attr(data-name);
 }
 
 /* D §3.18, como Demonis: resistencia positiva en rojo, negativa en verde. */
@@ -91,39 +128,11 @@
   color: var(--c-ok-strong);
 }
 
-.dot {
-  display: block;
-  width: calc(8 * var(--u));
-  height: calc(8 * var(--u));
-  margin: 0 auto var(--bw-1);
-  border-radius: 50%;
-}
-
-.dot[data-tone="neutral"] {
-  background: var(--c-elem-neutral);
-}
-
-.dot[data-tone="earth"] {
-  background: var(--c-elem-earth);
-}
-
-.dot[data-tone="fire"] {
-  background: var(--c-hp-ring);
-}
-
-.dot[data-tone="water"] {
-  background: var(--c-info);
-}
-
-.dot[data-tone="air"] {
-  background: var(--c-ok);
-}
-
 .states {
   margin: calc(6 * var(--u)) 0 0;
   font-size: var(--fs-xs);
   font-style: italic;
-  color: var(--c-wood-600);
+  color: var(--c-text-muted);
 }
 
 .effects {

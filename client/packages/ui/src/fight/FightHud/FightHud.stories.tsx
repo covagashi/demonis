@@ -5,7 +5,9 @@ import { FloatingHud } from "../../hud/FloatingHud";
 import { demoFloatingHud } from "../../hud/FloatingHud/demo";
 import type { QuickBarAvailability } from "../../hud/QuickBar";
 import { HudFrame } from "../../stories/HudFrame";
+import { FightSquareButton } from "../FightActions";
 import type { FighterTooltipData } from "../FighterTooltip";
+import { FightStatus } from "../FightStatus";
 import { FightHud, type FightHudProps } from "./FightHud";
 
 export default { title: "Fight/HUD" };
@@ -113,17 +115,17 @@ const COUNTS = new Map([
 ]);
 
 const PLACEMENT: PlacementView = {
-  myTeam: 1,
+  myTeam: 0,
   cells: [
     [40, 41],
     [300, 301],
   ],
-  free: [301],
+  free: [41],
   ready: new Set(),
-  endsAt: NOW + 45_000,
+  endsAt: NOW + 28_000,
   canReady: true,
   challenges: [
-    { type: 1, targetId: null, xpBonus: 30, dropBonus: 30, status: "running" },
+    { type: 1, targetId: null, xpBonus: 35, dropBonus: 35, status: "running" },
   ],
 };
 
@@ -135,6 +137,7 @@ const TOOLTIP: FighterTooltipData = {
   ap: 5,
   mp: 4,
   resists: [10, 5, -1, -1, 5],
+  dodge: { ap: 5, mp: 3 },
   states: [],
   effects: [{ label: "Presión", turns: 2, positive: false }],
   team: 1,
@@ -147,21 +150,92 @@ const AVAILABILITY = new Map<number, QuickBarAvailability>([
   [150, { availability: "perTurn", cooldownTurns: 0 }],
 ]);
 
-type Variant = "placement" | "mine" | "other" | "controlled";
+type Variant =
+  | "placement"
+  | "mine"
+  | "other"
+  | "controlled"
+  | "many"
+  | "spectator";
 
 function rows(variant: Variant): readonly TimelineRow[] {
-  const currentId = variant === "other" ? -1 : 1;
-  return ROWS.map((r) => ({
+  if (variant === "placement") {
+    return ROWS.map((r) => ({ ...r, current: false }));
+  }
+  const currentId = variant === "other" || variant === "spectator" ? -1 : 1;
+  const base = ROWS.map((r) => ({
     ...r,
     current: r.id === currentId,
     ...(variant === "controlled" && r.id === 1
       ? { name: "Arakne", kind: "monster" as const }
       : {}),
+    ...(variant === "spectator" ? { isPlayed: false } : {}),
   }));
+  if (variant !== "many") return base;
+  // 16 luchadores: la línea enseña 12 y deja las flechas.
+  const extra = Array.from({ length: 10 }, (_, i) => ({
+    ...(ROWS[3] as TimelineRow),
+    id: -10 - i,
+    name: `Jalató ${i + 1}`,
+    current: false,
+  }));
+  return [...base, ...extra];
+}
+
+const noop = (): void => undefined;
+
+/** Botones de la app al final de la fila (en la app, `FightOptionsButton`). */
+function AppButtons({ placement }: { placement: boolean }): ReactElement {
+  return (
+    <>
+      <FightSquareButton
+        icon="tactic"
+        label="Modo táctico"
+        pressed={false}
+        onClick={noop}
+      />
+      <FightSquareButton
+        icon="grid"
+        label="Rejilla"
+        pressed={false}
+        onClick={noop}
+      />
+      {!placement && (
+        <FightSquareButton
+          icon="info"
+          label="Información de los luchadores"
+          pressed={false}
+          onClick={noop}
+        />
+      )}
+      <FightSquareButton
+        icon="flag"
+        label="Enseñar una celda"
+        pressed={false}
+        onClick={noop}
+      />
+      <FightSquareButton
+        icon="more"
+        label="Opciones del combate"
+        expanded={false}
+        onClick={noop}
+      />
+    </>
+  );
 }
 
 function hudProps(variant: Variant): Omit<FightHudProps, "sessionId"> {
-  const noop = (): void => undefined;
+  const spectator = variant === "spectator";
+  const timeline = {
+    rows: rows(variant),
+    turnStartedAt: variant === "placement" ? null : NOW - 7000,
+    turnDurationMs: variant === "placement" ? null : 30_000,
+    now,
+    buffCounts: COUNTS,
+    label: variant === "placement" ? "Colocación" : "Ronda 1",
+    // Juega Aldebrand (equipo 0): su equipo azul y el rival rojo.
+    ownTeam: spectator ? null : (0 as const),
+  };
   if (variant === "placement") {
     return {
       phase: "placement",
@@ -172,62 +246,90 @@ function hudProps(variant: Variant): Omit<FightHudProps, "sessionId"> {
         ready: false,
         waiting: false,
         now,
-        challengeInfo: () => ({
-          name: "Zombi",
-          objective: "Utiliza sólo un punto de movimiento en cada turno.",
-        }),
         onReady: noop,
         onLeave: noop,
+        options: {
+          state: {
+            lock: false,
+            partyOnly: false,
+            help: false,
+            spectators: true,
+          },
+          inParty: true,
+          onToggle: noop,
+        },
       },
-      timeline: null,
-      centerText: "Colócate en una casilla azul",
-      centerTone: "mine",
+      timeline,
+      centerText: null,
+      options: <AppButtons placement />,
     };
   }
-  const mine = variant !== "other";
+  const mine =
+    variant === "mine" || variant === "controlled" || variant === "many";
+  const current = rows(variant).find((r) => r.current);
   return {
     phase: "active",
     placement: null,
-    timeline: {
-      rows: rows(variant),
-      turnStartedAt: NOW - 5000,
-      turnDurationMs: 30_000,
-      now,
-      buffCounts: COUNTS,
-      // Juega Aldebrand (equipo 0): su equipo azul y el rival rojo (maqueta v10).
-      ownTeam: 0,
-    },
+    timeline,
     centerText: variant === "mine" ? "¡Te toca!" : null,
     controls: {
       myTurn: mine,
       passing: false,
-      turnStartedAt: NOW - 5000,
+      turnStartedAt: NOW - 7000,
       turnDurationMs: 30_000,
       now,
-      weaponActive: false,
+      current:
+        current === undefined
+          ? null
+          : {
+              name: current.name,
+              side: spectator ? null : current.team === 0 ? "own" : "rival",
+            },
+      spectator,
       onPassTurn: noop,
-      onWeapon: noop,
     },
-    effects: mine ? [{ label: "Potencia", turns: 2, positive: true }] : [],
-    onLeave: noop,
-    tooltip:
-      variant === "other"
-        ? { data: TOOLTIP, screen: { x: 900, y: 360 } }
-        : null,
+    options: <AppButtons placement={false} />,
+    ...(spectator ? {} : { onLeave: noop }),
+    tooltip: variant === "other" ? { data: TOOLTIP } : null,
   };
 }
 
-function Demo({ variant }: { variant: Variant }): ReactElement {
+function Demo({
+  variant,
+  hud: override,
+}: {
+  variant: Variant;
+  hud?: Partial<Omit<FightHudProps, "sessionId">>;
+}): ReactElement {
   const state = demoState({ fighting: true });
   const hud = demoFloatingHud(state);
-  const mine = variant === "mine" || variant === "controlled";
+  const mine =
+    variant === "mine" || variant === "controlled" || variant === "many";
   return (
     <HudFrame
-      world={<FightHud sessionId={state.sessionId} {...hudProps(variant)} />}
+      world={
+        <FightHud
+          sessionId={state.sessionId}
+          {...hudProps(variant)}
+          {...override}
+        />
+      }
       banner={
         <FloatingHud
           {...hud}
           mpCost={variant === "mine" ? 2 : null}
+          fightStatus={
+            <FightStatus
+              challenges={variant === "placement" ? PLACEMENT.challenges : []}
+              challengeInfo={() => ({
+                name: "Focus",
+                objective: "Mata primero al objetivo marcado.",
+              })}
+              effects={
+                mine ? [{ label: "Potencia", turns: 2, positive: true }] : []
+              }
+            />
+          }
           quickBar={{
             ...hud.quickBar,
             mode: "fight",
@@ -243,37 +345,36 @@ function Demo({ variant }: { variant: Variant }): ReactElement {
   );
 }
 
-/** Colocación: casillas, aviso, cuenta atrás, «Listo», bandera y reto (captura `fight-hud-placement`). */
+/** Colocación: «Colocación» en la línea, reto en la columna, opciones y «Listo» verde (`54-combate-colocacion`). */
 export const Placement = (): ReactElement => <Demo variant="placement" />;
 
-/** Mi turno: línea de turnos, «¡Te toca!», reloj, «Pasar turno» y coste en PM (`fight-hud-turn-mine`). */
+/** Mi turno: «Ronda 1», «¡Te toca!», «Tu turno · 23 s» y «Pasar turno» naranja (`54-combate-mi-turno`). */
 export const TurnMine = (): ReactElement => <Demo variant="mine" />;
 
-/** Turno ajeno: «Pasar turno» deshabilitado, barra al 70 % y ficha de un rival (`fight-hud-turn-other`). */
+/** Turno ajeno: «Esperando» gris, anillo rojo y la ficha de un rival (`54-combate-turno-ajeno`). */
 export const TurnOther = (): ReactElement => <Demo variant="other" />;
 
-/** Entidad controlada (`AI`/`Aa`): cabecera «Juegas: Arakne» (`fight-hud-controlled`). */
+/** Muchos luchadores: 12 a la vista y flechas para el resto. */
+export const ManyFighters = (): ReactElement => <Demo variant="many" />;
+
+/** Espectador: sin «Abandonar» ni «Enseñar una celda»; el botón de turno no hace nada. */
+export const Spectator = (): ReactElement => <Demo variant="spectator" />;
+
+/** Entidad controlada (`AI`/`Aa`): cabecera «Juegas: Arakne» de la barra. */
 export const Controlled = (): ReactElement => <Demo variant="controlled" />;
 
 /** «No listo» y «Esperando a los demás…». */
 export const PlacementWaiting = (): ReactElement => {
   const props = hudProps("placement");
-  const state = demoState({ fighting: true });
   return (
-    <HudFrame
-      world={
-        <FightHud
-          sessionId={state.sessionId}
-          {...props}
-          centerText={null}
-          placement={
-            props.placement === null
-              ? null
-              : { ...props.placement, ready: true, waiting: true }
-          }
-        />
-      }
-      banner={null}
+    <Demo
+      variant="placement"
+      hud={{
+        placement:
+          props.placement === null
+            ? null
+            : { ...props.placement, ready: true, waiting: true },
+      }}
     />
   );
 };
@@ -281,19 +382,13 @@ export const PlacementWaiting = (): ReactElement => {
 /** Duelo: sin cuenta atrás. */
 export const PlacementDuel = (): ReactElement => {
   const props = hudProps("placement");
-  const state = demoState({ fighting: true });
   return (
-    <HudFrame
-      world={
-        <FightHud
-          sessionId={state.sessionId}
-          {...props}
-          placement={
-            props.placement === null ? null : { ...props.placement, duel: true }
-          }
-        />
-      }
-      banner={null}
+    <Demo
+      variant="placement"
+      hud={{
+        placement:
+          props.placement === null ? null : { ...props.placement, duel: true },
+      }}
     />
   );
 };
@@ -301,20 +396,14 @@ export const PlacementDuel = (): ReactElement => {
 /** «Pasando…» con `passTurn` en cola. */
 export const Passing = (): ReactElement => {
   const props = hudProps("mine");
-  const state = demoState({ fighting: true });
   return (
-    <HudFrame
-      world={
-        <FightHud
-          sessionId={state.sessionId}
-          {...props}
-          centerText={null}
-          controls={
-            props.controls == null ? null : { ...props.controls, passing: true }
-          }
-        />
-      }
-      banner={null}
+    <Demo
+      variant="mine"
+      hud={{
+        centerText: null,
+        controls:
+          props.controls == null ? null : { ...props.controls, passing: true },
+      }}
     />
   );
 };

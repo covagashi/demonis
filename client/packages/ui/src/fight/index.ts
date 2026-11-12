@@ -7,6 +7,8 @@
 
 export type { DuelDialogProps } from "./DuelDialog";
 export { DuelDialog } from "./DuelDialog";
+export type { FightIconName, FightSquareButtonProps } from "./FightActions";
+export { FightActionRow, FightIcon, FightSquareButton } from "./FightActions";
 export type { FighterInfoWindowProps } from "./FighterInfoWindow";
 export { FighterInfoWindow } from "./FighterInfoWindow";
 export type {
@@ -21,8 +23,12 @@ export type { FightResultCompactProps } from "./FightResultCompact";
 export { FightResultCompact } from "./FightResultCompact";
 export type { FightResultWindowProps } from "./FightResultWindow";
 export { FightResultWindow } from "./FightResultWindow";
+export type { FightStatusProps } from "./FightStatus";
+export { FightStatus } from "./FightStatus";
 export type { FightChallengeInfo, PlacementBarProps } from "./PlacementBar";
 export { PlacementBar } from "./PlacementBar";
+export type { TurnButtonProps } from "./TurnButton";
+export { TurnButton } from "./TurnButton";
 export type { TurnControlsProps } from "./TurnControls";
 export { TurnControls } from "./TurnControls";
 export type { TurnIllustrationProps } from "./TurnIllustration";

@@ -1,35 +1,25 @@
-/* Botón cuadrado de las opciones de combate (maqueta v10, `.cb-flags button`). */
-.flag {
-  display: grid;
-  place-items: center;
-  width: calc(34 * var(--u));
-  height: calc(34 * var(--u));
-  padding: 0;
+/* «Abandonar» de la maqueta v16b (`.fx .ab`): pastilla roja con borde blanco. */
+.leave {
+  flex: none;
+  padding: calc(7 * var(--u)) calc(14 * var(--u));
+  font-family: var(--font-ui);
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
   color: var(--c-white);
-  background: var(--c-wood-950-80);
-  border: var(--bw-2) solid var(--c-light-20);
-  border-radius: calc(9 * var(--u));
+  white-space: nowrap;
   cursor: pointer;
+  background: var(--c-hp-ring);
+  border: var(--bw-2) solid var(--c-white);
+  border-radius: calc(18 * var(--u));
+  box-shadow: 0 var(--bw-2) calc(5 * var(--u)) var(--c-shade-45);
   pointer-events: auto;
 }
 
-.flag:hover {
-  filter: brightness(1.15);
+.leave:hover {
+  background: var(--c-hp-ring-light);
 }
 
-.icon {
-  width: calc(18 * var(--u));
-  height: calc(18 * var(--u));
-}
-
-.pole {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-}
-
-.cloth {
-  fill: currentColor;
-  stroke: currentColor;
-  stroke-width: 2;
+.leave:focus-visible {
+  outline: var(--bw-2) solid var(--c-accent);
+  outline-offset: var(--bw-2);
 }

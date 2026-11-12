@@ -66,16 +66,15 @@ test("sprint34: tactic mode on and off from the fight options button", async () 
     const { page } = launched;
     await expectMapDrawn(page);
     await page.waitForFunction(() => window.__dcTest !== undefined);
-    const options = page.getByRole("button", { name: "Opciones del combate" });
-    await expect(options).toBeVisible({ timeout: 30000 });
+    // Sprint 54 (T7): el modo táctico es un botón cuadrado de la fila de pelea, abajo a la izquierda.
+    const box = page.getByRole("button", { name: "Modo táctico" });
+    await expect(box).toBeVisible({ timeout: 30000 });
     expect(await state(page)).toEqual({ on: false, drawn: false, cells: 0 });
 
     // Activado: la vista pinta las baldosas tácticas en la pelea.
-    await options.click();
-    const box = page.getByRole("checkbox", { name: "Modo táctico" });
-    await expect(box).toHaveAttribute("aria-checked", "false");
+    await expect(box).toHaveAttribute("aria-pressed", "false");
     await box.click();
-    await expect(box).toHaveAttribute("aria-checked", "true");
+    await expect(box).toHaveAttribute("aria-pressed", "true");
     await expect
       .poll(async () => {
         const s = await state(page);
@@ -85,7 +84,7 @@ test("sprint34: tactic mode on and off from the fight options button", async () 
 
     // Desactivado: vuelve el decorado sin recargar el mapa.
     await box.click();
-    await expect(box).toHaveAttribute("aria-checked", "false");
+    await expect(box).toHaveAttribute("aria-pressed", "false");
     await expect
       .poll(() => state(page))
       .toEqual({ on: false, drawn: false, cells: 0 });

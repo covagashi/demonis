@@ -67,6 +67,7 @@ import {
   useSyncExternalStore,
 } from "react";
 
+import { FightStatusHost } from "../fight/FightStatusHost";
 import { fightCommands, useFightUi } from "../fight/fightUi";
 import { openFightResult } from "../fight/resultStore";
 import { useHeroesPanel } from "../heroes/HeroesHost";
@@ -651,6 +652,18 @@ export function ActiveBanner({
       }}
       companion={companion}
       {...(buffs === null ? {} : { buffs })}
+      // Sprint 54 (T7): retos y efectos del jugado arriba de la columna de estado.
+      {...(fighting
+        ? {
+            fightStatus: (
+              <FightStatusHost
+                lang={lang}
+                assetsBaseUrl={assetsBaseUrl ?? ""}
+                now={now}
+              />
+            ),
+          }
+        : {})}
       system={{
         onToggleOptions: () => toggleWindow("options"),
         muted: muteMusic && muteSounds,
@@ -729,7 +742,7 @@ export function ActiveBanner({
         slotKeys,
         onTabChange: (next) => patchBar({ tab: next }),
         onPageChange: (next) => patchBar({ page: next }),
-        // Primera casilla fija: el arma, la misma acción que el botón de `TurnControls`.
+        // Primera casilla fija: el arma (desde la T7 del sprint 54, el único botón del arma).
         ...(fighting &&
         state.fight?.phase === "active" &&
         !state.fight.spectator &&

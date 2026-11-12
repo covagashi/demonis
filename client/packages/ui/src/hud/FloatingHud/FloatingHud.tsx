@@ -1,5 +1,5 @@
 import type { BannerSheet, MapInfo } from "@dc/game-core";
-import type { ReactElement } from "react";
+import type { ReactElement, ReactNode } from "react";
 
 import { t } from "../../i18n";
 import type { AutopilotChipProps } from "../AutopilotChip";
@@ -75,6 +75,8 @@ export interface FloatingHudProps {
    * hechizos de la página de `quickBar`; `onClose` la cierra (Escape, clic fuera o tras lanzar).
    */
   spellWheel?: { open: boolean; onClose: () => void };
+  /** Sprint 54 (T7): retos y efectos del jugado en pelea, arriba de la columna de estado. */
+  fightStatus?: ReactNode;
 }
 
 /**
@@ -106,6 +108,7 @@ export function FloatingHud({
   buffs,
   quickBar,
   spellWheel,
+  fightStatus,
 }: FloatingHudProps): ReactElement {
   const { open: mapOpen, onToggle: onToggleMap, ...minimapProps } = minimap;
   return (
@@ -128,6 +131,7 @@ export function FloatingHud({
       />
       <StatusColumn
         fighting={fighting}
+        fight={fightStatus}
         {...(buffs === undefined ? {} : { buffs: { sessionId, ...buffs } })}
         {...(autopilot === undefined ? {} : { autopilot })}
         {...(frigostSearch === undefined ? {} : { frigostSearch })}
@@ -142,10 +146,11 @@ export function FloatingHud({
       />
       <MapTitle
         sessionId={sessionId}
-        info={mapTitle.info}
+        // En pelea el nombre deja sitio a la línea de turnos y no queda pastilla «En combate»: la
+        // línea ya dice que estás en pelea (sprint 54, T7).
+        info={fighting ? null : mapTitle.info}
         open={mapOpen}
         onToggle={onToggleMap}
-        {...(fighting ? { fight: "wait" as const } : {})}
         {...(mapTitle.showCoords === undefined
           ? {}
           : { showCoords: mapTitle.showCoords })}

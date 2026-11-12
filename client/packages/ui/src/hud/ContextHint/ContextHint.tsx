@@ -4,8 +4,19 @@ import type { CSSProperties, ReactElement } from "react";
 import { t } from "../../i18n";
 import styles from "./ContextHint.module.css";
 
+/**
+ * Aviso ya armado por la app (sprint 54, T7: colocación y objetivo del hechizo en pelea): título,
+ * líneas de detalle y acciones. `key` lleva su tecla en `keyLabel` («F1» para «Listo»).
+ */
+export interface ContextHintContent {
+  title: string;
+  details: readonly string[];
+  actions: readonly HintAction[];
+}
+
 export interface ContextHintProps {
-  data: ContextHintData;
+  /** Lo señalado en el mundo (`selectActorHint`, `selectObjectHint`) o un aviso ya armado. */
+  data: ContextHintData | ContextHintContent;
   /** Punta de la flecha, en px CSS del contenedor del mundo. */
   x: number;
   y: number;
@@ -13,20 +24,19 @@ export interface ContextHintProps {
   arrowShift?: number;
 }
 
-interface HintAction {
-  key: "click" | "altClick";
+export interface HintAction {
+  key: "click" | "altClick" | "key";
   label: string;
+  /** Tecla que se enseña con `key: "key"`. */
+  keyLabel?: string;
 }
 
-interface HintView {
-  title: string;
-  details: readonly string[];
-  actions: readonly HintAction[];
-}
+type HintView = ContextHintContent;
 
 const MAX_MEMBERS = 8;
 
-function view(data: ContextHintData): HintView {
+function view(data: ContextHintData | ContextHintContent): HintView {
+  if (!("kind" in data)) return data;
   switch (data.kind) {
     case "player": {
       const detail =
@@ -107,7 +117,7 @@ export function ContextHint({
     <div
       className={styles.hint}
       data-hud="context-hint"
-      data-kind={data.kind}
+      data-kind={"kind" in data ? data.kind : "fight"}
       role="tooltip"
       style={
         {
@@ -127,9 +137,15 @@ export function ContextHint({
         <div key={action.key} className={styles.action}>
           <kbd
             className={styles.kbd}
-            data-alt={action.key === "altClick" || undefined}
+            data-alt={action.key !== "click" || undefined}
           >
-            {t(action.key === "click" ? "hud.hint.click" : "hud.hint.altClick")}
+            {action.key === "key"
+              ? (action.keyLabel ?? "")
+              : t(
+                  action.key === "click"
+                    ? "hud.hint.click"
+                    : "hud.hint.altClick",
+                )}
           </kbd>
           <span>{action.label}</span>
         </div>

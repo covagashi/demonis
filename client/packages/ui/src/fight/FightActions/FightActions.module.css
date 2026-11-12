@@ -1,0 +1,94 @@
+/* Fila de la maqueta v16b (`.fx`): abajo a la izquierda, sobre la barra de hechizos. */
+.row {
+  position: absolute;
+  left: calc(12 * var(--u));
+  bottom: calc(86 * var(--u));
+  display: flex;
+  gap: calc(6 * var(--u));
+  align-items: center;
+  pointer-events: none;
+}
+
+.row > * {
+  pointer-events: auto;
+}
+
+/* Botón cuadrado de 36 (`.sq`). */
+.square {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: calc(36 * var(--u));
+  height: calc(36 * var(--u));
+  padding: 0;
+  cursor: pointer;
+  background: var(--c-hud-glass);
+  border: calc(1.5 * var(--u)) solid var(--c-hud-line);
+  border-radius: calc(10 * var(--u));
+}
+
+.square:hover:not([aria-disabled="true"]) {
+  background: var(--c-hud-slot);
+}
+
+.square[aria-pressed="true"],
+.square[aria-expanded="true"] {
+  background: var(--c-accent);
+  border-color: var(--c-white);
+}
+
+.square[aria-pressed="true"]:hover {
+  background: var(--c-accent-strong);
+}
+
+.square[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.square:focus-visible {
+  outline: var(--bw-2) solid var(--c-accent);
+  outline-offset: var(--bw-2);
+}
+
+.icon {
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+  fill: none;
+  stroke: var(--c-white);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Nombre al pasar el ratón (`.sq .lbl`): etiqueta clara encima del botón. */
+.label {
+  position: absolute;
+  bottom: calc(44 * var(--u));
+  left: 50%;
+  display: none;
+  padding: calc(3 * var(--u)) calc(8 * var(--u));
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  color: var(--c-text);
+  white-space: nowrap;
+  pointer-events: none;
+  background: var(--c-hud-pop);
+  border-radius: calc(6 * var(--u));
+  box-shadow: 0 var(--bw-2) calc(6 * var(--u)) var(--c-shade-30);
+  transform: translateX(-50%);
+}
+
+.square:hover .label,
+.square:focus-visible .label {
+  display: block;
+}
+
+.detail {
+  display: block;
+  max-width: calc(220 * var(--u));
+  font-size: calc(10 * var(--u));
+  color: var(--c-text-muted);
+  white-space: normal;
+}

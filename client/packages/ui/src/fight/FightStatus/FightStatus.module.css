@@ -1,0 +1,58 @@
+/* Retos y efectos del jugado en la columna de estado (maqueta v16b `.cards`), hueco de 6. */
+.status {
+  display: flex;
+  flex-direction: column;
+  gap: calc(6 * var(--u));
+  align-items: flex-start;
+}
+
+.effects {
+  display: flex;
+  gap: calc(6 * var(--u));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Casilla de efecto (como `.buffs i`, 30 de lado): verde si es bonus y roja si es malus. */
+.effect {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
+  background: var(--c-danger);
+  border: calc(1.5 * var(--u)) solid var(--c-hud-slot-line);
+  border-radius: calc(8 * var(--u));
+}
+
+.effect[data-positive] {
+  background: var(--c-ok-strong);
+}
+
+.effectIcon {
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+}
+
+.effectArrow {
+  font-size: var(--fs-s);
+  font-style: normal;
+  color: var(--c-white);
+}
+
+.effectTurns {
+  position: absolute;
+  right: calc(-5 * var(--u));
+  bottom: calc(-5 * var(--u));
+  display: grid;
+  place-items: center;
+  min-width: calc(16 * var(--u));
+  height: calc(16 * var(--u));
+  padding: 0 calc(3 * var(--u));
+  font-size: calc(9 * var(--u));
+  color: var(--c-white);
+  background: var(--c-wood-950);
+  border: var(--bw-1) solid var(--c-light-55);
+  border-radius: var(--radius-pill);
+}

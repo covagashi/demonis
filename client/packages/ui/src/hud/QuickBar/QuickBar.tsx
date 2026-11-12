@@ -623,14 +623,16 @@ export function QuickBar({
   };
 
   // En pelea la barra deja sitio al arma y a «Pasar turno»: se recortan las casillas vacías del
-  // final (mínimo 17, como en la maqueta) para que las 20 quepan sin encoger.
+  // final (mínimo 17, como en la maqueta) para que las 20 quepan sin encoger. En la colocación (sin
+  // arma, sprint 54 T7) también, con una casilla más en el sitio del arma.
   let shown = slots;
-  if (banner && fight && weapon !== undefined) {
+  if (banner && fight) {
     let last = -1;
     slots.forEach((slot, i) => {
       if (slot.content !== null) last = i;
     });
-    shown = slots.slice(0, Math.max(FIGHT_MIN_SLOTS, last + 1));
+    const min = FIGHT_MIN_SLOTS + (weapon === undefined ? 1 : 0);
+    shown = slots.slice(0, Math.max(min, last + 1));
   }
 
   return (

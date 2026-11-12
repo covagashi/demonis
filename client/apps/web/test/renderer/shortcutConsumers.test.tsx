@@ -159,6 +159,9 @@ describe("mount shortcuts", () => {
 const FIGHT_ACTIVE = {
   phase: "active",
   fighters: new Map(),
+  turnOrder: [],
+  challenges: [],
+  effects: [],
   controlledId: null,
   controlledInfo: null,
   turn: null,

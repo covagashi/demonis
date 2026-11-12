@@ -39,6 +39,7 @@ import {
   useState,
 } from "react";
 import { setAudioWorldView } from "../audio/startAudio";
+import { FightHintLayer } from "../fight/FightHintLayer";
 import {
   patchFightUi,
   registerFightCommands,
@@ -653,6 +654,14 @@ export function WorldHost({
           view={view}
           lang={lang}
           actorLang={actorLang}
+          getWidth={() => hostRef.current?.clientWidth ?? 0}
+        />
+      ) : null}
+      {contextHints && inFight ? (
+        <FightHintLayer
+          state={state}
+          view={view}
+          lang={lang}
           getWidth={() => hostRef.current?.clientWidth ?? 0}
         />
       ) : null}

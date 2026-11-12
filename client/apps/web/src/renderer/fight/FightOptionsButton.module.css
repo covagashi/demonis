@@ -1,57 +1,25 @@
 /*
- * Botón de opciones de pelea en el hueco `options` de `FightHud`, a la izquierda de la bandera
- * «Abandonar», con el mismo aspecto (maqueta v10, `.cb-flags button`: cuadrado de 34). El menú se
- * abre hacia arriba porque el hueco está sobre los controles del turno.
+ * Botones cuadrados de la pelea en el hueco `options` de `FightHud`, a la derecha de «Abandonar»
+ * (maqueta v16b `.fx`). El desplegable del último botón se abre hacia arriba, en tarjeta clara.
  */
 .root {
   position: relative;
   display: flex;
-  gap: var(--space-2);
-}
-
-.button {
-  display: grid;
-  place-items: center;
-  width: calc(34 * var(--u));
-  height: calc(34 * var(--u));
-  padding: 0;
-  color: var(--c-white);
-  background: var(--c-wood-950-80);
-  border: var(--bw-2) solid var(--c-light-20);
-  border-radius: calc(9 * var(--u));
-  cursor: pointer;
-}
-
-.button:hover,
-.button[aria-expanded="true"] {
-  filter: brightness(1.15);
-}
-
-.button[aria-pressed="true"] {
-  border-color: var(--c-accent);
-}
-
-.button svg {
-  width: calc(18 * var(--u));
-  height: calc(18 * var(--u));
-  fill: currentcolor;
-  stroke: currentcolor;
-  stroke-linecap: round;
-  stroke-width: 2;
+  gap: calc(6 * var(--u));
 }
 
 .menu {
   position: absolute;
   right: 0;
-  bottom: calc(40 * var(--u));
+  bottom: calc(44 * var(--u));
   z-index: 1;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  min-width: calc(180 * var(--u));
+  min-width: calc(220 * var(--u));
   padding: var(--space-3);
-  background: var(--c-parch-50);
-  border: var(--bw-3) solid var(--c-wood-600);
-  border-radius: var(--radius-l);
+  color: var(--c-text);
+  background: var(--c-hud-pop);
+  border-radius: calc(10 * var(--u));
   box-shadow: var(--shadow-popover);
 }

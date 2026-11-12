@@ -35,7 +35,7 @@ export type {
   CompanionBadgeSign,
 } from "./CompanionBadge";
 export { CompanionBadge } from "./CompanionBadge";
-export type { ContextHintProps } from "./ContextHint";
+export type { ContextHintContent, ContextHintProps } from "./ContextHint";
 export { ContextHint } from "./ContextHint";
 export type { FloatingHudProps } from "./FloatingHud";
 export { FloatingHud } from "./FloatingHud";

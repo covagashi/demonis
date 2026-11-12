@@ -14,26 +14,35 @@ export interface TurnTimelineProps {
   turnDurationMs: number | null;
   /** Reloj de la sesión; por defecto `Date.now`. */
   now?: () => number;
-  /** Contadores de bonus (verde) y malus (rojo) por luchador (maqueta v10). */
+  /** «Ronda N» o «Colocación» a la izquierda de los retratos (maqueta v16b `.tl .rd`). */
+  label?: string | null;
+  /** Contadores de bonus (verde) y malus (rojo) por luchador. */
   buffCounts?: ReadonlyMap<number, { bonus: number; malus: number }>;
-  /** URL del retrato (artwork de clase o de monstruo); `null` = iniciales sobre el color de equipo. */
-  portrait?: (row: TimelineRow) => string | null;
+  /**
+   * Retrato del luchador: una URL o varias por orden de preferencia (la cara del gfx y, si falla,
+   * el artwork o el retrato del bestiario); `null` = iniciales sobre el color de equipo.
+   */
+  portrait?: (row: TimelineRow) => string | readonly string[] | null;
   /**
    * Clic en un elemento (sprint 50, H42; `TimelineItem.onRelease`): la app apunta el hechizo
    * elegido o centra la cámara y abre la ficha del luchador.
    */
   onSelect?: (id: number) => void;
-  /** Ratón sobre un elemento o fuera (`null`): la app enseña la ficha junto al luchador. */
+  /** Ratón sobre un elemento o fuera (`null`): la app enseña la ficha del luchador. */
   onHover?: (id: number | null) => void;
   /**
-   * Equipo de quien juega (`selectPlayedTeam`): el propio sale azul y el rival rojo (maqueta v10);
-   * sin él (espectador), por índice como el Flash.
+   * Equipo de quien juega (`selectPlayedTeam`): el propio sale azul y el rival rojo; sin él
+   * (espectador), por índice como el Flash.
    */
   ownTeam?: 0 | 1 | null;
 }
 
 /** Luchadores visibles a la vez; con más, flechas de desplazamiento. */
-export const TIMELINE_PAGE = 16;
+export const TIMELINE_PAGE = 12;
+
+// Anillos en un viewBox de 100 (maqueta v16b `ring()`): vida de radio 46 y reloj del turno de 49.
+const HP_R = 46;
+const HP_LENGTH = 2 * Math.PI * HP_R;
 
 function initials(name: string): string {
   const words = name.split(/\s+/).filter((w) => w !== "");
@@ -45,35 +54,46 @@ function initials(name: string): string {
 }
 
 function Portrait({
-  url,
+  urls,
   row,
 }: {
-  url: string | null;
+  urls: readonly string[];
   row: TimelineRow;
 }): ReactElement {
-  const [failed, setFailed] = useState<string | null>(null);
+  // Cada imagen que falla pasa a la siguiente; sin ninguna, las iniciales (sprint 53, E12).
+  const [failed, setFailed] = useState<readonly string[]>([]);
   if (row.hidden) {
     return <span className={styles.unknown}>?</span>;
   }
-  if (url === null || failed === url) {
+  const url = urls.find((u) => !failed.includes(u)) ?? null;
+  if (url === null) {
     return <span className={styles.initials}>{initials(row.name)}</span>;
   }
   return (
     <img
       className={styles.portrait}
+      data-crop={
+        row.kind === "player" && url.includes("/faces/") ? "face" : undefined
+      }
       src={url}
       alt=""
       draggable={false}
-      onError={() => setFailed(url)}
+      onError={() => setFailed((list) => [...list, url])}
     />
   );
 }
 
+function urlsOf(value: string | readonly string[] | null): readonly string[] {
+  if (value === null) return [];
+  return typeof value === "string" ? [value] : value;
+}
+
 /**
- * Línea de turnos (sprint 18, T5; maqueta v10 «Mi turno», arriba a la derecha del mundo): una
- * tarjeta por luchador vivo en orden de turno con el retrato, el borde y la barra de vida del color
- * de su equipo (propio azul y rival rojo con `ownTeam`; si no, `TEAMS_COLOR_LIFE_BAR` por índice) y los contadores de bonus y malus; la actual, más grande,
- * con borde `--c-accent` y el anillo del reloj del turno; la jugada, con un punto `--c-accent`.
+ * Línea de turnos (sprint 54, T7; maqueta v16b `.tl`): centrada arriba, «Ronda N» o «Colocación» y
+ * un retrato redondo por luchador vivo en orden de turno, con el anillo de vida del color de su
+ * lado (propio azul y rival rojo con `ownTeam`; si no, `TEAMS_COLOR_LIFE_BAR` por índice), el nombre
+ * debajo y los bonus y malus en pastillas. El del turno, más grande (70), con brillo naranja y el
+ * reloj del turno como arco; el jugado lleva un punto naranja. Con muchos luchadores, flechas.
  */
 export function TurnTimeline({
   sessionId,
@@ -81,6 +101,7 @@ export function TurnTimeline({
   turnStartedAt,
   turnDurationMs,
   now = Date.now,
+  label = null,
   buffCounts,
   portrait,
   onSelect,
@@ -109,6 +130,7 @@ export function TurnTimeline({
       data-session={sessionId}
       data-fight="turn-timeline"
     >
+      {label !== null && <span className={styles.round}>{label}</span>}
       {paged && (
         <button
           type="button"
@@ -127,7 +149,7 @@ export function TurnTimeline({
             row.hp === null || row.hpMax === null || row.hpMax <= 0
               ? 0
               : Math.min(1, Math.max(0, row.hp / row.hpMax));
-          const label = row.hidden
+          const ariaLabel = row.hidden
             ? t("fight.timeline.hidden")
             : row.hp !== null && row.hpMax !== null
               ? t("fight.timeline.itemHp", {
@@ -153,21 +175,73 @@ export function TurnTimeline({
                 }
                 data-current={row.current || undefined}
                 data-played={row.isPlayed || undefined}
+                data-controllable={
+                  (row.controllable && !row.isPlayed) || undefined
+                }
                 data-hidden={row.hidden || undefined}
                 aria-current={row.current ? "step" : undefined}
-                aria-label={label}
+                aria-label={ariaLabel}
                 onClick={() => onSelect?.(row.id)}
                 onPointerEnter={() => onHover?.(row.id)}
                 onPointerLeave={() => onHover?.(null)}
               >
                 <span className={styles.pic}>
-                  <Portrait url={portrait?.(row) ?? null} row={row} />
+                  <svg
+                    className={styles.hpRing}
+                    viewBox="0 0 100 100"
+                    aria-hidden="true"
+                  >
+                    <circle
+                      className={styles.hpTrack}
+                      cx="50"
+                      cy="50"
+                      r={HP_R}
+                    />
+                    {hpRatio > 0 && (
+                      <circle
+                        className={styles.hpFill}
+                        cx="50"
+                        cy="50"
+                        r={HP_R}
+                        strokeDasharray={`${HP_LENGTH * hpRatio} ${HP_LENGTH}`}
+                      />
+                    )}
+                  </svg>
+                  <span className={styles.face}>
+                    <Portrait
+                      urls={urlsOf(portrait?.(row) ?? null)}
+                      row={row}
+                    />
+                  </span>
+                  {row.current && (
+                    <svg
+                      className={styles.ring}
+                      viewBox="0 0 100 100"
+                      aria-hidden="true"
+                      data-part="ring"
+                    >
+                      <circle
+                        className={styles.ringTrack}
+                        cx="50"
+                        cy="50"
+                        r="48"
+                      />
+                      {ratio > 0 && (
+                        <circle
+                          className={styles.ringFill}
+                          cx="50"
+                          cy="50"
+                          r="48"
+                          pathLength={100}
+                          strokeDasharray={`${ratio * 100} 100`}
+                        />
+                      )}
+                    </svg>
+                  )}
+                  {row.isPlayed && <span className={styles.played} />}
                 </span>
-                <span className={styles.hp}>
-                  <i
-                    className={styles.hpFill}
-                    style={{ width: `${hpRatio * 100}%` }}
-                  />
+                <span className={styles.name}>
+                  {row.hidden ? "?" : row.name}
                 </span>
                 {counts !== undefined &&
                   (counts.bonus > 0 || counts.malus > 0) && (
@@ -179,7 +253,7 @@ export function TurnTimeline({
                             count: counts.bonus,
                           })}
                         >
-                          {counts.bonus}
+                          +{counts.bonus}
                         </i>
                       )}
                       {counts.malus > 0 && (
@@ -189,43 +263,12 @@ export function TurnTimeline({
                             count: counts.malus,
                           })}
                         >
-                          {counts.malus}
+                          −{counts.malus}
                         </i>
                       )}
                     </span>
                   )}
-                {row.isPlayed && <span className={styles.played} />}
               </button>
-              {row.current && (
-                <svg
-                  className={styles.ring}
-                  viewBox="0 0 60 70"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                  data-part="ring"
-                >
-                  <rect
-                    className={styles.ringTrack}
-                    x="2"
-                    y="2"
-                    width="56"
-                    height="66"
-                    rx="12"
-                  />
-                  {ratio > 0 && (
-                    <rect
-                      className={styles.ringFill}
-                      x="2"
-                      y="2"
-                      width="56"
-                      height="66"
-                      rx="12"
-                      pathLength={100}
-                      strokeDasharray={`${ratio * 100} 100`}
-                    />
-                  )}
-                </svg>
-              )}
             </li>
           );
         })}

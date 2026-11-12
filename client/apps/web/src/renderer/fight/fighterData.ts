@@ -8,6 +8,8 @@ import {
   type LangData,
   type SessionState,
   selectPlayedFighter,
+  selectPlayedTeam,
+  selectTimeline,
   type TimelineRow,
 } from "@dc/game-core";
 import type {
@@ -163,4 +165,49 @@ export function portraitUrl(
   return row.portraitPath === null
     ? null
     : `${assetsBaseUrl}${row.portraitPath}`;
+}
+
+/**
+ * Retratos de la línea de turnos del HUD flotante (sprint 54, T7), por orden de preferencia: la cara
+ * del gfx (`artworks/faces/<gfx>.webp`, la del retrato del jugador), la ruta de `selectTimeline`
+ * (cabeza de clase, retrato de Demonis o del bestiario) y el artwork grande. La línea pasa a la
+ * siguiente si una falla.
+ */
+export function timelinePortraits(
+  assetsBaseUrl: string,
+  row: TimelineRow,
+): string[] {
+  const out: string[] = [];
+  if (row.gfxId !== null)
+    out.push(`${assetsBaseUrl}artworks/faces/${row.gfxId}.webp`);
+  const path = portraitUrl(assetsBaseUrl, row);
+  if (path !== null) out.push(path);
+  if (row.gfxId !== null)
+    out.push(`${assetsBaseUrl}artworks/big/${row.gfxId}.webp`);
+  return [...new Set(out)];
+}
+
+/**
+ * Filas de la línea de turnos (sprint 54, T7): las de `selectTimeline` y, en la colocación (antes de
+ * `GTL`, con `turnOrder` vacío), los luchadores por equipos, el del jugado primero, para que la línea
+ * diga quién hay en la pelea como en la maqueta v16b. Solo cambia el orden que se le pasa al selector.
+ */
+export function timelineRows(
+  state: SessionState,
+  lang: LangData,
+): TimelineRow[] {
+  const fight = state.fight;
+  if (fight == null) return [];
+  if (fight.phase !== "placement" || fight.turnOrder.length > 0) {
+    return selectTimeline(state, lang);
+  }
+  const own = selectPlayedTeam(state) ?? fight.myTeam ?? 0;
+  const ids = [...fight.fighters.values()]
+    .filter((f) => !f.dead)
+    .sort((a, b) => Number(a.team !== own) - Number(b.team !== own))
+    .map((f) => f.id);
+  return selectTimeline(
+    { ...state, fight: { ...fight, turnOrder: ids } },
+    lang,
+  );
 }
