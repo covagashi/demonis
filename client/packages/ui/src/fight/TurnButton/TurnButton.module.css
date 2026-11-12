@@ -59,29 +59,30 @@
   color: var(--c-white);
   text-align: center;
   cursor: pointer;
-  background: var(--c-accent);
-  border: var(--bw-2) solid var(--c-white);
+  text-shadow: 0 var(--bw-1) calc(2 * var(--u)) var(--c-shade-45);
+  background: var(--crystal-shine), var(--c-crystal-accent);
+  -webkit-backdrop-filter: var(--crystal-filter);
+  backdrop-filter: var(--crystal-filter);
+  border: var(--bw-1) solid var(--c-crystal-line);
   border-radius: 50%;
-  box-shadow: 0 var(--bw-2) calc(6 * var(--u)) var(--c-shade-45);
+  box-shadow: var(--shadow-crystal);
   pointer-events: auto;
 }
 
-.turn[data-tone="mine"] .inner:hover:not([aria-disabled="true"]) {
-  background: var(--c-accent-strong);
+.turn[data-tone="mine"] .inner:hover:not([aria-disabled="true"]),
+.turn[data-tone="ready"] .inner:hover:not([aria-disabled="true"]) {
+  border-color: var(--c-white);
+  filter: brightness(1.1);
 }
 
 .turn[data-tone="ready"] .inner {
-  background: var(--c-ok);
-}
-
-.turn[data-tone="ready"] .inner:hover:not([aria-disabled="true"]) {
-  background: var(--c-ok-strong);
+  background-color: var(--c-crystal-ok);
 }
 
 /* Gris de «Esperando» (`.turn.off`). */
 .turn[data-tone="off"] .inner {
-  color: var(--c-parch-300);
-  background: var(--c-wood-800);
+  color: var(--c-parch-200);
+  background-color: var(--c-crystal-tint-strong);
 }
 
 .inner[aria-disabled="true"] {

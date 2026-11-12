@@ -72,12 +72,14 @@ unidad lógica. Toda medida se escribe en unidades lógicas, por ejemplo `calc(1
 | `--c-hp-ring-light`, `--c-hp-ring-dark` | `#F0533F`, `#A32418` | Relleno del corazón de vida del HUD (degradado) | maqueta aprobada |
 | `--c-hud-glass` | `rgba(40, 38, 32, 0.84)` | Barra de hechizos, chips, panel del chat (HUD flotante) | maqueta v16b |
 | `--c-hud-glass-soft` | `rgba(0, 0, 0, 0.45)` | Sombra degradada detrás del registro de chat suelto | maqueta v16b |
+| `--c-crystal-tint` | `rgba(30, 28, 24, 0.32)` | Tinte de los botones redondos de cristal (`--c-crystal-tint-hover` 0,12 al pasar el ratón, `--c-crystal-tint-strong` 0,55 sin desenfoque y turno ajeno) | maqueta v17 |
+| `--c-crystal-accent` / `--c-crystal-ok` | `rgba(239, 107, 39, 0.6)` / `rgba(62, 155, 58, 0.65)` | Cristal teñido: botón pulsado y turno propio / «Listo» | maqueta v17 |
+| `--c-crystal-line`, `--crystal-shine`, `--crystal-filter`, `--shadow-crystal`, `--shadow-crystal-icon` | borde blanco 0,55; reflejo en degradado; `blur(12) saturate(1.5)`; sombras | Resto del cristal | maqueta v17 |
 | `--c-hud-line` | `rgba(225, 214, 167, 0.22)` | Borde de barra, chips y paneles del HUD flotante | maqueta v16b |
 | `--c-hud-slot` | `#4F4A3D` | Casilla vacía de la barra | maqueta v16b |
 | `--c-hud-slot-filled` | `#5D5646` | Casilla con hechizo u objeto | maqueta v16b |
 | `--c-hud-slot-line` | `rgba(225, 214, 167, 0.28)` | Borde de casilla vacía (llena: `--c-parch-100`) | maqueta v16b |
 | `--c-hud-pop` | `#FBF7EA` | Tarjeta de aviso, ficha rápida, menú «+», etiquetas de botón | maqueta v16b |
-| `--c-hud-sys` | `rgba(251, 247, 234, 0.92)` | Fondo del grupo Opciones / Sonido / Salir | maqueta v16b |
 | `--c-accent-strong` | `#C4511A` | Botón naranja al pasar el ratón; kamas en la ficha rápida | maqueta v16b |
 | `--c-xp-medal` | `#7A4FC7` | Medalla de experiencia del retrato | maqueta v16b |
 | `--c-hud-text-shadow` | `rgba(0, 0, 0, 0.8)` | Sombra del texto sobre el mundo | maqueta v16b |

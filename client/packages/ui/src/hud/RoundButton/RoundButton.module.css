@@ -1,4 +1,4 @@
-/* Botón redondo naranja del HUD flotante (maqueta v16b `.ob`). */
+/* Botón redondo de cristal del HUD flotante (maqueta v17 `.ob`; naranja hasta el sprint 54). */
 .button {
   position: relative;
   display: grid;
@@ -8,21 +8,33 @@
   height: calc(46 * var(--u));
   padding: 0;
   color: var(--c-white);
-  background: var(--c-accent);
-  border: var(--bw-2) solid var(--c-white);
+  background: var(--crystal-shine), var(--c-crystal-tint);
+  -webkit-backdrop-filter: var(--crystal-filter);
+  backdrop-filter: var(--crystal-filter);
+  border: var(--bw-1) solid var(--c-crystal-line);
   border-radius: 50%;
-  box-shadow: 0 var(--bw-2) calc(5 * var(--u)) var(--c-shade-45);
+  box-shadow: var(--shadow-crystal);
   cursor: pointer;
+}
+
+/* Sin desenfoque (navegadores sin `backdrop-filter`): el mismo cristal, más opaco. */
+@supports not (
+    (backdrop-filter: blur(0)) or
+    (-webkit-backdrop-filter: blur(0))
+  ) {
+  .button {
+    background: var(--crystal-shine), var(--c-crystal-tint-strong);
+  }
 }
 
 .button[data-size="s"] {
   width: calc(40 * var(--u));
   height: calc(40 * var(--u));
-  border-width: 0;
 }
 
 .button:hover:not([aria-disabled="true"]) {
-  background: var(--c-accent-strong);
+  background-color: var(--c-crystal-tint-hover);
+  border-color: var(--c-white);
 }
 
 .button:focus-visible {
@@ -36,7 +48,7 @@
 }
 
 .button[aria-pressed="true"] {
-  background: var(--c-accent-strong);
+  background-color: var(--c-crystal-accent);
 }
 
 .icon {
@@ -47,6 +59,7 @@
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
+  filter: var(--shadow-crystal-icon);
   pointer-events: none;
 }
 

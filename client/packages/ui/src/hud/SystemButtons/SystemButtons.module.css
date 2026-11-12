@@ -1,12 +1,8 @@
-/* Grupo de sistema (maqueta v16b `.sys`): `right 14, top 12`, píldora clara con botones de 40. */
+/* Grupo de sistema (maqueta v17 `.sys`): `right 16, top 12`, botones de cristal de 40 sin píldora. */
 .group {
   position: absolute;
-  right: calc(14 * var(--u));
+  right: calc(16 * var(--u));
   top: calc(12 * var(--u));
   display: flex;
-  gap: calc(6 * var(--u));
-  padding: var(--space-1);
-  background: var(--c-hud-sys);
-  border-radius: calc(30 * var(--u));
-  box-shadow: 0 var(--bw-2) calc(6 * var(--u)) var(--c-shade-45);
+  gap: calc(8 * var(--u));
 }

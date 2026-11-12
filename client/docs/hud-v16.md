@@ -23,15 +23,18 @@ móvil y mando, opcional con ratón.
 
 ## 2. Estilo
 
-- Naranja Pippop (`--c-accent`) en botones redondos con icono blanco y borde blanco de 2; al pasar el
-  ratón, `--c-accent-strong`.
+- Botones redondos de cristal (sprint 55, usuario 13-nov-2026; maqueta v17): `--crystal-shine` sobre
+  `--c-crystal-tint`, `backdrop-filter: var(--crystal-filter)`, borde `--c-crystal-line` de 1, sombra
+  `--shadow-crystal` e icono blanco con `--shadow-crystal-icon`; al pasar el ratón, `--c-crystal-tint-hover`;
+  pulsado, `--c-crystal-accent`. El botón de turno es cristal teñido (`--c-crystal-accent`, `--c-crystal-ok`,
+  `--c-crystal-tint-strong`). El grupo de sistema ya no lleva píldora clara.
 - Madera plana translúcida para barras y paneles (`--c-hud-glass`, borde `--c-hud-line`, radio 12 a
   14); casillas en `--c-hud-slot` con borde `--c-hud-slot-line`, radio 10.
 - Avisos y fichas en tarjeta clara (`--c-hud-pop`, texto `--c-text`, secundario `--c-text-muted`,
   radio 10, sombra suave) con flecha hacia lo señalado.
 - Texto sobre el mundo sin caja: blanco con sombra (`--c-hud-text-shadow`).
-- Verdana (`--font-ui`). Sin cristal ni neón: nada de `backdrop-filter`, brillos ni degradados de color
-  salvo el anillo del turno.
+- Verdana (`--font-ui`). Sin neón. `backdrop-filter` solo en los botones de cristal; sin él, el
+  mismo tinte más opaco (`@supports`).
 
 ### Tokens nuevos (`packages/ui/src/tokens.css` y `docs/design-system.md`)
 
@@ -44,7 +47,6 @@ móvil y mando, opcional con ratón.
 | `--c-hud-slot-filled` | `#5d5646` | Casilla con hechizo u objeto |
 | `--c-hud-slot-line` | `rgba(225, 214, 167, 0.28)` | Borde de casilla vacía (llena: `--c-parch-100`) |
 | `--c-hud-pop` | `#fbf7ea` | Tarjeta de aviso, ficha rápida, menú «+», etiquetas de botón |
-| `--c-hud-sys` | `rgba(251, 247, 234, 0.92)` | Fondo del grupo Opciones / Sonido / Salir |
 | `--c-accent-strong` | `#c4511a` | Botón naranja al pasar el ratón; kamas en la ficha rápida |
 | `--c-xp-medal` | `#7a4fc7` | Medalla de experiencia |
 | `--c-hud-text-shadow` | `rgba(0, 0, 0, 0.8)` | Sombra del texto sobre el mundo |
