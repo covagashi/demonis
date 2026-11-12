@@ -186,6 +186,11 @@
   --shadow-window:
     0 0 0 calc(6 * var(--u)) var(--c-shade-20),
     0 calc(20 * var(--u)) calc(50 * var(--u)) var(--c-shade-65);
+  /* Marco fino de ventana (sprint 54 T8). */
+  --c-window-line: rgb(79 74 61 / 60%);
+  --shadow-window-soft:
+    0 calc(2 * var(--u)) calc(6 * var(--u)) var(--c-shade-30),
+    0 calc(10 * var(--u)) calc(28 * var(--u)) var(--c-shade-45);
   --shadow-panel:
     0 0 0 calc(4 * var(--u)) var(--c-shade-15),
     0 calc(16 * var(--u)) calc(40 * var(--u)) var(--c-shade-65);

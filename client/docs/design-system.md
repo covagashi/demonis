@@ -130,6 +130,8 @@ características), `--c-ok-text` (`#3E7B27`, bonus del equipo en verde) y `--c-a
 | Tamaños de letra | `--fs-xs`, `--fs-s`, `--fs-m`, `--fs-l`, `--fs-xl`, `--fs-xxl` | 11, 12, 14, 16, 20, 28 |
 | Alturas de control | `--h-control-s`, `--h-control-m`, `--h-control-l` | 24, 32, 44 |
 | Sombras | `--shadow-window` | anillo de 6 al 20 % y caída `0 20 50` al 65 % (maqueta `.win`) |
+| | `--shadow-window-soft` | marco fino de `Window`: `0 2 6` al 30 % y `0 10 28` al 45 % |
+| | `--c-window-line` | borde de 1 de `Window` sobre pergamino, `--c-wood-800` al 60 % |
 | | `--shadow-popover` | `0 6 18` al 45 % |
 | | `--shadow-raised` | `0 3 0` al 20 % (botones y medallones que se levantan) |
 | | `--bevel` | bisel interior: sombra abajo de 3 al 20 % y brillo arriba de 2 al 35 % |
@@ -162,7 +164,7 @@ de las pantallas previas queda quieta).
 | `Gauge` | `role="meter"` | barra (`hp`, `energy`, `pods`, `xp`), anillo y `slim` (barra de 6 con icono y texto encima, tarjetas de Héroes, 19 T8); `max = 0` vacía | 15 T2 |
 | `Tooltip` | Base UI `Tooltip` | abre a 120 ms, cierra a 180 ms | 15 T2 |
 | `Tabs` | Base UI `Tabs` | activa, inactiva, flechas | 15 T2 |
-| `Window` y `WindowManager` | propio | aspecto de la ventana v9 aprobada (cabecera de 38 en `--c-wood-600`, cerrar redondo de 28 en `--c-accent`, cuerpo `--c-parch-50`, `--shadow-panel`); arrastre limitado al lienzo, posición en `ui.layout`, `Esc` | 15 T3 |
+| `Window` y `WindowManager` | propio | marco fino del sprint 54 T8 (borde de 1 en `--c-window-line`, radio 12, sombra `--shadow-window-soft`; cabecera plana de 32 en `--c-wood-800` con título `--c-text-inverse` en negrita; cerrar redondo de 22, translúcido y naranja al pasar el ratón; cuerpo `--c-parch-50` al 97 %); arrastre limitado al lienzo, posición en `ui.layout`, `Esc` | 15 T3 |
 | `Dialog` | Base UI `Dialog` | confirmación con acción `primary` o `danger` | 15 T3 |
 | `ContextMenu` | Base UI `Menu` | clic derecho u `openAt`, título, separador, submenú; activa en `--c-accent` con texto blanco; deshabilitada con el motivo en texto pequeño (maqueta `.ctx`) | 15 T3 |
 | `List` | `@tanstack/react-virtual` | filas alternas `--c-parch-300`/`--c-parch-400`, seleccionada `--c-selected` con borde `--c-accent`; selección simple o múltiple, vacía, cargando, error | 15 T3 |
