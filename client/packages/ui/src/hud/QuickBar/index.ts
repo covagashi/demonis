@@ -5,6 +5,7 @@ export type {
   QuickBarItemInfo,
   QuickBarProps,
   QuickBarSpellInfo,
+  QuickBarWeapon,
 } from "./QuickBar";
 export {
   QUICK_BAR_PENDING_MS,

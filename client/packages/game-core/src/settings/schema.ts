@@ -42,6 +42,8 @@ export interface DisplaySettings {
   movableBarSize: number;
   /** Barra de objetos de bonificación (`Buff` del Flash, sprint 53; por defecto visible). */
   buffBar: boolean;
+  /** Rueda de hechizos con la tecla `toggleSpellWheel` (sprint 54; apagada por defecto). */
+  spellWheel: boolean;
 }
 
 export interface CombatSettings {
@@ -122,6 +124,7 @@ export const DEFAULT_SETTINGS: SettingsV1 = Object.freeze({
     movableBar: false,
     movableBarSize: 5,
     buffBar: true,
+    spellWheel: false,
   }),
   combat: Object.freeze({
     fightAnimations: true,
@@ -214,6 +217,7 @@ export const SCALAR_CHECKS: Readonly<
     movableBar: bool,
     movableBarSize: intIn(0, 16),
     buffBar: bool,
+    spellWheel: bool,
   },
   combat: {
     fightAnimations: bool,

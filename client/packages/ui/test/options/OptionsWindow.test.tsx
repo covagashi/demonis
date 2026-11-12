@@ -186,6 +186,8 @@ describe("OptionsWindow", () => {
       // Sprint 53 (H76): barra de objetos de bonificación.
       "buffBar",
       "movableBar",
+      // Sprint 54 (T3): rueda de hechizos.
+      "spellWheel",
       "movableBarSize",
     ]);
     fireEvent.click(screen.getByRole("tab", { name: "Combate" }));

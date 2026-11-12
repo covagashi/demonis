@@ -159,6 +159,21 @@ const SPELL_NAMES: Readonly<Record<number, string>> = {
   154: "Espada Destructora",
 };
 
+/** Coste en PA de los hechizos de demostración (sprint 54, T3). */
+const SPELL_AP: Readonly<Record<number, number>> = {
+  141: 3,
+  142: 4,
+  143: 2,
+  145: 3,
+  146: 4,
+  147: 2,
+  148: 2,
+  150: 3,
+  152: 5,
+  153: 3,
+  154: 4,
+};
+
 const SPELL_COLORS: Readonly<Record<number, string>> = {
   141: "6d3a1a",
   142: "aa871a",
@@ -186,9 +201,10 @@ export function demoSpellInfo(
   return (spellId) => {
     const name = SPELL_NAMES[spellId];
     if (name === undefined) return undefined;
+    const ap = SPELL_AP[spellId] ?? 3;
     return withIcons
-      ? { name, icon: swatch(SPELL_COLORS[spellId] ?? "888888") }
-      : { name, icon: null };
+      ? { name, icon: swatch(SPELL_COLORS[spellId] ?? "888888"), ap }
+      : { name, icon: null, ap };
   };
 }
 

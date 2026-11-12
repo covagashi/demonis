@@ -24,12 +24,25 @@ export interface DemoFloatingHudOptions {
   page?: 1 | 2;
   /** Sin iconos de hechizos ni objetos (error de assets). */
   withIcons?: boolean;
+  /** Pelea: arma en la primera casilla y barra recortada a la izquierda de «Pasar turno». */
+  weapon?: boolean;
+  /** Pelea: hechizo elegido (anillo naranja). */
+  selectedSpellId?: number | null;
+  /** Rueda de hechizos abierta. */
+  wheel?: boolean;
 }
 
 /** Props completas del HUD flotante para el estado de demostración. */
 export function demoFloatingHud(
   state: SessionState,
-  { tab = "spells", page = 1, withIcons = true }: DemoFloatingHudOptions = {},
+  {
+    tab = "spells",
+    page = 1,
+    withIcons = true,
+    weapon = false,
+    selectedSpellId = null,
+    wheel = false,
+  }: DemoFloatingHudOptions = {},
 ): FloatingHudProps {
   const fighting = state.fight !== null;
   const xp = state.stats?.xp;
@@ -84,6 +97,21 @@ export function demoFloatingHud(
       onIntent: noop,
       spellInfo: demoSpellInfo(withIcons),
       itemInfo: demoItemInfo(withIcons),
+      slotKeys: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"],
+      ...(fighting
+        ? {
+            mode: "fight" as const,
+            availability: (spellId: number) => ({
+              availability: spellId === 152 ? ("ap" as const) : ("ok" as const),
+              cooldownTurns: 0,
+            }),
+          }
+        : {}),
+      ...(weapon
+        ? { weapon: { active: false, myTurn: true, onActivate: noop } }
+        : {}),
+      ...(selectedSpellId === null ? {} : { selectedSpellId }),
     },
+    spellWheel: { open: wheel, onClose: noop },
   };
 }

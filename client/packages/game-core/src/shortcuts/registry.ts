@@ -364,6 +364,14 @@ const SPECS: readonly Spec[] = [
     whileTyping: false,
     flashId: "SWAP",
   },
+  // Sprint 54 (T3): rueda de hechizos; solo actúa con el ajuste `display.spellWheel`. Sin tecla por
+  // defecto: `W` es de Amigos (`openFriends`) y el resto de letras libres no tienen mnemónico.
+  {
+    id: "toggleSpellWheel",
+    category: "quickBar",
+    context: "world",
+    whileTyping: false,
+  },
   {
     id: "toggleMovableBar",
     category: "quickBar",

@@ -1,0 +1,60 @@
+/* Rueda de hechizos (sprint 54, T3): tarjeta circular clara centrada en el mundo. */
+.wheel {
+  position: absolute;
+  left: calc(520 * var(--u));
+  top: calc(240 * var(--u));
+  width: calc(240 * var(--u));
+  height: calc(240 * var(--u));
+  z-index: var(--z-hud);
+  font-family: var(--font-ui);
+  background: var(--c-hud-pop);
+  border-radius: 50%;
+  box-shadow: var(--shadow-popover);
+  pointer-events: auto;
+}
+
+.item {
+  position: absolute;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: var(--c-hud-slot);
+  border: var(--bw-2) solid var(--c-white);
+  border-radius: 50%;
+  box-shadow: 0 var(--bw-1) calc(3 * var(--u)) var(--c-shade-45);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+
+.item[data-selected] {
+  outline: var(--bw-3) solid var(--c-accent);
+  outline-offset: var(--bw-1);
+}
+
+.item[data-availability="ap"],
+.item[data-availability="state"],
+.item[data-availability="perTurn"],
+.item[data-availability="cooldown"],
+.item[data-availability="notMyTurn"] {
+  opacity: 0.5;
+}
+
+.center {
+  position: absolute;
+  inset: calc(80 * var(--u));
+  display: grid;
+  place-items: center;
+  font-size: calc(12 * var(--u));
+  font-weight: var(--fw-bold);
+  line-height: 1.25;
+  color: var(--c-text);
+  text-align: center;
+  pointer-events: none;
+}
+
+.center small {
+  display: block;
+  font-weight: normal;
+  color: var(--c-text-muted);
+}

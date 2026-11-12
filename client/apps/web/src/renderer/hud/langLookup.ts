@@ -29,10 +29,13 @@ export function spellBarInfo(
   lang: LangData,
   spellId: number,
   assetsBaseUrl: string,
+  level?: number,
 ):
   | {
       name: string;
       icon: string | null;
+      /** Coste en PA al `level` pedido (o al más alto conocido); `null` si no se sabe. */
+      ap: number | null;
       atlasIconId: number | null;
       colors: readonly [number, number] | null;
     }
@@ -43,9 +46,12 @@ export function spellBarInfo(
     info.icon?.kind === "file" ? `${assetsBaseUrl}${info.icon.path}` : null;
   // Hechizos clásicos: cuadro del atlas `spellicons/up-64` (lo recorta la barra) y su fondo `i.bc`.
   const atlasIconId = info.icon?.kind === "atlas" ? info.icon.iconId : null;
+  const row =
+    info.levels.find((l) => l.level === level) ?? info.levels.at(-1) ?? null;
   return {
     name: info.name,
     icon,
+    ap: row?.ap ?? null,
     atlasIconId,
     colors: spellIconColors(lang, spellId),
   };

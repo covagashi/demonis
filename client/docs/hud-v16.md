@@ -87,7 +87,7 @@ Detalles:
   las 10 primeras). En pelea la primera casilla es el arma (`fight.controls.weapon`) y la barra deja
   libre la derecha para «Pasar turno» (`right 136`). La rueda abre los 8 primeros hechizos de la
   página con el nombre y el coste en el centro; con ratón se abre con un ajuste de Opciones
-  (`hud.spellWheel`, apagado por defecto) y la tecla que elija el jugador; el sprint 55 la lleva a
+  (`display.spellWheel`, apagado por defecto; sin tecla por defecto en `toggleSpellWheel`, porque `W` es de Amigos) y la tecla que elija el jugador; el sprint 55 la lleva a
   móvil y mando.
 - **Menú (T4).** Cada botón enseña su nombre al pasar el ratón y su tecla en la esquina inferior
   izquierda. El «+» lleva primero Amigos F, Gremio G, Oficios J, Montura D y Héroes Alt+H con su tecla,

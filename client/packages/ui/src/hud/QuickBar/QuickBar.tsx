@@ -22,6 +22,9 @@ import { t } from "../../i18n";
 import { HudTip } from "../HudTip";
 import styles from "./QuickBar.module.css";
 
+/** Casillas que se pintan como mínimo en pelea con arma (maqueta v16b: arma y 17 hechizos). */
+const FIGHT_MIN_SLOTS = 17;
+
 /** Plazo para que el servidor confirme (`SM`/`OrA`/`OrR`) antes de revertir el hueco pendiente. */
 export const QUICK_BAR_PENDING_MS = 3000;
 
@@ -53,6 +56,18 @@ export interface QuickBarSpellInfo {
    * falla, iniciales del nombre.
    */
   icon?: string | QuickBarAtlasIcon | null;
+  /** Coste en PA del hechizo a su nivel (pastilla azul de la casilla); ausente = sin pastilla. */
+  ap?: number | null;
+}
+
+/** Arma de la primera casilla en pelea (sprint 54, T3): la misma acción que el botón «Arma». */
+export interface QuickBarWeapon {
+  /** El modo de interacción es `weapon`. */
+  active: boolean;
+  myTurn: boolean;
+  /** Icono del arma equipada; `null` o ausente = el dibujo de la espada. */
+  icon?: string | null;
+  onActivate: () => void;
 }
 
 /**
@@ -98,7 +113,10 @@ export interface QuickBarProps {
   onIntent: (intent: QuickBarIntent) => IntentResult | undefined;
   /** Clic en un hueco de hechizo (lo usará el combate del sprint 18). */
   onSpellActivate?: (spellId: number) => void;
-  spellInfo?: (spellId: number) => QuickBarSpellInfo | undefined;
+  spellInfo?: (
+    spellId: number,
+    level?: number,
+  ) => QuickBarSpellInfo | undefined;
   itemInfo?: (templateId: number) => QuickBarItemInfo | undefined;
   /** Sprint 28: URL del icono 1..30 de un conjunto; sin ella, las siglas «QS». */
   quickSetIcon?: (icon: number) => string | null;
@@ -120,11 +138,20 @@ export interface QuickBarProps {
   selfCastKey?: "Alt" | "Control" | "Shift";
   /** Sprint 18: clic con `selfCastKey` pulsada en modo `"fight"` (sin ella, `onSpellActivate`). */
   onSpellSelfCast?: (spellId: number) => void;
+  /** Sprint 54 (T3): primera casilla fija del arma en modo `"fight"`; sin ella no se pinta. */
+  weapon?: QuickBarWeapon;
+  /** Sprint 54 (T3): hechizo elegido en pelea (anillo naranja en su casilla). */
+  selectedSpellId?: number | null;
+  /**
+   * Sprint 54 (T3): texto de la tecla de acceso de cada casilla de la página (`quickSlot1`..`10`
+   * del registro de atajos), en el orden de las casillas; `null` o ausente = sin tecla.
+   */
+  slotKeys?: readonly (string | null)[];
   /** Posiciones de la pestaña activa que se pintan pendientes desde fuera (historias). */
   forcePending?: readonly number[];
   /**
    * Sprint 51 (H31): `"row"` o `"column"` pintan solo los huecos (los de la barra móvil, sin
-   * páginas ni pestañas). Por defecto `"banner"`: 2 filas de 10 con páginas y pestañas.
+   * páginas ni pestañas). Por defecto `"banner"`: una fila de 20 con pestañas y páginas.
    */
   layout?: "banner" | "row" | "column";
   className?: string;
@@ -178,22 +205,29 @@ function hasType(event: DragEvent, type: string): boolean {
   return Array.from(event.dataTransfer.types).includes(type);
 }
 
-/** Lado del icono dentro del hueco, en unidades lógicas (`.icon` del CSS). */
-const ICON_SIZE = 34;
+/** Lado del icono dentro de la casilla de 48, en unidades lógicas. */
+const ICON_SIZE = 42;
 
-function SlotIcon({
+/** Icono de una casilla (también lo usa la rueda de hechizos, con su propio `size`). */
+export function SlotIcon({
   icon,
   name,
+  size = ICON_SIZE,
 }: {
   icon?: string | QuickBarAtlasIcon | null | undefined;
   name: string;
+  size?: number;
 }): ReactElement {
+  const box: CSSProperties = {
+    width: `calc(${size} * var(--u))`,
+    height: `calc(${size} * var(--u))`,
+  };
   const [failed, setFailed] = useState(false);
   if (icon === undefined || icon === null || failed) {
     return <span className={styles.initials}>{initials(name)}</span>;
   }
   if (typeof icon !== "string") {
-    const scale = ICON_SIZE / icon.size;
+    const scale = size / icon.size;
     const crop = {
       image: `url(${icon.image})`,
       size: `calc(${icon.atlasWidth * scale} * var(--u)) auto`,
@@ -215,6 +249,7 @@ function SlotIcon({
         data-atlas-icon=""
         aria-hidden="true"
         style={{
+          ...box,
           backgroundImage: layers.image,
           backgroundRepeat: "no-repeat",
           backgroundSize: layers.size,
@@ -228,6 +263,7 @@ function SlotIcon({
       className={styles.icon}
       src={icon}
       alt=""
+      style={box}
       draggable={false}
       onError={() => setFailed(true)}
     />
@@ -235,13 +271,16 @@ function SlotIcon({
 }
 
 /**
- * Barra de accesos rápidos del banner (sprint 16, T4): 2 filas por 10 huecos, páginas, pestañas
- * «Hechizos» y «Objetos», arrastrar y soltar con estado pendiente que revierte a los 3 s.
+ * Barra de accesos rápidos (sprint 16, T4; sprint 54, T3): una fila de 20 casillas de 48 (las
+ * posiciones 1 a 10 y 11 a 20 de la página, seguidas), pestañas «Hechizos» y «Objetos» y páginas
+ * al final, arrastrar y soltar con estado pendiente que revierte a los 3 s. Tecla de acceso en las
+ * 10 primeras, coste en PA, recarga y cantidad sobre la casilla.
  *
  * En pelea (`mode="fight"`, sprint 18 T5) la pestaña «Hechizos» queda fija y cada hueco de hechizo
  * pinta su disponibilidad: `ap`, `state` y `perTurn` al 45 % con el motivo en el tooltip,
  * `cooldown` al 45 % con los turnos en grande y `notMyTurn` al 70 %. Con `controlledName`, la
- * cabecera «Juegas: <nombre>». El clic con `selfCastKey` pulsada llama a `onSpellSelfCast`.
+ * cabecera «Juegas: <nombre>». El clic con `selfCastKey` pulsada llama a `onSpellSelfCast`. Con
+ * `weapon`, la primera casilla es el arma.
  */
 export function QuickBar({
   sessionId,
@@ -261,6 +300,9 @@ export function QuickBar({
   controlledName = null,
   selfCastKey = "Alt",
   onSpellSelfCast,
+  weapon,
+  selectedSpellId = null,
+  slotKeys,
   forcePending = [],
   layout = "banner",
   className,
@@ -387,8 +429,15 @@ export function QuickBar({
     }
   };
 
-  const renderSlot = (slot: QuickBarSlot): ReactElement => {
+  const renderSlot = (slot: QuickBarSlot, index: number): ReactElement => {
     const { position, content } = slot;
+    const hotkey = banner ? (slotKeys?.[index] ?? null) : null;
+    const hotkeyBadge =
+      hotkey === null ? null : (
+        <span className={styles.hotkey} data-part="hotkey" aria-hidden="true">
+          {hotkey}
+        </span>
+      );
     if (!slot.enabled) {
       return (
         <div key={position} className={styles.hidden} aria-hidden="true" />
@@ -427,12 +476,15 @@ export function QuickBar({
           {...common}
           data-empty="true"
           aria-label={t("hud.quickBar.emptySlot", { position })}
-        />
+        >
+          {hotkeyBadge}
+        </button>
       );
     }
     if (content.kind === "spell") {
-      const info = spellInfo?.(content.spellId);
+      const info = spellInfo?.(content.spellId, content.level);
       const name = info?.name ?? `#${content.spellId}`;
+      const ap = info?.ap ?? null;
       const entry = fight ? availability?.(content.spellId) : undefined;
       const state = fight ? (entry?.availability ?? "ok") : undefined;
       const reason = reasonOf(entry);
@@ -465,6 +517,9 @@ export function QuickBar({
             aria-label={name}
             data-kind="spell"
             data-availability={state}
+            data-selected={
+              (fight && selectedSpellId === content.spellId) || undefined
+            }
             aria-description={reason ?? undefined}
             draggable
             onClick={(event) => {
@@ -488,7 +543,12 @@ export function QuickBar({
             onDragEnd={(event) => onDragEndSlot(event, slot)}
           >
             <SlotIcon icon={info?.icon} name={name} />
-            <span className={styles.level}>{content.level}</span>
+            {hotkeyBadge}
+            {ap !== null && (
+              <span className={styles.cost} data-part="cost">
+                {ap}
+              </span>
+            )}
             {cooldown !== null && (
               <span className={styles.cooldown} data-part="cooldown">
                 {cooldown}
@@ -548,6 +608,7 @@ export function QuickBar({
             icon={set === undefined ? info?.icon : quickSetIcon?.(set.icon)}
             name={quickSet ? t("hud.quickBar.quickSetTag") : name}
           />
+          {hotkeyBadge}
           {quickSet && (
             <span className={styles.quantity}>
               {t("hud.quickBar.quickSetTag")}
@@ -561,12 +622,24 @@ export function QuickBar({
     );
   };
 
+  // En pelea la barra deja sitio al arma y a «Pasar turno»: se recortan las casillas vacías del
+  // final (mínimo 17, como en la maqueta) para que las 20 quepan sin encoger.
+  let shown = slots;
+  if (banner && fight && weapon !== undefined) {
+    let last = -1;
+    slots.forEach((slot, i) => {
+      if (slot.content !== null) last = i;
+    });
+    shown = slots.slice(0, Math.max(FIGHT_MIN_SLOTS, last + 1));
+  }
+
   return (
     // biome-ignore lint/a11y/useSemanticElements: un fieldset arrastraría estilos de formulario
     <div
       ref={barRef}
       className={[styles.bar, className].filter(Boolean).join(" ")}
       role="group"
+      data-hud={banner ? "spell-bar" : undefined}
       data-session={sessionId}
       data-mode={mode}
       data-layout={layout}
@@ -581,6 +654,72 @@ export function QuickBar({
         <span className={styles.controlled} data-part="controlled">
           {t("hud.quickBar.controlled", { name: controlledName })}
         </span>
+      )}
+      {banner && fight && weapon !== undefined && (
+        <Tooltip
+          content={
+            <HudTip
+              title={t("fight.controls.weapon")}
+              detail={t("fight.controls.weaponHint")}
+            />
+          }
+        >
+          <button
+            type="button"
+            className={styles.slot}
+            data-weapon="true"
+            data-selected={weapon.active || undefined}
+            aria-label={t("fight.controls.weapon")}
+            aria-pressed={weapon.active}
+            aria-disabled={!weapon.myTurn || undefined}
+            onClick={() => {
+              if (weapon.myTurn) weapon.onActivate();
+            }}
+          >
+            {weapon.icon === undefined || weapon.icon === null ? (
+              <svg
+                className={styles.weaponGlyph}
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M14 4l6 0 0 6-9 9-3-3z" />
+                <path d="M5 15l4 4M3 21l3-3" />
+              </svg>
+            ) : (
+              <SlotIcon icon={weapon.icon} name={t("fight.controls.weapon")} />
+            )}
+          </button>
+        </Tooltip>
+      )}
+      <div className={styles.slots}>{shown.map(renderSlot)}</div>
+      {banner && <span className={styles.spacer} />}
+      {banner && (
+        // biome-ignore lint/a11y/useSemanticElements: un fieldset arrastraría estilos de formulario
+        <div
+          className={styles.tabs}
+          role="group"
+          aria-label={t("hud.quickBar.tabs")}
+        >
+          <button
+            type="button"
+            className={styles.tab}
+            aria-pressed={tab === "spells"}
+            onClick={() => onTabChange("spells")}
+          >
+            {t("hud.quickBar.tabSpells")}
+          </button>
+          <button
+            type="button"
+            className={styles.tab}
+            aria-pressed={tab === "items"}
+            aria-disabled={fight || undefined}
+            onClick={() => {
+              if (!fight) onTabChange("items");
+            }}
+          >
+            {t("hud.quickBar.tabItems")}
+          </button>
+        </div>
       )}
       {banner && (
         <div className={styles.pages}>
@@ -611,35 +750,6 @@ export function QuickBar({
             }}
           >
             ▼
-          </button>
-        </div>
-      )}
-      <div className={styles.slots}>{slots.map(renderSlot)}</div>
-      {banner && (
-        // biome-ignore lint/a11y/useSemanticElements: un fieldset arrastraría estilos de formulario
-        <div
-          className={styles.tabs}
-          role="group"
-          aria-label={t("hud.quickBar.tabs")}
-        >
-          <button
-            type="button"
-            className={styles.tab}
-            aria-pressed={tab === "spells"}
-            onClick={() => onTabChange("spells")}
-          >
-            {t("hud.quickBar.tabSpells")}
-          </button>
-          <button
-            type="button"
-            className={styles.tab}
-            aria-pressed={tab === "items"}
-            aria-disabled={fight || undefined}
-            onClick={() => {
-              if (!fight) onTabChange("items");
-            }}
-          >
-            {t("hud.quickBar.tabItems")}
           </button>
         </div>
       )}

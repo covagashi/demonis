@@ -280,6 +280,7 @@ function graphicsRows(fullscreen: OptionsFullscreen | undefined): RowDef[] {
         ["dayNight", "options.row.display.dayNight"],
         ["buffBar", "options.row.display.buffBar"],
         ["movableBar", "options.row.display.movableBar"],
+        ["spellWheel", "options.row.display.spellWheel"],
       ] as const
     ).map(
       ([key, label]): RowDef => ({

@@ -11,6 +11,7 @@ import type { PlusMenuProps } from "../PlusMenu";
 import { Portrait, type PortraitXp } from "../Portrait";
 import { QuickBar, type QuickBarProps } from "../QuickBar";
 import { SideMenu, type SideMenuProps } from "../SideMenu";
+import { SpellWheel, spellWheelEntries } from "../SpellWheel";
 import { StatusColumn } from "../StatusColumn";
 import { SystemButtons, type SystemButtonsProps } from "../SystemButtons";
 import styles from "./FloatingHud.module.css";
@@ -55,15 +56,20 @@ export interface FloatingHudProps {
   mapFights?: MapFightsButtonProps;
   /** Objetos de bonificación (sprint 53, H76), primera fila de la columna de estado. */
   buffs?: Omit<BuffBarProps, "sessionId">;
-  /** Provisional (la T3 lo rediseña): las dos filas de accesos rápidos. */
+  /** Barra de hechizos y objetos de una fila (T3). */
   quickBar: Omit<QuickBarProps, "sessionId">;
+  /**
+   * Rueda de hechizos (T3, ajuste `display.spellWheel`): `open` la enseña con los 8 primeros
+   * hechizos de la página de `quickBar`; `onClose` la cierra (Escape, clic fuera o tras lanzar).
+   */
+  spellWheel?: { open: boolean; onClose: () => void };
 }
 
 /**
  * HUD flotante (sprint 54, T2 y T4; maqueta v16b; sustituye a `Banner`): piezas sueltas sobre el mundo
  * en vez de una banda. Retrato con medallas y ficha rápida arriba a la izquierda, bonificaciones bajo
  * él, grupo de sistema y columna de botones naranjas a la derecha y, de momento, el minimapa plegado
- * y la barra rápida abajo. El contenedor deja pasar los clics: solo reciben el ratón sus piezas.
+ * y la barra de hechizos de una fila abajo. El contenedor deja pasar los clics: solo reciben el ratón sus piezas.
  */
 export function FloatingHud({
   sessionId,
@@ -84,6 +90,7 @@ export function FloatingHud({
   mapFights,
   buffs,
   quickBar,
+  spellWheel,
 }: FloatingHudProps): ReactElement {
   const [mapOpen, setMapOpen] = useState(false);
   return (
@@ -137,6 +144,16 @@ export function FloatingHud({
         </button>
       </div>
       <QuickBar sessionId={sessionId} {...quickBar} />
+      {spellWheel?.open === true && (
+        <SpellWheel
+          entries={spellWheelEntries(quickBar)}
+          onActivate={(spellId) => {
+            quickBar.onSpellActivate?.(spellId);
+            spellWheel.onClose();
+          }}
+          onClose={spellWheel.onClose}
+        />
+      )}
     </section>
   );
 }

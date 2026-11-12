@@ -9,6 +9,7 @@ import {
   COMPANION_MAX_LEVEL,
   COMPANION_MIN_LEVEL,
   companionSigns,
+  formatBinding,
   type LangData,
   type MinimapMarker,
   MOVABLE_BAR_MAX,
@@ -25,6 +26,7 @@ import {
   selectClaimableBadge,
   selectDisplayedHp,
   selectFrigostSearchVisible,
+  selectIsMyTurn,
   selectMapInfo,
   selectMinimap,
   selectMovableBar,
@@ -378,16 +380,18 @@ function useQuickBarBase(
   const spellAtlas = useSpellIconAtlas(assetsBaseUrl ?? "");
   const spellInfo = useCallback<NonNullable<QuickBarProps["spellInfo"]>>(
     // Sprint 28, T4: `spellInfo` (lang o catálogo moderno); los modernos traen su icono suelto.
-    (spellId) => {
-      const info = spellBarInfo(lang, spellId, assetsBaseUrl ?? "");
+    (spellId, level) => {
+      const info = spellBarInfo(lang, spellId, assetsBaseUrl ?? "", level);
       if (info === undefined) return undefined;
-      if (assetsBaseUrl === undefined) return { name: info.name, icon: null };
+      if (assetsBaseUrl === undefined) {
+        return { name: info.name, icon: null, ap: info.ap };
+      }
       const icon =
         info.icon ??
         (info.atlasIconId === null
           ? null
           : spellAtlasCrop(spellAtlas, info.atlasIconId, info.colors));
-      return { name: info.name, icon };
+      return { name: info.name, icon, ap: info.ap };
     },
     [lang, assetsBaseUrl, spellAtlas],
   );
@@ -472,6 +476,18 @@ export function ActiveBanner({
   // «Sonido» del grupo de sistema: silencio general, los dos ajustes de la sección Sonido de Opciones.
   const muteMusic = useSetting("audio.muteMusic");
   const muteSounds = useSetting("audio.muteSounds");
+  // Rueda de hechizos (sprint 54, T3): con el ajuste activo, `toggleSpellWheel` la abre y la cierra.
+  const wheelEnabled = useSetting("display.spellWheel");
+  const [wheelOpen, setWheelOpen] = useState(false);
+  const shortcuts = useSetting("shortcuts");
+  const slotKeys = useMemo(
+    () =>
+      Array.from({ length: 10 }, (_, i) => {
+        const main = shortcuts[`quickSlot${i + 1}`]?.main;
+        return main === null || main === undefined ? null : formatBinding(main);
+      }),
+    [shortcuts],
+  );
 
   // La brújula del servidor (`IC`) comparte la bandera del minimapa con los enlaces del chat: la
   // última en llegar gana. Solo reacciona a cambios, no al montar sin brújula.
@@ -502,6 +518,14 @@ export function ActiveBanner({
         return false;
       }
       void send({ type: "quickSetEquip", index: shortcut.index - 1 });
+    },
+    { context: "world" },
+  );
+  useShortcut(
+    "toggleSpellWheel",
+    () => {
+      if (!wheelEnabled || state === null) return false;
+      setWheelOpen((open) => !open);
     },
     { context: "world" },
   );
@@ -634,8 +658,28 @@ export function ActiveBanner({
         tab,
         page,
         slots: selectQuickBar(state, fighting ? "spells" : tab, page),
+        slotKeys,
         onTabChange: (next) => patchBar({ tab: next }),
         onPageChange: (next) => patchBar({ page: next }),
+        // Primera casilla fija: el arma, la misma acción que el botón de `TurnControls`.
+        ...(fighting &&
+        state.fight?.phase === "active" &&
+        !state.fight.spectator &&
+        fightUi.sessionId === state.sessionId
+          ? {
+              weapon: {
+                active: fightUi.mode.kind === "weapon",
+                myTurn: selectIsMyTurn(state),
+                onActivate: () => fightCommands.toggleWeapon(),
+              },
+              selectedSpellId:
+                fightUi.mode.kind === "spell" ? fightUi.mode.spellId : null,
+            }
+          : {}),
+      }}
+      spellWheel={{
+        open: wheelEnabled && wheelOpen,
+        onClose: () => setWheelOpen(false),
       }}
     />
   );
