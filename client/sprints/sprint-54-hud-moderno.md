@@ -1,6 +1,6 @@
 # Sprint 54: interfaz limpia y moderna
 
-**Estado:** PENDIENTE. Fase W12. **Depende de:** nada (la paridad del sprint 53 ya está firmada).
+**Estado:** EN CURSO (12-nov-2026, preguntas firmadas en `../docs/decisions.md`). Fase W12. **Depende de:** nada (la paridad del sprint 53 ya está firmada).
 **Ejecutor:** OPUS para la maqueta, el contrato del HUD flotante y la capa de combate (T0, T1 y T7);
 SONNET para los componentes y las ventanas siguiendo ese contrato (T2 a T6 y T8); HAIKU para regenerar y
 revisar capturas.
