@@ -60,7 +60,7 @@ const created = (r: ReturnType<typeof rig>) =>
   r.server.received.filter((x) => x.line.startsWith("AA")).map((x) => x.line);
 
 describe("runSetup", () => {
-  it("setup creates the missing characters of the 8 accounts and ends with OK setup", async () => {
+  it("setup creates the missing characters of the 9 accounts and ends with OK setup", async () => {
     const r = fakeRig({ accounts: emptyAccounts() });
     const { full, out, counters } = deps(r);
     const code = await run(r, "auto", full);
@@ -71,12 +71,12 @@ describe("runSetup", () => {
       TEST_CHARACTERS.map(({ name }) => `AA${name}|8|0|-1|-1|-1`),
     );
     expect(out[0]).toBe("cuenta | personaje | id | AlK | MJ en game");
-    expect(out).toHaveLength(10);
+    expect(out).toHaveLength(11);
     expect(out[1]).toMatch(/^dctest1 \| Dcuno \| \d+ \| 1 \| sí$/);
     expect(out[2]).toMatch(/^dctest2 \| Dcdos \| \d+ \| 0 \| -$/);
     expect(out.at(-1)).toBe("OK setup");
     // Una sola sesión, un login por cuenta más la comprobación del MJ.
-    expect(r.server.logins).toBe(9);
+    expect(r.server.logins).toBe(10);
   });
 
   it("setup run twice creates nothing the second time and reports GM as sí", async () => {

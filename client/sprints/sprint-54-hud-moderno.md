@@ -1,6 +1,6 @@
 # Sprint 54: interfaz limpia y moderna
 
-**Estado:** PARCIAL (12-nov-2026; T0 a T9 hechas, informe en `reports/sprint-54.md`; bot contra el Docker hecho salvo `sprint04` por un personaje de más en `dctest1`; faltan la medida de fps en el modo bajo y Firefox y Safari a mano; preguntas firmadas en `../docs/decisions.md`). Fase W12. **Depende de:** nada (la paridad del sprint 53 ya está firmada).
+**Estado:** PARCIAL (12-nov-2026; T0 a T9 hechas, informe en `reports/sprint-54.md`; bot contra el Docker en verde (cuenta nueva `dctest9`); faltan la medida de fps en el modo bajo y Firefox y Safari a mano; preguntas firmadas en `../docs/decisions.md`). Fase W12. **Depende de:** nada (la paridad del sprint 53 ya está firmada).
 **Ejecutor:** OPUS para la maqueta, el contrato del HUD flotante y la capa de combate (T0, T1 y T7);
 SONNET para los componentes y las ventanas siguiendo ese contrato (T2 a T6 y T8); HAIKU para regenerar y
 revisar capturas.

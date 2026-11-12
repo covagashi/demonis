@@ -9,7 +9,7 @@ que la app (`@dc/game-core`: `createSession`, el reducer y las respuestas autom�
 
 1. Demonis en docker (servidor Kotlin, ver `../../server/README.md`): `cd ../server && docker compose up -d`. Login en
    `127.0.0.1:1135`, game en `127.0.0.1:15555`, MariaDB en `127.0.0.1:3307`.
-2. Una vez, `pnpm bot setup`: aplica `tools/bot/sql/test-accounts.sql` (cuentas `dctest1`..`dctest8`),
+2. Una vez, `pnpm bot setup`: aplica `tools/bot/sql/test-accounts.sql` (cuentas `dctest1`..`dctest9`),
    crea los personajes que falten y comprueba que `Dcuno` es MJ en el game (si no, reinicia
    `demonis-game`, unos 95 s).
 3. No lanzar el bot a la vez que el Flash, el oráculo u otro `pnpm bot`: comparten IP y la cola
@@ -23,7 +23,7 @@ que la app (`@dc/game-core`: `createSession`, el reducer y las respuestas autom�
 | `DC_TEST_PASSWORD` | Contraseña de las cuentas (sustituye a `dctest`). `--password` manda sobre ella. |
 | `DC_LOGIN` | Destino del login (`host:puerto`); por defecto `127.0.0.1:1135`. `--login` manda sobre ella. |
 
-Las cuentas `dctest1`..`dctest8` usan `dctest` si no se indica otra contraseña. La contraseña
+Las cuentas `dctest1`..`dctest9` usan `dctest` si no se indica otra contraseña. La contraseña
 nunca se imprime ni se guarda en lo grabado (`<REDACTED>`).
 
 ## Comandos

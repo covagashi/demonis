@@ -41,11 +41,11 @@ docker compose up -d          # mariadb (127.0.0.1:3307), login :1135, game :155
 docker compose logs -f game   # esperar a que el game se registre en el login
 ```
 
-- Cuentas: el sprint 01 crea `dctest1`…`dctest8` con un script SQL idempotente
+- Cuentas: el sprint 01 crea `dctest1`…`dctest9` con un script SQL idempotente
   (`tools/bot/sql/test-accounts.sql`). La contraseña se guarda en claro en `accounts.pass`
   (`01-login/.../Password.java:8-19`); todas las cuentas de test usan `dctest`.
 - Personajes: `dctest1` `Dcuno` (MJ), `dctest2` `Dcdos`, `dctest3` `Dctres`, `dctest4` `Dccuatro`,
-  `dctest5` `Dccinco`, `dctest6` `Dcseis`, `dctest7` `Dcsiete`, `dctest8` `Dcocho`
+  `dctest5` `Dccinco`, `dctest6` `Dcseis`, `dctest7` `Dcsiete`, `dctest8` `Dcocho`, `dctest9` `Dcnueve` (sprint 54: cuenta de un solo personaje para los e2e que entran sin nombrarlo; `dctest1` puede tener personajes de más)
   (`pnpm bot setup` los crea; pregunta abierta 4 del sprint 04).
 - Cada e2e **deja el mundo como lo encontró**: mismo mapa, sin pelea abierta y con el
   personaje vivo. El helper `resetCharacter()` (sprint 04) usa los comandos admin del

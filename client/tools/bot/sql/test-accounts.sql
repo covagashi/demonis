@@ -8,7 +8,9 @@ VALUES
   ('dctest5','dctest','Dctest5','DELETE?','DELETE',0,0,0,0),
   ('dctest6','dctest','Dctest6','DELETE?','DELETE',0,0,0,0),
   ('dctest7','dctest','Dctest7','DELETE?','DELETE',0,0,0,0),
-  ('dctest8','dctest','Dctest8','DELETE?','DELETE',0,0,0,0)
+  ('dctest8','dctest','Dctest8','DELETE?','DELETE',0,0,0,0),
+  -- Sprint 54: cuenta de un solo personaje para los e2e que entran sin nombrarlo.
+  ('dctest9','dctest','Dctest9','DELETE?','DELETE',0,0,0,0)
 ON DUPLICATE KEY UPDATE pass = VALUES(pass), pseudo = VALUES(pseudo),
   banned = 0, bannedTime = 0, logged = 0;
 -- Personajes desconectados (por si un test murió a medias).

@@ -1,7 +1,7 @@
 /**
  * E2E del sprint 04 contra Demonis REAL en docker. PENDIENTE-SERVIDOR: necesitan el servidor
  * levantado (`cd ../server && docker compose up -d`) y `pnpm bot setup` ejecutado
- * una vez (cuentas `dctest1`..`dctest8`, sus personajes y `Dcuno` como MJ en el game).
+ * una vez (cuentas `dctest1`..`dctest9`, sus personajes y `Dcuno` como MJ en el game).
  * Proyecto Vitest `e2e` (`pnpm test:e2e -- sprint04`); `pnpm check` no los ejecuta. Se ejecutan
  * en serie, sin `sleep` fijos (todo con `waitFor*`), y cada test deja el mundo como lo encontró.
  *
@@ -31,7 +31,7 @@ function newHarness(): BotHarness {
 
 const SENT_PREFIXES = [
   "1.43.7e|es",
-  "dctest1",
+  "dctest9",
   "#1",
   "Af",
   "Ax",
@@ -67,19 +67,20 @@ const normalize = (line: string): string =>
   line.startsWith("#1") ? "#1" : line;
 
 describe("sprint04", () => {
-  it("sprint04: dctest1 enters the world", async () => {
+  it("sprint04: dctest9 enters the world", async () => {
     // Referencia: el flujo de `rawLogin` (sprint 03) para la misma cuenta, antes.
     const ref = newHarness();
+    // Sprint 54: `dctest9` (un solo personaje); `dctest1` puede tener personajes de más.
     await rawLogin(ref, "h2", {
-      account: "dctest1",
-      password: defaultPassword("dctest1"),
+      account: "dctest9",
+      password: defaultPassword("dctest9"),
     });
     const referenceLines = outLines(ref, "h2").map(normalize);
     await ref.close();
 
     const h = newHarness();
     const bs = createBotSession(h, "h1");
-    await enterWorld(bs, { account: "dctest1" });
+    await enterWorld(bs, { account: "dctest9" });
     expect(bs.state.phase).toBe("world");
     expect(bs.state.map?.loaded).toBe(true);
 
@@ -108,7 +109,7 @@ describe("sprint04", () => {
     const s2 = createBotSession(h, "h2");
     const started = Date.now();
     await Promise.all([
-      enterWorld(s1, { account: "dctest1" }),
+      enterWorld(s1, { account: "dctest9" }),
       enterWorld(s2, { account: "dctest2" }),
     ]);
     expect(Date.now() - started).toBeLessThan(30_000);

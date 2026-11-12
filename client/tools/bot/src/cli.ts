@@ -16,7 +16,7 @@
  *   pnpm bot setup [--restart-game auto|never|always]   -> tabla de cuentas y `OK setup`.
  *
  * Contraseña: `--password`, si no `DC_TEST_PASSWORD`, si no `dctest` para cuentas
- * `^dctest[1-8]$`; nunca se imprime. Destino: `--login`, si no `DC_LOGIN`, si no `127.0.0.1:1135`.
+ * `^dctest[1-9]$`; nunca se imprime. Destino: `--login`, si no `DC_LOGIN`, si no `127.0.0.1:1135`.
  */
 
 import { readFileSync } from "node:fs";

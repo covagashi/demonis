@@ -119,7 +119,7 @@ describe("cli login", () => {
       resolvePassword("dctest2", undefined, { DC_TEST_PASSWORD: "env" }),
     ).toBe("env");
     expect(resolvePassword("dctest2", undefined, {})).toBe("dctest");
-    expect(() => resolvePassword("dctest9", undefined, {})).toThrow();
+    expect(() => resolvePassword("dctest10", undefined, {})).toThrow();
     expect(() => resolvePassword("alguien", undefined, {})).toThrow();
   });
 });

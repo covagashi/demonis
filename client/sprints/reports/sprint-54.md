@@ -159,11 +159,11 @@ y con el tiempo por defecto fallaron por el límite de 5 s pruebas de rendimient
 ## Pendiente
 
 - **Bot contra el Docker** (12-nov, tras la T9): `pnpm exec vitest run --project e2e tools/bot/e2e/sprint04-enter.e2e.ts tools/bot/e2e/sprint16.e2e.ts tools/bot/e2e/sprint17-fight.e2e.ts`
-  da 21 de 23. Pasan la pelea entera (`sprint17`: duelo con colocación, turnos, hechizo y abandono; PvM contra un grupo hasta `GE` y
-  vuelta al mundo con `GC1`) y el chat (`sprint16`, incluido el chat entre dos cuentas). Fallan los dos de `sprint04` que entran sin
-  nombrar personaje: la cuenta de pruebas `dctest1` tiene un segundo personaje («Tinstastaand», id 46, nivel 7) y `pickCharacter` solo
-  elige solo si hay uno. No se ha borrado por si es del usuario; `pnpm bot setup` no lo quita. La batería completa de `pnpm test:e2e`
-  pasa de 25 minutos y no se ha repetido entera.
+  da 21 de 23: pasan la pelea entera (`sprint17`: duelo con colocación, turnos, hechizo y abandono; PvM contra un grupo hasta `GE` y
+  vuelta al mundo con `GC1`) y el chat (`sprint16`, incluido el chat entre dos cuentas). Los dos de `sprint04` que entran sin nombrar
+  personaje fallaban porque `dctest1` tiene un segundo personaje («Tinstastaand», id 46), que no se toca. Por indicación del usuario se
+  crea una cuenta propia, `dctest9` con «Dcnueve» (id 47; `test-accounts.sql`, `TEST_CHARACTERS`, contraseña por defecto `dctest1` a
+  `dctest9`), y esos dos tests la usan: `sprint03` y `sprint04` dan 9 de 9 contra el Docker. Tests del bot: 121 de 121.
 - **Equipos modestos**: medir los fps del mundo en el modo bajo con la capa nueva (hace falta el equipo de pocas prestaciones).
 - **Firefox y Safari a mano** (`docs/qa-release.md`).
 - **Ventanas sobre el HUD**: las ventanas de la derecha cubren la columna de botones y el grupo de sistema (el inventario por defecto, por

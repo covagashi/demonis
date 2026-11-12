@@ -63,7 +63,7 @@ export function parseHostPort(
   return { host, port };
 }
 
-/** Contraseña: `--password`, `DC_TEST_PASSWORD`, o `dctest` para `dctest1`..`dctest8`. */
+/** Contraseña: `--password`, `DC_TEST_PASSWORD`, o `dctest` para `dctest1`..`dctest9`. */
 export function resolvePassword(
   account: string,
   flag: string | undefined,
@@ -72,7 +72,7 @@ export function resolvePassword(
   if (flag !== undefined) return flag;
   const fromEnv = env.DC_TEST_PASSWORD;
   if (fromEnv !== undefined && fromEnv !== "") return fromEnv;
-  if (/^dctest[1-8]$/.test(account)) return "dctest";
+  if (/^dctest[1-9]$/.test(account)) return "dctest";
   throw new UsageError(
     "falta la contraseña: use --password o DC_TEST_PASSWORD",
   );

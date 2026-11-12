@@ -10,7 +10,7 @@ import type { BotSession } from "../session";
 
 export interface EnterWorldOptions {
   account: string;
-  /** Por defecto `DC_TEST_PASSWORD`, o `dctest` para las cuentas `dctest1`..`dctest8`. */
+  /** Por defecto `DC_TEST_PASSWORD`, o `dctest` para las cuentas `dctest1`..`dctest9`. */
   password?: string;
   /** Por defecto, el único servidor en línea (`state = 1`). */
   serverId?: number;
@@ -38,7 +38,7 @@ export function defaultPassword(
 ): string {
   const fromEnv = env.DC_TEST_PASSWORD;
   if (fromEnv !== undefined && fromEnv !== "") return fromEnv;
-  if (/^dctest[1-8]$/.test(account)) return "dctest";
+  if (/^dctest[1-9]$/.test(account)) return "dctest";
   throw new Error(`falta la contraseña de ${account} (DC_TEST_PASSWORD)`);
 }
 

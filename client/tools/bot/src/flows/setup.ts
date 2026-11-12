@@ -1,5 +1,5 @@
 /**
- * `bot setup`: prepara los personajes de las cuentas de test `dctest1`..`dctest8` y comprueba
+ * `bot setup`: prepara los personajes de las cuentas de test `dctest1`..`dctest9` y comprueba
  * que `Dcuno` es MJ también en el game (que cachea el grupo al arrancar). Todo lo que toca
  * Docker o la base de datos entra por `SetupDeps`, así el flujo se prueba con un Demonis falso.
  */
@@ -24,10 +24,11 @@ export const TEST_CHARACTERS: ReadonlyArray<{ account: string; name: string }> =
     { account: "dctest6", name: "Dcseis" },
     { account: "dctest7", name: "Dcsiete" },
     { account: "dctest8", name: "Dcocho" },
+    { account: "dctest9", name: "Dcnueve" },
   ]);
 
 export interface SetupDeps {
-  /** Un único arnés para las 8 cuentas (comparten la cola antiflood). */
+  /** Un único arnés para las 9 cuentas (comparten la cola antiflood). */
   harness: BotHarness;
   /** Aplica `tools/bot/sql/test-accounts.sql`; lanza si falla. */
   applySql(): Promise<void>;
