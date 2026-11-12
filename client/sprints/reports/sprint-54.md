@@ -158,9 +158,12 @@ y con el tiempo por defecto fallaron por el límite de 5 s pruebas de rendimient
 
 ## Pendiente
 
-- **Bot contra el Docker** (una pelea entera con pasar turno y el temporizador, `pnpm test:e2e`): no se ha ejecutado en esta tarea. Por eso
-  el sprint queda **PARCIAL**. Los e2e de navegador contra el Docker (`sprint15`, `sprint18`, `sprint19`, `sprint20`, `sprint30`, `sprint43`)
-  sí pasan.
+- **Bot contra el Docker** (12-nov, tras la T9): `pnpm exec vitest run --project e2e tools/bot/e2e/sprint04-enter.e2e.ts tools/bot/e2e/sprint16.e2e.ts tools/bot/e2e/sprint17-fight.e2e.ts`
+  da 21 de 23. Pasan la pelea entera (`sprint17`: duelo con colocación, turnos, hechizo y abandono; PvM contra un grupo hasta `GE` y
+  vuelta al mundo con `GC1`) y el chat (`sprint16`, incluido el chat entre dos cuentas). Fallan los dos de `sprint04` que entran sin
+  nombrar personaje: la cuenta de pruebas `dctest1` tiene un segundo personaje («Tinstastaand», id 46, nivel 7) y `pickCharacter` solo
+  elige solo si hay uno. No se ha borrado por si es del usuario; `pnpm bot setup` no lo quita. La batería completa de `pnpm test:e2e`
+  pasa de 25 minutos y no se ha repetido entera.
 - **Equipos modestos**: medir los fps del mundo en el modo bajo con la capa nueva (hace falta el equipo de pocas prestaciones).
 - **Firefox y Safari a mano** (`docs/qa-release.md`).
 - **Ventanas sobre el HUD**: las ventanas de la derecha cubren la columna de botones y el grupo de sistema (el inventario por defecto, por
@@ -169,6 +172,10 @@ y con el tiempo por defecto fallaron por el límite de 5 s pruebas de rendimient
   usuario.
 - **`MapTitle` con `fight`**: el componente conserva la pastilla «En combate» (y su historia de Ladle) aunque la app ya no la usa desde la T7.
   Se puede borrar en el sprint 55.
-- **Franjas del `Backdrop` con mapas pequeños** (Frigost 20605, 20620, La Aldea de 960 de ancho): columnas negras y halo gris a los lados.
-  No es del HUD; revisar en el sprint 55 o en un arreglo de la T1.
+- **Franjas del `Backdrop` con mapas pequeños**: arreglado en `906d9a47`. La copia se toma del rectángulo del mapa (`camera.maskRect()`),
+  se estira hasta cubrir el lienzo y lleva un desenfoque horneado (antes, a 24 aumentos, se veía la rejilla de texeles). Capturas de
+  Frigost, misiones, opciones, casa de gremio y vista previa moderna regeneradas y revisadas.
+- **Entorno lento**: con la máquina cargada por otros procesos, `toHaveScreenshot` tardaba más de 5 s en la enciclopedia y la artesanía
+  (margen de 30 s en esos dos specs) y la puerta de 5 s de la réplica de `preGame` («Nombre ya usado o no válido») vencía antes del clic.
+  `preGame` pasó en la T9 con el mismo código; queda como inestable con carga.
 - **`pnpm test:ui` en Windows y macOS**: no aplica (solo web).
