@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maqueta HUD v16b</title>
+<style>
+:root{
+  --wood-950:#282620;--wood-900:#3a352b;--wood-800:#4f4a3d;--wood-500:#90866f;
+  --parch-50:#e7e2cd;--parch-100:#e1d6a7;--parch-200:#d2ceae;--parch-300:#c5bea0;
+  --accent:#ef6b27;--accent-dark:#c4511a;--accent-soft:#f29d38;--accent-gold:#e09230;
+  --hp:#c8372b;--hp-light:#f0533f;--ap:#0066ff;--mp:#3e9b3a;--xp:#7a4fc7;--pods:#e19a48;--danger:#9b2a1f;
+  --bar:rgba(40,38,32,.84);--bar-line:rgba(225,214,167,.22);--slot:#4f4a3d;--slot-line:rgba(225,214,167,.28);
+  --pop:#fbf7ea;--pop-text:#2e2a22;--pop-muted:#6b6352;
+  --page:#1d1b17;--page-text:#e7e2cd;--page-muted:#b1ab90;--card:#2a2722;--card-line:#4f4a3d;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--page:#e7e2cd;--page-text:#2e2a22;--page-muted:#6b6352;--card:#f3eedb;--card-line:#c3bca3}}
+:root[data-theme="light"]{--page:#e7e2cd;--page-text:#2e2a22;--page-muted:#6b6352;--card:#f3eedb;--card-line:#c3bca3}
+:root[data-theme="dark"]{--page:#1d1b17;--page-text:#e7e2cd;--page-muted:#b1ab90;--card:#2a2722;--card-line:#4f4a3d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--page-text);font:14px/1.45 Verdana,Geneva,sans-serif}
+header{max-width:1296px;margin:0 auto;padding:18px 16px 8px}
+h1{font-size:20px;margin:0 0 4px}
+header p{margin:0 0 10px;color:var(--page-muted);font-size:13px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button,.demo button{font:inherit;font-size:12px;padding:6px 12px;border-radius:8px;border:1px solid var(--card-line);background:var(--card);color:var(--page-text);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.demo{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0;align-items:center;font-size:12px;color:var(--page-muted)}
+.demo button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+main{max-width:1296px;margin:0 auto;padding:8px 16px 40px}
+.frame{width:100%;aspect-ratio:1280/800;position:relative;overflow:hidden;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.stage{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0;background:#000 center/cover no-repeat;user-select:none}
+.note{color:var(--page-muted);font-size:12px;margin:8px 2px 0}
+.sh{text-shadow:0 1px 2px #000,0 0 3px rgba(0,0,0,.8)}
+
+/* retrato */
+.me{position:absolute;left:18px;top:14px;width:112px;height:112px;cursor:pointer}
+.me .ring{position:absolute;inset:0}
+.me .face{position:absolute;inset:8px;border-radius:50%;background:var(--wood-900) url(%%face80%%) 28% 27%/260% no-repeat;box-shadow:inset 0 0 0 2px rgba(0,0,0,.35)}
+.md{position:absolute;display:grid;place-items:center;color:#fff;font-weight:bold;font-size:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.md.hp{left:-8px;top:-6px;width:42px;height:38px;border:0;box-shadow:none;background:none;font-size:11px}
+.md.hp svg{position:absolute;inset:0;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}.md.hp span{position:relative;margin-top:-2px}
+.md.xp{right:-4px;top:-2px;width:28px;height:28px;background:var(--xp);font-size:10px}
+.md.ap{left:-10px;top:44px;width:30px;height:30px;background:var(--ap)}
+.md.mp{left:-2px;top:76px;width:30px;height:30px;background:var(--mp)}
+.md.lv{right:6px;bottom:-4px;width:auto;min-width:34px;height:20px;border-radius:10px;padding:0 6px;background:var(--wood-900);border-color:var(--accent-gold);font-size:11px}
+.md.co{right:-14px;top:42px;width:32px;height:32px;background:var(--wood-900) url(%%face1001%%) 50% 20%/180% no-repeat}
+.hpnum{position:absolute;left:18px;top:128px;width:112px;text-align:center;color:#fff;font-weight:bold;font-size:13px}
+.under{position:absolute;left:18px;top:150px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.buffs{display:flex;gap:5px}
+.buffs i{width:30px;height:30px;border-radius:8px;background:var(--slot) center/82% no-repeat;border:1.5px solid var(--slot-line)}
+.chip{display:flex;align-items:center;gap:8px;padding:5px 6px 5px 10px;font-size:12px;border-radius:16px;background:var(--bar);border:1px solid var(--bar-line);color:var(--parch-50)}
+.chip .x{font:inherit;font-size:11px;border:0;border-radius:10px;padding:2px 8px;background:var(--accent);color:#fff}
+.chip .n{min-width:18px;height:18px;border-radius:9px;background:var(--hp);color:#fff;font-size:11px;display:grid;place-items:center;padding:0 5px}
+.occ{display:none}.show-occ .occ{display:flex}.show-occ .md.co{display:grid}.md.co{display:none}
+
+/* ficha rápida */
+.pop{position:absolute;background:var(--pop);color:var(--pop-text);border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.4);font-size:12px;padding:9px 12px}
+.pop h4{margin:0;font-size:13px}.pop .m{color:var(--pop-muted);font-size:11px}
+.pop .act{display:flex;align-items:center;gap:7px;margin-top:4px}
+.pop .act kbd{white-space:nowrap;flex:none;font:bold 9px Verdana,Geneva,sans-serif;color:#fff;background:var(--accent);border-radius:9px;padding:2px 6px;min-width:18px;text-align:center}
+.pop .act kbd.alt{background:var(--wood-800)}
+.pop:after{content:"";position:absolute;left:var(--ax,50%);bottom:-6px;width:12px;height:12px;background:var(--pop);transform:translateX(-50%) rotate(45deg)}
+.pop.noarrow:after{display:none}
+.tip{left:140px;top:20px;width:250px;display:none;z-index:5}
+.tip.pin,.me:hover~.tip{display:block}
+.tip .row{display:grid;grid-template-columns:58px 1fr 92px;gap:6px;align-items:center;margin:5px 0}
+.tip .row span:last-child{text-align:right;color:var(--pop-muted);font-size:11px}
+.bar{height:7px;border-radius:4px;background:#0001;overflow:hidden}.bar i{display:block;height:100%;border-radius:4px}
+.ctx{left:666px;top:236px;width:200px;--ax:50%}
+
+/* mapa */
+.maptitle{position:absolute;left:0;right:0;top:10px;text-align:center;color:#fff;cursor:pointer}
+.maptitle b{font-size:15px}.maptitle div{font-size:12px}
+.maptitle kbd{font:10px Verdana,Geneva,sans-serif;border:1px solid #fff8;border-radius:4px;padding:0 4px;margin-left:6px}
+.minimap{position:absolute;left:540px;top:58px;width:200px;height:150px;border-radius:12px;display:none;background:
+  repeating-linear-gradient(0deg,rgba(225,214,167,.18) 0 1px,transparent 1px 21px),
+  repeating-linear-gradient(90deg,rgba(225,214,167,.18) 0 1px,transparent 1px 21px),rgba(40,38,32,.78);border:1px solid var(--bar-line)}
+.minimap.open{display:block}
+.minimap i{position:absolute;left:89px;top:63px;width:21px;height:21px;background:var(--accent);border-radius:3px}
+
+/* botones */
+.ob{width:46px;height:46px;border-radius:50%;background:var(--accent);border:2px solid #fff;display:grid;place-items:center;box-shadow:0 2px 5px rgba(0,0,0,.45);position:relative;cursor:pointer}
+.ob svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ob:hover{background:var(--accent-dark)}
+.ob .k{position:absolute;left:-6px;bottom:-4px;font:bold 9px Verdana,Geneva,sans-serif;background:var(--wood-900);color:var(--parch-50);border-radius:6px;padding:1px 4px;border:1px solid #fff6}
+.ob .n{position:absolute;right:-5px;top:-5px;min-width:19px;height:19px;border-radius:10px;background:var(--hp);color:#fff;font-size:10px;font-weight:bold;display:grid;place-items:center;border:1.5px solid #fff;padding:0 4px}
+.ob .lbl{display:none;position:absolute;right:56px;white-space:nowrap;font-size:11px;padding:3px 8px;border-radius:6px;background:var(--pop);color:var(--pop-text);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.ob:hover .lbl{display:block}
+.sys{position:absolute;right:14px;top:12px;display:flex;gap:6px;padding:4px;border-radius:30px;background:rgba(251,247,234,.92);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.sys .ob{width:40px;height:40px;border-width:0}.sys .ob svg{width:20px;height:20px}
+.col{position:absolute;right:16px;top:76px;display:flex;flex-direction:column;gap:12px}
+.plusmenu{position:absolute;right:76px;top:76px;width:220px;padding:6px;display:none;font-size:12px}
+.plusmenu.open{display:block}
+.plusmenu div{display:flex;justify-content:space-between;padding:6px 8px;border-radius:7px;cursor:pointer}
+.plusmenu div:hover{background:rgba(239,107,39,.15)}
+.plusmenu hr{border:0;border-top:1px solid #0002;margin:4px 6px}
+.plusmenu kbd{font:10px Verdana,Geneva,sans-serif;color:var(--pop-muted)}
+.plusmenu .badge{background:var(--hp);color:#fff;border-radius:8px;padding:0 6px;font-size:10px}
+
+/* barra */
+.qb{position:absolute;left:12px;right:12px;bottom:10px;height:66px;border-radius:14px;background:var(--bar);border:1px solid var(--bar-line);display:flex;align-items:center;gap:6px;padding:0 10px;box-shadow:0 3px 12px rgba(0,0,0,.4)}
+.slot{width:48px;height:48px;flex:none;border-radius:10px;background:var(--slot) center/88% no-repeat;border:1.5px solid var(--slot-line);position:relative}
+.slot.has{border-color:var(--parch-100);background-color:#5d5646}
+.slot .c{position:absolute;right:-4px;bottom:-4px;min-width:17px;height:17px;border-radius:9px;background:var(--ap);color:#fff;font-size:10px;font-weight:bold;display:grid;place-items:center;border:1.5px solid #fff}
+.slot .q{position:absolute;right:-4px;bottom:-4px;min-width:17px;height:17px;border-radius:9px;background:var(--wood-950);color:#fff;font-size:10px;display:grid;place-items:center;border:1.5px solid #fff8;padding:0 3px}
+.slot .cd{position:absolute;inset:0;border-radius:9px;background:rgba(0,0,0,.6);color:#fff;font-weight:bold;display:grid;place-items:center;font-size:16px}
+.slot .hk{position:absolute;left:3px;top:1px;font-size:9px;color:var(--parch-300)}
+.qb .sp{flex:1}
+.seg{display:flex;flex-direction:column;gap:4px}
+.seg button{font:bold 11px Verdana,Geneva,sans-serif;border:0;border-radius:8px;padding:5px 10px;background:transparent;color:var(--parch-200);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--parch-50);color:var(--pop-text)}
+.pg{display:flex;flex-direction:column;align-items:center;font-size:10px;color:var(--parch-300);line-height:14px}
+
+/* chat */
+.log{position:absolute;left:12px;bottom:86px;width:440px;padding:6px 10px;border-radius:12px;background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,.25) 70%,rgba(0,0,0,0));font-size:12px;line-height:1.5;pointer-events:none}
+.log div{animation:fade 9s forwards}
+@keyframes fade{0%{opacity:0}5%{opacity:1}75%{opacity:1}100%{opacity:0}}
+.log.keep div{animation:none;opacity:.95}
+.chat{position:absolute;left:12px;bottom:86px;width:400px;height:330px;border-radius:12px;background:rgba(40,38,32,.86);border:1px solid var(--bar-line);display:none;flex-direction:column;color:var(--parch-50);overflow:hidden}
+.chat.open{display:flex}.chat.open~.log{display:none}
+.chat .tabsr{display:flex;flex-wrap:wrap;gap:4px;padding:8px 8px 4px;font-size:11px;align-items:center}
+.chat .tabsr span{padding:3px 9px;border-radius:9px;color:var(--parch-200)}
+.chat .tabsr span.on{background:var(--accent);color:#fff}
+.chat .tabsr .f{flex:1}
+.chat .ico{width:22px;height:22px;border-radius:6px;background:rgba(225,214,167,.14);display:grid;place-items:center;font-size:11px}
+.chat .filters{display:flex;gap:4px;padding:2px 8px 6px}
+.chat .filters i{width:14px;height:14px;border-radius:4px}
+.chat .body{flex:1;overflow:hidden;padding:2px 10px;font-size:12px;line-height:1.5}
+.chat .in{display:flex;gap:6px;padding:8px;border-top:1px solid var(--bar-line)}
+.chat .in span{padding:5px 9px;border-radius:7px;background:rgba(225,214,167,.16);font-size:11px;font-weight:bold}
+.chat .in div{flex:1;padding:5px 9px;border-radius:7px;background:#fffdf3;color:#6b6352;font-size:12px}
+.c-g{color:#fff}.c-i{color:#9be696}.c-e{color:#ff9b8c}.c-p{color:#9cc8ff}.c-a{color:#fff;font-style:italic}
+
+/* rueda */
+.wheel{position:absolute;left:520px;top:240px;width:240px;height:240px;border-radius:50%;background:rgba(251,247,234,.94);box-shadow:0 6px 20px rgba(0,0,0,.45);display:none}
+.wheel.open{display:block}
+.wheel .w{position:absolute;width:52px;height:52px;margin:-26px;border-radius:50%;background:var(--slot) center/86% no-repeat;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.wheel .w.sel{outline:3px solid var(--accent);outline-offset:1px}
+.wheel .ctr{position:absolute;inset:80px;display:grid;place-items:center;text-align:center;font-size:12px;font-weight:bold;color:var(--pop-text)}
+.wheel .ctr small{display:block;font-weight:normal;color:var(--pop-muted)}
+.wheel .hd{position:absolute;left:0;right:0;top:-26px;text-align:center;color:#fff;font-size:12px;font-weight:bold}
+
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--card-line);vertical-align:top}
+th{font-size:12px;color:var(--page-muted);font-weight:normal}
+td:first-child{font-weight:bold}
+.tablewrap{overflow-x:auto}
+section[hidden]{display:none}
+/* combate */
+.tl{position:absolute;left:0;right:0;top:16px;display:flex;justify-content:center;align-items:flex-start;gap:12px;pointer-events:none}
+.tl .rd{align-self:center;margin-top:-14px;color:#fff;font-weight:bold;font-size:14px}
+.ft{display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:auto;cursor:pointer;position:relative}
+.ft .pic{width:54px;height:54px;border-radius:50%;position:relative}
+.ft.cur .pic{width:70px;height:70px}
+.ft .pic svg{position:absolute;inset:-5px;width:calc(100% + 10px);height:calc(100% + 10px)}
+.ft .pic i{position:absolute;inset:3px;border-radius:50%;background:var(--wood-900) center/cover no-repeat}
+.ft.cur .pic:before{content:"";position:absolute;inset:-9px;border-radius:50%;box-shadow:0 0 0 3px var(--accent),0 0 14px 2px rgba(239,107,39,.8)}
+.ft .nm{font-size:11px;color:#fff;font-weight:bold;max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ft .bf{display:flex;gap:3px}
+.ft .bf span{font-size:9px;font-weight:bold;color:#fff;border-radius:6px;padding:0 4px;border:1px solid #fff8}
+.bf .up{background:var(--mp)}.bf .dn{background:var(--hp)}
+.ft.done{opacity:.55}
+.ft.cur .nm{margin-top:8px}
+.fcard{right:76px;top:76px;width:230px;display:none}
+.fcard.open{display:block}
+.fcard .res{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:6px;text-align:center;font-size:10px}
+.fcard .res b{display:block;font-size:11px}
+.fcard .st{display:flex;gap:10px;margin-top:5px;font-size:11px}
+.fcard .st b{color:#fff;border-radius:8px;padding:0 6px}
+.fx{position:absolute;left:12px;bottom:86px;display:flex;gap:6px;align-items:center}
+.fx .ab{font:bold 12px Verdana,Geneva,sans-serif;color:#fff;background:var(--hp);border:2px solid #fff;border-radius:18px;padding:7px 14px;box-shadow:0 2px 5px rgba(0,0,0,.45);cursor:pointer}
+.sq{width:36px;height:36px;border-radius:10px;background:var(--bar);border:1.5px solid var(--bar-line);display:grid;place-items:center;cursor:pointer;position:relative}
+.sq svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sq.on{background:var(--accent);border-color:#fff}
+.sq .lbl{display:none;position:absolute;bottom:44px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;padding:3px 8px;border-radius:6px;background:var(--pop);color:var(--pop-text);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.sq:hover .lbl{display:block}
+.f-log{bottom:136px}
+.qb.f{right:136px}
+.turn{position:absolute;right:16px;bottom:8px;width:108px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.turn .pill{font-size:11px;font-weight:bold;color:#fff;background:var(--bar);border:1px solid var(--bar-line);border-radius:10px;padding:2px 10px;white-space:nowrap}
+.turn .big{width:92px;height:92px;border-radius:50%;position:relative;cursor:pointer}
+.turn .big svg.r{position:absolute;inset:0}
+.turn .big .in{position:absolute;inset:8px;border-radius:50%;background:var(--accent);border:2px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:11px;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.turn .big .in svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.turn.off .big .in{background:var(--wood-800);color:var(--parch-300)}
+.turn.ready .big .in{background:var(--mp)}
+.slot.sel{outline:3px solid var(--accent);outline-offset:1px}
+.slot.wpn{background:#5d5646;border-color:var(--parch-100);display:grid;place-items:center}
+.slot.wpn svg{width:30px;height:30px;stroke:var(--parch-50);fill:none;stroke-width:2;stroke-linecap:round}
+.cards{position:absolute;left:18px;top:150px;display:flex;flex-direction:column;gap:6px}
+.cbig{position:absolute;left:0;right:0;top:110px;text-align:center;pointer-events:none}
+.cbig span{display:inline-block;font-size:15px;font-weight:bold;color:#fff;background:var(--accent);border:2px solid #fff;border-radius:18px;padding:5px 18px;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.f-ctx{width:220px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Maqueta v16b: HUD flotante con estilo propio (sprint 54)</h1>
+  <p>Mundo a pantalla completa (render real del mapa 7411). Retrato arriba a la izquierda, botones naranjas a la derecha, una sola barra abajo, chat como texto suelto y avisos junto a lo que señalas. Naranja Pippop y madera plana, Verdana.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="mundo">Mundo</button>
+    <button role="tab" aria-selected="false" data-tab="combate">Combate</button>
+    <button role="tab" aria-selected="false" data-tab="tabla">Antes y después</button>
+  </div>
+</header>
+<main>
+<section id="tab-mundo">
+  <div class="demo">
+    Probar:
+    <button data-act="ctx" aria-pressed="true">Aviso al señalar un jugador</button>
+    <button data-act="chat" aria-pressed="false">Chat abierto</button>
+    <button data-act="mini" aria-pressed="false">Minimapa</button>
+    <button data-act="tip" aria-pressed="false">Ficha rápida</button>
+    <button data-act="plus" aria-pressed="false">Menú «+»</button>
+    <button data-act="wheel" aria-pressed="false">Rueda de hechizos (móvil y mando)</button>
+    <button data-act="occ" aria-pressed="true">Piezas ocasionales</button>
+    <button data-act="objs" aria-pressed="false">Objetos</button>
+    <button data-act="msg">Simular mensaje</button>
+  </div>
+  <div class="frame" id="frame"><div class="stage show-occ" id="stage" style="background-image:url(%%bgmundo%%)">
+
+    <div class="maptitle sh" id="maptitle" title="Minimapa (N)"><b>Astrub (Ciudad de Astrub)</b><kbd>N</kbd><div>4, −19</div></div>
+    <div class="minimap" id="minimap"><i></i></div>
+
+    <div class="me" id="me">
+      <svg class="ring" viewBox="0 0 112 112"><circle cx="56" cy="56" r="51" fill="rgba(0,0,0,.35)"/><circle cx="56" cy="56" r="51" fill="none" stroke="var(--accent)" stroke-width="6" stroke-dasharray="320" stroke-dashoffset="0" transform="rotate(-90 56 56)"/><circle cx="56" cy="56" r="54.5" fill="none" stroke="#fff" stroke-width="1.5" opacity=".8"/></svg>
+      <div class="face"></div>
+      <div class="md hp"><svg viewBox="0 0 42 38"><path d="M21 36C8 27 1 20 1 11.5 1 5.5 5.6 1 11.2 1c4 0 7.5 2.3 9.8 5.6C23.3 3.3 26.8 1 30.8 1 36.4 1 41 5.5 41 11.5 41 20 34 27 21 36z" fill="var(--hp)" stroke="#fff" stroke-width="2"/></svg><span>100 %</span></div>
+      <div class="md xp" title="Experiencia">22 %</div>
+      <div class="md ap" title="PA">6</div>
+      <div class="md mp" title="PM">3</div>
+      <div class="md lv">Nv 1</div>
+      <div class="md co" title="Compañero activo"></div>
+    </div>
+    <div class="hpnum sh">50 / 50</div>
+    <div class="under">
+      <div class="buffs" title="Objetos de bonificación"><i style="background-image:url(%%it283%%)"></i><i style="background-image:url(%%it468%%)"></i></div>
+      <div class="chip occ">Autopilot hacia 5, −18 <span class="x">Cancelar</span></div>
+      <div class="chip occ">Peleas en este mapa <span class="n">1</span></div>
+      <div class="chip occ" style="opacity:.8">Fouiller (solo en Frigost)</div>
+    </div>
+    <div class="pop tip noarrow" id="tip">
+      <h4>Dcuno</h4><div class="m">Yopuka · nivel 1</div>
+      <div class="row"><span>Vida</span><div class="bar"><i style="width:100%;background:var(--hp-light)"></i></div><span>50 / 50</span></div>
+      <div class="row"><span>Exp.</span><div class="bar"><i style="width:22%;background:var(--xp)"></i></div><span>24 / 110</span></div>
+      <div class="row"><span>Pods</span><div class="bar"><i style="width:1%;background:var(--pods)"></i></div><span>50 / 10 099</span></div>
+      <div class="row"><span>Energía</span><div class="bar"><i style="width:100%;background:var(--accent-soft)"></i></div><span>10 000 / 10 000</span></div>
+      <div class="row"><span>Kamas</span><b style="color:var(--accent-dark)">0</b><span></span></div>
+      <div class="act"><kbd>Clic</kbd> Ficha del personaje (C)</div>
+    </div>
+
+    <div class="pop ctx" id="ctx">
+      <h4>Dcdos</h4><div class="m">Yopuka · nivel 12 · en tu grupo</div>
+      <div class="act"><kbd>Clic</kbd> Ir hacia él</div>
+      <div class="act"><kbd class="alt">Clic der.</kbd> Intercambiar, desafiar, privado…</div>
+    </div>
+
+    <div class="sys">
+      <div class="ob" title="Opciones (O)"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8 6.2 21l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.8-.7-.7-2.8z"/></svg></div>
+      <div class="ob" title="Sonido"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></div>
+      <div class="ob" title="Salir"><svg viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.3 7a8 8 0 1 0 11.4 0"/></svg></div>
+    </div>
+    <div class="col">
+      <div class="ob" id="plusbtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="n">2</span><span class="lbl">Más</span></div>
+      <div class="ob"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span class="k">I</span><span class="lbl">Inventario</span></div>
+      <div class="ob"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.6L20 9l-4.5 3.8L17 19l-5-3.2L7 19l1.5-6.2L4 9l5.8-.4z"/></svg><span class="k">S</span><span class="lbl">Hechizos</span></div>
+      <div class="ob"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="k">C</span><span class="lbl">Ficha</span></div>
+      <div class="ob"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span class="k">M</span><span class="lbl">Mapa del mundo</span></div>
+      <div class="ob"><svg viewBox="0 0 24 24"><path d="M7 3h10v18l-5-3-5 3z"/><path d="M10 8h4"/></svg><span class="k">Q</span><span class="lbl">Misiones</span></div>
+      <div class="ob" id="chatbtn"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="n" id="chatn">3</span><span class="k">Intro</span><span class="lbl">Chat</span></div>
+    </div>
+    <div class="pop plusmenu noarrow" id="plusmenu">
+      <div>Amigos <kbd>F</kbd></div>
+      <div>Gremio <kbd>G</kbd></div>
+      <div>Oficios <kbd>J</kbd></div>
+      <div>Montura <kbd>D</kbd></div>
+      <div>Héroes <kbd>Alt+H</kbd></div>
+      <hr>
+      <div>Logros <span class="badge">2</span></div>
+      <div>Enciclopedia</div>
+      <div>Doble clase</div>
+      <div>Kolizeum</div>
+      <div>Tienda</div>
+      <div>Apoyar</div>
+      <div>Comandos</div>
+    </div>
+
+    <div class="chat" id="chat">
+      <div class="tabsr"><span class="on">General</span><span>Grupo</span><span>Gremio</span><span>Comercio</span><span>Reclutamiento</span><span>Dcdos 1</span><span class="f"></span><span class="ico">⌕</span><span class="ico">⚙</span><span class="ico">✕</span></div>
+      <div class="filters"><i style="background:#3e9b3a"></i><i style="background:#c8372b"></i><i style="background:#222"></i><i style="background:#2f6db0"></i><i style="background:#8a4fc7"></i><i style="background:#ef6b27"></i><i style="background:#888"></i><i style="background:#6b3e1e"></i><i style="background:#1f2fd0"></i><i style="background:#b0207a"></i></div>
+      <div class="body" id="body"></div>
+      <div class="in"><span>/s</span><div>Escribe aquí (Intro para enviar)</div></div>
+    </div>
+    <div class="log sh" id="log"></div>
+
+    <div class="wheel" id="wheel"><div class="hd sh">Hechizos (RB / mantener pulsado)</div><div class="ctr" id="wctr"></div></div>
+
+    <div class="qb" id="qb"></div>
+  </div></div>
+  <p class="note">Lienzo de 1280×800 del cliente, a escala. Con ratón, los avisos dicen «Clic» y «Clic der.»; en el móvil serán «Toca» y «Mantén pulsado», y con mando, los botones (sprint 55). Los botones naranjas enseñan su nombre al pasar el ratón y llevan su tecla en la esquina.</p>
+</section>
+
+<section id="tab-combate" hidden>
+  <div class="demo">
+    Estado:
+    <button data-fs="placement" aria-pressed="false">Colocación</button>
+    <button data-fs="mine" aria-pressed="true">Mi turno</button>
+    <button data-fs="other" aria-pressed="false">Turno ajeno</button>
+    <span style="margin-left:10px">Probar:</span>
+    <button data-fa="card" aria-pressed="false">Ficha del luchador</button>
+    <button data-fa="wheel" aria-pressed="false">Rueda de hechizos</button>
+  </div>
+  <div class="frame" id="frame2"><div class="stage" id="stage2">
+    <div class="tl" id="tl"></div>
+    <div class="cbig" id="cbig"><span>¡Te toca!</span></div>
+
+    <div class="me">
+      <svg class="ring" viewBox="0 0 112 112"><circle cx="56" cy="56" r="51" fill="rgba(0,0,0,.35)"/><circle cx="56" cy="56" r="51" fill="none" stroke="var(--accent)" stroke-width="6" stroke-dasharray="320" stroke-dashoffset="0" transform="rotate(-90 56 56)"/><circle cx="56" cy="56" r="54.5" fill="none" stroke="#fff" stroke-width="1.5" opacity=".8"/></svg>
+      <div class="face"></div>
+      <div class="md hp"><svg viewBox="0 0 42 38"><path d="M21 36C8 27 1 20 1 11.5 1 5.5 5.6 1 11.2 1c4 0 7.5 2.3 9.8 5.6C23.3 3.3 26.8 1 30.8 1 36.4 1 41 5.5 41 11.5 41 20 34 27 21 36z" fill="var(--hp)" stroke="#fff" stroke-width="2"/></svg><span>100 %</span></div>
+      <div class="md xp" title="Experiencia">40 %</div>
+      <div class="md ap" title="PA" id="fap">6</div>
+      <div class="md mp" title="PM">3</div>
+      <div class="md lv">Nv 7</div>
+    </div>
+    <div class="hpnum sh">80 / 80</div>
+    <div class="cards" id="retos">
+      <div class="chip">Reto: Focus <span class="x">+35 % exp. y botín</span></div>
+    </div>
+
+    <div class="pop f-ctx" id="fctx"></div>
+    <div class="pop fcard noarrow" id="fcard">
+      <h4>Larva Azul</h4><div class="m">Nivel 1 · equipo rojo</div>
+      <div class="row" style="display:grid;grid-template-columns:1fr 60px;gap:6px;align-items:center;margin-top:6px"><div class="bar"><i style="width:100%;background:var(--hp-light)"></i></div><span style="text-align:right;font-size:11px">10 / 10</span></div>
+      <div class="st"><b style="background:var(--ap)">4 PA</b><b style="background:var(--mp)">2 PM</b><span>Esquiva PA 5 · PM 3</span></div>
+      <div class="res"><div><b>1 %</b>Neutral</div><div><b>5 %</b>Tierra</div><div><b>5 %</b>Fuego</div><div><b>−9 %</b>Agua</div><div><b>−9 %</b>Aire</div></div>
+    </div>
+
+    <div class="sys">
+      <div class="ob" title="Opciones (O)"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8 6.2 21l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.8-.7-.7-2.8z"/></svg></div>
+      <div class="ob" title="Sonido"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></div>
+      <div class="ob" title="Salir"><svg viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.3 7a8 8 0 1 0 11.4 0"/></svg></div>
+    </div>
+    <div class="col">
+      <div class="ob"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Más</span></div>
+      <div class="ob"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span class="k">I</span><span class="lbl">Inventario</span></div>
+      <div class="ob"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.6L20 9l-4.5 3.8L17 19l-5-3.2L7 19l1.5-6.2L4 9l5.8-.4z"/></svg><span class="k">S</span><span class="lbl">Hechizos</span></div>
+      <div class="ob"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="k">C</span><span class="lbl">Ficha</span></div>
+      <div class="ob"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="n">1</span><span class="k">Intro</span><span class="lbl">Chat</span></div>
+    </div>
+
+    <div class="log sh f-log keep" id="flog"></div>
+    <div class="fx" id="fx"></div>
+    <div class="wheel" id="wheel2"><div class="hd sh">Hechizos (RB / mantener pulsado)</div><div class="ctr" id="wctr2"></div></div>
+    <div class="qb f" id="fqb"></div>
+    <div class="turn" id="turn"></div>
+  </div></div>
+  <p class="note">Render real del combate grabado (Dcuno, Yopuka de nivel 7, contra una Larva Azul en la isla de Nawidad). En combate el nombre del mapa deja su sitio a la línea de turnos; sigue en el registro y en el minimapa. Al pasar el ratón por un retrato de la línea sale su ficha; los iconos pequeños dicen su nombre al pasar el ratón.</p>
+</section>
+
+<section id="tab-tabla" hidden>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Pieza del HUD actual (v8)</th><th>Dónde queda en la v16b</th><th>Tarea</th></tr></thead>
+    <tbody>
+      <tr><td>Banda de 150 px abajo</td><td>Desaparece. Mundo en 1280×800 y una sola barra flotante abajo</td><td>T1</td></tr>
+      <tr><td>Corazón de vida</td><td>Retrato redondo arriba a la izquierda con anillo naranja; corazón pequeño con la vida en %; PV debajo</td><td>T2</td></tr>
+      <tr><td>Insignias de PA y PM</td><td>Medallas azul y verde en el borde del retrato</td><td>T2</td></tr>
+      <tr><td>Nivel y experiencia</td><td>Medalla de nivel y medalla morada con la experiencia en %</td><td>T2</td></tr>
+      <tr><td>Nombre, clase, pods, energía y kamas</td><td>Ficha rápida al pasar el ratón por el retrato; clic abre la Ficha</td><td>T2</td></tr>
+      <tr><td>Acompañante</td><td>Medalla en el borde derecho del retrato</td><td>T2</td></tr>
+      <tr><td>Bonificaciones (BuffBar)</td><td>Iconos pequeños debajo del retrato</td><td>T2</td></tr>
+      <tr><td>Barra rápida, dos filas de 10</td><td>Una fila de 20 casillas a lo ancho, con coste en PA, recarga y tecla de acceso</td><td>T3</td></tr>
+      <tr><td>Pestañas Hechizos y Objetos, páginas</td><td>Selector «Hechizos / Objetos» y páginas al final de la barra</td><td>T3</td></tr>
+      <tr><td>Barras móviles (sprint 51, H31)</td><td>Sin cambios, con el estilo de casilla nuevo</td><td>T3</td></tr>
+      <tr><td>Inventario, Hechizos, Ficha, Mapa del mundo, Misiones</td><td>Columna de botones naranjas a la derecha, con su tecla</td><td>T4</td></tr>
+      <tr><td>Amigos, Gremio, Oficios, Montura, Héroes</td><td>Primeras entradas del «+», con su tecla</td><td>T4</td></tr>
+      <tr><td>Opciones</td><td>Grupo arriba a la derecha con Sonido y Salir (nuevos atajos de sistema)</td><td>T4</td></tr>
+      <tr><td>Menú «+» (Logros, Enciclopedia, Doble clase, Kolizeum, Tienda, Apoyar, Comandos)</td><td>Igual, debajo; el contador de logros va en el «+»</td><td>T4</td></tr>
+      <tr><td>Chat</td><td>Botón con contador en la columna; plegado, los mensajes salen como texto suelto abajo a la izquierda y se desvanecen; abierto, panel con pestañas, filtros, búsqueda, privados, caritas y autocompletar</td><td>T5</td></tr>
+      <tr><td>Nombre del mapa y coordenadas</td><td>Texto centrado arriba, sin caja</td><td>T6</td></tr>
+      <tr><td>Minimapa</td><td>Plegado; se abre con un clic en el nombre o la tecla N</td><td>T6</td></tr>
+      <tr><td>Autopilot, peleas del mapa, Fouiller</td><td>Avisos debajo del retrato, solo cuando aplican</td><td>T6</td></tr>
+      <tr><td>Menús contextuales (jugador, PNJ, monstruos)</td><td>Nuevo: aviso junto a lo señalado con la acción del clic y del clic derecho; el menú completo sigue en el clic derecho</td><td>T5 / T6</td></tr>
+      <tr><td>Línea de turnos (combate)</td><td>Centrada arriba con «Ronda N» (o «Colocación»): retratos redondos con anillo de vida del color del equipo, el del turno más grande con brillo naranja, y bonus y malus debajo. Al pasar el ratón, ficha del luchador con vida, PA, PM, esquivas y resistencias</td><td>T7</td></tr><tr><td>Pasar turno y reloj</td><td>Botón redondo naranja abajo a la derecha con el tiempo como anillo y «Tu turno · N s» encima; en el turno ajeno, gris con el tiempo del otro</td><td>T7</td></tr><tr><td>Listo y opciones de colocación</td><td>El mismo botón pasa a «Listo» en verde; Bloquear, Solo grupo, Pedir ayuda y Espectadores como iconos pequeños junto a «Abandonar»; retos debajo del retrato</td><td>T7</td></tr><tr><td>Abandonar, arma, rejilla, modo táctico, información de luchadores</td><td>«Abandonar» en rojo e iconos pequeños abajo a la izquierda; el arma es la primera casilla de la barra</td><td>T7</td></tr><tr><td>Ilustración del turno («¡Te toca!»)</td><td>Aviso naranja breve debajo de la línea de turnos</td><td>T7</td></tr><tr><td>Lanzar un hechizo</td><td>Nuevo: aviso sobre el objetivo con el hechizo, su coste, el daño y «Clic: lanzar / Clic der.: cancelar»; rueda de hechizos en móvil y mando</td><td>T7</td></tr>
+    </tbody>
+  </table></div>
+</section>
+</main>
+<script>
+const stage = document.getElementById('stage'), frame = document.getElementById('frame');
+const fit = () => { stage.style.transform = `scale(${frame.clientWidth / 1280})`; };
+new ResizeObserver(fit).observe(frame); fit();
+const SP = %%spells%%, IT = %%items%%;
+const NAMES = ['Presión', 'Salto', 'Intimidación', 'Espada Divina', 'Espada del Destino', 'Guía de Valentía', 'Amplificación', 'Ira de Yopuka'];
+const state = { ctx: true, chat: false, mini: false, tip: false, plus: false, wheel: false, occ: true, objs: false };
+function drawBar() {
+  const q = document.getElementById('qb'); q.innerHTML = '';
+  for (let i = 0; i < 20; i++) {
+    const s = document.createElement('div'); s.className = 'slot';
+    const hk = i < 10 ? (i + 1) % 10 : '';
+    if (!state.objs && SP[i]) { s.classList.add('has'); s.style.backgroundImage = `url(${SP[i].src})`; s.innerHTML = `<span class="c">${SP[i].ap}</span>` + (SP[i].cd ? `<span class="cd">${SP[i].cd}</span>` : ''); }
+    if (state.objs && IT[i]) { s.classList.add('has'); s.style.backgroundImage = `url(${IT[i].src})`; s.innerHTML = `<span class="q">${IT[i].q}</span>`; }
+    if (hk !== '') s.insertAdjacentHTML('afterbegin', `<span class="hk">${hk}</span>`);
+    q.appendChild(s);
+  }
+  q.insertAdjacentHTML('beforeend', `<span class="sp"></span><div class="seg"><button data-o="0" aria-pressed="${!state.objs}">Hechizos</button><button data-o="1" aria-pressed="${state.objs}">Objetos</button></div><div class="pg">▲<span>1</span>▼</div>`);
+  q.querySelectorAll('.seg button').forEach(b => b.onclick = () => { state.objs = b.dataset.o === '1'; apply(); });
+}
+function drawWheel() {
+  const w = document.getElementById('wheel'); w.querySelectorAll('.w').forEach(x => x.remove());
+  const n = 8;
+  for (let i = 0; i < n; i++) {
+    const a = -Math.PI / 2 + i * 2 * Math.PI / n, d = document.createElement('div');
+    d.className = 'w' + (i === 0 ? ' sel' : ''); d.style.left = (120 + 86 * Math.cos(a)) + 'px'; d.style.top = (120 + 86 * Math.sin(a)) + 'px';
+    const sp = SP[i % SP.length]; d.style.backgroundImage = `url(${sp.src})`;
+    d.onmouseenter = () => { w.querySelectorAll('.w').forEach(x => x.classList.remove('sel')); d.classList.add('sel'); ctr(i % SP.length); };
+    w.appendChild(d);
+  }
+  ctr(0);
+}
+const ctr = i => { document.getElementById('wctr').innerHTML = `<div>${NAMES[i]}<small>${SP[i].ap} PA</small></div>`; };
+const tog = (id, on) => document.getElementById(id).classList.toggle(id === 'tip' ? 'pin' : 'open', on);
+function apply() {
+  tog('chat', state.chat); tog('minimap', state.mini); tog('tip', state.tip); tog('plusmenu', state.plus); tog('wheel', state.wheel);
+  document.getElementById('ctx').style.display = state.ctx ? '' : 'none';
+  stage.classList.toggle('show-occ', state.occ);
+  if (state.chat) document.getElementById('chatn').style.display = 'none';
+  drawBar();
+  document.querySelectorAll('.demo button').forEach(b => { if (b.dataset.act in state) b.setAttribute('aria-pressed', state[b.dataset.act]); });
+}
+document.querySelectorAll('.demo button').forEach(b => b.onclick = () => { const a = b.dataset.act; if (a === 'msg') return msg(); state[a] = !state[a]; apply(); });
+document.getElementById('chatbtn').onclick = () => { state.chat = !state.chat; apply(); };
+document.getElementById('maptitle').onclick = () => { state.mini = !state.mini; apply(); };
+document.getElementById('plusbtn').onclick = () => { state.plus = !state.plus; apply(); };
+
+const MSGS = [
+  ['c-i', 'Tu dirección IP actual es 0.0.0.0.'],
+  ['c-e', 'Bienvenue sur le serveur de la nostalgie !'],
+  ['c-g', '<b>Dcdos</b>: Buenas, ¿vamos a la mazmorra?'],
+  ['c-a', '<b>Dcdos</b> saluda con la mano'],
+  ['c-p', 'de <b>Dcdos</b>: psst, te espero en el zaap'],
+  ['c-g', '<b>Kelog</b>: ¿Alguien vende alas de Tofu?'],
+  ['c-i', 'Has ganado 12 puntos de experiencia.'],
+];
+let mi = 0, unread = 3;
+function msg(silent) {
+  const [c, h] = MSGS[mi++ % MSGS.length];
+  const body = document.getElementById('body'); body.insertAdjacentHTML('beforeend', `<div class="${c}">${h}</div>`);
+  while (body.children.length > 12) body.firstChild.remove();
+  const log = document.getElementById('log'); const d = document.createElement('div'); d.className = c; d.innerHTML = h; log.appendChild(d);
+  while (log.children.length > 6) log.firstChild.remove();
+  setTimeout(() => d.remove(), 9000);
+  if (!silent && !state.chat) { const n = document.getElementById('chatn'); n.style.display = ''; n.textContent = ++unread; }
+}
+const params = new URLSearchParams(location.search);
+if (params.has('still')) document.getElementById('log').classList.add('keep');
+for (let i = 0; i < 5; i++) msg(true);
+drawWheel(); apply();
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
+  document.querySelectorAll('main > section').forEach(s => s.hidden = s.id !== 'tab-' + b.dataset.tab);
+  fit();
+});
+// ---- combate ----
+const stage2 = document.getElementById('stage2'), frame2 = document.getElementById('frame2');
+new ResizeObserver(() => { stage2.style.transform = `scale(${frame2.clientWidth / 1280})`; }).observe(frame2);
+const BG = { placement: '%%bgcoloc%%', mine: '%%bgcombate%%', other: '%%bgcombate%%' };
+const FACE = { dcuno: '%%face80%%', larva: '%%larva%%' };
+const fs = { st: 'mine', card: false, wheel: false };
+const ICON = {
+  tactic: '<path d="M4 18l8-4 8 4M4 12l8-4 8 4M4 6l8-4 8 4"/>',
+  grid: '<path d="M12 3l9 9-9 9-9-9z"/><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  party: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M14 20a4 4 0 0 1 7 0"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17v.5"/>',
+  eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  pass: '<path d="M5 17a8 8 0 0 1 13-8"/><path d="M18 4v5h-5"/>',
+  check: '<path d="M5 12l5 5 9-10"/>',
+};
+const sq = (k, label, on) => `<div class="sq${on ? ' on' : ''}"><svg viewBox="0 0 24 24">${ICON[k]}</svg><span class="lbl">${label}</span></div>`;
+function ring(pct, color, size) {
+  const r = 46, c = 2 * Math.PI * r;
+  return `<svg class="r" viewBox="0 0 100 100"><circle cx="50" cy="50" r="${r}" fill="none" stroke="rgba(0,0,0,.4)" stroke-width="7"/><circle cx="50" cy="50" r="${r}" fill="none" stroke="${color}" stroke-width="5" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - pct)}" transform="rotate(-90 50 50)" stroke-linecap="round"/></svg>`;
+}
+function fighter(name, face, team, hp, cur, bf) {
+  const col = team === 'blue' ? 'var(--ap)' : 'var(--hp)';
+  return `<div class="ft${cur ? ' cur' : ''}" data-f="${name}"><div class="pic">${ring(hp, col)}<i style="background-image:url(${face})"></i></div><span class="nm sh">${name}</span><span class="bf">${bf || ''}</span></div>`;
+}
+function drawFight() {
+  stage2.style.backgroundImage = `url(${BG[fs.st]})`;
+  const mine = fs.st === 'mine', other = fs.st === 'other', place = fs.st === 'placement';
+  document.getElementById('tl').innerHTML = place
+    ? `<span class="rd sh">Colocación</span>${fighter('Dcuno', FACE.dcuno, 'blue', 1, false)}${fighter('Larva Azul', FACE.larva, 'red', 1, false)}`
+    : `<span class="rd sh">Ronda 1</span>${fighter('Dcuno', FACE.dcuno, 'blue', 1, mine, '<span class="up">+1</span>')}${fighter('Larva Azul', FACE.larva, 'red', other ? 1 : .6, other, mine ? '<span class="dn">−1</span>' : '')}`;
+  document.getElementById('tl').querySelectorAll('.ft').forEach(f => { f.onmouseenter = () => { if (f.dataset.f === 'Larva Azul') { fs.card = true; applyF(); } }; f.onmouseleave = () => { fs.card = false; applyF(); }; });
+  document.getElementById('cbig').style.display = mine ? '' : 'none';
+  document.getElementById('retos').style.display = place ? '' : 'none';
+  document.getElementById('fap').textContent = mine ? '3' : '6';
+  const ctx = document.getElementById('fctx');
+  if (place) { ctx.style.cssText = 'display:block;left:668px;top:166px;--ax:20%'; ctx.innerHTML = '<h4>Colocación</h4><div class="m">Casilla azul libre</div><div class="act"><kbd>Clic</kbd> Colocarte aquí</div><div class="act"><kbd class="alt">Intro</kbd> Listo</div>'; }
+  else if (mine) { ctx.style.cssText = 'display:block;left:530px;top:176px;--ax:50%'; ctx.innerHTML = '<h4>Larva Azul · 6 / 10 PV</h4><div class="m">Presión · 3 PA · alcance 1 · 8 a 12 de daño</div><div class="act"><kbd>Clic</kbd> Lanzar Presión</div><div class="act"><kbd class="alt">Clic der.</kbd> Cancelar</div>'; }
+  else ctx.style.display = 'none';
+  document.getElementById('fx').innerHTML = place
+    ? `<span class="ab">Abandonar</span>${sq('lock', 'Bloquear el combate')}${sq('party', 'Solo el grupo')}${sq('help', 'Pedir ayuda')}${sq('eye', 'Espectadores', true)}${sq('tactic', 'Modo táctico')}`
+    : `<span class="ab">Abandonar</span>${sq('tactic', 'Modo táctico (tecla)')}${sq('grid', 'Rejilla')}${sq('info', 'Información de los luchadores')}`;
+  const q = document.getElementById('fqb'); q.innerHTML = '';
+  q.insertAdjacentHTML('beforeend', '<div class="slot wpn" title="Arma: ataca a una casilla contigua"><svg viewBox="0 0 24 24"><path d="M14 4l6 0 0 6-9 9-3-3z"/><path d="M5 15l4 4M3 21l3-3"/></svg></div>');
+  for (let i = 0; i < 17; i++) {
+    const s = document.createElement('div'); s.className = 'slot';
+    if (SP[i]) { s.classList.add('has'); s.style.backgroundImage = `url(${SP[i].src})`; s.innerHTML = `<span class="c">${SP[i].ap}</span>` + (SP[i].cd ? `<span class="cd">${SP[i].cd}</span>` : '') + (mine && i > 0 && SP[i].ap > 3 ? '<span class="cd" style="background:rgba(0,0,0,.45)"></span>' : ''); }
+    if (mine && i === 0) s.classList.add('sel');
+    q.appendChild(s);
+  }
+  q.insertAdjacentHTML('beforeend', '<span class="sp"></span><div class="seg"><button aria-pressed="true">Hechizos</button><button aria-pressed="false">Objetos</button></div>');
+  const t = document.getElementById('turn');
+  if (place) { t.className = 'turn ready'; t.innerHTML = `<span class="pill">Colocación · 28 s</span><div class="big">${ring(.6, '#fff')}<div class="in"><svg viewBox="0 0 24 24">${ICON.check}</svg>Listo</div></div>`; }
+  else if (mine) { t.className = 'turn'; t.innerHTML = `<span class="pill">Tu turno · 23 s</span><div class="big">${ring(23 / 30, '#fff')}<div class="in"><svg viewBox="0 0 24 24">${ICON.pass}</svg>Pasar turno</div></div>`; }
+  else { t.className = 'turn off'; t.innerHTML = `<span class="pill">Larva Azul · 18 s</span><div class="big">${ring(18 / 30, 'var(--hp)')}<div class="in"><svg viewBox="0 0 24 24" style="stroke:var(--parch-300)">${ICON.pass}</svg>Esperando</div></div>`; }
+  const L = place
+    ? [['c-i', '¡Que empiece el combate! Colócate en una casilla azul.'], ['c-i', 'Reto: Focus (+35 % de experiencia y botín).']]
+    : [['c-i', '¡Que empiece el combate!'], ['c-g', '<b>Dcuno</b> lanza <b>Presión</b>.'], ['c-e', 'Larva Azul: −4 PV.'], ...(other ? [['c-g', '<b>Larva Azul</b> se desplaza (2 PM).']] : [['c-i', 'Te quedan 3 PA y 3 PM.']])];
+  document.getElementById('flog').innerHTML = L.map(([c, h]) => `<div class="${c}">${h}</div>`).join('');
+  document.querySelectorAll('[data-fs]').forEach(b => b.setAttribute('aria-pressed', b.dataset.fs === fs.st));
+  applyF();
+}
+function applyF() {
+  document.getElementById('fcard').classList.toggle('open', fs.card);
+  document.getElementById('wheel2').classList.toggle('open', fs.wheel);
+  document.querySelectorAll('[data-fa]').forEach(b => b.setAttribute('aria-pressed', fs[b.dataset.fa]));
+}
+(function () {
+  const w = document.getElementById('wheel2');
+  for (let i = 0; i < 8; i++) {
+    const a = -Math.PI / 2 + i * 2 * Math.PI / 8, d = document.createElement('div');
+    d.className = 'w' + (i === 0 ? ' sel' : ''); d.style.left = (120 + 86 * Math.cos(a)) + 'px'; d.style.top = (120 + 86 * Math.sin(a)) + 'px';
+    d.style.backgroundImage = `url(${SP[i].src})`;
+    const show = () => { w.querySelectorAll('.w').forEach(x => x.classList.remove('sel')); d.classList.add('sel'); document.getElementById('wctr2').innerHTML = `<div>${NAMES[i]}<small>${SP[i].ap} PA</small></div>`; };
+    d.onmouseenter = show; w.appendChild(d); if (i === 0) show();
+  }
+})();
+document.querySelectorAll('[data-fs]').forEach(b => b.onclick = () => { fs.st = b.dataset.fs; drawFight(); });
+document.querySelectorAll('[data-fa]').forEach(b => b.onclick = () => { fs[b.dataset.fa] = !fs[b.dataset.fa]; applyF(); });
+drawFight();
+if (params.has('fight')) document.querySelector('[data-tab="combate"]').click();
+if (params.get('fs')) { fs.st = params.get('fs'); drawFight(); }
+</script>
+</body>
+</html>
