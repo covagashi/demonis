@@ -446,6 +446,7 @@ export function createWorldView(
       app.stage,
       camera.viewWidth,
       camera.viewHeight,
+      camera.maskRect(),
     );
   };
 

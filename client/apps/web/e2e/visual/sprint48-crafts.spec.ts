@@ -22,6 +22,7 @@ const shot = {
   maxDiffPixelRatio: 0.01,
   animations: "disabled",
   caret: "hide",
+  timeout: 30000,
 } as const;
 const CLOCK = 1_000_000;
 const temps: string[] = [];
