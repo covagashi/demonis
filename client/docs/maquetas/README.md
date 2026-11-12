@@ -56,7 +56,7 @@ Cada sprint afectado enlaza sus capturas en la sección «Maqueta aprobada».
 | Tienda de PNJ, banco e intercambio | v14, 20-oct | 22 | `22-tienda-pnj`, `22-banco`, `22-intercambio` | `shop/comercio.js` |
 | Monturas, establo y cercado | v15, 20-oct | 24 | `24-montura`, `24-establo-cercado` | `ride/monturas.js` |
 | Modo mercante | v15, 20-oct | 22 (hoy en el backlog) | `22-modo-mercante`, `22-tienda-mercante` | `ride/monturas.js` |
-| HUD flotante, mundo (sustituye a la v8) | v16b, 12-nov | 54 | `54-mundo`, `54-mundo-chat`, `54-mundo-ficha-menu`, `54-mundo-rueda-objetos` | `hud-v16.html` (los `%%...%%` son imágenes que monta `~/pippop-maquetas/hud16/build.mjs`) |
+| HUD flotante, mundo y combate (sustituye a la v8 y a la v10) | v16b, 12-nov | 54 | `54-mundo`, `54-mundo-chat`, `54-mundo-ficha-menu`, `54-mundo-rueda-objetos`, `54-combate-{colocacion,mi-turno,turno-ajeno,ficha-rueda}` | `hud-v16.html` (los `%%...%%` son imágenes que monta `~/pippop-maquetas/hud16/build.mjs`) |
 
 ## Assets que piden las maquetas
 
