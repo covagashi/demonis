@@ -1,0 +1,70 @@
+/* Arriba en el centro (maqueta v16b `.maptitle`): texto con sombra, sin caja. */
+.root {
+  position: absolute;
+  inset: 0 0 auto 0;
+  pointer-events: none;
+}
+
+.title {
+  position: absolute;
+  top: calc(10 * var(--u));
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  font: inherit;
+  color: var(--c-white);
+  text-align: center;
+  text-shadow:
+    0 var(--bw-1) calc(2 * var(--u)) var(--c-black),
+    0 0 calc(3 * var(--u)) var(--c-hud-text-shadow);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+
+.nameRow {
+  display: flex;
+  gap: calc(6 * var(--u));
+  align-items: center;
+  white-space: nowrap;
+}
+
+.name {
+  font-size: calc(15 * var(--u));
+  font-weight: var(--fw-bold);
+}
+
+.key {
+  padding: 0 calc(4 * var(--u));
+  font-family: inherit;
+  font-size: calc(10 * var(--u));
+  border: var(--bw-1) solid var(--c-parch-50);
+  border-radius: calc(4 * var(--u));
+}
+
+.coords {
+  font-size: calc(12 * var(--u));
+}
+
+.title:hover .name,
+.title:focus-visible .name {
+  text-decoration: underline;
+}
+
+/* En pelea queda solo la pastilla, a la izquierda del grupo de sistema. */
+.fight {
+  position: absolute;
+  top: calc(18 * var(--u));
+  right: calc(176 * var(--u));
+  padding: calc(5 * var(--u)) calc(14 * var(--u));
+  font-size: calc(13 * var(--u));
+  font-weight: var(--fw-bold);
+  color: var(--c-white);
+  background: var(--c-danger);
+  border: var(--bw-1) solid var(--c-hud-line);
+  border-radius: var(--radius-pill);
+}

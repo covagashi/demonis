@@ -14,38 +14,10 @@
   pointer-events: auto;
 }
 
-/* Provisional (T6 lo lleva bajo el nombre del mapa): botón y panel del minimapa abajo a la derecha. */
+/* Minimapa bajo el nombre del mapa (maqueta v16b `.minimap`): `top 58`, centrado, 200 por 150. */
 .map {
   position: absolute;
-  right: calc(16 * var(--u));
-  bottom: calc(120 * var(--u));
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: var(--space-2);
-}
-
-.mapPanel {
-  padding: var(--space-1);
-  background: var(--c-hud-glass);
-  border: var(--bw-1) solid var(--c-hud-line);
-  border-radius: calc(12 * var(--u));
-}
-
-.mapToggle {
-  padding: calc(5 * var(--u)) var(--space-3);
-  font: inherit;
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-bold);
-  color: var(--c-parch-50);
-  background: var(--c-hud-glass);
-  border: var(--bw-1) solid var(--c-hud-line);
-  border-radius: calc(16 * var(--u));
-  cursor: pointer;
-}
-
-.mapToggle:hover,
-.map[data-open] .mapToggle {
-  color: var(--c-white);
-  background: var(--c-accent);
+  top: calc(58 * var(--u));
+  left: 50%;
+  transform: translateX(-50%);
 }

@@ -158,6 +158,13 @@ async function mountGame(onWindowClose?: () => void) {
   await act(async () => {
     await new Promise((resolve) => setTimeout(resolve, 5));
   });
+  // El chat sale plegado (sprint 54): se abre con el botón de la columna, como haría un jugador.
+  // (El ajuste vive en el almacén global: si un test anterior lo dejó abierto, ya está abierto.)
+  if (result.container.querySelector('[data-hud="chat"]') === null) {
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Chat" }));
+    });
+  }
   return { source, fake, ...result };
 }
 

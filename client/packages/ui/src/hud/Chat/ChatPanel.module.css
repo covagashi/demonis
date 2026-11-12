@@ -5,28 +5,25 @@
   z-index: var(--z-hud);
   display: flex;
   flex-direction: column;
-  width: calc(390 * var(--u));
-  max-height: calc(320 * var(--u));
+  width: calc(400 * var(--u));
+  max-height: calc(330 * var(--u));
   overflow: hidden;
   font-family: var(--font-ui);
-  color: var(--c-text);
-  /* `chat.opacity` (sprint 30, T6a): la fija el contenedor del chat; 70 por defecto. */
+  color: var(--c-parch-50);
+  /* `chat.opacity` (sprint 30, T6a): la fija el contenedor del chat; 70 es el valor por defecto y
+     deja el cristal de la maqueta v16b tal cual. */
   background: color-mix(
     in srgb,
-    var(--c-parch-50) calc(var(--chat-opacity, 70) * 1%),
+    var(--c-hud-glass) min(100%, calc(var(--chat-opacity, 70) / 70 * 100%)),
     transparent
   );
-  border: var(--bw-2) solid var(--c-wood-600-33);
-  border-radius: var(--radius-l);
-  box-shadow: 0 calc(6 * var(--u)) calc(18 * var(--u)) var(--c-shade-20);
-  backdrop-filter: blur(calc(3 * var(--u)));
-  transition:
-    background-color var(--t-med),
-    border-color var(--t-med);
+  border: var(--bw-1) solid var(--c-hud-line);
+  border-radius: calc(12 * var(--u));
+  box-shadow: var(--shadow-popover);
 }
 
 .panel[data-collapsed="false"] {
-  height: calc(320 * var(--u));
+  height: calc(330 * var(--u));
 }
 
 /* Sprint 51 (H33): chat grande (`MAXI`). */
@@ -35,20 +32,10 @@
   max-height: calc(100% - 20 * var(--u));
 }
 
-.panel:hover,
-.panel:focus-within {
-  background: color-mix(
-    in srgb,
-    var(--c-parch-50) calc(min(100, var(--chat-opacity, 70) + 22) * 1%),
-    transparent
-  );
-  border-color: var(--c-wood-500);
-}
-
 .search {
   flex: none;
   padding: calc(6 * var(--u)) var(--space-2);
-  border-bottom: var(--bw-1) solid var(--c-line);
+  border-bottom: var(--bw-1) solid var(--c-hud-line);
 }
 
 .searchField {

@@ -1,4 +1,4 @@
-export { chatInsertItem, chatPrefill } from "./bus";
+export { chatInsertItem, chatPrefill, subscribeChatDemand } from "./bus";
 export type { ChatFiltersProps } from "./ChatFilters";
 export { ChatFilters, isGroupChecked } from "./ChatFilters";
 export type { ChatInputProps, SayRequest } from "./ChatInput";

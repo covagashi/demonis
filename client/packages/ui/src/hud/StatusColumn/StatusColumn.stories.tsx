@@ -31,7 +31,8 @@ export const Default = (): ReactElement => (
         onOpen: noop,
       }}
       frigostSearch={{ visible: true, onSearch: noop }}
-      mapFights={{ visible: true, onOpen: noop }}
+      autopilot={{ active: true, target: { x: 5, y: -18 }, onCancel: noop }}
+      mapFights={{ visible: true, count: 1, onOpen: noop }}
     />
   </div>
 );
@@ -41,7 +42,8 @@ export const Fight = (): ReactElement => (
     <StatusColumn
       fighting
       frigostSearch={{ visible: true, onSearch: noop }}
-      mapFights={{ visible: true, onOpen: noop }}
+      autopilot={{ active: true, target: { x: 5, y: -18 }, onCancel: noop }}
+      mapFights={{ visible: true, count: 1, onOpen: noop }}
     />
   </div>
 );

@@ -250,6 +250,10 @@ describe("FightPanels", () => {
       />,
     );
     await act(async () => {});
+    // El chat sale plegado (sprint 54): el jugador lo abre para ver el enlace del resultado.
+    await act(async () => {
+      setSetting("display.chatFolded", false);
+    });
     // Al montar con un resultado previo no se abre solo.
     expect(screen.queryByRole("dialog")).toBeNull();
     fireEvent.click(screen.getByText("Combate terminado"));

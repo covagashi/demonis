@@ -4,7 +4,7 @@
   min-height: calc(28 * var(--u));
   padding: calc(4 * var(--u)) calc(32 * var(--u)) calc(3 * var(--u))
     var(--space-2);
-  border-bottom: var(--bw-1) solid var(--c-wood-600-20);
+  border-bottom: var(--bw-1) solid var(--c-hud-line);
 }
 
 /* Las pestañas pasan a una segunda fila cuando no caben, en vez de esconderse. */
@@ -25,12 +25,12 @@
   font: inherit;
   font-size: calc(11 * var(--u));
   font-weight: var(--fw-bold);
-  color: var(--c-text-muted);
+  color: var(--c-parch-200);
   white-space: nowrap;
   cursor: pointer;
   background: transparent;
   border: var(--bw-1) solid transparent;
-  border-radius: calc(6 * var(--u));
+  border-radius: calc(9 * var(--u));
 }
 
 .tab::before {
@@ -42,13 +42,14 @@
 }
 
 .tab:hover {
-  background: var(--c-parch-100);
+  background: var(--c-hud-slot);
 }
 
+/* La pestaña activa en naranja Pippop (maqueta v16b `.tabsr span.on`). */
 .tab[aria-selected="true"] {
-  color: var(--c-text);
-  background: var(--c-parch-50);
-  border-color: var(--c-wood-500);
+  color: var(--c-white);
+  background: var(--c-accent);
+  border-color: var(--c-accent);
 }
 
 .privateTab {
@@ -75,16 +76,16 @@
   width: calc(16 * var(--u));
   height: calc(20 * var(--u));
   padding: 0;
-  color: var(--c-text-muted);
+  color: var(--c-parch-200);
   cursor: pointer;
   background: transparent;
   border: 0;
-  border-radius: 0 calc(6 * var(--u)) calc(6 * var(--u)) 0;
+  border-radius: 0 calc(9 * var(--u)) calc(9 * var(--u)) 0;
 }
 
 .close:hover {
-  color: var(--c-danger);
-  background: var(--c-parch-100);
+  color: var(--c-white);
+  background: var(--c-danger);
 }
 
 .close svg {
@@ -117,9 +118,9 @@
   width: calc(22 * var(--u));
   height: calc(22 * var(--u));
   padding: 0;
-  color: var(--c-wood-600);
+  color: var(--c-parch-50);
   cursor: pointer;
-  background: transparent;
+  background: var(--c-hud-line);
   border: 0;
   border-radius: calc(6 * var(--u));
 }
@@ -132,7 +133,7 @@
 .gear:hover,
 .gear[aria-pressed="true"],
 .gear[aria-expanded="true"] {
-  background: var(--c-parch-100);
+  background: var(--c-hud-slot);
 }
 
 .gear svg {
@@ -150,8 +151,9 @@
   min-width: calc(190 * var(--u));
   padding: var(--space-1);
   margin: 0;
-  background: var(--c-parch-50);
-  border: var(--bw-2) solid var(--c-wood-600);
+  color: var(--c-text);
+  background: var(--c-hud-pop);
+  border: var(--bw-1) solid var(--c-hud-line);
   border-radius: calc(10 * var(--u));
   box-shadow: var(--shadow-popover);
 }

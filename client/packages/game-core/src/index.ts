@@ -858,6 +858,12 @@ export {
   selectSpellDetail,
 } from "./selectors/character";
 export {
+  type ContextHintData,
+  type ContextHintMember,
+  selectActorHint,
+  selectObjectHint,
+} from "./selectors/contextHint";
+export {
   type CraftRecipeRow,
   type CraftSlotView,
   type CraftView,

@@ -9,6 +9,7 @@ import {
   selectApMp,
   selectBannerSheet,
   selectDisplayedHp,
+  selectMapInfo,
   selectMinimap,
   selectQuickBar,
   selectXpBar,
@@ -30,6 +31,12 @@ export interface DemoFloatingHudOptions {
   selectedSpellId?: number | null;
   /** Rueda de hechizos abierta. */
   wheel?: boolean;
+  /** Minimapa abierto bajo el nombre del mapa. */
+  minimapOpen?: boolean;
+  /** Chips de la columna de estado: Autopilot en curso, peleas del mapa y Fouiller. */
+  autopilot?: boolean;
+  mapFights?: boolean;
+  frigostSearch?: boolean;
 }
 
 /** Props completas del HUD flotante para el estado de demostración. */
@@ -42,6 +49,10 @@ export function demoFloatingHud(
     weapon = false,
     selectedSpellId = null,
     wheel = false,
+    minimapOpen = false,
+    autopilot = false,
+    mapFights = false,
+    frigostSearch = false,
   }: DemoFloatingHudOptions = {},
 ): FloatingHudProps {
   const fighting = state.fight !== null;
@@ -63,7 +74,12 @@ export function demoFloatingHud(
             rank: bar.mode === "prestige" ? bar.rank : null,
           },
     fighting,
-    minimap: { cells: selectMinimap(state, DEMO_LANG, []) },
+    mapTitle: { info: selectMapInfo(state, DEMO_LANG) },
+    minimap: {
+      cells: selectMinimap(state, DEMO_LANG, []),
+      open: minimapOpen,
+      onToggle: noop,
+    },
     menu: {
       availablePanels: [
         "character",
@@ -113,5 +129,16 @@ export function demoFloatingHud(
       ...(selectedSpellId === null ? {} : { selectedSpellId }),
     },
     spellWheel: { open: wheel, onClose: noop },
+    ...(autopilot
+      ? {
+          autopilot: { active: true, target: { x: 5, y: -18 }, onCancel: noop },
+        }
+      : {}),
+    ...(mapFights
+      ? { mapFights: { visible: true, count: 1, onOpen: noop } }
+      : {}),
+    ...(frigostSearch
+      ? { frigostSearch: { visible: true, onSearch: noop } }
+      : {}),
   };
 }

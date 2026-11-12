@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
 
 import { t } from "../../i18n";
-import styles from "./AutopilotChip.module.css";
+import chip from "../StatusColumn/StatusChip.module.css";
 
 export interface AutopilotChipProps {
   /** `demonis.autopilot.active` de la sesión; sin Autopilot no se pinta. */
@@ -13,9 +13,9 @@ export interface AutopilotChipProps {
 }
 
 /**
- * Aviso del Autopilot en curso (sprint 29, entregable `AutopilotChip`; revisión final): pastilla
- * arriba en el centro del mundo con el destino y un botón «Cancelar» que manda `YAC`. Se oculta
- * en cuanto el núcleo da el Autopilot por parado (`state/navigation.ts`).
+ * Aviso del Autopilot en curso (sprint 29, entregable `AutopilotChip`; sprint 54, T6: chip de la
+ * columna de estado bajo el retrato) con el destino y una pastilla naranja «Cancelar» que manda
+ * `YAC`. Se oculta en cuanto el núcleo da el Autopilot por parado (`state/navigation.ts`).
  */
 export function AutopilotChip({
   active,
@@ -24,13 +24,13 @@ export function AutopilotChip({
 }: AutopilotChipProps): ReactElement | null {
   if (!active) return null;
   return (
-    <div className={styles.chip} role="status" data-testid="autopilot-chip">
-      <span className={styles.label}>
+    <div className={chip.chip} role="status" data-testid="autopilot-chip">
+      <span>
         {target === null
           ? t("hud.autopilot.edge")
           : t("hud.autopilot.to", { x: target.x, y: target.y })}
       </span>
-      <button type="button" className={styles.cancel} onClick={onCancel}>
+      <button type="button" className={chip.cancel} onClick={onCancel}>
         {t("hud.autopilot.cancel")}
       </button>
     </div>

@@ -277,7 +277,10 @@ export class ActorLayer {
     if (before.viewAllMonstersInGroup !== next.viewAllMonstersInGroup) {
       for (const e of this.entries.values()) this.relink(e, true);
     }
-    if (before.showAllNames !== next.showAllNames) {
+    if (
+      before.showAllNames !== next.showAllNames ||
+      before.hoverLabel !== next.hoverLabel
+    ) {
       for (const e of this.entries.values()) this.syncLabel(e);
     }
     if ((before.ghostView ?? false) !== (next.ghostView ?? false)) {
@@ -690,7 +693,8 @@ export class ActorLayer {
   private syncLabel(entry: Entry): void {
     const visible =
       entry.model.label !== null &&
-      (this.options.showAllNames || this.hovered === entry.model.id);
+      (this.options.showAllNames ||
+        (this.hovered === entry.model.id && this.options.hoverLabel !== false));
     if (!visible) {
       if (entry.label !== null) entry.label.visible = false;
       return;

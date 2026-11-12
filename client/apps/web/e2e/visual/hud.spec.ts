@@ -71,6 +71,8 @@ async function open(file: string = scenario): Promise<Launched> {
   await launched.page.emulateMedia({ reducedMotion: "reduce" });
   await expectMapDrawn(launched.page);
   await launched.page.evaluate(() => document.fonts.ready);
+  // El chat sale plegado (sprint 54): se abre con el botón de la columna, como haría un jugador.
+  await launched.page.getByRole("button", { name: "Chat" }).click();
   return launched;
 }
 
@@ -92,7 +94,7 @@ test("hud: world with banner and chat", async () => {
       page.locator('[data-slot="hud-bottom"] section'),
     ).toBeVisible();
     await expect(page.getByText("Astrub (Ciudad de Astrub)")).toBeVisible();
-    await expect(page.getByText("Coordenadas: 4, -19")).toBeVisible();
+    await expect(page.getByText("4, -19", { exact: true })).toBeVisible();
     await still(page);
     await expect(page).toHaveScreenshot("hud-world.png", shot);
   } finally {

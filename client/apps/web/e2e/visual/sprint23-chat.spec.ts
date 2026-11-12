@@ -88,6 +88,8 @@ async function open(): Promise<Launched> {
   await launched.page.emulateMedia({ reducedMotion: "reduce" });
   await expectMapDrawn(launched.page);
   await launched.page.evaluate(() => document.fonts.ready);
+  // El chat sale plegado (sprint 54): se abre con el botón de la columna, como haría un jugador.
+  await launched.page.getByRole("button", { name: "Chat" }).click();
   return launched;
 }
 

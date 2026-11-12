@@ -36,19 +36,19 @@ import {
   type XpBar,
 } from "@dc/game-core";
 import {
-  AutopilotChip,
   type BuffBarProps,
+  ChatFeed,
   ChatPanel,
   chatPrefill,
   FloatingHud,
   getSettings,
-  MapInfo,
   MovableBar,
   type MovableBarPlace,
   type QuickBarProps,
   quickSetIconUrl,
   setSetting,
   showItemSheet,
+  subscribeChatDemand,
   useActiveSession,
   useActiveSessionDo,
   useSetting,
@@ -95,13 +95,25 @@ function companionBlockedKey(state: SessionState): string | null {
 
 const selectState = (s: SessionState | null): SessionState | null => s;
 
-/** Botón «Chat» de la columna (como `Intro`): pone el foco en la entrada del chat. */
+/** Pone el foco en la entrada del chat abierto. */
 function focusChatInput(): void {
   document
     .querySelector<HTMLInputElement>(
       '[data-hud="chat"] input[type="text"], [data-hud="chat"] input:not([type])',
     )
     ?.focus();
+}
+
+/**
+ * Chat plegado (sprint 54, T5; `display.chatFolded`, por defecto sí): abrirlo desde el botón de la
+ * columna o con `Intro` lo despliega y, pasado el repintado, enfoca la entrada.
+ */
+let focusAfterOpen = false;
+function openChat(): void {
+  if (getSettings().display.chatFolded) {
+    focusAfterOpen = true;
+    setSetting("display.chatFolded", false);
+  } else focusChatInput();
 }
 
 /** Campos de `Banner.xp` que salen de `selectXpBar` (modo nivel o Prestigio, sprint 28). */
@@ -196,7 +208,7 @@ export function ActiveHudLeft({
   const showTime = useSetting("chat.timestamps");
   const chatOpacity = useSetting("chat.opacity");
   const chatFightInfo = useSetting("combat.chatFightInfo");
-  const showCoords = useSetting("display.showCoords");
+  const chatFolded = useSetting("display.chatFolded");
   const { resultMode } = useFightSettings();
   useHudEscape();
   // Sprint 30 (T6b): `replyLastWhisper` (`R`) deja `/w <nombre> ` en la entrada del chat.
@@ -209,6 +221,29 @@ export function ActiveHudLeft({
     },
     { context: "world" },
   );
+  // Sprint 54 (T5): `Intro` abre el chat (si está plegado) y enfoca la entrada.
+  useShortcut(
+    "focusChat",
+    () => {
+      // Un menú abierto (contextual o del mundo) se queda con `Intro`.
+      if (document.querySelector('[role="menu"]') !== null) return false;
+      openChat();
+    },
+    { context: "world" },
+  );
+  // Un susurro o un objeto para el chat plegado: se despliega y la entrada recibe la orden pendiente.
+  useEffect(
+    () =>
+      subscribeChatDemand(() => {
+        if (getSettings().display.chatFolded) openChat();
+      }),
+    [],
+  );
+  useEffect(() => {
+    if (chatFolded || !focusAfterOpen) return;
+    focusAfterOpen = false;
+    focusChatInput();
+  }, [chatFolded]);
   // Sprint 18: los mensajes de pelea viven en el registro de la app y se mezclan por `at`.
   useEffect(() => {
     if (state !== null) recordFightLog(state, lang);
@@ -242,81 +277,73 @@ export function ActiveHudLeft({
     [sessionId],
   );
   if (state === null) return null;
-  const info = selectMapInfo(state, lang);
   return (
     <>
-      <div data-hud="map-info" style={{ pointerEvents: "none" }}>
-        <MapInfo
-          sessionId={state.sessionId}
-          info={info}
-          showCoords={showCoords}
-          {...(state.fight == null ? {} : { fight: "wait" as const })}
-        />
-      </div>
-      {/* Sprint 29 (revisión final): Autopilot en curso, con «Cancelar» (`YAC`). */}
-      <div data-hud="autopilot">
-        <AutopilotChip
-          active={state.demonis.autopilot.active}
-          target={state.demonis.autopilot.target}
-          onCancel={() => void send({ type: "autopilotCancel" })}
-        />
-      </div>
-      <div
-        data-hud="chat"
-        style={
-          {
-            pointerEvents: "auto",
-            "--chat-opacity": chatOpacity,
-          } as CSSProperties
-        }
-      >
-        <ChatPanel
+      {chatFolded ? (
+        <ChatFeed
           key={state.sessionId}
-          sessionId={state.sessionId}
           lines={lines}
           channels={state.chat.channels}
-          {...(state.character === null
-            ? {}
-            : { ownName: state.character.name })}
-          connected={state.phase === "world"}
-          isAdmin={state.chat.channels.includes("@")}
-          showTime={showTime}
-          generalWarned={generalWarned}
-          onGeneralWarned={() => setSetting("chat.generalWarned", true)}
-          onSay={(request) => send({ type: "say", ...request })}
-          onCommand={(command) =>
-            command.command === "whois"
-              ? send({ type: "whoIs", name: command.name })
-              : send({ type: "playerState", state: command.command })
-          }
-          onSetChannel={(letter, on) =>
-            void send({ type: "toggleChannel", letter, on })
-          }
-          privates={privateNames}
-          unread={state.chat.unread}
-          lastSent={state.chat.lastSendAt}
-          onReadTab={(tab) => void send({ type: "readChatTab", tab })}
-          onClosePrivate={(name) =>
-            void send({ type: "closePrivateChat", name })
-          }
-          onPosition={onPosition}
-          onInviteToParty={(name) => void send({ type: "partyInvite", name })}
-          onFightResult={() => openFightResult(state.sessionId, resultMode)}
-          onGuildCollectors={() =>
-            void send({ type: "openGuildTab", tab: "collectors" })
-          }
-          itemType={itemType}
-          names={() => selectChatNames(state)}
-          smileys={{
-            count: SMILEY_COUNT,
-            url: (n) =>
-              assetsBaseUrl === undefined
-                ? null
-                : `${assetsBaseUrl}icons/smileys/${n}.svg`,
-            onPick: (smiley) => void send({ type: "useSmiley", smiley }),
-          }}
+          fighting={state.fight != null}
         />
-      </div>
+      ) : (
+        <div
+          data-hud="chat"
+          style={
+            {
+              pointerEvents: "auto",
+              "--chat-opacity": chatOpacity,
+            } as CSSProperties
+          }
+        >
+          <ChatPanel
+            key={state.sessionId}
+            sessionId={state.sessionId}
+            lines={lines}
+            channels={state.chat.channels}
+            {...(state.character === null
+              ? {}
+              : { ownName: state.character.name })}
+            connected={state.phase === "world"}
+            isAdmin={state.chat.channels.includes("@")}
+            showTime={showTime}
+            generalWarned={generalWarned}
+            onGeneralWarned={() => setSetting("chat.generalWarned", true)}
+            onSay={(request) => send({ type: "say", ...request })}
+            onCommand={(command) =>
+              command.command === "whois"
+                ? send({ type: "whoIs", name: command.name })
+                : send({ type: "playerState", state: command.command })
+            }
+            onSetChannel={(letter, on) =>
+              void send({ type: "toggleChannel", letter, on })
+            }
+            privates={privateNames}
+            unread={state.chat.unread}
+            lastSent={state.chat.lastSendAt}
+            onReadTab={(tab) => void send({ type: "readChatTab", tab })}
+            onClosePrivate={(name) =>
+              void send({ type: "closePrivateChat", name })
+            }
+            onPosition={onPosition}
+            onInviteToParty={(name) => void send({ type: "partyInvite", name })}
+            onFightResult={() => openFightResult(state.sessionId, resultMode)}
+            onGuildCollectors={() =>
+              void send({ type: "openGuildTab", tab: "collectors" })
+            }
+            itemType={itemType}
+            names={() => selectChatNames(state)}
+            smileys={{
+              count: SMILEY_COUNT,
+              url: (n) =>
+                assetsBaseUrl === undefined
+                  ? null
+                  : `${assetsBaseUrl}icons/smileys/${n}.svg`,
+              onPick: (smiley) => void send({ type: "useSmiley", smiley }),
+            }}
+          />
+        </div>
+      )}
     </>
   );
 }
@@ -478,8 +505,13 @@ export function ActiveBanner({
   const muteSounds = useSetting("audio.muteSounds");
   // Rueda de hechizos (sprint 54, T3): con el ajuste activo, `toggleSpellWheel` la abre y la cierra.
   const wheelEnabled = useSetting("display.spellWheel");
+  // Nombre del mapa y minimapa (sprint 54, T6): `display.showCoords` y `display.minimapOpen`, y `N`.
+  const showCoords = useSetting("display.showCoords");
+  const minimapOpen = useSetting("display.minimapOpen");
+  const chatFolded = useSetting("display.chatFolded");
   const [wheelOpen, setWheelOpen] = useState(false);
   const shortcuts = useSetting("shortcuts");
+  const minimapKey = shortcuts.toggleMinimap?.main;
   const slotKeys = useMemo(
     () =>
       Array.from({ length: 10 }, (_, i) => {
@@ -518,6 +550,13 @@ export function ActiveBanner({
         return false;
       }
       void send({ type: "quickSetEquip", index: shortcut.index - 1 });
+    },
+    { context: "world" },
+  );
+  useShortcut(
+    "toggleMinimap",
+    () => {
+      setSetting("display.minimapOpen", !getSettings().display.minimapOpen);
     },
     { context: "world" },
   );
@@ -589,10 +628,26 @@ export function ActiveBanner({
           ? fightUi.pathCost
           : null
       }
+      mapTitle={{
+        info: selectMapInfo(state, lang),
+        showCoords,
+        ...(minimapKey === null || minimapKey === undefined
+          ? {}
+          : { keyLabel: formatBinding(minimapKey) }),
+      }}
       minimap={{
         cells,
+        open: minimapOpen,
+        onToggle: () =>
+          setSetting("display.minimapOpen", !getSettings().display.minimapOpen),
         // Sprint 29 T3: doble clic en el minimapa = Autopilot a esas coordenadas (`YAP`).
         onCellDoubleClick: (x, y) => void send({ type: "autopilotTo", x, y }),
+      }}
+      // Sprint 29 (revisión final): Autopilot en curso, con «Cancelar» (`YAC`).
+      autopilot={{
+        active: state.demonis.autopilot.active,
+        target: state.demonis.autopilot.target,
+        onCancel: () => void send({ type: "autopilotCancel" }),
       }}
       companion={companion}
       {...(buffs === null ? {} : { buffs })}
@@ -609,7 +664,19 @@ export function ActiveBanner({
           ? { onExit: () => void send({ type: "disconnect" }) }
           : {}),
       }}
-      chat={{ unread, onOpen: focusChatInput }}
+      // Sprint 54 (T5): el botón pliega y despliega el chat; el contador cuenta lo no leído mientras
+      // está plegado y se pone a 0 al abrirlo.
+      chat={{
+        unread: chatFolded ? unread : 0,
+        onOpen: () => {
+          if (chatFolded) {
+            for (const tab of state.chat.unread.keys()) {
+              void send({ type: "readChatTab", tab });
+            }
+            openChat();
+          } else setSetting("display.chatFolded", true);
+        },
+      }}
       plusMenu={{
         claimable: selectClaimableBadge(state),
         // «Tienda» no es una ventana de la app: manda `.boutique` y el `ECK20` abre `PointsShopHost`.
@@ -628,6 +695,7 @@ export function ActiveBanner({
       }}
       mapFights={{
         visible: state.world.mapScene.fightFlags.size > 0,
+        count: state.world.mapScene.fightFlags.size,
         onOpen: () => openWindow("fights"),
       }}
       menu={{

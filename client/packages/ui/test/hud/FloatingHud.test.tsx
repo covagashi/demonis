@@ -5,6 +5,7 @@ import {
   screen,
   within,
 } from "@testing-library/react";
+import { type ReactElement, useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { demoState } from "../../src/hud/demoData";
@@ -42,9 +43,9 @@ describe("FloatingHud", () => {
     for (const hud of [
       "portrait",
       "status",
+      "map-title",
       "system",
       "side-menu",
-      "minimap",
     ]) {
       expect(container.querySelector(`[data-hud="${hud}"]`)).not.toBeNull();
     }
@@ -76,17 +77,66 @@ describe("FloatingHud", () => {
     expect(onOpenPanel).toHaveBeenCalledWith("character");
   });
 
-  it("FloatingHud: minimap starts folded and opens from its button", () => {
-    render(<FloatingHud {...demoFloatingHud(demoState())} />);
-    expect(
-      screen.queryByLabelText("Minimapa", { selector: "[role]" }),
-    ).toBeNull();
-    const toggle = screen.getByRole("button", { name: "Minimapa" });
+  it("FloatingHud: minimap starts folded and opens from the map title", () => {
+    const props = demoFloatingHud(demoState());
+    function Host(): ReactElement {
+      const [open, setOpen] = useState(false);
+      return (
+        <FloatingHud
+          {...props}
+          minimap={{ ...props.minimap, open, onToggle: () => setOpen(!open) }}
+        />
+      );
+    }
+    const { container } = render(<Host />);
+    expect(container.querySelector('[data-hud="minimap"]')).toBeNull();
+    const toggle = container.querySelector<HTMLElement>(
+      '[data-hud="map-title"] button',
+    ) as HTMLElement;
     expect(toggle.getAttribute("aria-expanded")).toBe("false");
     fireEvent.click(toggle);
     expect(toggle.getAttribute("aria-expanded")).toBe("true");
-    const side = document.querySelector('[data-hud="minimap"]');
+    const side = container.querySelector('[data-hud="minimap"]');
     expect(side?.querySelector("[data-session]")).not.toBeNull();
+  });
+
+  it("FloatingHud: an open minimap sits under the name and hides in a fight", () => {
+    const props = demoFloatingHud(demoState(), { minimapOpen: true });
+    const { container } = render(<FloatingHud {...props} />);
+    expect(container.querySelector('[data-hud="minimap"]')).not.toBeNull();
+    cleanup();
+    const fight = demoFloatingHud(demoState({ fighting: true }), {
+      minimapOpen: true,
+    });
+    const { container: inFight } = render(<FloatingHud {...fight} />);
+    expect(inFight.querySelector('[data-hud="minimap"]')).toBeNull();
+    expect(inFight.querySelector('[data-hud="map-title"]')).not.toBeNull();
+  });
+
+  it("FloatingHud: Autopilot, map fights and Fouiller are chips of the status column", () => {
+    const onCancel = vi.fn();
+    const props = demoFloatingHud(demoState(), {
+      autopilot: true,
+      mapFights: true,
+      frigostSearch: true,
+    });
+    const { container } = render(
+      <FloatingHud
+        {...props}
+        autopilot={{ active: true, target: { x: 5, y: -18 }, onCancel }}
+      />,
+    );
+    const column = container.querySelector('[data-hud="status"]');
+    expect(
+      column?.querySelector('[data-testid="autopilot-chip"]'),
+    ).not.toBeNull();
+    expect(column?.querySelector('[data-testid="map-fights"]')).not.toBeNull();
+    expect(
+      column?.querySelector('[data-testid="frigost-search"]'),
+    ).not.toBeNull();
+    expect(screen.getByTestId("map-fights").textContent).toContain("1");
+    fireEvent.click(screen.getByRole("button", { name: "Cancelar" }));
+    expect(onCancel).toHaveBeenCalledTimes(1);
   });
 
   it("FloatingHud: system group and side menu actions reach the host", () => {

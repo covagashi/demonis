@@ -95,20 +95,51 @@ Detalles:
   clase, Kolizeum, Tienda, Apoyar, Comandos). El contador del «+» es el de logros por reclamar. Opciones
   O, Sonido (silencio general, el mismo ajuste que Opciones) y Salir (el diálogo de salida actual)
   van en el grupo de sistema. Botones no disponibles: `aria-disabled` y el aviso del sprint, como hoy.
-- **Chat (T5).** Plegado por defecto (`hud.chat.folded`, ajuste por cuenta, `true` al empezar). Plegado:
-  los mensajes nuevos salen en `ChatFeed` como texto suelto (colores de canal actuales) y el botón del
-  chat de la columna lleva el contador de no leídos. Abierto: `ChatPanel` con pestañas, filtros,
-  búsqueda, privados, caritas, agrandar y autocompletar (sprint 51, H33); el registro suelto se oculta.
-  Intro abre el chat y pone el foco en la entrada, como hoy.
-- **Avisos contextuales (T5).** Al pasar el ratón sobre un jugador, PNJ, grupo de monstruos u objeto
-  interactivo: nombre, una línea de detalle (nivel, nº de monstruos) y las acciones del clic y del clic
-  derecho («Clic: hablar», «Clic der.: más opciones»). El menú contextual actual (`WorldPopupMenu`)
-  sigue en el clic derecho. Las etiquetas «Clic» y «Clic der.» van en claves de i18n (el sprint 55 las
-  cambia por «Toca» y «Mantén pulsado»).
-- **Mapa (T6).** `MapTitle`: nombre (negrita 15) y coordenadas (12) debajo, más la tecla N. Atajo
-  nuevo `toggleMinimap` en `packages/game-core/src/shortcuts/registry.ts` con tecla `N`. Minimapa
-  plegado por defecto (`hud.minimap.open`, `false`). En pelea el nombre se oculta (la línea de turnos
-  ocupa ese sitio).
+- **Chat (T5, hecha).** Plegado por defecto (`display.chatFolded`, ajuste por cuenta, `true` al
+  empezar; el contrato decía `hud.chat.folded`, pero los ajustes de pantalla viven en `display`).
+  Plegado: los mensajes nuevos salen en `ChatFeed` (`left 12, bottom 86`, 440 de ancho, hasta 6 líneas,
+  9 s cada una; no enseña lo que había al montarse ni los canales desmarcados; sin clics; con
+  `prefers-reduced-motion` no hay animación y desaparece igual) y el botón del chat de la columna lleva
+  el contador de no leídos (solo plegado; al abrir se marcan leídas todas las pestañas). Abierto:
+  `ChatPanel` de 400 por 330 sobre `--c-hud-glass`, pestaña activa en `--c-accent`, con todo lo de
+  antes (pestañas, filtros, búsqueda, privados, caritas, agrandar, autocompletar e historial); el
+  registro suelto se oculta. El botón alterna plegado y abierto. Atajo nuevo `focusChat` (Intro, mundo):
+  abre el chat si está plegado y enfoca la entrada (sin efecto con un menú abierto). Un susurro
+  (`R`, «Mensaje privado») o un objeto (`Mayús+clic`) con el chat plegado lo despliegan y se entregan
+  a la entrada al montarse (`hud/Chat/bus.ts`, `subscribeChatDemand`). En pelea el registro suelto va
+  en `bottom 136`. Los colores de canal están pensados para pergamino: sobre el cristal oscuro se
+  aclaran un 75 % hacia el blanco (`color-mix`).
+- **Avisos contextuales (T5, hecha).** Al pasar el ratón sobre un jugador, PNJ, grupo de monstruos u
+  objeto interactivo fuera de pelea: nombre, una línea de detalle (clase y nivel, nº de monstruos) y las
+  acciones del clic y del clic derecho. Ajuste `display.contextHints` (`true`; Opciones, Pantalla).
+  Las etiquetas «Clic» (`hud.hint.click`, la misma del retrato) y «Clic der.» van en claves de i18n (el
+  sprint 55 las cambia por «Toca» y «Mantén pulsado»). Decisiones:
+  - El mundo ya pintaba al pasar el ratón el nombre del actor (`ActorLabel`, paridad con el Flash: para
+    los grupos, la lista con niveles). Para no duplicarlo, con el ajuste activo el aviso **sustituye** a
+    esa etiqueta fuera de pelea (`setActorOptions({ hoverLabel: false })`, `showAllNames` sigue mandando)
+    y conserva su contenido: jugador con su gremio, PNJ, grupo con su lista de monstruos, nivel total y
+    bonus; el resto de actores con etiqueta (comerciantes, recaudadores, monturas) salen sin acciones.
+    En pelea el aviso no sale y la etiqueta vuelve. Se pierde el color por alineación del texto.
+  - Acciones reales, no las supuestas: el clic izquierdo en un jugador no hace nada (`WorldInput.onActor`),
+    así que el jugador solo lleva «Clic der.: Intercambiar, desafiar, mensaje privado...» (`WorldPopupMenu`
+    de actor, sin cambios); el PNJ, «Clic: Hablar» (abre su menú, el doble clic habla) y «Clic der.:
+    Más opciones»; el grupo de monstruos, «Clic: Atacar»; el objeto, «Clic: Usar» (menú de habilidades)
+    y «Clic der.: Acción rápida» (la primera habilidad).
+  - Posición: sobre la cabeza del actor (`WorldView.actorHeadToScreen`, la misma cuenta que los
+    bocadillos), medida cada 100 ms mientras está señalado; sobre el puntero en un objeto (evento nuevo
+    `objectHover`, que sigue la regla «el actor gana al objeto»). Un clic o un menú abierto lo retiran.
+    Vive en `apps/web/src/renderer/world/ContextHintLayer.tsx`.
+- **Mapa (T6, hecha).** `MapTitle` (sustituye a `MapInfo`, borrado): nombre de la zona con la subárea
+  entre paréntesis (negrita 15) y coordenadas (12) debajo, más la tecla del atajo (`N`, la que tenga
+  `toggleMinimap`); `display.showCoords` lo oculta. Un clic en el nombre alterna el minimapa. Atajo
+  nuevo `toggleMinimap` (`N`). Minimapa plegado por defecto (`display.minimapOpen`, `false`; el contrato
+  decía `hud.minimap.open`), `top 58`, centrado, 200 por 150 en `--c-hud-glass`. En pelea el nombre se
+  oculta (la línea de turnos ocupa ese sitio) y el minimapa no se pinta; queda solo la pastilla «En
+  combate» (la que tenía `MapInfo`), a la izquierda del grupo de sistema (`right 176, top 18`); la T7
+  decide si se queda. Autopilot (con «Cancelar» en pastilla naranja), «Peleas del mapa» (con el
+  contador rojo) y Fouiller (solo en Frigost) son chips de la `StatusColumn` (`left 18, top 150`, hueco
+  6; `--c-hud-glass`, borde `--c-hud-line`, radio 16, texto `--c-parch-50`), sin cambiar su
+  comportamiento (`autopilotCancel`, abrir la lista de peleas, `.fouiller`).
 
 ## 4. Combate (T7)
 

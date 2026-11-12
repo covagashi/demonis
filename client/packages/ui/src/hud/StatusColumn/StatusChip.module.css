@@ -1,0 +1,59 @@
+/* Chip de la columna de estado (maqueta v16b `.chip`): cristal oscuro, borde fino y texto de pergamino. */
+.chip {
+  display: flex;
+  gap: calc(8 * var(--u));
+  align-items: center;
+  padding: calc(5 * var(--u)) calc(6 * var(--u)) calc(5 * var(--u))
+    calc(10 * var(--u));
+  font-family: var(--font-ui);
+  font-size: var(--fs-s);
+  color: var(--c-parch-50);
+  text-align: left;
+  white-space: nowrap;
+  background: var(--c-hud-glass);
+  border: var(--bw-1) solid var(--c-hud-line);
+  border-radius: calc(16 * var(--u));
+}
+
+/* Los chips que son botones. */
+button.chip {
+  cursor: pointer;
+}
+
+button.chip:hover:not([aria-disabled="true"]) {
+  background: var(--c-hud-slot);
+}
+
+button.chip[aria-disabled="true"] {
+  cursor: default;
+  opacity: 0.55;
+}
+
+/* «Cancelar» del Autopilot: pastilla naranja. */
+.cancel {
+  padding: calc(2 * var(--u)) calc(8 * var(--u));
+  font: inherit;
+  font-size: var(--fs-xs);
+  color: var(--c-white);
+  cursor: pointer;
+  background: var(--c-accent);
+  border: 0;
+  border-radius: calc(10 * var(--u));
+}
+
+.cancel:hover {
+  background: var(--c-accent-strong);
+}
+
+/* Contador rojo de las peleas del mapa. */
+.count {
+  display: grid;
+  place-items: center;
+  min-width: calc(18 * var(--u));
+  height: calc(18 * var(--u));
+  padding: 0 calc(5 * var(--u));
+  font-size: var(--fs-xs);
+  color: var(--c-white);
+  background: var(--c-hp-ring);
+  border-radius: calc(9 * var(--u));
+}

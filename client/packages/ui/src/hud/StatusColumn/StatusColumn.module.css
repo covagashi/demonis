@@ -8,8 +8,3 @@
   gap: calc(6 * var(--u));
   align-items: flex-start;
 }
-
-.buttons {
-  display: flex;
-  gap: var(--space-2);
-}

@@ -6,7 +6,7 @@
   align-items: center;
   height: calc(42 * var(--u));
   padding: 0 var(--space-2);
-  border-top: var(--bw-1) solid var(--c-wood-600-20);
+  border-top: var(--bw-1) solid var(--c-hud-line);
 }
 
 .channel {
@@ -15,9 +15,9 @@
   padding: 0;
   font-size: var(--fs-s);
   font-weight: var(--fw-bold);
-  color: var(--c-white);
+  color: var(--c-parch-50);
   cursor: pointer;
-  background: var(--c-wood-600);
+  background: var(--c-hud-line);
   border: 0;
   border-radius: calc(7 * var(--u));
 }
@@ -36,7 +36,7 @@
   font-size: var(--fs-s);
   color: var(--c-text);
   background: var(--c-field);
-  border: var(--bw-1) solid var(--c-wood-500);
+  border: var(--bw-1) solid var(--c-hud-line);
   border-radius: calc(7 * var(--u));
 }
 
@@ -49,7 +49,7 @@
   top: calc(-16 * var(--u));
   right: calc(14 * var(--u));
   font-size: calc(10 * var(--u));
-  color: var(--c-text-muted);
+  color: var(--c-parch-200);
 }
 
 .menu {
@@ -59,8 +59,9 @@
   z-index: var(--z-popover);
   width: calc(190 * var(--u));
   padding: var(--space-1);
-  background: var(--c-parch-50);
-  border: var(--bw-2) solid var(--c-wood-600);
+  color: var(--c-text);
+  background: var(--c-hud-pop);
+  border: var(--bw-1) solid var(--c-hud-line);
   border-radius: calc(10 * var(--u));
   box-shadow: var(--shadow-popover);
 }
@@ -118,8 +119,8 @@
   height: calc(30 * var(--u));
   padding: 0;
   cursor: pointer;
-  background: var(--c-parch-100);
-  border: var(--bw-1) solid var(--c-wood-500);
+  background: var(--c-hud-line);
+  border: var(--bw-1) solid transparent;
   border-radius: calc(7 * var(--u));
 }
 
@@ -137,8 +138,8 @@
   grid-template-columns: repeat(5, calc(30 * var(--u)));
   gap: var(--space-1);
   padding: var(--space-1);
-  background: var(--c-parch-50);
-  border: var(--bw-2) solid var(--c-wood-600);
+  background: var(--c-hud-pop);
+  border: var(--bw-1) solid var(--c-hud-line);
   border-radius: calc(10 * var(--u));
   box-shadow: var(--shadow-popover);
 }
@@ -181,8 +182,8 @@
   padding: calc(4 * var(--u)) var(--space-2);
   font-size: var(--fs-xs);
   color: var(--c-text);
-  background: var(--c-parch-50);
-  border: var(--bw-1) solid var(--c-wood-500);
+  background: var(--c-hud-pop);
+  border: var(--bw-1) solid var(--c-hud-line);
   border-radius: calc(7 * var(--u));
   box-shadow: var(--shadow-popover);
 }

@@ -188,6 +188,8 @@ describe("OptionsWindow", () => {
       "movableBar",
       // Sprint 54 (T3): rueda de hechizos.
       "spellWheel",
+      // Sprint 54 (T5): avisos contextuales.
+      "contextHints",
       "movableBarSize",
     ]);
     fireEvent.click(screen.getByRole("tab", { name: "Combate" }));

@@ -8,7 +8,7 @@ import {
 import { act, cleanup, render } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-// Doble de `ChatPanel` y `MapInfo`: recogen las propiedades que el HUD saca de los ajustes.
+// Doble de `ChatPanel` y `FloatingHud`: recogen las propiedades que el HUD saca de los ajustes.
 const seen = vi.hoisted(() => ({
   chat: null as Record<string, unknown> | null,
   map: null as Record<string, unknown> | null,
@@ -22,14 +22,16 @@ vi.mock("@dc/ui", async (importOriginal) => {
       seen.chat = props;
       return <aside />;
     },
-    MapInfo: (props: Record<string, unknown>) => {
+    FloatingHud: (props: Record<string, unknown>) => {
       seen.map = props;
       return <div />;
     },
   };
 });
 
-const { ActiveHudLeft } = await import("../../../src/renderer/hud/ActiveHud");
+const { ActiveBanner, ActiveHudLeft } = await import(
+  "../../../src/renderer/hud/ActiveHud"
+);
 const { AppShell } = await import("../../../src/renderer/shell/AppShell");
 const { fakeServices, fakeSource, stateWith } = await import(
   "../shell/harness"
@@ -40,6 +42,8 @@ let store: SettingsStore;
 beforeEach(() => {
   store = createSettingsStore(undefined, createFakeClock());
   installSettingsStore(store);
+  // El chat sale plegado la primera vez (sprint 54); el jugador lo abre con su botón.
+  store.set("display.chatFolded", false);
   seen.chat = null;
   seen.map = null;
 });
@@ -57,6 +61,7 @@ async function mount(state: SessionState = stateWith("world", {})) {
       services={services}
       world={<div />}
       hudLeft={<ActiveHudLeft lang={services.lang} />}
+      hudBottom={<ActiveBanner lang={services.lang} />}
       fixedScale
     />,
   );
@@ -95,12 +100,36 @@ describe("ActiveHudLeft settings", () => {
     expect(box().style.getPropertyValue("--chat-opacity")).toBe("35");
   });
 
-  it("showCoords setting reaches MapInfo", async () => {
+  it("showCoords setting reaches the map title", async () => {
     await mount();
-    expect(seen.map?.showCoords).toBe(true);
+    const title = () => seen.map?.mapTitle as { showCoords: boolean };
+    expect(title().showCoords).toBe(true);
     await act(async () => {
       store.set("display.showCoords", false);
     });
-    expect(seen.map?.showCoords).toBe(false);
+    expect(title().showCoords).toBe(false);
+  });
+
+  it("display.chatFolded swaps the chat panel for the loose feed", async () => {
+    const { container } = await mount();
+    expect(container.querySelector('[data-hud="chat"]')).not.toBeNull();
+    expect(container.querySelector('[data-hud="chat-feed"]')).toBeNull();
+    await act(async () => {
+      store.set("display.chatFolded", true);
+    });
+    expect(container.querySelector('[data-hud="chat"]')).toBeNull();
+    expect(container.querySelector('[data-hud="chat-feed"]')).not.toBeNull();
+  });
+
+  it("display.minimapOpen starts false and the map title toggles it", async () => {
+    await mount();
+    const minimap = () =>
+      seen.map?.minimap as { open: boolean; onToggle: () => void };
+    expect(minimap().open).toBe(false);
+    await act(async () => {
+      minimap().onToggle();
+    });
+    expect(store.get().display.minimapOpen).toBe(true);
+    expect(minimap().open).toBe(true);
   });
 });

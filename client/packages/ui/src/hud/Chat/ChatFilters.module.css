@@ -5,7 +5,7 @@
   align-items: center;
   height: calc(36 * var(--u));
   padding: 0 var(--space-2);
-  border-bottom: var(--bw-1) solid var(--c-wood-600-20);
+  border-bottom: var(--bw-1) solid var(--c-hud-line);
 }
 
 .box {
@@ -46,16 +46,17 @@
   width: calc(28 * var(--u));
   height: calc(28 * var(--u));
   padding: 0;
-  color: var(--c-wood-600);
-  background: var(--c-parch-100);
-  border: var(--bw-1) solid var(--c-line);
+  color: var(--c-parch-50);
+  background: var(--c-hud-line);
+  border: var(--bw-1) solid transparent;
   border-radius: calc(7 * var(--u));
   cursor: pointer;
 }
 
 .icon:hover,
 .icon[aria-pressed="true"] {
-  background: var(--c-parch-50);
+  background: var(--c-hud-slot);
+  border-color: var(--c-hud-slot-line);
 }
 
 .icon svg {
@@ -64,7 +65,7 @@
 }
 
 .danger {
-  color: var(--c-danger);
+  color: var(--c-accent-soft);
 }
 
 .flipped {

@@ -1,11 +1,9 @@
-import { type IntentResult, selectMapInfo } from "@dc/game-core";
+import type { IntentResult } from "@dc/game-core";
 import { type ReactElement, useState } from "react";
 
 import { HudFrame } from "../../stories/HudFrame";
-import { DEMO_LANG } from "../demoData";
 import { FloatingHud } from "../FloatingHud";
 import { demoFloatingHud } from "../FloatingHud/demo";
-import { MapInfo } from "../MapInfo";
 import { ChatPanel } from "./ChatPanel";
 import {
   DEMO_CHANNELS,
@@ -59,7 +57,6 @@ function Demo({
     <HudFrame
       world={
         <>
-          <MapInfo sessionId="demo" info={selectMapInfo(state, DEMO_LANG)} />
           <ChatPanel
             sessionId={state.sessionId}
             lines={demoSelectedLines(state)}

@@ -1,11 +1,13 @@
-import type { BannerSheet } from "@dc/game-core";
-import { type ReactElement, useState } from "react";
+import type { BannerSheet, MapInfo } from "@dc/game-core";
+import type { ReactElement } from "react";
 
 import { t } from "../../i18n";
+import type { AutopilotChipProps } from "../AutopilotChip";
 import type { BuffBarProps } from "../BuffBar";
 import type { CompanionBadgeProps } from "../CompanionBadge";
 import type { FrigostSearchButtonProps } from "../FrigostSearchButton";
 import type { MapFightsButtonProps } from "../MapFightsButton";
+import { MapTitle } from "../MapTitle";
 import { Minimap, type MinimapProps } from "../Minimap";
 import type { PlusMenuProps } from "../PlusMenu";
 import { Portrait, type PortraitXp } from "../Portrait";
@@ -37,8 +39,18 @@ export interface FloatingHudProps {
   faceUrl?: string | null;
   /** Sprint 29 (T7): compañero de Frigost, medalla del retrato; sin signos no se pinta. */
   companion?: CompanionBadgeProps;
-  /** Provisional (la T6 lo lleva bajo el nombre del mapa): minimapa plegable. */
-  minimap: Omit<MinimapProps, "sessionId">;
+  /** Nombre del mapa y coordenadas arriba en el centro (T6); la tecla del atajo `toggleMinimap`. */
+  mapTitle: { info: MapInfo | null; showCoords?: boolean; keyLabel?: string };
+  /**
+   * Minimapa bajo el nombre (T6): plegado por defecto (`display.minimapOpen`); un clic en el nombre
+   * o `N` lo abren (`onToggle`). En pelea no se pinta.
+   */
+  minimap: Omit<MinimapProps, "sessionId"> & {
+    open: boolean;
+    onToggle: () => void;
+  };
+  /** Autopilot en curso, chip de la columna de estado (sprint 29); sin la prop no se pinta. */
+  autopilot?: AutopilotChipProps;
   /** Columna de botones y entradas de panel del «+» (Amigos, Gremio, Oficios, Montura, Héroes). */
   menu: Pick<
     SideMenuProps,
@@ -66,10 +78,11 @@ export interface FloatingHudProps {
 }
 
 /**
- * HUD flotante (sprint 54, T2 y T4; maqueta v16b; sustituye a `Banner`): piezas sueltas sobre el mundo
- * en vez de una banda. Retrato con medallas y ficha rápida arriba a la izquierda, bonificaciones bajo
- * él, grupo de sistema y columna de botones naranjas a la derecha y, de momento, el minimapa plegado
- * y la barra de hechizos de una fila abajo. El contenedor deja pasar los clics: solo reciben el ratón sus piezas.
+ * HUD flotante (sprint 54, T2 a T6; maqueta v16b; sustituye a `Banner`): piezas sueltas sobre el mundo
+ * en vez de una banda. Retrato con medallas y ficha rápida arriba a la izquierda, avisos en chip bajo
+ * él, nombre del mapa y minimapa plegable arriba en el centro, grupo de sistema y columna de botones
+ * naranjas a la derecha y la barra de hechizos de una fila abajo. El contenedor deja pasar los clics:
+ * solo reciben el ratón sus piezas.
  */
 export function FloatingHud({
   sessionId,
@@ -81,7 +94,9 @@ export function FloatingHud({
   mpCost = null,
   faceUrl = null,
   companion,
+  mapTitle,
   minimap,
+  autopilot,
   menu,
   chat,
   system,
@@ -92,7 +107,7 @@ export function FloatingHud({
   quickBar,
   spellWheel,
 }: FloatingHudProps): ReactElement {
-  const [mapOpen, setMapOpen] = useState(false);
+  const { open: mapOpen, onToggle: onToggleMap, ...minimapProps } = minimap;
   return (
     <section
       className={styles.root}
@@ -114,6 +129,7 @@ export function FloatingHud({
       <StatusColumn
         fighting={fighting}
         {...(buffs === undefined ? {} : { buffs: { sessionId, ...buffs } })}
+        {...(autopilot === undefined ? {} : { autopilot })}
         {...(frigostSearch === undefined ? {} : { frigostSearch })}
         {...(mapFights === undefined ? {} : { mapFights })}
       />
@@ -124,25 +140,24 @@ export function FloatingHud({
         {...(chat === undefined ? {} : { chat })}
         {...(plusMenu === undefined ? {} : { plusMenu })}
       />
-      <div
-        className={styles.map}
-        data-hud="minimap"
-        data-open={mapOpen || undefined}
-      >
-        {mapOpen && (
-          <div className={styles.mapPanel}>
-            <Minimap sessionId={sessionId} {...minimap} />
-          </div>
-        )}
-        <button
-          type="button"
-          className={styles.mapToggle}
-          aria-expanded={mapOpen}
-          onClick={() => setMapOpen((value) => !value)}
-        >
-          {t("hud.minimap.toggle")}
-        </button>
-      </div>
+      <MapTitle
+        sessionId={sessionId}
+        info={mapTitle.info}
+        open={mapOpen}
+        onToggle={onToggleMap}
+        {...(fighting ? { fight: "wait" as const } : {})}
+        {...(mapTitle.showCoords === undefined
+          ? {}
+          : { showCoords: mapTitle.showCoords })}
+        {...(mapTitle.keyLabel === undefined
+          ? {}
+          : { keyLabel: mapTitle.keyLabel })}
+      />
+      {mapOpen && !fighting && (
+        <div className={styles.map} data-hud="minimap">
+          <Minimap sessionId={sessionId} {...minimapProps} />
+        </div>
+      )}
       <QuickBar sessionId={sessionId} {...quickBar} />
       {spellWheel?.open === true && (
         <SpellWheel

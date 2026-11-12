@@ -237,7 +237,8 @@ describe("ChatLine", () => {
       </ContextMenuProvider>,
     );
     const bold = screen.getByText("Aviso:");
-    expect(bold.style.color).toBe("rgb(185, 18, 27)");
+    // El color del servidor se aclara hacia el blanco para leerse sobre el cristal oscuro (sprint 54).
+    expect(bold.style.color).toContain("#B9121B");
     expect(container.querySelector("script")).toBeNull();
     expect(container.textContent).toContain("x()");
   });

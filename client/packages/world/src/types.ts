@@ -156,6 +156,11 @@ export interface WorldViewOptions {
 /** Opciones de actores que se pueden cambiar en caliente (`setActorOptions`). */
 export interface ActorOptions {
   showAllNames: boolean;
+  /**
+   * Sprint 54 (T5): con `false` el nombre al pasar el ratón no se pinta en el mundo (lo enseña el
+   * aviso contextual de la UI); `showAllNames` sigue mandando. Ausente = `true`.
+   */
+  hoverLabel?: boolean;
   viewAllMonstersInGroup: boolean;
   /**
    * Sprint 51 (H46, `display.transparentPlayers`): vista fantasma, los actores al 60 %
@@ -184,6 +189,11 @@ export type WorldEventName =
   | "actorClick"
   | "actorHover"
   | "objectClick"
+  /**
+   * Sprint 54 (T5): el puntero entra en un objeto interactivo (`cellId` y `gfxId` del objeto) o
+   * sale de él (`cellId: null`). El actor gana al objeto, como en el hover y en el clic.
+   */
+  | "objectHover"
   /** Sprint 18: arrastre con el izquierdo soltado en otra celda (`from` = origen). */
   | "dragDrop"
   /**
@@ -291,6 +301,11 @@ export interface WorldView {
   centerOnActor(id: number): boolean;
   /** Sprint 50 (H42): posición del actor en px CSS del lienzo; `null` si no está en la escena. */
   actorToScreen(id: number): { x: number; y: number } | null;
+  /**
+   * Sprint 54 (T5): lo mismo sobre la cabeza del actor (donde se pintan los bocadillos y el nombre),
+   * para colocar avisos de la UI; `null` si no está en la escena.
+   */
+  actorHeadToScreen(id: number): { x: number; y: number } | null;
   /**
    * Destella celdas en la capa `select` (sprint 14): rombo blanco al 50 % con borde blanco de 2 px
    * que se desvanece en 1500 ms. `"trigger"` = celdas de salida (tecla `A`).

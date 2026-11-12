@@ -25,19 +25,24 @@ export {
   isGroupChecked,
   itemRarity,
   lineText,
+  subscribeChatDemand,
 } from "./Chat";
+export type { ChatFeedProps } from "./ChatFeed";
+export { ChatFeed } from "./ChatFeed";
 // Sprint 29 (T7)
 export type {
   CompanionBadgeProps,
   CompanionBadgeSign,
 } from "./CompanionBadge";
 export { CompanionBadge } from "./CompanionBadge";
+export type { ContextHintProps } from "./ContextHint";
+export { ContextHint } from "./ContextHint";
 export type { FloatingHudProps } from "./FloatingHud";
 export { FloatingHud } from "./FloatingHud";
 export type { FrigostSearchButtonProps } from "./FrigostSearchButton";
 export { FrigostSearchButton } from "./FrigostSearchButton";
-export type { MapInfoProps } from "./MapInfo";
-export { MapInfo } from "./MapInfo";
+export type { MapTitleProps } from "./MapTitle";
+export { MapTitle } from "./MapTitle";
 export type { MinimapProps } from "./Minimap";
 export { Minimap } from "./Minimap";
 export {

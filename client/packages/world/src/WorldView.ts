@@ -20,6 +20,7 @@ import {
 } from "pixi.js";
 
 import { ActorLayer } from "./actors/ActorLayer";
+import { labelBaseY } from "./actors/labels";
 import { Backdrop } from "./backdrop";
 import { Camera } from "./camera";
 import { DAYLIGHT_DAY, type DaylightTint, daylightMatrix } from "./daylight";
@@ -1118,6 +1119,15 @@ export function createWorldView(
     actorToScreen(id) {
       const p = actorPos(id);
       return p === null ? null : camera.mapToScreen(p.x, p.y);
+    },
+
+    actorHeadToScreen(id) {
+      const view = actorLayer?.view(id);
+      if (view === undefined) return null;
+      return camera.mapToScreen(
+        view.root.x,
+        labelBaseY(view.root.y, view.labelTop(), view.look.scaleY),
+      );
     },
 
     flashCells(cells, _kind) {

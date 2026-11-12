@@ -120,6 +120,14 @@ export function lineColor(line: ChatLine): string {
   return color ?? "--c-chat-message";
 }
 
+/**
+ * Color de texto del servidor aclarado hacia el blanco para leerse sobre el cristal oscuro del chat
+ * (sprint 54, T5): los tonos de `dofus.Constants` están pensados para pergamino.
+ */
+export function onGlass(color: string): string {
+  return `color-mix(in srgb, ${color} 40%, var(--c-white))`;
+}
+
 /** Rareza de Demonis a partir del pseudo-efecto `f186#<64..67>` (D §3.15); `null` si no trae. */
 export function itemRarity(
   effects: string,

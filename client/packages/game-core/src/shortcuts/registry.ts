@@ -274,6 +274,14 @@ const SPECS: readonly Spec[] = [
     whileTyping: true,
     flashId: "AUTOCOMPLETE",
   },
+  // Sprint 54 (T5): `Intro` abre el chat (plegado por defecto) y enfoca la entrada.
+  {
+    id: "focusChat",
+    category: "chat",
+    main: bd("Enter"),
+    context: "world",
+    whileTyping: false,
+  },
   {
     id: "replyLastWhisper",
     category: "chat",
@@ -369,6 +377,14 @@ const SPECS: readonly Spec[] = [
   {
     id: "toggleSpellWheel",
     category: "quickBar",
+    context: "world",
+    whileTyping: false,
+  },
+  // Sprint 54 (T6): abre y cierra el minimapa bajo el nombre del mapa (`MapTitle`).
+  {
+    id: "toggleMinimap",
+    category: "interface",
+    main: bd("N"),
     context: "world",
     whileTyping: false,
   },

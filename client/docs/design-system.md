@@ -169,7 +169,9 @@ de las pantallas previas queda quieta).
 | `ItemSlot` | propio | vacío, hover, seleccionado, deshabilitado, arrastrando, rareza | 15 T3 |
 | `FloatingHud`, `Portrait`, `StatusColumn`, `SystemButtons`, `SideMenu`, `PlusMenu`, `RoundButton`, `Minimap`, `QuickBar` (`src/hud/`) | propio | presentacionales: reciben los datos ya seleccionados con `selectors/hud` de `@dc/game-core`; normal, sin personaje, en pelea, barra vacía, pendiente (revierte a los 3 s), error de assets (iniciales). `FloatingHud` sustituye a `Banner`, `HeartGauge` y `MenuButtons` (sprint 54, T2 y T4) | 16 T4, 54 T2 y T4 |
 | `ChatPanel`, `ChatFilters`, `ChatLog`, `ChatInput`, `ItemLink` (`src/hud/Chat/`) | propio, `@tanstack/react-virtual` | presentacionales; vacío, normal, filtrado, parcial, plegado, error de envío, sin conexión, búsqueda; fondo `--c-parch-50-62` con `backdrop-filter`; `chatInsertItem` con `Mayús+clic` | 16 T5 |
-| `MapInfo` (`src/hud/`) | propio | zona y coordenadas sobre el mundo; pastilla «En combate · tu turno» | 16 T4 |
+| `MapTitle` (`src/hud/`) | propio | nombre del mapa y coordenadas arriba en el centro, sin caja; un clic o `N` abren el minimapa; pastilla «En combate» en pelea (sustituye a `MapInfo`) | 54 T6 |
+| `ChatFeed` (`src/hud/`) | propio | registro suelto del chat plegado: hasta 6 líneas que se desvanecen a los 9 s | 54 T5 |
+| `ContextHint` (`src/hud/`) | propio | tarjeta clara con flecha sobre el actor u objeto señalado, con nombre, detalle y acciones del clic | 54 T5 |
 | `Collapsible` | Base UI `Collapsible` | cabecera `--c-parch-400` con flecha, abierta y cerrada | 19 T8 |
 | `Select` | Base UI `Select` | etiqueta encima y disparador como `TextField`, lista en pergamino con la activa en `--c-accent`; cerrado y deshabilitado | 19 T9 |
 | `HeroesPanel`, `HeroCard`, `ConnectionsSection` (`src/heroes/`) | propio | presentacionales: `HeroesSnapshot`, tarjetas de `selectHeroCard`, preferencias y callbacks; panel 440×800 a la derecha; tarjeta 408 (consultada `--c-parch-100` con borde 2 `--c-accent-soft`, turno activo borde 3 `--c-accent`); desconectada, conectando, esperando al usuario, mundo, combate, turnos y error de conexión | 19 T8 |

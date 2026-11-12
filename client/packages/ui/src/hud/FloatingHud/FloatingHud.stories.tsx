@@ -1,9 +1,7 @@
-import { selectMapInfo } from "@dc/game-core";
-import type { ReactElement } from "react";
+import { type ReactElement, useState } from "react";
 
 import { HudFrame } from "../../stories/HudFrame";
-import { DEMO_LANG, type DemoStateOptions, demoState } from "../demoData";
-import { MapInfo } from "../MapInfo";
+import { type DemoStateOptions, demoState } from "../demoData";
 import { type DemoFloatingHudOptions, demoFloatingHud } from "./demo";
 import { FloatingHud } from "./FloatingHud";
 
@@ -23,18 +21,23 @@ function Demo({
   hud?: DemoFloatingHudOptions;
 }): ReactElement {
   const state = demoState({ ...options, noCharacter });
+  const [mapOpen, setMapOpen] = useState(hud.minimapOpen ?? false);
+  const props = demoFloatingHud(state, {
+    tab: initialTab,
+    withIcons,
+    ...hud,
+  });
   return (
     <HudFrame
-      world={
-        <MapInfo
-          sessionId={state.sessionId}
-          info={selectMapInfo(state, DEMO_LANG)}
-          {...(state.fight !== null ? { fight: "turn" as const } : {})}
-        />
-      }
+      world={null}
       banner={
         <FloatingHud
-          {...demoFloatingHud(state, { tab: initialTab, withIcons, ...hud })}
+          {...props}
+          minimap={{
+            ...props.minimap,
+            open: mapOpen,
+            onToggle: () => setMapOpen((open) => !open),
+          }}
         />
       }
     />
@@ -50,6 +53,22 @@ export const FightWithWeapon = (): ReactElement => (
   <Demo
     options={{ fighting: true }}
     hud={{ weapon: true, selectedSpellId: 141 }}
+  />
+);
+
+/** Minimapa abierto bajo el nombre del mapa (un clic en el nombre o `N` lo pliegan). */
+export const MinimapOpen = (): ReactElement => (
+  <Demo hud={{ minimapOpen: true }} />
+);
+
+/** Avisos en chip bajo el retrato: Autopilot con «Cancelar», peleas del mapa y Fouiller. */
+export const StatusChips = (): ReactElement => (
+  <Demo
+    hud={{
+      autopilot: true,
+      mapFights: true,
+      frigostSearch: true,
+    }}
   />
 );
 

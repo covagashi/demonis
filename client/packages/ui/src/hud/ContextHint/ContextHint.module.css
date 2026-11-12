@@ -1,0 +1,63 @@
+/* Tarjeta clara con flecha hacia abajo (maqueta v16b `.pop`); la punta cae en (left, top). */
+.hint {
+  position: absolute;
+  z-index: 2;
+  min-width: calc(120 * var(--u));
+  max-width: calc(240 * var(--u));
+  padding: calc(9 * var(--u)) calc(12 * var(--u));
+  margin-top: calc(-6 * var(--u));
+  font-family: var(--font-ui);
+  font-size: var(--fs-s);
+  color: var(--c-text);
+  pointer-events: none;
+  background: var(--c-hud-pop);
+  border-radius: calc(10 * var(--u));
+  box-shadow: var(--shadow-popover);
+  transform: translate(-50%, -100%);
+}
+
+.hint::after {
+  position: absolute;
+  bottom: calc(-6 * var(--u));
+  left: calc(50% + var(--arrow-shift, calc(0 * var(--u))));
+  width: calc(12 * var(--u));
+  height: calc(12 * var(--u));
+  content: "";
+  background: var(--c-hud-pop);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-m);
+}
+
+.detail {
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+}
+
+.action {
+  display: flex;
+  gap: calc(7 * var(--u));
+  align-items: center;
+  margin-top: calc(4 * var(--u));
+}
+
+.kbd {
+  flex: none;
+  min-width: calc(18 * var(--u));
+  padding: calc(2 * var(--u)) calc(6 * var(--u));
+  font-family: inherit;
+  font-size: calc(9 * var(--u));
+  font-weight: var(--fw-bold);
+  color: var(--c-white);
+  text-align: center;
+  white-space: nowrap;
+  background: var(--c-accent);
+  border-radius: calc(9 * var(--u));
+}
+
+.kbd[data-alt] {
+  background: var(--c-wood-800);
+}

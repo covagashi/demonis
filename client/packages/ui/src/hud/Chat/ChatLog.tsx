@@ -20,6 +20,7 @@ import {
   isLocalLine,
   lineColor,
   lineGroup,
+  onGlass,
 } from "./groups";
 import { ItemLink } from "./ItemLink";
 
@@ -191,7 +192,7 @@ export function ChatLog({
     switch (part.t) {
       case "text": {
         const style: CSSProperties = {
-          ...(part.color === undefined ? {} : { color: part.color }),
+          ...(part.color === undefined ? {} : { color: onGlass(part.color) }),
           ...(part.bold === true ? { fontWeight: "var(--fw-bold)" } : {}),
           ...(part.italic === true ? { fontStyle: "italic" } : {}),
           ...(part.underline === true ? { textDecoration: "underline" } : {}),

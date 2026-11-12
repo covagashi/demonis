@@ -52,6 +52,7 @@ import { pushFightNotice } from "../hud/fightLog";
 import { itemIconLibrary } from "../panels/itemIcons";
 import { openWindow } from "../panels/windowStore";
 import { useFightSettings } from "../settings/useFightSettings";
+import { ContextHintLayer } from "./ContextHintLayer";
 import { DirectionLayer } from "./DirectionLayer";
 import { HarvestLayer } from "./HarvestLayer";
 import { HouseDoorLayer } from "./HouseDoorLayer";
@@ -232,6 +233,7 @@ export function WorldHost({
   } | null>(null);
   const [software, setSoftware] = useState(false);
   const showAllMonsters = useSetting("display.showAllMonsters");
+  const contextHints = useSetting("display.contextHints");
   const ignoreFastClicks = useSetting("general.ignoreFastClicks");
   // La lógica de clics lee siempre el estado, el lang y la salida más recientes.
   const clock = now ?? Date.now;
@@ -571,6 +573,11 @@ export function WorldHost({
     setAudioWorldView(view);
     return () => setAudioWorldView(null);
   }, [view]);
+  // Sprint 54 (T5): con los avisos contextuales, el nombre al pasar el ratón lo enseñan ellos fuera
+  // de pelea; en pelea (sin avisos) sigue pintándolo el mundo.
+  useEffect(() => {
+    view?.setActorOptions({ hoverLabel: !contextHints || inFight });
+  }, [view, contextHints, inFight]);
   useEffect(() => {
     view?.setActorOptions({ viewAllMonstersInGroup: showAllMonsters });
   }, [view, showAllMonsters]);
@@ -640,6 +647,15 @@ export function WorldHost({
       )}
       <HarvestLayer state={state} view={view} lang={lang} now={clock} />
       <HouseDoorLayer state={state} view={view} lang={lang} />
+      {contextHints && menu === null ? (
+        <ContextHintLayer
+          state={state}
+          view={view}
+          lang={lang}
+          actorLang={actorLang}
+          getWidth={() => hostRef.current?.clientWidth ?? 0}
+        />
+      ) : null}
       <DirectionLayer state={state} view={view} onIntent={onIntent} />
       {showPerf ? <PerfBadge stats={stats} /> : null}
       <SoftwareRenderNotice software={software} />

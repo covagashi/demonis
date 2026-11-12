@@ -1,6 +1,0 @@
-/* En la columna de estado bajo el retrato (sprint 54): en el flujo, 40 de lado. */
-.root {
-  position: relative;
-  width: calc(40 * var(--u));
-  height: calc(40 * var(--u));
-}

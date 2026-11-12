@@ -44,6 +44,12 @@ export interface DisplaySettings {
   buffBar: boolean;
   /** Rueda de hechizos con la tecla `toggleSpellWheel` (sprint 54; apagada por defecto). */
   spellWheel: boolean;
+  /** Chat plegado (sprint 54, T5): solo el registro suelto y el contador; abierto, el panel. */
+  chatFolded: boolean;
+  /** Minimapa abierto bajo el nombre del mapa (sprint 54, T6; tecla `N`). */
+  minimapOpen: boolean;
+  /** Aviso con el nombre y las acciones sobre lo que señala el ratón (sprint 54, T5). */
+  contextHints: boolean;
 }
 
 export interface CombatSettings {
@@ -125,6 +131,9 @@ export const DEFAULT_SETTINGS: SettingsV1 = Object.freeze({
     movableBarSize: 5,
     buffBar: true,
     spellWheel: false,
+    chatFolded: true,
+    minimapOpen: false,
+    contextHints: true,
   }),
   combat: Object.freeze({
     fightAnimations: true,
@@ -218,6 +227,9 @@ export const SCALAR_CHECKS: Readonly<
     movableBarSize: intIn(0, 16),
     buffBar: bool,
     spellWheel: bool,
+    chatFolded: bool,
+    minimapOpen: bool,
+    contextHints: bool,
   },
   combat: {
     fightAnimations: bool,

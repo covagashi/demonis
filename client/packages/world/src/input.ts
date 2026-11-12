@@ -83,6 +83,7 @@ export class WorldInput {
   private space = false;
   private lastHoverCell: number | null = null;
   private lastHoverActor: number | null = null;
+  private lastHoverObject: number | null = null;
   private pointer: {
     x: number;
     y: number;
@@ -236,6 +237,24 @@ export class WorldInput {
         world: pick?.world ?? { x: 0, y: 0 },
       });
     }
+    const objectCell =
+      panning || edge !== null || actorId !== null
+        ? null
+        : (pick?.object?.cellId ?? null);
+    if (objectCell !== this.lastHoverObject) {
+      this.lastHoverObject = objectCell;
+      this.host.emit("objectHover", {
+        cellId: objectCell,
+        ...(objectCell === null || pick?.object == null
+          ? {}
+          : { gfxId: pick.object.gfxId }),
+        button: 0,
+        shift: ptr?.shift ?? false,
+        ctrl: ptr?.ctrl ?? false,
+        screen: { x: ptr?.x ?? 0, y: ptr?.y ?? 0 },
+        world: pick?.world ?? { x: 0, y: 0 },
+      });
+    }
     if (cellId === this.lastHoverCell) return;
     this.lastHoverCell = cellId;
     this.host.emit("cellHover", {
@@ -252,6 +271,7 @@ export class WorldInput {
   sceneChanged(): void {
     this.lastHoverCell = null;
     this.lastHoverActor = null;
+    this.lastHoverObject = null;
     this.refreshHover();
   }
 

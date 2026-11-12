@@ -111,7 +111,7 @@ export interface BannerSheet {
 }
 
 /** Nombre de la clase: `G[id].sn` del lang `classes`; las clases 21 a 27 son de Demonis. */
-function className(classId: number, lang: LangData): string {
+export function className(classId: number, lang: LangData): string {
   const modern = modernClassById(classId);
   if (modern !== undefined) return modern.name;
   return str(rec(rec(rec(lang.classes)?.G)?.[String(classId)])?.sn) ?? "";

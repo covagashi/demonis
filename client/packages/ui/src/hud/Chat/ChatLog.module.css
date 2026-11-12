@@ -11,8 +11,8 @@
   padding: var(--space-2) calc(10 * var(--u));
   overflow-y: auto;
   font-size: var(--fs-s);
-  line-height: 1.45;
-  text-shadow: 0 0 calc(3 * var(--u)) var(--c-light-80);
+  line-height: 1.5;
+  text-shadow: 0 var(--bw-1) calc(2 * var(--u)) var(--c-shade-45);
   scrollbar-width: thin;
 }
 
@@ -28,7 +28,8 @@
   width: 100%;
   padding-bottom: calc(2 * var(--u));
   margin: 0;
-  color: var(--line-color);
+  /* El color del canal aclarado hacia el blanco: los tonos del chat están pensados para pergamino. */
+  color: color-mix(in srgb, var(--line-color) 25%, var(--c-white));
   overflow-wrap: anywhere;
 }
 
@@ -56,7 +57,7 @@
 
 .time {
   margin-right: var(--space-1);
-  color: var(--c-text-muted);
+  color: var(--c-parch-300);
 }
 
 .pos {
@@ -75,7 +76,7 @@
 .empty {
   margin-top: calc(30 * var(--u));
   font-style: italic;
-  color: var(--c-text-muted);
+  color: var(--c-parch-300);
   text-align: center;
   text-shadow: none;
 }
@@ -90,7 +91,7 @@
   font-weight: var(--fw-bold);
   color: var(--c-white);
   cursor: pointer;
-  background: var(--c-wood-600);
+  background: var(--c-accent);
   border: 0;
   border-radius: var(--radius-pill);
   box-shadow: var(--shadow-raised);
