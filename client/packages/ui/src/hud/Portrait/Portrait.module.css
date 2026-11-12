@@ -104,19 +104,6 @@
   margin-top: calc(-2 * var(--u));
 }
 
-.medalXp {
-  right: calc(-4 * var(--u));
-  top: calc(-2 * var(--u));
-  width: calc(28 * var(--u));
-  height: calc(28 * var(--u));
-  font-size: calc(10 * var(--u));
-  background: var(--c-xp-medal);
-}
-
-.medalXp[data-mode="prestige"] {
-  background: var(--c-accent-gold);
-}
-
 .medalAp {
   left: calc(-10 * var(--u));
   top: calc(44 * var(--u));
@@ -171,17 +158,6 @@
   top: calc(42 * var(--u));
   z-index: 2;
   border-radius: 50%;
-}
-
-.hpNumber {
-  margin-top: calc(2 * var(--u));
-  font-size: calc(13 * var(--u));
-  font-weight: var(--fw-bold);
-  text-align: center;
-  text-shadow:
-    0 var(--bw-1) calc(2 * var(--u)) var(--c-hud-text-shadow),
-    0 0 calc(3 * var(--u)) var(--c-hud-text-shadow);
-  font-variant-numeric: tabular-nums;
 }
 
 /* Ficha rápida: tarjeta clara a la derecha del retrato (`.pop.tip`). */

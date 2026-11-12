@@ -49,17 +49,24 @@ describe("Portrait", () => {
     const meter = screen.getByRole("meter", { name: "Vida" });
     expect(meter.getAttribute("aria-valuenow")).toBe("640");
     expect(meter.getAttribute("aria-valuemax")).toBe("1071");
-    expect(meter.textContent).toBe("640 / 1 071");
-    expect(
-      container.querySelector('[data-medal="hp"]')?.textContent?.trim(),
-    ).toBe("60 %");
+    // Sprint 54 (usuario): sin cifra bajo el retrato; el corazón es el medidor y lleva las cifras.
+    expect(meter.getAttribute("aria-valuetext")).toBe("640 / 1 071");
+    expect(meter.textContent?.trim()).toBe("60 %");
+    expect(meter.getAttribute("data-medal")).toBe("hp");
+    expect(container.textContent).not.toContain("640 / 1 071");
   });
 
   it("Portrait: medals show xp percent, ap, mp and level", () => {
     const { container } = renderPortrait();
-    expect(container.querySelector('[data-medal="xp"]')?.textContent).toBe(
-      "22 %",
+    // Sprint 54 (usuario): sin medalla de experiencia; el aro del retrato es la experiencia.
+    expect(container.querySelector('[data-medal="xp"]')).toBeNull();
+    const ring = container.querySelector('[data-part="xp-bar"]');
+    expect(ring?.getAttribute("role")).toBe("img");
+    const fill = ring?.querySelectorAll("circle")[1];
+    expect(fill?.getAttribute("stroke-dasharray")?.startsWith("70.")).toBe(
+      true,
     );
+    expect(fill?.getAttribute("style")).toContain("color-mix");
     expect(
       screen.getByRole("status", { name: "Puntos de acción (PA)" }).textContent,
     ).toBe(String(selectApMp(demoState())?.ap));
@@ -77,7 +84,7 @@ describe("Portrait", () => {
     ).toBe("world");
   });
 
-  it("Portrait: xp medal uses prestige mode with the rank figures", () => {
+  it("Portrait: xp ring uses prestige mode with the rank figures", () => {
     renderPortrait({
       xp: {
         current: 1_851_808_000,
@@ -91,7 +98,12 @@ describe("Portrait", () => {
       name: "Prestigio II: 1 851 808 000 / 7 407 232 000",
     });
     expect(medal.getAttribute("data-mode")).toBe("prestige");
-    expect(medal.textContent).toBe("25 %");
+    // Aro dorado fijo en Prestigio, lleno al 25 %.
+    const fill = medal.querySelectorAll("circle")[1];
+    expect(fill?.getAttribute("style")).toContain("--c-accent-gold");
+    expect(fill?.getAttribute("stroke-dasharray")?.startsWith("80.")).toBe(
+      true,
+    );
     cleanup();
     renderPortrait();
     expect(

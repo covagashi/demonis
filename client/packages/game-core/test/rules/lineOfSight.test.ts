@@ -335,7 +335,8 @@ describe("lineOfSight", () => {
         });
       }
     }
-  });
+    // Sprint 54: con la batería entera en paralelo pasa de los 5 s por defecto.
+  }, 30_000);
 
   it("lineOfSight: Java Math.round at 0.49999999999999994", () => {
     // Revisión de T3 contra el Java compilado: `slope * xo + icpt` da 0.49999999999999994 en

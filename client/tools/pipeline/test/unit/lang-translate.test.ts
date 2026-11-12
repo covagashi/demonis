@@ -32,7 +32,8 @@ describe("lang-translate: versioned files", () => {
     expect(c.filled).toBeLessThanOrEqual(c.total);
     expect(r.hashes).toEqual([]);
     expect(r.marks).toEqual([]);
-  });
+    // Sprint 54: con la batería entera en paralelo pasa de los 5 s por defecto.
+  }, 30_000);
 
   it("lang-translate: glossary names untouched", () => {
     expect(checkLangTranslate().glossary).toEqual([]);

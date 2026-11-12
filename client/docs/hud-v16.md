@@ -74,7 +74,7 @@ Se reutilizan `--c-ap` (PA), `--c-ok` (PM), `--c-hp-ring` y `--c-hp-ring-light` 
 
 Detalles:
 
-- **Retrato (T2).** Cara `artworks/faces/<gfx>.webp` (como `CharacterPanels.tsx`) dentro de un anillo de
+- **Retrato (T2).** (12-nov, usuario: el aro es la experiencia, de lila a naranja y a dorado; sin medalla de experiencia ni PV debajo.) Cara `artworks/faces/<gfx>.webp` (como `CharacterPanels.tsx`) dentro de un anillo de
   vida naranja de 6 sobre fondo `--c-wood-900`, con borde blanco fino. Medallas: corazón rojo con la
   vida en % (arriba a la izquierda), experiencia en % (morada, arriba a la derecha), PA (azul) y PM
   (verde) en el borde izquierdo, nivel («Nv 7») abajo a la derecha y compañero a la derecha. En

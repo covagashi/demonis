@@ -127,7 +127,8 @@ describe("zoneCells", () => {
         }
       }
     }
-  });
+    // Sprint 54: con la batería entera en paralelo pasa de los 5 s por defecto.
+  }, 30_000);
 });
 
 describe("zoneInfo", () => {

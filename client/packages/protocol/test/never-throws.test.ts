@@ -52,5 +52,6 @@ describe("parseServer fuzz", () => {
       ([k]) => k !== "malformed" && k !== "unknown",
     );
     expect(parsed.length).toBeGreaterThan(5);
-  });
+    // Sprint 54: con la batería entera en paralelo pasa de los 5 s por defecto.
+  }, 30_000);
 });

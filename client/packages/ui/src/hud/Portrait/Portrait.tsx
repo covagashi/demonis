@@ -42,6 +42,21 @@ export interface PortraitProps {
 // Anillo de radio 51 en un viewBox de 112: circunferencia 2 * pi * 51.
 const RING_LENGTH = 320.4;
 
+/**
+ * Color del aro de experiencia (usuario, 12-nov-2026): de lila (`--c-xp-medal`) a naranja
+ * (`--c-accent`) en la primera mitad del nivel y de naranja a dorado (`--c-accent-gold`) en la
+ * segunda; en Prestigio, dorado fijo.
+ */
+function xpRingColor(ratio: number, prestige: boolean): string {
+  if (prestige) return "var(--c-accent-gold)";
+  if (ratio <= 0.5) {
+    const k = Math.round((ratio / 0.5) * 100);
+    return `color-mix(in srgb, var(--c-accent) ${k}%, var(--c-xp-medal))`;
+  }
+  const k = Math.round(((ratio - 0.5) / 0.5) * 100);
+  return `color-mix(in srgb, var(--c-accent-gold) ${k}%, var(--c-accent))`;
+}
+
 /** Corazón de la medalla de vida (maqueta v16b `.md.hp`). */
 const HEART_PATH =
   "M21 36C8 27 1 20 1 11.5 1 5.5 5.6 1 11.2 1c4 0 7.5 2.3 9.8 5.6C23.3 3.3 26.8 1 30.8 1 36.4 1 41 5.5 41 11.5 41 20 34 27 21 36z";
@@ -65,8 +80,9 @@ function Bar({
 }
 
 /**
- * Retrato del HUD flotante (sprint 54, T2; maqueta v16b): cara redonda con anillo de vida y medallas
- * (vida en %, experiencia en %, PA, PM, nivel y compañero), los PV debajo y, al pasar el ratón o
+ * Retrato del HUD flotante (sprint 54, T2; maqueta v16b): cara redonda con el aro de experiencia
+ * (cambia de color según avanza el nivel) y medallas (vida en %, PA, PM, nivel y compañero) y, al
+ * pasar el ratón o
  * con el foco, la ficha rápida con barras de vida, experiencia, pods y energía, kamas y la acción
  * del clic. Un clic abre la Ficha del personaje.
  */
@@ -92,6 +108,7 @@ export function Portrait({
     max: formatNumber(hpMax),
   });
   const xpPercent = xp === null ? 0 : Math.round(xp.progress * 100);
+  const xpRatio = Math.min(1, Math.max(0, xp?.progress ?? 0));
   const prestigeXp = xp?.mode === "prestige" && xp.rank != null;
   const xpTip =
     xp === null
@@ -138,8 +155,11 @@ export function Portrait({
           <svg
             className={styles.ring}
             viewBox="0 0 112 112"
-            aria-hidden="true"
             focusable="false"
+            role="img"
+            aria-label={xpTip ?? undefined}
+            data-part="xp-bar"
+            data-mode={prestigeXp ? "prestige" : "level"}
           >
             <circle cx="56" cy="56" r="51" className={styles.ringBack} />
             <circle
@@ -149,7 +169,8 @@ export function Portrait({
               className={styles.ringFill}
               transform="rotate(-90 56 56)"
               strokeWidth="6"
-              strokeDasharray={`${RING_LENGTH * hpRatio} ${RING_LENGTH}`}
+              strokeDasharray={`${RING_LENGTH * xpRatio} ${RING_LENGTH}`}
+              style={{ stroke: xpRingColor(xpRatio, prestigeXp) }}
             />
             <circle cx="56" cy="56" r="54.5" className={styles.ringEdge} />
           </svg>
@@ -175,7 +196,18 @@ export function Portrait({
             />
           }
         >
-          <span className={`${styles.medal} ${styles.medalHp}`} data-medal="hp">
+          <span
+            className={`${styles.medal} ${styles.medalHp}`}
+            data-medal="hp"
+            {...{
+              role: "meter",
+              "aria-label": t("hud.heart.label"),
+              "aria-valuenow": hpValue,
+              "aria-valuemin": 0,
+              "aria-valuemax": Math.max(0, hpMax),
+              "aria-valuetext": hpFigure,
+            }}
+          >
             <svg
               className={styles.heart}
               viewBox="0 0 42 38"
@@ -185,22 +217,6 @@ export function Portrait({
               <path d={HEART_PATH} />
             </svg>
             <span className={styles.medalText}>{hpPercent} %</span>
-          </span>
-        </Tooltip>
-        <Tooltip
-          disabled={xpTip === null}
-          side="bottom"
-          content={<HudTip title={xpTip ?? ""} />}
-        >
-          <span
-            className={`${styles.medal} ${styles.medalXp}`}
-            data-medal="xp"
-            data-part="xp-bar"
-            data-mode={prestigeXp ? "prestige" : "level"}
-            role="img"
-            aria-label={xpTip ?? undefined}
-          >
-            {xpPercent} %
           </span>
         </Tooltip>
         <Tooltip
@@ -319,20 +335,6 @@ export function Portrait({
             </div>
           </div>
         )}
-      </div>
-      <div
-        className={styles.hpNumber}
-        {...{
-          role: "meter",
-          "aria-label": t("hud.heart.label"),
-          "aria-valuenow": hpValue,
-          "aria-valuemin": 0,
-          "aria-valuemax": Math.max(0, hpMax),
-          "aria-valuetext": hpFigure,
-        }}
-        data-kind="hp"
-      >
-        {hpFigure}
       </div>
     </div>
   );
