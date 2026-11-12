@@ -107,9 +107,10 @@ test("sprint51: banner, movable bar and chat", async () => {
   try {
     launched = await open(world());
     const { page } = launched;
-    await expect(page.getByRole("button", { name: "Montura" })).toBeVisible({
-      timeout: 20000,
-    });
+    // Sprint 54: «Montura» vive en el menú «+»; se espera a la barra de accesos.
+    await expect(
+      page.getByRole("group", { name: "Accesos rápidos" }),
+    ).toBeVisible({ timeout: 20000 });
     await page.getByRole("button", { name: "Objetos" }).click();
     const bar = page.getByRole("group", { name: "Accesos rápidos" });
     await expect(bar.locator('[data-kind="item"] img')).toHaveCount(2);
@@ -128,6 +129,8 @@ test("sprint51: banner, movable bar and chat", async () => {
     await page.keyboard.press("Shift+Digit4");
     await expect(movable).toBeHidden();
 
+    // El chat empieza plegado (sprint 54): se abre con el botón de la columna.
+    await page.getByRole("button", { name: "Chat" }).click();
     await page.getByRole("button", { name: "Agrandar el chat" }).click();
     await page.getByRole("button", { name: "Caritas" }).click();
     await expect(page.getByRole("menuitem", { name: /^Carita / })).toHaveCount(

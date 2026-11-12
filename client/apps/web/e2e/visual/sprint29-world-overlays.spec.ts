@@ -176,6 +176,8 @@ test("sprint29 autopilot: chip after a minimap double click", async () => {
     const { page } = launched;
     await expectMapDrawn(page);
     await page.evaluate(() => document.fonts.ready);
+    // El minimapa empieza plegado (sprint 54): se abre con un clic en el nombre del mapa.
+    await page.locator('[data-hud="map-title"] button').click();
     const cell = page
       .locator('[role="group"] i[data-exists]:not([data-current])')
       .first();

@@ -59,9 +59,10 @@ export interface MovableBarProps {
   /** Lo mismo que la barra del banner, con los huecos de `selectMovableBar`. */
   bar: Omit<QuickBarProps, "layout">;
   /**
-   * Posición guardada; `null` = pegada a la izquierda bajo el nombre de la zona. El Flash la
-   * centra en vertical (`Banner.as:2671`), pero aquí taparía el chat flotante (decisión del
-   * sprint 51).
+   * Posición guardada; `null` = pegada a la izquierda bajo la columna de avisos del HUD flotante
+   * (retrato hasta el 140 y avisos desde el 150). El Flash la centra en vertical (`Banner.as:2671`),
+   * pero aquí taparía el chat flotante (decisión del sprint 51; sprint 54: de 80 a 320 para no tapar
+   * el retrato).
    */
   place: MovableBarPlace | null;
   onPlace: (place: MovableBarPlace) => void;
@@ -156,7 +157,7 @@ export function MovableBar({
       data-hud="movable-bar"
       style={
         shown === null
-          ? { left: 0, top: "calc(80 * var(--u))" }
+          ? { left: 0, top: "calc(320 * var(--u))" }
           : { left: shown.x, top: shown.y }
       }
     >

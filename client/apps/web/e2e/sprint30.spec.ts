@@ -118,6 +118,8 @@ test("sprint30: I opens the inventory, in chat it types an i", async () => {
     await page.keyboard.press("i");
     await expect(inventory(page)).toHaveCount(0);
 
+    // El chat empieza plegado (sprint 54): se abre con el botón de la columna.
+    await page.getByRole("button", { name: "Chat" }).click();
     const chat = page.getByRole("textbox", { name: "Mensaje" });
     await chat.click();
     await expect(chat).toBeFocused();
@@ -166,9 +168,14 @@ test("sprint30: language switches to French without restart", async () => {
     launched = await openReplay(tempDir());
     const { page } = launched;
     // Dato de juego del lang (clase 8 de Dcuno): «Yopuka» en es, «Iop» en fr.
-    await expect(page.getByText(/^Yopuka · /).first()).toBeVisible({
+    // Sprint 54: la clase sale en la ficha rápida del retrato, al pasar el ratón.
+    const face = page.locator('[data-part="face"]');
+    const sheet = page.locator('[data-part="quick-sheet"]');
+    await face.hover();
+    await expect(sheet.getByText(/^Yopuka · /)).toBeVisible({
       timeout: 30000,
     });
+    await page.mouse.move(640, 400);
     const win = await openOptions(page);
     await expect(win.getByRole("tab", { name: "General" })).toBeVisible();
     await win.getByRole("combobox", { name: "Idioma" }).click();
@@ -180,7 +187,8 @@ test("sprint30: language switches to French without restart", async () => {
     // La misma ventana, sin recargar: la sesión sigue en el mundo.
     await expectMapDrawn(page);
     // Los datos del juego también cambian de idioma sin reiniciar (`LangData` recargado).
-    await expect(page.getByText(/^Iop · /).first()).toBeVisible({
+    await face.hover();
+    await expect(sheet.getByText(/^Iop · /)).toBeVisible({
       timeout: 10000,
     });
     await expect(page.getByText(/^Yopuka · /)).toHaveCount(0);

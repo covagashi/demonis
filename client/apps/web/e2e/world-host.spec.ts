@@ -159,10 +159,17 @@ test("world-host: replay of the actors showcase draws actors and names on hover"
     await expect(scene).toContainText("8 actores", { timeout: 30000 });
     await reportShot(page, "t6-app-showcase", "sprint-13");
 
-    // Dcuno (celda 255): el puntero sobre el actor pone el cursor de mano y muestra su nombre.
-    const dcuno = await cellPoint(page, 255, 15, 17, 7, 25);
-    const label = await cellPoint(page, 255, 15, 17, 7, 70);
-    const clip = { x: label.x - 80, y: label.y - 40, width: 160, height: 60 };
+    // Jinete (celda 225, otro jugador): el puntero sobre el actor pone el cursor de mano y muestra su
+    // nombre. Desde el sprint 54 es un aviso contextual sobre la cabeza (antes, una etiqueta debajo) y
+    // el propio personaje (Dcuno, celda 255) ya no lo lleva: su nombre está en el retrato.
+    const dcuno = await cellPoint(page, 225, 15, 17, 7, 25);
+    const label = await cellPoint(page, 225, 15, 17, 7, 70);
+    const clip = {
+      x: label.x - 130,
+      y: dcuno.y - 190,
+      width: 260,
+      height: label.y - dcuno.y + 220,
+    };
     const empty = await cellPoint(page, 400, 15, 17, 7, 0);
     await page.mouse.move(empty.x, empty.y);
     const before = await meanLuma(page, await page.screenshot({ clip }));

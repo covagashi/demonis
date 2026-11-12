@@ -1,8 +1,12 @@
-/* Columna del grupo bajo la zona (HUD v8): madera oscura y pergamino, como el resto del HUD. */
+/*
+ * Columna del grupo y su invitación: madera oscura y pergamino. Sprint 54: a la derecha de la columna
+ * de avisos del HUD flotante (retrato en 18 a 130, avisos desde el 18 hasta unos 215), sin tapar el
+ * retrato ni los chips de Autopilot y peleas.
+ */
 .root {
   position: absolute;
-  left: var(--space-4);
-  top: calc(76 * var(--u));
+  left: calc(224 * var(--u));
+  top: calc(14 * var(--u));
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
@@ -169,7 +173,8 @@
   flex-direction: column;
   justify-content: space-between;
   width: calc(240 * var(--u));
-  height: calc(72 * var(--u));
+  min-height: calc(72 * var(--u));
+  gap: var(--space-2);
   padding: var(--space-2) var(--space-3);
   border: var(--bw-2) solid var(--c-wood-800);
   border-radius: var(--radius-m);
@@ -185,6 +190,7 @@
 
 .inviteButtons {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--space-2);
 }

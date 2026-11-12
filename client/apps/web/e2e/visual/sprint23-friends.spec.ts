@@ -15,7 +15,7 @@ import { join, resolve } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 
 import { closeApp, type Launched, launchApp } from "../harness";
-import { expectMapDrawn, requireAssets } from "../worldHarness";
+import { expectMapDrawn, openPlusEntry, requireAssets } from "../worldHarness";
 
 const scenario = resolve(
   import.meta.dirname,
@@ -88,7 +88,7 @@ async function still(page: Page): Promise<void> {
 }
 
 async function openFriends(page: Page) {
-  await page.getByRole("button", { name: "Amigos" }).click();
+  await openPlusEntry(page, "friends");
   const win = page.getByRole("dialog", { name: "Amigos" });
   await expect(win).toBeVisible({ timeout: 15000 });
   return win;

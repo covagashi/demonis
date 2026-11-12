@@ -226,8 +226,9 @@
 
 .indoor {
   position: absolute;
-  top: calc(56 * var(--u));
-  left: calc(12 * var(--u));
+  /* Sprint 54: a la derecha del retrato del HUD flotante (112 de ancho desde el 18), que ocupa la esquina. */
+  top: calc(20 * var(--u));
+  left: calc(156 * var(--u));
   width: calc(40 * var(--u));
   height: calc(40 * var(--u));
   padding: 0;

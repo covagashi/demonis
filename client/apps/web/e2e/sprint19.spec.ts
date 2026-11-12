@@ -7,7 +7,7 @@
  * `heroes/testHooks.ts`; así la contraseña no pasa por `safeStorage`); el lanzador de T5 la lleva
  * sola al mundo en segundo plano. Después usa el teclado: `Alt+Right` pasa a `h2`, `Alt+Up` vuelve
  * a `h1` y `Alt+2` con el foco en el chat vuelve a `h2`. Por último, el panel Héroes montado en la
- * app: se abre con el botón «Héroes» del banner y con `Alt+H`, enseña las dos tarjetas, «Ver»
+ * app: se abre con el entrada «Héroes» del menú «+» y con `Alt+H`, enseña las dos tarjetas, «Ver»
  * cambia de héroe y `Ctrl+clic` en el retrato también, sin que el clic llegue al mundo de debajo.
  * En cada cambio, el contador de `Transport.send` por sesión no se mueve y se anota el tiempo de
  * `showSession`.
@@ -110,8 +110,16 @@ test("sprint19 switch hero", async () => {
       timeout: 30000,
     });
     await expectMapDrawn(page);
-    const banner = page.locator('[data-slot="hud-bottom"]');
-    await expect(banner).toContainText("Dcuno");
+    // Sprint 54: el nombre del héroe activo sale en la ficha rápida del retrato, al pasar el ratón.
+    const heroName = async (name: string) => {
+      await page.mouse.move(640, 400);
+      await page.locator('[data-part="face"]').hover();
+      await expect(page.locator('[data-part="quick-sheet"]')).toContainText(
+        name,
+      );
+      await page.mouse.move(640, 400);
+    };
+    await heroName("Dcuno");
 
     // Héroes sin panel: activar, añadir `dctest2` y conectarla en segundo plano.
     await page.waitForFunction(() => window.__dcHeroes !== undefined);
@@ -148,7 +156,7 @@ test("sprint19 switch hero", async () => {
     let before = await quietCounts(page);
     await page.keyboard.press("Alt+ArrowRight");
     await expect(shell).toHaveAttribute("data-active-session", "h2");
-    await expect(banner).toContainText("Dcdos");
+    await heroName("Dcdos");
     await expectMapDrawn(page);
     const toH2 = await lastShow(page, "h2");
     expect(await sendCounts(page)).toEqual(before);
@@ -161,7 +169,7 @@ test("sprint19 switch hero", async () => {
     before = await quietCounts(page);
     await page.keyboard.press("Alt+ArrowUp");
     await expect(shell).toHaveAttribute("data-active-session", "h1");
-    await expect(banner).toContainText("Dcuno");
+    await heroName("Dcuno");
     await expectMapDrawn(page);
     const toH1 = await lastShow(page, "h1");
     expect(await sendCounts(page)).toEqual(before);
@@ -171,13 +179,15 @@ test("sprint19 switch hero", async () => {
     expect(toH1.ms).toBeLessThan(100);
 
     // Alt+2 con el foco en el chat: también cambia y no escribe en el chat.
+    // El chat empieza plegado (sprint 54): se abre con el botón de la columna.
+    await page.getByRole("button", { name: "Chat" }).click();
     const chat = page.getByRole("textbox", { name: "Mensaje" });
     await chat.click();
     await expect(chat).toBeFocused();
     before = await quietCounts(page);
     await page.keyboard.press("Alt+2");
     await expect(shell).toHaveAttribute("data-active-session", "h2");
-    await expect(banner).toContainText("Dcdos");
+    await heroName("Dcdos");
     expect(await sendCounts(page)).toEqual(before);
     // El foco va al mundo, sin clics simulados.
     expect(
@@ -188,12 +198,17 @@ test("sprint19 switch hero", async () => {
     ).toBe(true);
     expect(await chat.inputValue()).toBe("");
 
-    // Panel Héroes: botón «Héroes» del banner.
+    // Panel Héroes: entrada «Héroes» del menú «+».
     const panel = page.locator("[data-heroes-panel]");
-    const heroesButton = banner.getByRole("button", { name: "Héroes" });
+    // Sprint 54: «Héroes» vive en el menú «+» (con `data-pressed` mientras el panel está abierto).
+    const plusButton = page.getByRole("button", { name: "Más funciones" });
+    const heroesItem = page
+      .getByRole("menu", { name: "Más funciones" })
+      .getByRole("menuitem", { name: "Héroes" });
     await expect(panel).toHaveCount(0);
-    await expect(heroesButton).toHaveAttribute("aria-pressed", "false");
-    await heroesButton.click();
+    await plusButton.click();
+    await expect(heroesItem).not.toHaveAttribute("data-pressed");
+    await heroesItem.click();
     await expect(panel).toBeVisible();
     await expect(panel).toHaveAttribute("data-enabled", "true");
     const cards = panel.locator("[data-hero-card]");
@@ -211,7 +226,7 @@ test("sprint19 switch hero", async () => {
     before = await quietCounts(page);
     await card1.getByRole("button", { name: "Ver", exact: true }).click();
     await expect(shell).toHaveAttribute("data-active-session", "h1");
-    await expect(banner).toContainText("Dcuno");
+    await heroName("Dcuno");
     await expect(card1).toHaveAttribute("data-active", "true");
     await expectMapDrawn(page);
     const viewH1 = await lastShow(page, "h1");
@@ -226,14 +241,16 @@ test("sprint19 switch hero", async () => {
       .getByRole("button", { name: /^Retrato de / })
       .click({ modifiers: ["Control"] });
     await expect(shell).toHaveAttribute("data-active-session", "h2");
-    await expect(banner).toContainText("Dcdos");
+    await heroName("Dcdos");
     await lastShow(page, "h2");
     expect(await quietCounts(page)).toEqual(before);
 
     // Alt+H cierra y vuelve a abrir; Esc cierra; el botón refleja el estado.
     await page.keyboard.press("Alt+h");
     await expect(panel).toHaveCount(0);
-    await expect(heroesButton).toHaveAttribute("aria-pressed", "false");
+    await plusButton.click();
+    await expect(heroesItem).not.toHaveAttribute("data-pressed");
+    await plusButton.click();
     await page.keyboard.press("Alt+h");
     await expect(panel).toBeVisible();
     await expect(panel.locator("[data-hero-card]")).toHaveCount(2);

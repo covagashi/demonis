@@ -16,7 +16,7 @@ import { join, resolve } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 
 import { closeApp, type Launched, launchApp } from "../harness";
-import { expectMapDrawn, requireAssets } from "../worldHarness";
+import { expectMapDrawn, openPlusEntry, requireAssets } from "../worldHarness";
 
 const scenario = resolve(
   import.meta.dirname,
@@ -107,10 +107,7 @@ test("sprint23: guild members", async () => {
   try {
     launched = await open([STATS, INFO, ANNOUNCE, MEMBERS]);
     const { page } = launched;
-    await page
-      .getByRole("navigation", { name: "Menú del juego" })
-      .getByRole("button", { name: "Gremio" })
-      .click();
+    await openPlusEntry(page, "guild");
     const win = page.getByRole("dialog", { name: "Gremio" });
     await expect(win).toBeVisible({ timeout: 15000 });
     await expect(win.getByTestId("guild-row")).toHaveCount(9);

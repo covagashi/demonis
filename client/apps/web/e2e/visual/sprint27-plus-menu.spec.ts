@@ -65,14 +65,14 @@ test("sprint27: plus menu open with claimable badge", async () => {
     const { page } = launched;
     const plus = page.getByRole("button", { name: "Más funciones" });
     await expect(plus).toBeVisible({ timeout: 15000 });
-    // `ZHA|N|38|11`: punto rojo sobre el botón antes de abrir.
-    await expect(plus.locator('[data-part="claimable-dot"]')).toBeVisible({
+    // `ZHA|N|38|11`: contador rojo sobre el botón antes de abrir (sprint 54: ya no es un punto).
+    await expect(plus.locator('[data-part="count"]')).toHaveText("11", {
       timeout: 15000,
     });
     await plus.click();
     const menu = page.getByRole("menu", { name: "Más funciones" });
     await expect(menu).toBeVisible();
-    await expect(menu.getByRole("menuitem")).toHaveCount(7);
+    await expect(menu.getByRole("menuitem")).toHaveCount(12);
     await expect(menu.locator('[data-part="claimable"]')).toHaveText("11");
     await menu.getByRole("menuitem", { name: "Comandos" }).hover();
     await expect(page.getByText("Pendiente (backlog)")).toBeVisible();

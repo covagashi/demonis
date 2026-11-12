@@ -2,7 +2,8 @@
   padding: 0;
   font: inherit;
   font-weight: var(--fw-bold);
-  color: var(--c-chat-trade);
+  /* Sprint 54: el chat va sobre cristal oscuro; el color de canal pensado para pergamino se aclara. */
+  color: color-mix(in srgb, var(--c-chat-trade) 35%, var(--c-white));
   text-decoration: underline;
   text-underline-offset: calc(2 * var(--u));
   text-shadow: inherit;
@@ -12,13 +13,13 @@
 }
 
 .link[data-rarity="rare"] {
-  color: var(--c-rarity-rare);
+  color: color-mix(in srgb, var(--c-rarity-rare) 55%, var(--c-white));
 }
 
 .link[data-rarity="epic"] {
-  color: var(--c-rarity-epic);
+  color: color-mix(in srgb, var(--c-rarity-epic) 55%, var(--c-white));
 }
 
 .link[data-rarity="legendary"] {
-  color: var(--c-rarity-legendary);
+  color: color-mix(in srgb, var(--c-rarity-legendary) 55%, var(--c-white));
 }

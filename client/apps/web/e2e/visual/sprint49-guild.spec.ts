@@ -20,7 +20,7 @@ import { join, resolve } from "node:path";
 import { expect, type Page, test } from "@playwright/test";
 
 import { closeApp, type Launched, launchApp } from "../harness";
-import { expectMapDrawn, requireAssets } from "../worldHarness";
+import { expectMapDrawn, openPlusEntry, requireAssets } from "../worldHarness";
 
 const scenario = resolve(
   import.meta.dirname,
@@ -174,6 +174,8 @@ test("sprint49: collector attack link and defense", async () => {
       "gAAo,5|.|-1|2",
     ]);
     const { page } = launched;
+    // El chat empieza plegado (sprint 54): el aviso con su enlace se ve abriéndolo.
+    await page.getByRole("button", { name: "Chat" }).click();
     const link = page.getByRole("button", { name: /está siendo atacado/ });
     await expect(link).toBeVisible({ timeout: 15000 });
     await link.click();
@@ -198,10 +200,7 @@ test("sprint49: member sheet", async () => {
   try {
     launched = await open([STATS, INFO, MEMBERS]);
     const { page } = launched;
-    await page
-      .getByRole("navigation", { name: "Menú del juego" })
-      .getByRole("button", { name: "Gremio" })
-      .click();
+    await openPlusEntry(page, "guild");
     await expect(guild(page)).toBeVisible({ timeout: 15000 });
     await guild(page).getByRole("tab", { name: "Rangos y derechos" }).click();
     await guild(page).getByRole("listbox").getByRole("option").nth(1).click();
@@ -218,10 +217,7 @@ test("sprint49: collector spell sheet", async () => {
   try {
     launched = await open([STATS, INFO, MEMBERS, BOOSTS]);
     const { page } = launched;
-    await page
-      .getByRole("navigation", { name: "Menú del juego" })
-      .getByRole("button", { name: "Gremio" })
-      .click();
+    await openPlusEntry(page, "guild");
     await expect(guild(page)).toBeVisible({ timeout: 15000 });
     await guild(page).getByRole("tab", { name: "Mejoras" }).click();
     await page.getByTestId("guild-boost-spell-sheet").nth(1).click();

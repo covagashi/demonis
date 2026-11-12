@@ -78,8 +78,8 @@ test("sprint21: inventory panel", async () => {
     await expect(dialog.getByText("Pods")).toBeVisible();
     await still(page);
     await expect(page).toHaveScreenshot("sprint21-inventory.png", shot);
-    // El botón del banner la cierra.
-    await page.locator('[data-panel="inventory"]').click();
+    // La ventana tapa la columna de botones (sprint 54): se cierra con su «Cerrar», como un jugador.
+    await dialog.getByRole("button", { name: "Cerrar" }).click();
     await expect(dialog).toHaveCount(0);
   } finally {
     await closeApp(launched);

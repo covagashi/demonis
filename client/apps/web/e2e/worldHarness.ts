@@ -192,3 +192,15 @@ export function canvasCursor(page: Page): Promise<string> {
     return canvas === null ? "" : canvas.style.cursor;
   });
 }
+
+/**
+ * Abre una entrada del menú «+» (Amigos `friends`, Gremio `guild`, Oficios `jobs`, Montura `mount`,
+ * Héroes `heroes`), como hace un jugador desde el sprint 54: esos botones ya no están en la columna.
+ */
+export async function openPlusEntry(
+  page: Page,
+  entry: "friends" | "guild" | "jobs" | "mount" | "heroes",
+): Promise<void> {
+  await page.locator('[data-panel="plus"]').click();
+  await page.locator(`[data-panel="${entry}"]`).click();
+}

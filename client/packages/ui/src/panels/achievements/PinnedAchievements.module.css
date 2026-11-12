@@ -1,9 +1,12 @@
-/* Logros seguidos (sprint 27, T6): panel flotante de 260 arriba a la derecha, bajo MapInfo. */
+/*
+ * Logros seguidos (sprint 27, T6): panel flotante de 260 arriba a la derecha. Sprint 54: a la izquierda de la
+ * columna de menú (botones de 46 desde `right 16`), bajo el grupo de sistema, sin tapar ninguno.
+ */
 
 .panel {
   position: absolute;
-  top: calc(56 * var(--u));
-  right: var(--space-4);
+  top: calc(76 * var(--u));
+  right: calc(76 * var(--u));
   z-index: var(--z-hud);
   display: flex;
   flex-direction: column;

@@ -168,7 +168,8 @@ test("sprint28: banner prestige xp", async () => {
     const bar = banner.getByRole("img", { name: /^Prestigio III: / });
     await expect(bar).toHaveAttribute("data-mode", "prestige");
     await still(page);
-    await expect(banner).toHaveScreenshot(
+    // Sprint 54: el recorte es el retrato (medalla dorada con el % del rango), no toda la capa del HUD.
+    await expect(page.locator('[data-hud="portrait"]')).toHaveScreenshot(
       "sprint28-banner-prestige-xp.png",
       shot,
     );
