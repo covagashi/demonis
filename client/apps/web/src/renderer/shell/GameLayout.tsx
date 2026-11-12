@@ -7,9 +7,9 @@ export interface GameLayoutProps {
   world: ReactNode;
   /** Chat flotante del sprint 16. */
   hudLeft?: ReactNode;
-  /** Hueco derecho sobre el mundo, recortado a 1280×650 (libre; el panel Héroes va en `hudWindows`). */
+  /** Hueco derecho sobre el mundo (libre; el panel Héroes va en `hudWindows`). */
   hudRight?: ReactNode;
-  /** Banda inferior del HUD (sprint 16). */
+  /** Hueco inferior del HUD, sobre el mundo (sprint 16; sin banda propia desde el sprint 54). */
   hudBottom?: ReactNode;
   /** Paneles y diálogos sobre todo el lienzo (resultado de pelea y duelo, sprint 18; panel Héroes, 19). */
   hudWindows?: ReactNode;
@@ -21,9 +21,9 @@ export interface GameLayoutProps {
 }
 
 /**
- * Estructura del juego (HUD v8 aprobado): el mundo arriba a todo el ancho (1280×650), la banda
- * `hud-bottom` de 1280×150 debajo y, sobre el mundo, una capa que deja pasar los clics salvo
- * donde haya un panel (`hud-left`, `hud-right`). Las ventanas van por encima (`--z-window`).
+ * Estructura del juego (maqueta v16b, sprint 54): el mundo ocupa el lienzo entero (1280×800) y,
+ * sobre él, una capa que deja pasar los clics salvo donde haya una pieza del HUD (`hud-left`,
+ * `hud-right`, `hud-bottom`). Las ventanas van por encima (`--z-window`).
  */
 export function GameLayout({
   world,

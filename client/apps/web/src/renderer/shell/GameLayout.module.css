@@ -1,17 +1,14 @@
 .layout {
   position: absolute;
   inset: 0;
-  display: flex;
-  flex-direction: column;
   background: var(--c-wood-950);
 }
 
+/* Sprint 54 (T1): el mundo ocupa el lienzo entero; el HUD flota encima. */
 .world {
-  position: relative;
+  position: absolute;
+  inset: 0;
   display: flex;
-  flex: none;
-  width: calc(1280 * var(--u));
-  height: calc(650 * var(--u));
   overflow: hidden;
 }
 
@@ -50,9 +47,12 @@
   bottom: var(--space-3);
 }
 
+/* Hueco inferior del HUD, sobre el mundo (sprint 54: sin banda propia). */
 .bottom {
-  position: relative;
-  flex: none;
-  width: calc(1280 * var(--u));
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--z-hud);
   height: calc(150 * var(--u));
 }

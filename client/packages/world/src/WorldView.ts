@@ -20,6 +20,7 @@ import {
 } from "pixi.js";
 
 import { ActorLayer } from "./actors/ActorLayer";
+import { Backdrop } from "./backdrop";
 import { Camera } from "./camera";
 import { DAYLIGHT_DAY, type DaylightTint, daylightMatrix } from "./daylight";
 import { Bubbles } from "./fight/Bubbles";
@@ -127,6 +128,8 @@ export function createWorldView(
 
   let app: Application | null = null;
   let hoverFilter: ColorMatrixFilter | null = null;
+  /** Sprint 54 (T1): copia desenfocada del mapa en las franjas del lienzo de 1280×800. */
+  let backdrop: Backdrop | null = null;
   /** Sprint 30 (T8): transformación del ciclo día/noche vigente y su filtro (perezoso). */
   let daylight: DaylightTint = DAYLIGHT_DAY;
   let daylightFilter: ColorMatrixFilter | null = null;
@@ -431,6 +434,18 @@ export function createWorldView(
       renderer.root.position.set(f.offsetX, f.offsetY);
       renderer.root.scale.set(f.zoom);
     }
+  };
+
+  /** Sprint 54 (T1): regenera el fondo de las franjas con la escena tal como está. */
+  const refreshBackdrop = (): void => {
+    if (app === null || backdrop === null || renderer === null || destroyed)
+      return;
+    backdrop.refresh(
+      app.renderer,
+      app.stage,
+      camera.viewWidth,
+      camera.viewHeight,
+    );
   };
 
   /** Sprint 30 (T8): pone el filtro del ciclo día/noche en la escena actual (o lo quita). */
@@ -748,6 +763,7 @@ export function createWorldView(
       await actorsReady;
       if (my !== token || destroyed) return;
       layer?.tick(now());
+      refreshBackdrop();
       const memory = tiles.memory();
       const spriteMemory = sprites?.memory();
       hooks.onSceneBuilt?.({
@@ -804,6 +820,8 @@ export function createWorldView(
       hoverFilter = new ColorMatrixFilter();
       hoverFilter.matrix = [...HOVER_COLOR_MATRIX] as typeof hoverFilter.matrix;
       created.stage.eventMode = "none";
+      backdrop = new Backdrop();
+      created.stage.addChild(backdrop.sprite);
       created.stage.addChild(cameraNode);
       const canvas = created.canvas;
       canvas.style.display = "block";
@@ -819,6 +837,7 @@ export function createWorldView(
         created.renderer.resize(w, h);
         camera.resize(w, h);
         applyCamera();
+        refreshBackdrop();
         input.refreshHover();
       };
       const observer = new ResizeObserver(resize);
@@ -1023,6 +1042,7 @@ export function createWorldView(
     setDaylight(tint) {
       daylight = { ...tint };
       applyDaylight();
+      refreshBackdrop();
     },
 
     setTacticMode(on, colorful) {
@@ -1226,6 +1246,8 @@ export function createWorldView(
       hoverFilter = null;
       daylightFilter?.destroy();
       daylightFilter = null;
+      backdrop?.destroy();
+      backdrop = null;
       cameraNode.destroy({ children: true });
       // `removeView` quita el lienzo; las texturas son de la biblioteca y no se tocan.
       app?.destroy({ removeView: true }, { children: false, texture: false });

@@ -29,9 +29,9 @@ import styles from "./DialogHost.module.css";
 
 const selectState = (s: SessionState | null): SessionState | null => s;
 
-/** Lienzo del mundo en px de interfaz (`GameLayout`: 1280×650). */
+/** Lienzo del mundo en px de interfaz (`GameLayout`: 1280×800 desde el sprint 54). */
 const WORLD_W = 1280;
-const WORLD_H = 650;
+const WORLD_H = 800;
 /** Altura del bocadillo sobre los pies del PNJ, en px de pantalla. */
 const BUBBLE_RISE = 96;
 
