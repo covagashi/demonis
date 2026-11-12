@@ -117,6 +117,8 @@ test("sprint21: jobs panel", async () => {
   try {
     launched = await open();
     const { page } = launched;
+    // Oficios vive ahora en el menú «+» (sprint 54, T4).
+    await page.locator('[data-panel="plus"]').click();
     await page.locator('[data-panel="jobs"]').click();
     const dialog = page.getByRole("dialog", { name: "Oficios" });
     await expect(dialog).toBeVisible();

@@ -1,7 +1,7 @@
 .panel {
   position: absolute;
-  bottom: calc(10 * var(--u));
-  left: calc(10 * var(--u));
+  bottom: calc(86 * var(--u));
+  left: calc(12 * var(--u));
   z-index: var(--z-hud);
   display: flex;
   flex-direction: column;

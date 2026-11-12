@@ -8,12 +8,13 @@
 
 .world {
   position: absolute;
-  inset: 0 0 auto 0;
-  height: calc(650 * var(--u));
+  inset: 0;
   background: linear-gradient(var(--c-wood-800), var(--c-wood-900));
 }
 
+/* El HUD flotante (sprint 54) cubre el lienzo entero y no captura clics fuera de sus piezas. */
 .bannerSlot {
   position: absolute;
-  inset: calc(650 * var(--u)) 0 0 0;
+  inset: 0;
+  pointer-events: none;
 }

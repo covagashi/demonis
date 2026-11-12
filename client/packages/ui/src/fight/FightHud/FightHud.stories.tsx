@@ -1,21 +1,8 @@
-import {
-  type PlacementView,
-  type QuickBarTab,
-  selectApMp,
-  selectBannerSheet,
-  selectDisplayedHp,
-  selectMinimap,
-  selectQuickBar,
-  type TimelineRow,
-} from "@dc/game-core";
-import { type ReactElement, useState } from "react";
-import { Banner } from "../../hud/Banner";
-import {
-  DEMO_LANG,
-  demoItemInfo,
-  demoSpellInfo,
-  demoState,
-} from "../../hud/demoData";
+import type { PlacementView, TimelineRow } from "@dc/game-core";
+import type { ReactElement } from "react";
+import { demoState } from "../../hud/demoData";
+import { FloatingHud } from "../../hud/FloatingHud";
+import { demoFloatingHud } from "../../hud/FloatingHud/demo";
 import type { QuickBarAvailability } from "../../hud/QuickBar";
 import { HudFrame } from "../../stories/HudFrame";
 import type { FighterTooltipData } from "../FighterTooltip";
@@ -232,32 +219,17 @@ function hudProps(variant: Variant): Omit<FightHudProps, "sessionId"> {
 
 function Demo({ variant }: { variant: Variant }): ReactElement {
   const state = demoState({ fighting: true });
-  const [page, setPage] = useState<1 | 2>(1);
-  const tab: QuickBarTab = "spells";
+  const hud = demoFloatingHud(state);
   const mine = variant === "mine" || variant === "controlled";
   return (
     <HudFrame
       world={<FightHud sessionId={state.sessionId} {...hudProps(variant)} />}
       banner={
-        <Banner
-          sessionId={state.sessionId}
-          sheet={selectBannerSheet(state, DEMO_LANG)}
-          hp={selectDisplayedHp(state, 0)}
-          apMp={selectApMp(state)}
-          xp={null}
-          fighting
+        <FloatingHud
+          {...hud}
           mpCost={variant === "mine" ? 2 : null}
-          minimap={{ cells: selectMinimap(state, DEMO_LANG, []) }}
-          menu={{ availablePanels: [], onOpenPanel: () => undefined }}
           quickBar={{
-            tab,
-            page,
-            slots: selectQuickBar(state, tab, page),
-            onTabChange: () => undefined,
-            onPageChange: setPage,
-            onIntent: () => undefined,
-            spellInfo: demoSpellInfo(true),
-            itemInfo: demoItemInfo(true),
+            ...hud.quickBar,
             mode: "fight",
             availability: (id) =>
               mine

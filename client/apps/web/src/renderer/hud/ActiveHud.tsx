@@ -2,7 +2,7 @@
  * Pegamento del HUD con la sesión activa (sprint 16, T6). Los componentes de `@dc/ui` son
  * presentacionales; aquí se leen los selectores de `@dc/game-core`, se despachan las intenciones
  * por `session.do` y se reparte el HUD entre los huecos de `GameLayout`: `ActiveHudLeft` (zona,
- * coordenadas y chat sobre el mundo) y `ActiveBanner` (banda inferior).
+ * coordenadas y chat sobre el mundo) y `ActiveBanner` (HUD flotante: retrato, botones y barra).
  */
 
 import {
@@ -35,10 +35,10 @@ import {
 } from "@dc/game-core";
 import {
   AutopilotChip,
-  Banner,
-  BuffBar,
+  type BuffBarProps,
   ChatPanel,
   chatPrefill,
+  FloatingHud,
   getSettings,
   MapInfo,
   MovableBar,
@@ -92,6 +92,15 @@ function companionBlockedKey(state: SessionState): string | null {
 }
 
 const selectState = (s: SessionState | null): SessionState | null => s;
+
+/** Botón «Chat» de la columna (como `Intro`): pone el foco en la entrada del chat. */
+function focusChatInput(): void {
+  document
+    .querySelector<HTMLInputElement>(
+      '[data-hud="chat"] input[type="text"], [data-hud="chat"] input:not([type])',
+    )
+    ?.focus();
+}
 
 /** Campos de `Banner.xp` que salen de `selectXpBar` (modo nivel o Prestigio, sprint 28). */
 function xpBarProps(bar: XpBar): {
@@ -433,7 +442,10 @@ function useQuickBarBase(
   };
 }
 
-/** Banner inferior: minimapa, vida, PA y PM, ficha, menú y accesos rápidos. */
+/**
+ * HUD flotante (sprint 54, T2 y T4): retrato con medallas y ficha rápida, bonificaciones, grupo de
+ * sistema, columna de botones con el menú «+», minimapa plegado y accesos rápidos.
+ */
 export function ActiveBanner({
   lang,
   now = Date.now,
@@ -456,6 +468,10 @@ export function ActiveBanner({
   const fightUi = useFightUi();
   const base = useQuickBarBase(state, lang, assetsBaseUrl, now, send);
   const signIcon = base.signIcon;
+  const buffs = useBuffBar(state, lang, assetsBaseUrl);
+  // «Sonido» del grupo de sistema: silencio general, los dos ajustes de la sección Sonido de Opciones.
+  const muteMusic = useSetting("audio.muteMusic");
+  const muteSounds = useSetting("audio.muteSounds");
 
   // La brújula del servidor (`IC`) comparte la bandera del minimapa con los enlaces del chat: la
   // última en llegar gana. Solo reacciona a cambios, no al montar sin brújula.
@@ -520,8 +536,11 @@ export function ActiveBanner({
   );
   if (flag !== null) markers.unshift({ x: flag.x, y: flag.y, kind: "flag" });
   const cells = selectMinimap(state, lang, markers);
+  const gfx = state.character?.gfx ?? null;
+  let unread = 0;
+  for (const count of state.chat.unread.values()) unread += count;
   return (
-    <Banner
+    <FloatingHud
       key={state.sessionId}
       sessionId={state.sessionId}
       sheet={selectBannerSheet(state, lang)}
@@ -536,6 +555,11 @@ export function ActiveBanner({
             }
       }
       fighting={fighting}
+      faceUrl={
+        assetsBaseUrl === undefined || gfx === null
+          ? null
+          : `${assetsBaseUrl}artworks/faces/${gfx}.webp`
+      }
       mpCost={
         fighting && fightUi.sessionId === state.sessionId
           ? fightUi.pathCost
@@ -547,6 +571,21 @@ export function ActiveBanner({
         onCellDoubleClick: (x, y) => void send({ type: "autopilotTo", x, y }),
       }}
       companion={companion}
+      {...(buffs === null ? {} : { buffs })}
+      system={{
+        onToggleOptions: () => toggleWindow("options"),
+        muted: muteMusic && muteSounds,
+        onToggleMute: () => {
+          const next = !(muteMusic && muteSounds);
+          setSetting("audio.muteMusic", next);
+          setSetting("audio.muteSounds", next);
+        },
+        // Mismo efecto que «Desconectar» de Opciones (`OptionsHost`), con su diálogo de confirmación.
+        ...(state.phase === "world"
+          ? { onExit: () => void send({ type: "disconnect" }) }
+          : {}),
+      }}
+      chat={{ unread, onOpen: focusChatInput }}
       plusMenu={{
         claimable: selectClaimableBadge(state),
         // «Tienda» no es una ventana de la app: manda `.boutique` y el `ECK20` abre `PointsShopHost`.
@@ -554,7 +593,6 @@ export function ActiveBanner({
           id === "points-shop"
             ? void send({ type: "pointsShopOpen" })
             : openWindow(id),
-        ...(assetsBaseUrl === undefined ? {} : { assetsBaseUrl }),
       }}
       frigostSearch={{
         visible: selectFrigostSearchVisible(
@@ -754,18 +792,16 @@ export function ActiveMovableBar({
 }
 
 /**
- * Barra de objetos de bonificación (sprint 53, H76; `Buff.as`): `display.buffBar` la muestra (y el
- * atajo `toggleBuffs`, `KeyManager.as:630-632`). Pulsar un objeto abre su ficha (`BuffInfos`). En
- * pelea no se pinta: el borde derecho es de la línea de turnos.
+ * Objetos de bonificación para la columna de estado del HUD (sprint 53, H76; `Buff.as`):
+ * `display.buffBar` los muestra (y el atajo `toggleBuffs`, `KeyManager.as:630-632`). Pulsar un
+ * objeto abre su ficha (`BuffInfos`). En pelea no se pintan: el borde derecho es de la línea de
+ * turnos. `null` = nada que pintar.
  */
-export function ActiveBuffBar({
-  lang,
-  assetsBaseUrl,
-}: {
-  lang: LangData;
-  assetsBaseUrl?: string;
-}): ReactElement | null {
-  const state = useActiveSession(selectState);
+function useBuffBar(
+  state: SessionState | null,
+  lang: LangData,
+  assetsBaseUrl: string | undefined,
+): Omit<BuffBarProps, "sessionId"> | null {
   const shown = useSetting("display.buffBar");
   const iconFor = useItemIconResolver(lang, assetsBaseUrl ?? "");
   useShortcut(
@@ -787,26 +823,23 @@ export function ActiveBuffBar({
   ) {
     return null;
   }
-  return (
-    <BuffBar
-      sessionId={state.sessionId}
-      entries={items.map((item) => ({
-        guid: item.guid,
-        name: itemName(lang, item.templateId) ?? `#${item.templateId}`,
-        iconUrl: assetsBaseUrl === undefined ? null : iconFor(item.templateId),
-        position: item.position,
+  return {
+    entries: items.map((item) => ({
+      guid: item.guid,
+      name: itemName(lang, item.templateId) ?? `#${item.templateId}`,
+      iconUrl: assetsBaseUrl === undefined ? null : iconFor(item.templateId),
+      position: item.position,
+      quantity: item.quantity,
+    })),
+    onOpen: (guid) => {
+      const item = items.find((i) => i.guid === guid);
+      if (item === undefined) return;
+      showItemSheet({
+        templateId: item.templateId,
+        effects: item.effects,
         quantity: item.quantity,
-      }))}
-      onOpen={(guid) => {
-        const item = items.find((i) => i.guid === guid);
-        if (item === undefined) return;
-        showItemSheet({
-          templateId: item.templateId,
-          effects: item.effects,
-          quantity: item.quantity,
-          rarity: item.rarity.tier,
-        });
-      }}
-    />
-  );
+        rarity: item.rarity.tier,
+      });
+    },
+  };
 }

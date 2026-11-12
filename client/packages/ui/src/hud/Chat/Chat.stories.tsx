@@ -1,18 +1,10 @@
-import {
-  type IntentResult,
-  selectApMp,
-  selectBannerSheet,
-  selectDisplayedHp,
-  selectMapInfo,
-  selectMinimap,
-  selectQuickBar,
-  selectXpProgress,
-} from "@dc/game-core";
+import { type IntentResult, selectMapInfo } from "@dc/game-core";
 import { type ReactElement, useState } from "react";
 
 import { HudFrame } from "../../stories/HudFrame";
-import { Banner } from "../Banner";
-import { DEMO_LANG, demoSpellInfo } from "../demoData";
+import { DEMO_LANG } from "../demoData";
+import { FloatingHud } from "../FloatingHud";
+import { demoFloatingHud } from "../FloatingHud/demo";
 import { MapInfo } from "../MapInfo";
 import { ChatPanel } from "./ChatPanel";
 import {
@@ -63,7 +55,6 @@ function Demo({
           },
         };
   const [active, setActive] = useState(state.chat.channels);
-  const xp = state.stats?.xp;
   return (
     <HudFrame
       world={
@@ -90,35 +81,7 @@ function Demo({
           />
         </>
       }
-      banner={
-        <Banner
-          sessionId={state.sessionId}
-          sheet={selectBannerSheet(state, DEMO_LANG)}
-          hp={selectDisplayedHp(state, 0)}
-          apMp={selectApMp(state)}
-          xp={
-            xp === undefined
-              ? null
-              : {
-                  current: xp.current,
-                  max: xp.max,
-                  progress: selectXpProgress(state),
-                }
-          }
-          fighting={false}
-          minimap={{ cells: selectMinimap(state, DEMO_LANG, []) }}
-          menu={{ availablePanels: [], onOpenPanel: () => undefined }}
-          quickBar={{
-            tab: "spells",
-            page: 1,
-            slots: selectQuickBar(state, "spells", 1),
-            onTabChange: () => undefined,
-            onPageChange: () => undefined,
-            onIntent: () => ({ ok: true }),
-            spellInfo: demoSpellInfo(true),
-          }}
-        />
-      }
+      banner={<FloatingHud {...demoFloatingHud(state)} />}
     />
   );
 }

@@ -1,8 +1,6 @@
 // Sprint 29 (revisión final): aviso del Autopilot.
 export type { AutopilotChipProps } from "./AutopilotChip";
 export { AutopilotChip } from "./AutopilotChip";
-export type { BannerProps } from "./Banner";
-export { Banner } from "./Banner";
 export type { BuffBarEntry, BuffBarProps } from "./BuffBar";
 export { BuffBar } from "./BuffBar";
 export type {
@@ -34,20 +32,12 @@ export type {
   CompanionBadgeSign,
 } from "./CompanionBadge";
 export { CompanionBadge } from "./CompanionBadge";
+export type { FloatingHudProps } from "./FloatingHud";
+export { FloatingHud } from "./FloatingHud";
 export type { FrigostSearchButtonProps } from "./FrigostSearchButton";
 export { FrigostSearchButton } from "./FrigostSearchButton";
-export type { HeartGaugeProps } from "./HeartGauge";
-export { HeartGauge } from "./HeartGauge";
 export type { MapInfoProps } from "./MapInfo";
 export { MapInfo } from "./MapInfo";
-export type {
-  MenuButtonsProps,
-  MenuHeroesButton,
-  MenuMountButton,
-  MenuPanel,
-  PanelId,
-} from "./MenuButtons";
-export { MENU_PANELS, MenuButtons } from "./MenuButtons";
 export type { MinimapProps } from "./Minimap";
 export { Minimap } from "./Minimap";
 export {
@@ -58,8 +48,14 @@ export {
   type MovableBarProps,
   placeBar,
 } from "./MovableBar";
-export type { PlusMenuProps, PlusWindowId } from "./PlusMenu";
+export type {
+  PlusMenuProps,
+  PlusQuickEntry,
+  PlusWindowId,
+} from "./PlusMenu";
 export { PLUS_ENTRIES, PlusMenu } from "./PlusMenu";
+export type { PortraitProps, PortraitXp } from "./Portrait";
+export { Portrait } from "./Portrait";
 export type {
   QuickBarAtlasIcon,
   QuickBarAvailability,
@@ -75,4 +71,18 @@ export {
   QuickBar,
   SPELL_DRAG_TYPE,
 } from "./QuickBar";
+export type { HudIconName, RoundButtonProps } from "./RoundButton";
+export { HudIcon, RoundButton } from "./RoundButton";
+export type {
+  MenuHeroesButton,
+  MenuMountButton,
+  MenuPanel,
+  PanelId,
+  SideMenuProps,
+} from "./SideMenu";
+export { MENU_PANELS, SideMenu } from "./SideMenu";
+export type { StatusColumnProps } from "./StatusColumn";
+export { StatusColumn } from "./StatusColumn";
+export type { SystemButtonsProps } from "./SystemButtons";
+export { SystemButtons } from "./SystemButtons";
 export { TutorialOverlay, type TutorialOverlayProps } from "./TutorialOverlay";

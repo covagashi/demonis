@@ -9,7 +9,7 @@ export interface GameLayoutProps {
   hudLeft?: ReactNode;
   /** Hueco derecho sobre el mundo (libre; el panel Héroes va en `hudWindows`). */
   hudRight?: ReactNode;
-  /** Hueco inferior del HUD, sobre el mundo (sprint 16; sin banda propia desde el sprint 54). */
+  /** HUD flotante sobre el mundo (`FloatingHud`; sin banda propia desde el sprint 54): capa que no captura clics. */
   hudBottom?: ReactNode;
   /** Paneles y diálogos sobre todo el lienzo (resultado de pelea y duelo, sprint 18; panel Héroes, 19). */
   hudWindows?: ReactNode;

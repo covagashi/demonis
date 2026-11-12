@@ -47,12 +47,13 @@
   bottom: var(--space-3);
 }
 
-/* Hueco inferior del HUD, sobre el mundo (sprint 54: sin banda propia). */
+/*
+ * Hueco del HUD flotante, sobre el mundo (sprint 54): cubre el lienzo pero no captura clics; solo
+ * las piezas que se colocan dentro (`FloatingHud`) los reciben.
+ */
 .bottom {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
+  inset: 0;
   z-index: var(--z-hud);
-  height: calc(150 * var(--u));
+  pointer-events: none;
 }

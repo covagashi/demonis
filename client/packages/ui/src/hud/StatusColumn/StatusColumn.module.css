@@ -1,0 +1,15 @@
+/* Bajo el retrato (maqueta v16b `.under`): `left 18, top 150`, hueco de 6. */
+.column {
+  position: absolute;
+  left: calc(18 * var(--u));
+  top: calc(150 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(6 * var(--u));
+  align-items: flex-start;
+}
+
+.buttons {
+  display: flex;
+  gap: var(--space-2);
+}

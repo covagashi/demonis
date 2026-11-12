@@ -70,6 +70,17 @@ unidad lógica. Toda medida se escribe en unidades lógicas, por ejemplo `calc(1
 | `--c-xp` | `#5F8FBF` | Barra de experiencia | provisional (sprint 16 lo fija con la maqueta del HUD) |
 | `--c-hp-ring` | `#C8372B` | Anillo de vida del HUD | maqueta aprobada |
 | `--c-hp-ring-light`, `--c-hp-ring-dark` | `#F0533F`, `#A32418` | Relleno del corazón de vida del HUD (degradado) | maqueta aprobada |
+| `--c-hud-glass` | `rgba(40, 38, 32, 0.84)` | Barra de hechizos, chips, panel del chat (HUD flotante) | maqueta v16b |
+| `--c-hud-glass-soft` | `rgba(0, 0, 0, 0.45)` | Sombra degradada detrás del registro de chat suelto | maqueta v16b |
+| `--c-hud-line` | `rgba(225, 214, 167, 0.22)` | Borde de barra, chips y paneles del HUD flotante | maqueta v16b |
+| `--c-hud-slot` | `#4F4A3D` | Casilla vacía de la barra | maqueta v16b |
+| `--c-hud-slot-filled` | `#5D5646` | Casilla con hechizo u objeto | maqueta v16b |
+| `--c-hud-slot-line` | `rgba(225, 214, 167, 0.28)` | Borde de casilla vacía (llena: `--c-parch-100`) | maqueta v16b |
+| `--c-hud-pop` | `#FBF7EA` | Tarjeta de aviso, ficha rápida, menú «+», etiquetas de botón | maqueta v16b |
+| `--c-hud-sys` | `rgba(251, 247, 234, 0.92)` | Fondo del grupo Opciones / Sonido / Salir | maqueta v16b |
+| `--c-accent-strong` | `#C4511A` | Botón naranja al pasar el ratón; kamas en la ficha rápida | maqueta v16b |
+| `--c-xp-medal` | `#7A4FC7` | Medalla de experiencia del retrato | maqueta v16b |
+| `--c-hud-text-shadow` | `rgba(0, 0, 0, 0.8)` | Sombra del texto sobre el mundo | maqueta v16b |
 | `--c-text` | `#2E2A22` | Texto sobre pergamino | maqueta aprobada (definitivo) |
 | `--c-text-muted` | `#6B6352` | Texto secundario | maqueta aprobada (definitivo) |
 | `--c-text-inverse` | `#FCFEFF` | Texto sobre madera | `hdv-moderne.png` 1152,111 |
@@ -156,7 +167,7 @@ de las pantallas previas queda quieta).
 | `ContextMenu` | Base UI `Menu` | clic derecho u `openAt`, título, separador, submenú; activa en `--c-accent` con texto blanco; deshabilitada con el motivo en texto pequeño (maqueta `.ctx`) | 15 T3 |
 | `List` | `@tanstack/react-virtual` | filas alternas `--c-parch-300`/`--c-parch-400`, seleccionada `--c-selected` con borde `--c-accent`; selección simple o múltiple, vacía, cargando, error | 15 T3 |
 | `ItemSlot` | propio | vacío, hover, seleccionado, deshabilitado, arrastrando, rareza | 15 T3 |
-| `Banner`, `HeartGauge`, `Minimap`, `MenuButtons`, `QuickBar` (`src/hud/`) | propio | presentacionales: reciben los datos ya seleccionados con `selectors/hud` de `@dc/game-core`; normal, sin personaje, en pelea, barra vacía, pendiente (revierte a los 3 s), error de assets (iniciales) | 16 T4 |
+| `FloatingHud`, `Portrait`, `StatusColumn`, `SystemButtons`, `SideMenu`, `PlusMenu`, `RoundButton`, `Minimap`, `QuickBar` (`src/hud/`) | propio | presentacionales: reciben los datos ya seleccionados con `selectors/hud` de `@dc/game-core`; normal, sin personaje, en pelea, barra vacía, pendiente (revierte a los 3 s), error de assets (iniciales). `FloatingHud` sustituye a `Banner`, `HeartGauge` y `MenuButtons` (sprint 54, T2 y T4) | 16 T4, 54 T2 y T4 |
 | `ChatPanel`, `ChatFilters`, `ChatLog`, `ChatInput`, `ItemLink` (`src/hud/Chat/`) | propio, `@tanstack/react-virtual` | presentacionales; vacío, normal, filtrado, parcial, plegado, error de envío, sin conexión, búsqueda; fondo `--c-parch-50-62` con `backdrop-filter`; `chatInsertItem` con `Mayús+clic` | 16 T5 |
 | `MapInfo` (`src/hud/`) | propio | zona y coordenadas sobre el mundo; pastilla «En combate · tu turno» | 16 T4 |
 | `Collapsible` | Base UI `Collapsible` | cabecera `--c-parch-400` con flecha, abierta y cerrada | 19 T8 |

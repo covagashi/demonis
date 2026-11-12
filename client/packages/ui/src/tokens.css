@@ -45,6 +45,19 @@
   --c-hp-ring-light: #f0533f;
   --c-hp-ring-dark: #a32418;
 
+  /* HUD flotante (sprint 54, contrato docs/hud-v16.md §2) */
+  --c-hud-glass: rgba(40, 38, 32, 0.84);
+  --c-hud-glass-soft: rgba(0, 0, 0, 0.45);
+  --c-hud-line: rgba(225, 214, 167, 0.22);
+  --c-hud-slot: #4f4a3d;
+  --c-hud-slot-filled: #5d5646;
+  --c-hud-slot-line: rgba(225, 214, 167, 0.28);
+  --c-hud-pop: #fbf7ea;
+  --c-hud-sys: rgba(251, 247, 234, 0.92);
+  --c-accent-strong: #c4511a;
+  --c-xp-medal: #7a4fc7;
+  --c-hud-text-shadow: rgba(0, 0, 0, 0.8);
+
   /* Texto */
   --c-text: #2e2a22;
   --c-text-muted: #6b6352;

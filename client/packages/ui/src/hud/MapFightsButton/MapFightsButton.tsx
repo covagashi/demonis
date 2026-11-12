@@ -25,7 +25,7 @@ export function MapFightsButton({
   return (
     <div className={styles.root}>
       <Tooltip
-        side="left"
+        side="right"
         content={
           <HudTip title={t("fights.open")} detail={t("fights.openTip")} />
         }

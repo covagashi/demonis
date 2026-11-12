@@ -1,15 +1,13 @@
-/* Sprint 53 (H76): barra de objetos de bonificación, arriba a la derecha del mundo. */
+/* Sprint 53 (H76): objetos de bonificación; desde el sprint 54, primera fila de la columna de estado. */
 .bar {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
   gap: var(--space-1);
   max-width: calc(300 * var(--u));
   padding: var(--space-1);
-  background: var(--c-parch-100);
-  border: var(--bw-2) solid var(--c-wood-500);
-  border-radius: calc(9 * var(--u));
-  box-shadow: 0 calc(4 * var(--u)) calc(12 * var(--u)) var(--c-shade-20);
+  background: var(--c-hud-glass);
+  border: var(--bw-1) solid var(--c-hud-line);
+  border-radius: calc(10 * var(--u));
   pointer-events: auto;
 }
 

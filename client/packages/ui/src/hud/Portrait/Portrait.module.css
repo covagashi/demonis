@@ -1,0 +1,283 @@
+/* Retrato del HUD flotante (maqueta v16b, `.me`): arriba a la izquierda, 112 de lado. */
+.root {
+  position: absolute;
+  left: calc(18 * var(--u));
+  top: calc(14 * var(--u));
+  width: calc(112 * var(--u));
+  font-family: var(--font-ui);
+  color: var(--c-white);
+}
+
+.me {
+  position: relative;
+  width: calc(112 * var(--u));
+  height: calc(112 * var(--u));
+}
+
+.faceButton {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.faceButton:focus-visible {
+  outline: var(--bw-2) solid var(--c-accent);
+  outline-offset: var(--bw-2);
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ringBack {
+  fill: var(--c-shade-30);
+}
+
+.ringFill {
+  fill: none;
+  stroke: var(--c-accent);
+}
+
+.ringEdge {
+  fill: none;
+  stroke: var(--c-white);
+  stroke-width: 1.5;
+  opacity: 0.8;
+}
+
+.face {
+  position: absolute;
+  inset: calc(8 * var(--u));
+  background-color: var(--c-wood-900);
+  background-repeat: no-repeat;
+  background-position: 28% 27%;
+  background-size: 260%;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 var(--bw-2) var(--c-shade-30);
+}
+
+/* Medallas del borde (`.md`). */
+.medal {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  color: var(--c-white);
+  border: var(--bw-2) solid var(--c-white);
+  border-radius: 50%;
+  box-shadow: 0 var(--bw-1) calc(3 * var(--u)) var(--c-shade-45);
+  cursor: help;
+}
+
+.medalHp {
+  left: calc(-8 * var(--u));
+  top: calc(-6 * var(--u));
+  width: calc(42 * var(--u));
+  height: calc(38 * var(--u));
+  font-size: var(--fs-xs);
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.heart {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--c-hp-ring);
+  stroke: var(--c-white);
+  stroke-width: 2;
+  filter: drop-shadow(0 var(--bw-1) calc(2 * var(--u)) var(--c-shade-65));
+}
+
+.medalText {
+  position: relative;
+  margin-top: calc(-2 * var(--u));
+}
+
+.medalXp {
+  right: calc(-4 * var(--u));
+  top: calc(-2 * var(--u));
+  width: calc(28 * var(--u));
+  height: calc(28 * var(--u));
+  font-size: calc(10 * var(--u));
+  background: var(--c-xp-medal);
+}
+
+.medalXp[data-mode="prestige"] {
+  background: var(--c-accent-gold);
+}
+
+.medalAp {
+  left: calc(-10 * var(--u));
+  top: calc(44 * var(--u));
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
+  background: var(--c-ap);
+}
+
+.medalMp {
+  left: calc(-2 * var(--u));
+  top: calc(76 * var(--u));
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
+  background: var(--c-ok);
+}
+
+/* En pelea, las medallas de PA y PM se resaltan (sprint 18). */
+.medal[data-fight] {
+  transform: scale(1.1);
+  box-shadow: 0 0 calc(6 * var(--u)) var(--c-white);
+}
+
+.mpCost {
+  position: absolute;
+  left: calc(100% + var(--space-1));
+  top: 0;
+  padding: 0 var(--space-1);
+  font-size: var(--fs-s);
+  color: var(--c-white);
+  background: var(--c-accent);
+  border: var(--bw-1) solid var(--c-white);
+  border-radius: var(--radius-pill);
+}
+
+.medalLevel {
+  right: calc(6 * var(--u));
+  bottom: calc(-4 * var(--u));
+  min-width: calc(34 * var(--u));
+  height: calc(20 * var(--u));
+  padding: 0 var(--space-1);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+  background: var(--c-wood-900);
+  border-color: var(--c-accent-gold);
+  border-radius: calc(10 * var(--u));
+  cursor: default;
+}
+
+.companionSlot {
+  position: absolute;
+  right: calc(-14 * var(--u));
+  top: calc(42 * var(--u));
+  z-index: 2;
+  border-radius: 50%;
+}
+
+.hpNumber {
+  margin-top: calc(2 * var(--u));
+  font-size: calc(13 * var(--u));
+  font-weight: var(--fw-bold);
+  text-align: center;
+  text-shadow:
+    0 var(--bw-1) calc(2 * var(--u)) var(--c-hud-text-shadow),
+    0 0 calc(3 * var(--u)) var(--c-hud-text-shadow);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ficha rápida: tarjeta clara a la derecha del retrato (`.pop.tip`). */
+.tip {
+  position: absolute;
+  left: calc(122 * var(--u));
+  top: calc(6 * var(--u));
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: calc(2 * var(--u));
+  width: calc(250 * var(--u));
+  padding: calc(9 * var(--u)) var(--space-3);
+  font-size: var(--fs-s);
+  color: var(--c-text);
+  background: var(--c-hud-pop);
+  border-radius: calc(10 * var(--u));
+  box-shadow: var(--shadow-popover);
+  pointer-events: none;
+}
+
+.tipName {
+  font-size: calc(13 * var(--u));
+}
+
+.tipMuted {
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+}
+
+.tipRow {
+  display: grid;
+  grid-template-columns: calc(58 * var(--u)) 1fr calc(92 * var(--u));
+  gap: calc(6 * var(--u));
+  align-items: center;
+  margin: calc(3 * var(--u)) 0;
+}
+
+.tipFigure {
+  font-size: var(--fs-xs);
+  color: var(--c-text-muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.tipKamas {
+  color: var(--c-accent-strong);
+}
+
+.bar {
+  display: block;
+  height: calc(7 * var(--u));
+  overflow: hidden;
+  background: var(--c-shade-15);
+  border-radius: var(--radius-s);
+}
+
+.barFill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-s);
+}
+
+.barFill[data-kind="hp"] {
+  background: var(--c-hp-ring-light);
+}
+
+.barFill[data-kind="xp"] {
+  background: var(--c-xp-medal);
+}
+
+.barFill[data-kind="pods"] {
+  background: var(--c-pods);
+}
+
+.barFill[data-kind="energy"] {
+  background: var(--c-accent-soft);
+}
+
+.tipAct {
+  display: flex;
+  align-items: center;
+  gap: calc(7 * var(--u));
+  margin-top: var(--space-1);
+}
+
+.tipKey {
+  flex: none;
+  min-width: calc(18 * var(--u));
+  padding: calc(2 * var(--u)) calc(6 * var(--u));
+  font-family: var(--font-ui);
+  font-size: calc(9 * var(--u));
+  font-weight: var(--fw-bold);
+  color: var(--c-white);
+  text-align: center;
+  white-space: nowrap;
+  background: var(--c-accent);
+  border-radius: calc(9 * var(--u));
+}

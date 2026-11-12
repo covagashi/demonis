@@ -1,0 +1,9 @@
+/* Columna de botones naranjas (maqueta v16b `.col`): `right 16, top 76`, hueco de 12. */
+.column {
+  position: absolute;
+  right: calc(16 * var(--u));
+  top: calc(76 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(12 * var(--u));
+}

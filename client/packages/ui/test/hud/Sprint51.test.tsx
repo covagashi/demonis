@@ -5,8 +5,8 @@ import { ContextMenuProvider } from "../../src/components/ContextMenu";
 import { TurnIllustration } from "../../src/fight/TurnIllustration";
 import { ChatInput } from "../../src/hud/Chat/ChatInput";
 import { ChatPanel } from "../../src/hud/Chat/ChatPanel";
-import { MenuButtons } from "../../src/hud/MenuButtons";
 import { placeBar } from "../../src/hud/MovableBar";
+import { SideMenu } from "../../src/hud/SideMenu";
 import { pressShortcut } from "../shortcuts/press";
 
 function chatInput(extra: Partial<Parameters<typeof ChatInput>[0]> = {}) {
@@ -100,23 +100,22 @@ describe("sprint 51: chat (H33)", () => {
 });
 
 describe("sprint 51: banner y barra móvil (H31, H32)", () => {
-  it("MenuButtons draws the mount button right after the guild", () => {
+  it("SideMenu draws the mount entry right after the guild in the plus menu", () => {
     const onToggle = vi.fn();
     render(
-      <MenuButtons
+      <SideMenu
         availablePanels={["guild", "options"]}
         onOpenPanel={vi.fn()}
         mount={{ open: false, onToggle }}
+        plusMenu={{ claimable: null, onOpenWindow: vi.fn() }}
       />,
     );
-    const ids = [...document.querySelectorAll("[data-panel]")].map((b) =>
-      b.getAttribute("data-panel"),
-    );
-    expect(ids.slice(ids.indexOf("guild"), ids.indexOf("guild") + 2)).toEqual([
-      "guild",
-      "mount",
-    ]);
-    fireEvent.click(screen.getByRole("button", { name: "Montura" }));
+    fireEvent.click(screen.getByRole("button", { name: "Más funciones" }));
+    const ids = [
+      ...document.querySelectorAll('[role="menuitem"][data-panel]'),
+    ].map((b) => b.getAttribute("data-panel"));
+    expect(ids).toEqual(["friends", "guild", "jobs", "mount"]);
+    fireEvent.click(screen.getByRole("menuitem", { name: /Montura/ }));
     expect(onToggle).toHaveBeenCalled();
   });
 

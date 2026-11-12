@@ -1,0 +1,91 @@
+/* Botón redondo naranja del HUD flotante (maqueta v16b `.ob`). */
+.button {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(46 * var(--u));
+  height: calc(46 * var(--u));
+  padding: 0;
+  color: var(--c-white);
+  background: var(--c-accent);
+  border: var(--bw-2) solid var(--c-white);
+  border-radius: 50%;
+  box-shadow: 0 var(--bw-2) calc(5 * var(--u)) var(--c-shade-45);
+  cursor: pointer;
+}
+
+.button[data-size="s"] {
+  width: calc(40 * var(--u));
+  height: calc(40 * var(--u));
+  border-width: 0;
+}
+
+.button:hover:not([aria-disabled="true"]) {
+  background: var(--c-accent-strong);
+}
+
+.button:focus-visible {
+  outline: var(--bw-2) solid var(--c-white);
+  outline-offset: var(--bw-2);
+}
+
+.button[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.button[aria-pressed="true"] {
+  background: var(--c-accent-strong);
+}
+
+.icon {
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.button[data-size="s"] .icon {
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+}
+
+.key {
+  position: absolute;
+  left: calc(-6 * var(--u));
+  bottom: calc(-4 * var(--u));
+  padding: var(--bw-1) calc(4 * var(--u));
+  font-family: var(--font-ui);
+  font-size: calc(9 * var(--u));
+  font-weight: var(--fw-bold);
+  line-height: normal;
+  color: var(--c-parch-50);
+  background: var(--c-wood-900);
+  border: var(--bw-1) solid var(--c-light-35);
+  border-radius: calc(6 * var(--u));
+  pointer-events: none;
+}
+
+.count {
+  position: absolute;
+  right: calc(-5 * var(--u));
+  top: calc(-5 * var(--u));
+  display: grid;
+  place-items: center;
+  min-width: calc(19 * var(--u));
+  height: calc(19 * var(--u));
+  padding: 0 calc(4 * var(--u));
+  font-family: var(--font-ui);
+  font-size: calc(10 * var(--u));
+  font-weight: var(--fw-bold);
+  color: var(--c-white);
+  background: var(--c-hp-ring);
+  border: calc(1.5 * var(--u)) solid var(--c-white);
+  border-radius: calc(10 * var(--u));
+  pointer-events: none;
+}

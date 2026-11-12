@@ -1,0 +1,111 @@
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import { demoState } from "../../src/hud/demoData";
+import { FloatingHud } from "../../src/hud/FloatingHud";
+import { demoFloatingHud } from "../../src/hud/FloatingHud/demo";
+
+afterEach(cleanup);
+
+describe("FloatingHud", () => {
+  it("FloatingHud: mounts every piece with its data-hud attribute", () => {
+    const { container } = render(
+      <FloatingHud
+        {...demoFloatingHud(demoState())}
+        buffs={{
+          entries: [
+            {
+              guid: 1,
+              name: "Bendición",
+              iconUrl: null,
+              position: 20,
+              quantity: 1,
+            },
+          ],
+          onOpen: vi.fn(),
+        }}
+        frigostSearch={{ visible: true, onSearch: vi.fn() }}
+        mapFights={{ visible: true, onOpen: vi.fn() }}
+      />,
+    );
+    const region = screen.getByRole("region", {
+      name: "Barra de estado del personaje",
+    });
+    expect(region.getAttribute("data-state")).toBe("world");
+    expect(region.getAttribute("data-session")).toBe("demo");
+    for (const hud of [
+      "portrait",
+      "status",
+      "system",
+      "side-menu",
+      "minimap",
+    ]) {
+      expect(container.querySelector(`[data-hud="${hud}"]`)).not.toBeNull();
+    }
+    expect(container.querySelector('[data-hud="buff-bar"]')).not.toBeNull();
+    expect(screen.getByTestId("frigost-search")).toBeTruthy();
+    expect(screen.getByTestId("map-fights")).toBeTruthy();
+    // La barra rápida sigue ahí (la T3 la rediseña).
+    expect(screen.getByRole("group", { name: "Tipo de accesos" })).toBeTruthy();
+  });
+
+  it("FloatingHud: fight and empty states", () => {
+    render(<FloatingHud {...demoFloatingHud(demoState({ fighting: true }))} />);
+    expect(screen.getByRole("region").getAttribute("data-state")).toBe("fight");
+    cleanup();
+    render(
+      <FloatingHud {...demoFloatingHud(demoState({ noCharacter: true }))} />,
+    );
+    expect(screen.getByRole("region").getAttribute("data-state")).toBe("empty");
+    expect(screen.queryByText("Aldebrand")).toBeNull();
+  });
+
+  it("FloatingHud: portrait click opens the character panel", () => {
+    const props = demoFloatingHud(demoState());
+    const onOpenPanel = vi.fn();
+    render(<FloatingHud {...props} menu={{ ...props.menu, onOpenPanel }} />);
+    fireEvent.click(
+      screen.getByRole("button", { name: "Ficha del personaje" }),
+    );
+    expect(onOpenPanel).toHaveBeenCalledWith("character");
+  });
+
+  it("FloatingHud: minimap starts folded and opens from its button", () => {
+    render(<FloatingHud {...demoFloatingHud(demoState())} />);
+    expect(
+      screen.queryByLabelText("Minimapa", { selector: "[role]" }),
+    ).toBeNull();
+    const toggle = screen.getByRole("button", { name: "Minimapa" });
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    fireEvent.click(toggle);
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+    const side = document.querySelector('[data-hud="minimap"]');
+    expect(side?.querySelector("[data-session]")).not.toBeNull();
+  });
+
+  it("FloatingHud: system group and side menu actions reach the host", () => {
+    const props = demoFloatingHud(demoState());
+    const onToggleOptions = vi.fn();
+    const onToggleMute = vi.fn();
+    const onOpen = vi.fn();
+    render(
+      <FloatingHud
+        {...props}
+        system={{ ...props.system, onToggleOptions, onToggleMute }}
+        chat={{ unread: 0, onOpen }}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Opciones" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sonido" }));
+    fireEvent.click(screen.getByRole("button", { name: "Chat" }));
+    expect(onToggleOptions).toHaveBeenCalledOnce();
+    expect(onToggleMute).toHaveBeenCalledOnce();
+    expect(onOpen).toHaveBeenCalledOnce();
+  });
+});

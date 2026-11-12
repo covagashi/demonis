@@ -3,6 +3,7 @@ import { type ReactElement, useEffect, useId, useRef, useState } from "react";
 import { Tooltip } from "../../components/Tooltip";
 import { t } from "../../i18n";
 import { HudTip } from "../HudTip";
+import { HudIcon, RoundButton } from "../RoundButton";
 import styles from "./PlusMenu.module.css";
 
 /** Ventanas que el menú «+» pide abrir, por el `id` con el que se registran en `WindowManager`. */
@@ -25,58 +26,67 @@ interface PlusEntry {
     | "pointsShop"
     | "support"
     | "commands";
-  /** Icono bajo `assets-out/demonis/commands/buttons/`. */
-  icon: string;
   /** Ventana que abre; las entradas sin ventana quedan deshabilitadas. */
   window?: PlusWindowId;
   /** Clave i18n del motivo del botón deshabilitado. */
   disabledKey?: string;
 }
 
-/** Filas del menú «+», en el orden de la maqueta (sprint 27, T8). */
+/** Filas del menú «+» tras las de panel, en el orden de la maqueta (sprint 27, T8). */
 export const PLUS_ENTRIES: readonly PlusEntry[] = [
-  { id: "achievements", icon: "achievement.webp", window: "achievements" },
-  { id: "encyclopedia", icon: "bestiaire.webp", window: "encyclopedia" },
-  {
-    id: "dualClass",
-    icon: "dualclass.webp",
-    window: "dual-class",
-  },
-  { id: "league", icon: "general.webp", window: "league" },
-  { id: "pointsShop", icon: "multi.webp", window: "points-shop" },
-  { id: "support", icon: "general.webp", window: "support" },
-  {
-    id: "commands",
-    icon: "general.webp",
-    disabledKey: "hud.plus.commandsBacklog",
-  },
+  { id: "achievements", window: "achievements" },
+  { id: "encyclopedia", window: "encyclopedia" },
+  { id: "dualClass", window: "dual-class" },
+  { id: "league", window: "league" },
+  { id: "pointsShop", window: "points-shop" },
+  { id: "support", window: "support" },
+  { id: "commands", disabledKey: "hud.plus.commandsBacklog" },
 ];
+
+/**
+ * Entrada de panel que el menú «+» enseña la primera (maqueta v16b: Amigos, Gremio, Oficios,
+ * Montura y Héroes), con su tecla a la derecha.
+ */
+export interface PlusQuickEntry {
+  id: "friends" | "guild" | "jobs" | "mount" | "heroes";
+  /** Tecla que se muestra («F», «Alt+H»). */
+  keyLabel: string;
+  /** Sin efecto y atenuada (modo réplica sin Héroes, panel que aún no existe). */
+  disabled?: boolean;
+  /** Clave i18n del motivo de `disabled`. */
+  disabledKey?: string;
+  /** El panel está abierto (`aria-pressed`). */
+  pressed?: boolean;
+  onSelect: () => void;
+}
 
 export interface PlusMenuProps {
   /** `selectClaimableBadge`; `null` si no hay logros por reclamar. */
   claimable: { count: number; label: string } | null;
-  /** En combate el menú «+» se oculta, igual que en Demonis. */
+  /** En combate solo quedan las entradas de panel (`quick`); sin ellas, el menú no se pinta. */
   fighting?: boolean;
   /** Pide abrir la ventana con ese `id`. */
   onOpenWindow: (id: PlusWindowId) => void;
-  /** Base de `assets-out` (con barra final); sin ella el menú sale sin iconos. */
-  assetsBaseUrl?: string;
+  /** Entradas de panel de arriba (sprint 54, T4); ausentes = solo las ventanas. */
+  quick?: readonly PlusQuickEntry[];
 }
 
 /**
- * Menú «+» del banner (sprint 27, T8): botón redondo de 44 a la derecha de los botones de menú
- * que despliega hacia arriba una tarjeta de 220 con filas de 44 (icono de 32 y texto). Se cierra
- * al elegir una fila, con `Esc` o con un clic fuera. En combate no se pinta.
+ * Menú «+» (sprint 27, T8; sprint 54, T4): botón naranja de la columna de menú que despliega a su
+ * izquierda una tarjeta clara de 220 con Amigos, Gremio, Oficios, Montura y Héroes (con su tecla), una
+ * línea y las entradas de ventana. Se cierra al elegir una fila, con `Esc` o con un clic fuera. En
+ * combate solo muestra las entradas de panel.
  */
 export function PlusMenu({
   claimable,
   fighting = false,
   onOpenWindow,
-  assetsBaseUrl,
+  quick = [],
 }: PlusMenuProps): ReactElement | null {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const cardId = useId();
+  const hidden = fighting && quick.length === 0;
 
   useEffect(() => {
     if (!open) return;
@@ -99,59 +109,39 @@ export function PlusMenu({
   }, [open]);
 
   useEffect(() => {
-    if (fighting) setOpen(false);
-  }, [fighting]);
+    if (hidden) setOpen(false);
+  }, [hidden]);
 
-  if (fighting) return null;
-  const icon = (file: string): string | null =>
-    assetsBaseUrl === undefined
-      ? null
-      : `${assetsBaseUrl}demonis/commands/buttons/${file}`;
-  const plusIcon = icon("plus.svg");
+  if (hidden) return null;
   const label = t("hud.plus");
   return (
     <div ref={rootRef} className={styles.root} data-open={open || undefined}>
       {open && (
         <div id={cardId} className={styles.card} role="menu" aria-label={label}>
-          {PLUS_ENTRIES.map((entry) => {
-            const name = t(`hud.plus.${entry.id}`);
-            const target = entry.window;
-            const url = icon(entry.icon);
-            const badge = entry.id === "achievements" ? claimable : null;
+          {quick.map((entry) => {
+            const name = t(`hud.menu.${entry.id}`);
             const row = (
               <button
                 key={entry.id}
                 type="button"
                 role="menuitem"
                 className={styles.row}
-                aria-disabled={target === undefined || undefined}
+                aria-disabled={entry.disabled || undefined}
+                aria-keyshortcuts={entry.keyLabel}
                 data-entry={entry.id}
+                data-panel={entry.id}
+                data-pressed={entry.pressed || undefined}
                 onClick={() => {
-                  if (target === undefined) return;
+                  if (entry.disabled) return;
                   setOpen(false);
-                  onOpenWindow(target);
+                  entry.onSelect();
                 }}
               >
-                <span className={styles.rowIcon} aria-hidden="true">
-                  {url !== null && <img src={url} alt="" draggable={false} />}
-                </span>
                 <span className={styles.rowName}>{name}</span>
-                {badge !== null && (
-                  <span
-                    className={styles.badge}
-                    data-part="claimable"
-                    title={t("hud.plus.claimable", { count: badge.count })}
-                  >
-                    {badge.label}
-                  </span>
-                )}
+                <kbd className={styles.rowKey}>{entry.keyLabel}</kbd>
               </button>
             );
-            return entry.disabledKey === undefined ? (
-              <div key={entry.id} className={styles.cell}>
-                {row}
-              </div>
-            ) : (
+            return entry.disabled && entry.disabledKey !== undefined ? (
               <Tooltip
                 key={entry.id}
                 side="left"
@@ -159,31 +149,75 @@ export function PlusMenu({
               >
                 {row}
               </Tooltip>
+            ) : (
+              <div key={entry.id} className={styles.cell}>
+                {row}
+              </div>
             );
           })}
+          {!fighting && quick.length > 0 && <hr className={styles.rule} />}
+          {!fighting &&
+            PLUS_ENTRIES.map((entry) => {
+              const name = t(`hud.plus.${entry.id}`);
+              const target = entry.window;
+              const badge = entry.id === "achievements" ? claimable : null;
+              const row = (
+                <button
+                  key={entry.id}
+                  type="button"
+                  role="menuitem"
+                  className={styles.row}
+                  aria-disabled={target === undefined || undefined}
+                  data-entry={entry.id}
+                  onClick={() => {
+                    if (target === undefined) return;
+                    setOpen(false);
+                    onOpenWindow(target);
+                  }}
+                >
+                  <span className={styles.rowName}>{name}</span>
+                  {badge !== null && (
+                    <span
+                      className={styles.badge}
+                      data-part="claimable"
+                      title={t("hud.plus.claimable", { count: badge.count })}
+                    >
+                      {badge.label}
+                    </span>
+                  )}
+                </button>
+              );
+              return entry.disabledKey === undefined ? (
+                <div key={entry.id} className={styles.cell}>
+                  {row}
+                </div>
+              ) : (
+                <Tooltip
+                  key={entry.id}
+                  side="left"
+                  content={
+                    <HudTip title={name} detail={t(entry.disabledKey)} />
+                  }
+                >
+                  {row}
+                </Tooltip>
+              );
+            })}
         </div>
       )}
-      <button
-        type="button"
-        className={styles.button}
-        aria-label={label}
-        aria-haspopup="menu"
-        aria-expanded={open}
-        aria-controls={open ? cardId : undefined}
-        data-panel="plus"
-        onClick={() => setOpen((value) => !value)}
-      >
-        {plusIcon !== null ? (
-          <img src={plusIcon} alt="" draggable={false} />
-        ) : (
-          <span className={styles.fallback} aria-hidden="true">
-            +
-          </span>
-        )}
-        {claimable !== null && !open && (
-          <span className={styles.dot} data-part="claimable-dot" />
-        )}
-      </button>
+      <Tooltip disabled={open} side="left" content={<HudTip title={label} />}>
+        <RoundButton
+          aria-label={label}
+          aria-haspopup="menu"
+          aria-expanded={open}
+          aria-controls={open ? cardId : undefined}
+          data-panel="plus"
+          count={claimable === null || fighting ? null : claimable.label}
+          onClick={() => setOpen((value) => !value)}
+        >
+          <HudIcon name="plus" />
+        </RoundButton>
+      </Tooltip>
     </div>
   );
 }

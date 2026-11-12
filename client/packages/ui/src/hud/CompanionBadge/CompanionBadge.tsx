@@ -115,7 +115,7 @@ export function CompanionBadge({
       )}
       <Tooltip
         disabled={open}
-        side="top"
+        side="bottom"
         content={<HudTip title={title} detail={detail} />}
       >
         <button

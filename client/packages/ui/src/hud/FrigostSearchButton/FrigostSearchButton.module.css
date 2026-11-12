@@ -1,9 +1,6 @@
-/* Sobre el botón «+» (44 de lado, a 14 del borde y 25 por encima del banner). */
+/* En la columna de estado bajo el retrato (sprint 54): en el flujo, 40 de lado. */
 .root {
-  position: absolute;
-  right: calc(16 * var(--u));
-  top: calc(-77 * var(--u));
-  z-index: 3;
+  position: relative;
   width: calc(40 * var(--u));
   height: calc(40 * var(--u));
 }

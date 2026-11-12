@@ -28,7 +28,7 @@ export function FrigostSearchButton({
   return (
     <div className={styles.root}>
       <Tooltip
-        side="left"
+        side="right"
         content={
           <HudTip
             title={t("hud.frigost.search")}

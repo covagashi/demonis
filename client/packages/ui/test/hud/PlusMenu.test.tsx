@@ -23,19 +23,11 @@ describe("PlusMenu", () => {
 
   it("PlusMenu shows claimable badge", () => {
     const { container, rerender } = render(
-      <PlusMenu
-        claimable={{ count: 3, label: "3" }}
-        onOpenWindow={vi.fn()}
-        assetsBaseUrl="dca://assets/"
-      />,
+      <PlusMenu claimable={{ count: 3, label: "3" }} onOpenWindow={vi.fn()} />,
     );
-    // Cerrado: punto rojo sobre el botón «+».
-    expect(
-      container.querySelector('[data-part="claimable-dot"]'),
-    ).not.toBeNull();
-    const plusImg = container.querySelector("button img");
-    expect(plusImg?.getAttribute("src")).toBe(
-      "dca://assets/demonis/commands/buttons/plus.svg",
+    // Contador rojo sobre el botón «+» (maqueta v16b).
+    expect(container.querySelector('[data-part="count"]')?.textContent).toBe(
+      "3",
     );
 
     openMenu();
@@ -52,17 +44,14 @@ describe("PlusMenu", () => {
     const badge = rows[0]?.querySelector('[data-part="claimable"]');
     expect(badge?.textContent).toBe("3");
     expect(badge?.getAttribute("title")).toBe("3 logros por reclamar");
-    expect(rows[0]?.querySelector("img")?.getAttribute("src")).toBe(
-      "dca://assets/demonis/commands/buttons/achievement.webp",
-    );
 
     // Sin reclamables no hay insignia ni punto.
     rerender(<PlusMenu claimable={null} onOpenWindow={vi.fn()} />);
     expect(container.querySelector('[data-part="claimable"]')).toBeNull();
-    expect(container.querySelector('[data-part="claimable-dot"]')).toBeNull();
+    expect(container.querySelector('[data-part="count"]')).toBeNull();
   });
 
-  it("PlusMenu hidden in fight", () => {
+  it("PlusMenu hidden in fight without panel entries", () => {
     const { container, rerender } = render(
       <PlusMenu claimable={null} onOpenWindow={vi.fn()} />,
     );
@@ -116,5 +105,53 @@ describe("PlusMenu", () => {
     // Esc cierra la tarjeta.
     fireEvent.keyDown(document, { key: "Escape" });
     expect(screen.queryByRole("menu")).toBeNull();
+  });
+
+  it("PlusMenu: panel entries come first with their key and survive the fight", () => {
+    const onSelect = vi.fn();
+    const quick = [
+      { id: "friends" as const, keyLabel: "F", onSelect },
+      { id: "guild" as const, keyLabel: "G", onSelect },
+      { id: "jobs" as const, keyLabel: "J", onSelect },
+      { id: "mount" as const, keyLabel: "D", onSelect },
+      { id: "heroes" as const, keyLabel: "Alt+H", onSelect },
+    ];
+    const { rerender } = render(
+      <PlusMenu
+        claimable={{ count: 2, label: "2" }}
+        onOpenWindow={vi.fn()}
+        quick={quick}
+      />,
+    );
+    openMenu();
+    expect(screen.getAllByRole("menuitem").map((r) => r.textContent)).toEqual([
+      "AmigosF",
+      "GremioG",
+      "OficiosJ",
+      "MonturaD",
+      "HéroesAlt+H",
+      "Logros2",
+      "Enciclopedia",
+      "Doble clase",
+      "Kolizeum",
+      "Tienda",
+      "Apoyar",
+      "Comandos",
+    ]);
+    fireEvent.click(screen.getByRole("menuitem", { name: /Oficios/ }));
+    expect(onSelect).toHaveBeenCalledOnce();
+    expect(screen.queryByRole("menu")).toBeNull();
+
+    // En pelea quedan los paneles y se van las ventanas.
+    rerender(
+      <PlusMenu
+        claimable={{ count: 2, label: "2" }}
+        fighting
+        onOpenWindow={vi.fn()}
+        quick={quick}
+      />,
+    );
+    openMenu();
+    expect(screen.getAllByRole("menuitem")).toHaveLength(5);
   });
 });
