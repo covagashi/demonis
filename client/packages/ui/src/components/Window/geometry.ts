@@ -1,4 +1,9 @@
-import { CANVAS_HEIGHT, CANVAS_WIDTH } from "../../scale";
+import { getStageSize } from "../../scale";
+
+/*
+ * El lienzo por defecto es el vigente (`getStageSize`): 1280×800 en el PC y el del modo en la
+ * tableta y el móvil (sprint 55, T1).
+ */
 
 /** Alto de la cabecera de la ventana (maqueta v9, `.gw-h`). */
 export const WINDOW_HEADER_HEIGHT = 38;
@@ -17,10 +22,7 @@ export interface Point {
 export function clampWindowPosition(
   pos: Point,
   width: number,
-  canvas: { width: number; height: number } = {
-    width: CANVAS_WIDTH,
-    height: CANVAS_HEIGHT,
-  },
+  canvas: { width: number; height: number } = getStageSize(),
 ): Point {
   const minX = WINDOW_MIN_VISIBLE - width;
   const maxX = canvas.width - WINDOW_MIN_VISIBLE;
@@ -35,10 +37,7 @@ export function clampWindowPosition(
 export function centeredPosition(
   width: number,
   height: number,
-  canvas: { width: number; height: number } = {
-    width: CANVAS_WIDTH,
-    height: CANVAS_HEIGHT,
-  },
+  canvas: { width: number; height: number } = getStageSize(),
 ): Point {
   return {
     x: Math.round((canvas.width - width) / 2),
@@ -63,10 +62,7 @@ export function fitWindowPosition(
   pos: Point,
   width: number,
   height = 0,
-  canvas: { width: number; height: number } = {
-    width: CANVAS_WIDTH,
-    height: CANVAS_HEIGHT,
-  },
+  canvas: { width: number; height: number } = getStageSize(),
 ): Point {
   const maxX = Math.max(0, canvas.width - HUD_SAFE_RIGHT - width);
   const maxY = Math.max(0, canvas.height - HUD_SAFE_BOTTOM - height);
@@ -84,10 +80,7 @@ export function dragWindowPosition(
   pos: Point,
   width: number,
   height = 0,
-  canvas: { width: number; height: number } = {
-    width: CANVAS_WIDTH,
-    height: CANVAS_HEIGHT,
-  },
+  canvas: { width: number; height: number } = getStageSize(),
 ): Point {
   const minX = WINDOW_MIN_VISIBLE - width;
   const maxX = Math.max(minX, canvas.width - HUD_SAFE_RIGHT - width);

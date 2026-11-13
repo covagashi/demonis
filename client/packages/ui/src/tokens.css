@@ -10,6 +10,29 @@
   /* Escala: lienzo lógico de 1280x800; scale.ts reescribe --ui-scale en documentElement. */
   --ui-scale: 1;
   --u: calc(var(--ui-scale) * 1px);
+  /* Lienzo lógico (sprint 55, T1): 1280x800 en el PC; scale.ts lo cambia en tableta y móvil. */
+  --stage-w: 1280;
+  --stage-h: 800;
+  /*
+   * Márgenes seguros del móvil (isla, esquinas redondeadas, barra de inicio) en px CSS; necesitan
+   * `viewport-fit=cover` en index.html. Las pruebas los simulan reescribiendo estas variables.
+   */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  /*
+   * Bordes del HUD del móvil (maqueta v17 `.safe`): 3 dentro de la zona segura (59 + 3 = 62 en un
+   * iPhone en horizontal; abajo, justo encima de la barra de inicio), y nunca menos de 12 (8 arriba
+   * y abajo) sin isla ni esquinas.
+   */
+  --phone-left: max(calc(12 * var(--u)), calc(var(--safe-left) + 3 * var(--u)));
+  --phone-right: max(
+    calc(12 * var(--u)),
+    calc(var(--safe-right) + 3 * var(--u))
+  );
+  --phone-top: max(calc(8 * var(--u)), var(--safe-top));
+  --phone-bottom: max(calc(8 * var(--u)), var(--safe-bottom));
 
   /* Madera */
   --c-wood-950: #282620;

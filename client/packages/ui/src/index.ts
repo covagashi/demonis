@@ -64,6 +64,17 @@ export {
   Window,
   WindowManager,
 } from "./components/Window";
+export type { DeviceMode, DeviceSetting, DeviceState } from "./device";
+export {
+  detectDevice,
+  getDevice,
+  isTouchDevice,
+  needsRotation,
+  resolveDevice,
+  TABLET_MIN_SHORT_SIDE,
+  useDevice,
+  useDeviceMode,
+} from "./device";
 export type {
   DuelDialogProps,
   FightChallengeInfo,
@@ -186,6 +197,7 @@ export type {
   MovableBarPlace,
   MovableBarProps,
   PanelId,
+  PhoneMenuEntry,
   PlusMenuProps,
   PlusQuickEntry,
   PlusWindowId,
@@ -235,6 +247,7 @@ export {
   QUICK_ITEM_DRAG_TYPE,
   QUICK_SET_DRAG_TYPE,
   QuickBar,
+  RotateNotice,
   SideMenu,
   SPELL_DRAG_TYPE,
   StatusColumn,
@@ -460,12 +473,16 @@ export type { AutopilotResult, WorldMapWindowProps } from "./panels/worldMap";
 export { WorldMapWindow } from "./panels/worldMap";
 export type { ZaapWindowProps } from "./panels/zaap";
 export { ZaapWindow } from "./panels/zaap";
+export type { StageLayout } from "./scale";
 export {
   CANVAS_HEIGHT,
   CANVAS_WIDTH,
+  computeStageLayout,
   computeUiScale,
+  getStageSize,
   MAX_UI_SCALE,
   MIN_UI_SCALE,
+  PHONE_CANVAS_HEIGHT,
   resolveUiScale,
   setUiScale,
   startUiScale,
