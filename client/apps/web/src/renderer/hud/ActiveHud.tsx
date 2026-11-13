@@ -95,6 +95,7 @@ import {
   useFullscreen,
 } from "../shell/fullscreen";
 import { censorLines, useCensor } from "./censor";
+import { withDeferredSession } from "./deferredSession";
 import { mergeChatLines, recordFightLog, useFightLog } from "./fightLog";
 import { setMapFlag, useMapFlag } from "./flagStore";
 import { itemName, itemTypeName, spellBarInfo } from "./langLookup";
@@ -110,8 +111,6 @@ function companionBlockedKey(state: SessionState): string | null {
   }
   return null;
 }
-
-const selectState = (s: SessionState | null): SessionState | null => s;
 
 /** Pone el foco en la entrada del chat abierto. */
 function focusChatInput(): void {
@@ -214,15 +213,16 @@ export function useHudEscape(): void {
 const LINKABLE_ITEMS_MAX = 40;
 
 /** Zona y coordenadas arriba a la izquierda y chat abajo a la izquierda, sobre el mundo. */
-export function ActiveHudLeft({
+function ActiveHudLeftBody({
   lang,
   assetsBaseUrl,
+  state,
 }: {
   lang: LangData;
   /** Base de `assets-out` para los iconos de las caritas (sprint 51). */
   assetsBaseUrl?: string;
+  state: SessionState | null;
 }): ReactElement | null {
-  const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   // Sprint 55 (T1): en el móvil el registro suelto enseña 3 líneas (maqueta v17 `.p-log`).
   const deviceMode = useDeviceMode();
@@ -406,6 +406,8 @@ export function ActiveHudLeft({
   );
 }
 
+export const ActiveHudLeft = withDeferredSession(ActiveHudLeftBody);
+
 // Pestaña y página de la barra por sesión: cambiar de héroe no arrastra la vista del anterior. La
 // comparten la barra del banner y la barra móvil (sprint 51: la misma pestaña, `Banner.as:3624`).
 let barViews: Readonly<Record<string, BarView>> = {};
@@ -535,18 +537,19 @@ function useQuickBarBase(
  * HUD flotante (sprint 54, T2 y T4): retrato con medallas y ficha rápida, bonificaciones, grupo de
  * sistema, columna de botones con el menú «+», minimapa plegado y accesos rápidos.
  */
-export function ActiveBanner({
+function ActiveBannerBody({
   lang,
   now = Date.now,
   assetsBaseUrl,
+  state,
 }: {
   lang: LangData;
   /** Base de `assets-out` para los iconos del menú «+» (sprint 27, T8). */
   assetsBaseUrl?: string;
   /** Reloj de la sesión (`Clock.now`): regeneración de vida. */
   now?: () => number;
+  state: SessionState | null;
 }): ReactElement | null {
-  const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   const heroesPanel = useHeroesPanel();
   const mountOpen = useMountWindowOpen();
@@ -851,6 +854,8 @@ export function ActiveBanner({
   );
 }
 
+export const ActiveBanner = withDeferredSession(ActiveBannerBody);
+
 /**
  * Fila «Combate» del menú del móvil (sprint 55, T1): las mismas acciones que la fila de «Abandonar»
  * del PC (`FightOptionsButton`, `LeaveButton`): abandonar (con su confirmación), modo táctico,
@@ -951,16 +956,17 @@ function cleanPlace(v: unknown): MovableBarPlace | null {
  * posición y el plegado se guardan por personaje en `ui.movableBar`. En pelea sigue visible
  * (`Banner.as:2490-2493`). `movableSlot1`..`16` (`MOVABLEBAR_SH0`..`15`) activan sus huecos.
  */
-export function ActiveMovableBar({
+function ActiveMovableBarBody({
   lang,
   now = Date.now,
   assetsBaseUrl,
+  state,
 }: {
   lang: LangData;
   assetsBaseUrl?: string;
   now?: () => number;
+  state: SessionState | null;
 }): ReactElement | null {
-  const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   const shown = useSetting("display.movableBar");
   const size = useSetting("display.movableBarSize");
@@ -1072,6 +1078,8 @@ export function ActiveMovableBar({
     />
   );
 }
+
+export const ActiveMovableBar = withDeferredSession(ActiveMovableBarBody);
 
 /**
  * Objetos de bonificación para la columna de estado del HUD (sprint 53, H76; `Buff.as`):

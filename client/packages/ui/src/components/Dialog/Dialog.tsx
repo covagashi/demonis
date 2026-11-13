@@ -87,6 +87,12 @@ export function Dialog({
       { context: "dialog" },
     );
   }, [open, acceptOnEnter]);
+  // Sprint 56: el HUD de combate tiene diálogos cerrados (abandonar, opciones) que se volvían a
+  // pintar con cada estado. Hasta la primera apertura no se monta el `Root` de Base UI; después se
+  // queda montado para la animación de cierre.
+  const opened = useRef(false);
+  if (open) opened.current = true;
+  if (!opened.current) return <></>;
   const size: CSSProperties = {};
   if (width !== undefined) size.width = `calc(${width} * var(--u))`;
   if (minHeight !== undefined) size.minHeight = `calc(${minHeight} * var(--u))`;

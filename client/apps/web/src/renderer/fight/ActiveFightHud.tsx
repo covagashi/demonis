@@ -32,6 +32,7 @@ import {
   useMemo,
   useRef,
 } from "react";
+import { withDeferredSession } from "../hud/deferredSession";
 
 import { pushFightNotice } from "../hud/fightLog";
 import { fightReasonText } from "../world/WorldInput";
@@ -48,14 +49,13 @@ import { fightCommands, useFightUi } from "./fightUi";
 import { forgetRound, observeRound } from "./roundCounter";
 import { resetTacticMode } from "./tacticStore";
 
-const selectState = (s: SessionState | null): SessionState | null => s;
-
 /** HUD de pelea de la sesión activa, para el hueco `hud-fight` de `GameLayout`. */
-export function ActiveFightHud({
+function ActiveFightHudBody({
   lang,
   assetsBaseUrl,
   now = Date.now,
   options,
+  state,
 }: {
   lang: LangData;
   assetsBaseUrl: string;
@@ -63,8 +63,8 @@ export function ActiveFightHud({
   now?: () => number;
   /** Botón de opciones de pelea (T6). */
   options?: ReactNode;
+  state: SessionState | null;
 }): ReactElement | null {
-  const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   const ui = useFightUi();
   const center = useCenterText(state);
@@ -262,3 +262,5 @@ export function ActiveFightHud({
     />
   );
 }
+
+export const ActiveFightHud = withDeferredSession(ActiveFightHudBody);

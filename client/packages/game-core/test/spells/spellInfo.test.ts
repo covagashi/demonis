@@ -208,4 +208,30 @@ describe("spellInfo", () => {
     expect(spellName(lang, 21001)).toBe("Explobombe");
     expect(spellName(LANG, 21001)).toBe("hechizo 21001");
   });
+
+  // Sprint 56 (T2): la barra de hechizos pide el nombre en cada estado nuevo; formatear los efectos
+  // de los seis grados solo para eso se llevaba el 9 % de la CPU del combate.
+  it("spellName resolves the same name without formatting effects", () => {
+    let effectReads = 0;
+    const counting = (lang: LangData): LangData =>
+      Object.defineProperty({ ...lang }, "effects", {
+        get: () => {
+          effectReads += 1;
+          return LANG.effects;
+        },
+        enumerable: true,
+      });
+    const both = withGladiatroolSpells(
+      withModernSpells(LANG, MODERN),
+      parseGladiatroolSpells(GLADIA),
+    );
+    const lang = counting(both);
+    expect(spellName(lang, 161)).toBe("Flecha mágica");
+    expect(spellName(lang, 21001)).toBe("Explobombe");
+    expect(spellName(lang, 30000)).toBe("Bénédiction Osamodas");
+    expect(spellName(lang, 99999)).toBe("hechizo 99999");
+    const unnamed = counting({ spells: { S: { "7": { n: "" } } } });
+    expect(spellName(unnamed, 7)).toBe("hechizo 7");
+    expect(effectReads).toBe(0);
+  });
 });

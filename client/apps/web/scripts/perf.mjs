@@ -4,7 +4,7 @@
 //
 //   node apps/web/scripts/perf.mjs --target http://127.0.0.1:8099 --quality low|medium|high
 //     [--cpu 4] [--gpu hardware|software] [--seconds 10] [--account dctest1] [--shots <dir>]
-//     [--device "iPhone 14 landscape"] [--full]
+//     [--device "iPhone 14 landscape"] [--full] [--profile combate.cpuprofile] [--react]
 //
 // `--gpu hardware` pide a Chromium sin ventana la GPU por Vulkan; `software` deja SwiftShader
 // (lo que ve un equipo sin aceleración). Necesita el servidor de `server/` y el build web servido
@@ -13,7 +13,11 @@
 // `--device` (sprint 55, T8) emula un móvil con su descriptor de Playwright (pantalla, táctil, escala
 // de píxeles y agente de usuario) en Chromium; `--full` le da el lienzo entero del iPhone a pantalla
 // completa (844×390) en lugar del de Safari con sus barras.
-import { mkdirSync } from "node:fs";
+//
+// Sprint 56 (T1): `--profile` guarda el perfil de CPU del combate (`Profiler` de CDP; se abre en las
+// DevTools de Chromium) y `--react` cuenta los commits de React del combate y los componentes que
+// se renderizan en ellos, por el gancho de DevTools (sin extensión).
+import { mkdirSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 
 import * as pw from "@playwright/test";
@@ -30,6 +34,8 @@ const { values } = parseArgs({
     shots: { type: "string" },
     device: { type: "string" },
     full: { type: "boolean", default: false },
+    profile: { type: "string" },
+    react: { type: "boolean", default: false },
   },
 });
 
@@ -102,6 +108,45 @@ await context.addInitScript((p) => {
     }),
   );
 }, preset);
+if (values.react) {
+  // Gancho mínimo de DevTools: React avisa de cada commit. Un fiber se renderizó en este commit si
+  // tiene la marca `PerformedWork` (1) y no es el mismo objeto del commit anterior (los subárboles
+  // que React se salta conservan la marca de su último render).
+  await context.addInitScript(() => {
+    const rc = { on: false, commits: 0, by: {} };
+    window.__perfReact = rc;
+    let prev = new WeakSet();
+    const walk = (fiber, seen) => {
+      for (let n = fiber; n !== null; n = n.sibling) {
+        seen.add(n);
+        if (
+          rc.on &&
+          (n.flags & 1) !== 0 &&
+          !prev.has(n) &&
+          typeof n.type === "function"
+        ) {
+          const name = n.type.displayName || n.type.name || "?";
+          rc.by[name] = (rc.by[name] ?? 0) + 1;
+        }
+        if (n.child !== null) walk(n.child, seen);
+      }
+    };
+    window.__REACT_DEVTOOLS_GLOBAL_HOOK__ = {
+      supportsFiber: true,
+      renderers: new Map(),
+      inject: () => 1,
+      onCommitFiberRoot: (_id, root) => {
+        const seen = new WeakSet();
+        if (rc.on) rc.commits += 1;
+        walk(root.current.child, seen);
+        prev = seen;
+      },
+      onCommitFiberUnmount: () => {},
+      onPostCommitFiberRoot: () => {},
+      checkDCE: () => {},
+    };
+  });
+}
 const page = await context.newPage();
 const cdp = await context.newCDPSession(page);
 
@@ -295,7 +340,33 @@ try {
       await act({ type: "passTurn" });
     }
   };
+  if (values.profile !== undefined) {
+    await cdp.send("Profiler.enable");
+    await cdp.send("Profiler.start");
+  }
+  if (values.react)
+    await page.evaluate(() => {
+      window.__perfReact.on = true;
+    });
   await measure("combate", () => turn(false));
+  if (values.react) {
+    const rc = await page.evaluate(() => {
+      const r = window.__perfReact;
+      r.on = false;
+      return {
+        commits: r.commits,
+        by: Object.entries(r.by)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 25),
+      };
+    });
+    log("react", JSON.stringify(rc));
+  }
+  if (values.profile !== undefined) {
+    const { profile } = await cdp.send("Profiler.stop");
+    writeFileSync(values.profile, JSON.stringify(profile));
+    log("perfil", values.profile);
+  }
   await poll(
     async () => {
       await turn(true);

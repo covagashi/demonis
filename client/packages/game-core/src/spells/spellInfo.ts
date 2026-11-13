@@ -199,10 +199,61 @@ export function spellLevelRow(
 }
 
 /**
+ * Solo el nombre, con el mismo orden que `spellInfo` (lang, catálogo moderno, Gladiatrool) y sin
+ * formatear los efectos de los grados (sprint 56: la barra de hechizos lo pide en cada estado).
+ * `null` si el id no está en ninguno o su nombre está vacío.
+ */
+export function spellNameOf(
+  id: number,
+  lang: LangData,
+  modern: ModernSpellCatalog | null,
+): string | null {
+  const fromLang = langEntry(lang, id);
+  const modernSpell = modern?.spells[String(id)];
+  const entry =
+    fromLang ?? (modernSpell === undefined ? gladiaEntry(lang, id) : null);
+  const name =
+    entry !== null ? (str(entry.n) ?? `Hechizo ${id}`) : modernSpell?.name;
+  return name === undefined || name === "" ? null : name;
+}
+
+/**
  * Nombre, icono, descripción y grados de un hechizo: de `lang.spells` o, si no está, del catálogo
  * moderno; un id que no está en ninguno devuelve «Hechizo <id>» sin icono ni grados.
  */
 export function spellInfo(
+  id: number,
+  lang: LangData,
+  modern: ModernSpellCatalog | null,
+): SpellInfo {
+  // Sprint 56: el lang y el catálogo no cambian, así que la ficha se calcula una vez por id (la
+  // barra de hechizos la pedía por casilla en cada estado y formateaba los efectos cada vez).
+  let byCatalog = SPELL_INFO_CACHE.get(lang);
+  if (byCatalog === undefined) {
+    byCatalog = new WeakMap();
+    SPELL_INFO_CACHE.set(lang, byCatalog);
+  }
+  const catalogKey = modern ?? NO_CATALOG;
+  let byId = byCatalog.get(catalogKey);
+  if (byId === undefined) {
+    byId = new Map();
+    byCatalog.set(catalogKey, byId);
+  }
+  let info = byId.get(id);
+  if (info === undefined) {
+    info = Object.freeze(resolveSpellInfo(id, lang, modern));
+    byId.set(id, info);
+  }
+  return info;
+}
+
+const NO_CATALOG = {};
+const SPELL_INFO_CACHE = new WeakMap<
+  LangData,
+  WeakMap<object, Map<number, SpellInfo>>
+>();
+
+function resolveSpellInfo(
   id: number,
   lang: LangData,
   modern: ModernSpellCatalog | null,
