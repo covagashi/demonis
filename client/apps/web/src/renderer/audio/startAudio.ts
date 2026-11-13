@@ -145,7 +145,18 @@ export function useAudioManager(): AudioManager | null {
 }
 
 /** Gestos que el navegador cuenta como activación del usuario. */
-const UNLOCK_EVENTS = ["pointerdown", "keydown"] as const;
+const UNLOCK_EVENTS = ["pointerdown", "touchend", "keydown"] as const;
+
+/**
+ * Sprint 55, T7: Safari de iOS no cuenta `pointerdown` táctil como activación para el
+ * `AudioContext`; sí el `touchend`. Un `pointerdown` de dedo se salta y espera al `touchend`.
+ */
+export function isUnlockGesture(event: Event): boolean {
+  return !(
+    event.type === "pointerdown" &&
+    (event as PointerEvent).pointerType === "touch"
+  );
+}
 
 export interface RunningAudio {
   manager: AudioManager;
@@ -216,7 +227,8 @@ export async function startAudio(
   win.addEventListener("blur", onBlur);
   // Sprint 39, T2: en el navegador el audio arranca con el primer clic o tecla (política de
   // reproducción automática). Basta uno: después la página ya tiene activación del usuario.
-  const unlock = (): void => {
+  const unlock = (event: Event): void => {
+    if (!isUnlockGesture(event)) return;
     manager.unlock();
     for (const type of UNLOCK_EVENTS)
       win.removeEventListener(type, unlock, true);

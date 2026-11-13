@@ -8,6 +8,7 @@ import { LoginScreen } from "../screens/LoginScreen";
 import { NicknameScreen } from "../screens/NicknameScreen";
 import { QueueScreen } from "../screens/QueueScreen";
 import { ServerSelectScreen } from "../screens/ServerSelectScreen";
+import { useFullscreenOnEnter } from "./fullscreen";
 import { GameLayout } from "./GameLayout";
 
 export type ScreenId =
@@ -76,6 +77,8 @@ export function PhaseRouter({
 }: PhaseRouterProps): ReactElement {
   const screen = useActiveSession(screenFor);
   const phase = useActiveSession((s) => s?.phase ?? "idle");
+  // Sprint 55, T7: en táctiles, el primer toque tras entrar al mundo pasa a pantalla completa.
+  useFullscreenOnEnter(screen === "game");
   // Sesión que se ve (sprint 19): cambia con el héroe activo; con Héroes apagado es `h1`.
   const sessionId = useActiveSession((s) => s?.sessionId ?? "");
   // Cada sesión tiene sus propias pantallas previas: al cambiar de héroe se montan de nuevo.

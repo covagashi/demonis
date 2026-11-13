@@ -88,6 +88,26 @@ describe("startAudio", () => {
     run?.stop();
   });
 
+  it("un pointerdown de dedo espera al touchend (Safari de iOS) y desbloquea una vez", async () => {
+    const fake = fakeManager();
+    const run = await startAudio({
+      assetsBaseUrl: "dca://assets/",
+      registry,
+      heroes: null,
+      loadIndex: async () => ({}) as AudioIndex,
+      createManager: () => fake.manager,
+    });
+    const touchDown = new Event("pointerdown");
+    Object.defineProperty(touchDown, "pointerType", { value: "touch" });
+    window.dispatchEvent(touchDown);
+    expect(fake.unlocks.count).toBe(0);
+    window.dispatchEvent(new Event("touchend"));
+    expect(fake.unlocks.count).toBe(1);
+    window.dispatchEvent(new Event("touchend"));
+    expect(fake.unlocks.count).toBe(1);
+    run?.stop();
+  });
+
   it("window focus and blur reach setFocused", async () => {
     const fake = fakeManager();
     const run = await startAudio({
