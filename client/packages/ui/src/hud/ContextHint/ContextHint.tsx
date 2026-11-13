@@ -1,6 +1,7 @@
 import type { ContextHintData } from "@dc/game-core";
 import type { CSSProperties, ReactElement } from "react";
 
+import { isTouchDevice, useDeviceMode } from "../../device";
 import { t } from "../../i18n";
 import styles from "./ContextHint.module.css";
 
@@ -113,6 +114,8 @@ export function ContextHint({
   arrowShift = 0,
 }: ContextHintProps): ReactElement {
   const { title, details, actions } = view(data);
+  // Sprint 55 (T1): sin ratón, «Toca» y «Mantén pulsado» en lugar de «Clic» y «Clic der.».
+  const touch = isTouchDevice(useDeviceMode());
   return (
     <div
       className={styles.hint}
@@ -141,11 +144,9 @@ export function ContextHint({
           >
             {action.key === "key"
               ? (action.keyLabel ?? "")
-              : t(
-                  action.key === "click"
-                    ? "hud.hint.click"
-                    : "hud.hint.altClick",
-                )}
+              : action.key === "click"
+                ? t(touch ? "hud.hint.tap" : "hud.hint.click")
+                : t(touch ? "hud.hint.hold" : "hud.hint.altClick")}
           </kbd>
           <span>{action.label}</span>
         </div>

@@ -7,3 +7,8 @@
   flex-direction: column;
   gap: calc(12 * var(--u));
 }
+
+/* Tableta (sprint 55, maqueta v17 `.touch .col`): botones de 52 bajo el grupo de sistema de 48. */
+:global(:root[data-device="tablet"]) .column {
+  top: calc(84 * var(--u));
+}

@@ -2,6 +2,7 @@ import { type ReactElement, useState } from "react";
 
 import { Dialog } from "../../components/Dialog";
 import { Tooltip } from "../../components/Tooltip";
+import { isTouchDevice, useDeviceMode } from "../../device";
 import { t } from "../../i18n";
 import { HudTip } from "../HudTip";
 import { HudIcon, RoundButton } from "../RoundButton";
@@ -27,6 +28,8 @@ export function SystemButtons({
   onToggleMute,
   onExit,
 }: SystemButtonsProps): ReactElement {
+  // Sprint 55 (T1): sin ratón no hay «pasar por encima»; los nombres no salen al tocar.
+  const touch = isTouchDevice(useDeviceMode());
   const [askExit, setAskExit] = useState(false);
   return (
     <div
@@ -36,6 +39,7 @@ export function SystemButtons({
       data-hud="system"
     >
       <Tooltip
+        disabled={touch}
         side="bottom"
         content={
           <HudTip
@@ -55,6 +59,7 @@ export function SystemButtons({
         </RoundButton>
       </Tooltip>
       <Tooltip
+        disabled={touch}
         side="bottom"
         content={
           <HudTip
@@ -78,6 +83,7 @@ export function SystemButtons({
       {onExit !== undefined && (
         <>
           <Tooltip
+            disabled={touch}
             side="bottom"
             content={<HudTip title={t("hud.system.exit")} />}
           >

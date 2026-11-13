@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 
 import { Tooltip } from "../../components/Tooltip";
+import { isTouchDevice, useDeviceMode } from "../../device";
 import { t } from "../../i18n";
 import { HudTip } from "../HudTip";
 import { PlusMenu, type PlusMenuProps, type PlusQuickEntry } from "../PlusMenu";
@@ -107,6 +108,8 @@ export function SideMenu({
   plusMenu,
   fighting = false,
 }: SideMenuProps): ReactElement {
+  // Sprint 55 (T1): sin ratón no hay «pasar por encima»; los nombres no salen al tocar.
+  const touch = isTouchDevice(useDeviceMode());
   const quick: PlusQuickEntry[] = [];
   for (const id of QUICK) {
     if (id === "mount") {
@@ -153,6 +156,7 @@ export function SideMenu({
         return (
           <Tooltip
             key={id}
+            disabled={touch}
             side="left"
             content={
               <HudTip
@@ -185,6 +189,7 @@ export function SideMenu({
       })}
       {chat !== undefined && (
         <Tooltip
+          disabled={touch}
           side="left"
           content={
             <HudTip

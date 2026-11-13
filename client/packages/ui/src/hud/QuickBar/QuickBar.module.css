@@ -272,3 +272,95 @@
 .bar[data-layout="column"] .slots {
   flex-direction: column;
 }
+
+/*
+ * Móvil (sprint 55, T1; maqueta v17 `.p-qb`): barra de 56 dentro de los márgenes seguros, casillas
+ * de 44 en una fila que se desliza de lado sin barra de desplazamiento y un primer botón que
+ * cambia Hechizos / Objetos. En pelea deja sitio al botón de turno (88 más a la derecha).
+ */
+.bar[data-compact] {
+  left: var(--phone-left);
+  right: var(--phone-right);
+  bottom: var(--phone-bottom);
+  height: calc(56 * var(--u));
+  gap: calc(6 * var(--u));
+  padding: 0 calc(6 * var(--u));
+}
+
+.bar[data-compact][data-mode="fight"] {
+  right: calc(var(--phone-right) + 88 * var(--u));
+}
+
+.bar[data-compact] .slot,
+.bar[data-compact] .hidden {
+  width: calc(44 * var(--u));
+  height: calc(44 * var(--u));
+}
+
+.toggle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: calc(44 * var(--u));
+  height: calc(44 * var(--u));
+  padding: 0;
+  color: var(--c-white);
+  background: var(--crystal-shine), var(--c-crystal-tint);
+  -webkit-backdrop-filter: var(--crystal-filter);
+  backdrop-filter: var(--crystal-filter);
+  border: var(--bw-1) solid var(--c-crystal-line);
+  border-radius: calc(12 * var(--u));
+  box-shadow: var(--shadow-crystal);
+  cursor: pointer;
+}
+
+.toggle[aria-disabled="true"] {
+  cursor: default;
+}
+
+.toggleIcon {
+  width: calc(22 * var(--u));
+  height: calc(22 * var(--u));
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: var(--shadow-crystal-icon);
+}
+
+.scroller {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: calc(6 * var(--u));
+  min-width: 0;
+  height: 100%;
+  padding: 0 calc(2 * var(--u));
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: pan-x;
+  -webkit-mask-image: linear-gradient(90deg, var(--c-black) 88%, transparent);
+  mask-image: linear-gradient(90deg, var(--c-black) 88%, transparent);
+}
+
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.pageToggle {
+  flex: none;
+  width: calc(44 * var(--u));
+  height: calc(44 * var(--u));
+  padding: 0;
+  font: inherit;
+  font-size: calc(13 * var(--u));
+  font-weight: var(--fw-bold);
+  color: var(--c-parch-200);
+  background: transparent;
+  border: var(--bw-1) solid var(--c-hud-line);
+  border-radius: calc(10 * var(--u));
+  cursor: pointer;
+}

@@ -17,6 +17,7 @@ import {
 } from "react";
 import { ITEM_DRAG_TYPE } from "../../components/ItemSlot";
 import { Tooltip } from "../../components/Tooltip";
+import { isTouchDevice, useDeviceMode } from "../../device";
 import { formatNumber } from "../../format";
 import { t } from "../../i18n";
 import { HudTip } from "../HudTip";
@@ -308,6 +309,10 @@ export function QuickBar({
   className,
 }: QuickBarProps): ReactElement {
   const banner = layout === "banner";
+  // Sprint 55 (T1): en el móvil, la barra compacta; sin ratón, sin teclas ni nombres al pasar por encima.
+  const device = useDeviceMode();
+  const touch = isTouchDevice(device);
+  const compact = banner && device === "phone";
   const fight = mode === "fight";
   const tab: QuickBarTab = fight ? "spells" : tabProp;
   const barRef = useRef<HTMLDivElement>(null);
@@ -431,7 +436,7 @@ export function QuickBar({
 
   const renderSlot = (slot: QuickBarSlot, index: number): ReactElement => {
     const { position, content } = slot;
-    const hotkey = banner ? (slotKeys?.[index] ?? null) : null;
+    const hotkey = banner && !touch ? (slotKeys?.[index] ?? null) : null;
     const hotkeyBadge =
       hotkey === null ? null : (
         <span className={styles.hotkey} data-part="hotkey" aria-hidden="true">
@@ -495,6 +500,7 @@ export function QuickBar({
       return (
         <Tooltip
           key={position}
+          disabled={touch}
           content={
             <HudTip
               title={name}
@@ -580,6 +586,7 @@ export function QuickBar({
     return (
       <Tooltip
         key={position}
+        disabled={touch}
         content={
           <HudTip
             title={name}
@@ -635,6 +642,46 @@ export function QuickBar({
     shown = slots.slice(0, Math.max(min, last + 1));
   }
 
+  const weaponButton =
+    banner && fight && weapon !== undefined ? (
+      <Tooltip
+        disabled={touch}
+        content={
+          <HudTip
+            title={t("fight.controls.weapon")}
+            detail={t("fight.controls.weaponHint")}
+          />
+        }
+      >
+        <button
+          type="button"
+          className={styles.slot}
+          data-weapon="true"
+          data-selected={weapon.active || undefined}
+          aria-label={t("fight.controls.weapon")}
+          aria-pressed={weapon.active}
+          aria-disabled={!weapon.myTurn || undefined}
+          onClick={() => {
+            if (weapon.myTurn) weapon.onActivate();
+          }}
+        >
+          {weapon.icon === undefined || weapon.icon === null ? (
+            <svg
+              className={styles.weaponGlyph}
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="M14 4l6 0 0 6-9 9-3-3z" />
+              <path d="M5 15l4 4M3 21l3-3" />
+            </svg>
+          ) : (
+            <SlotIcon icon={weapon.icon} name={t("fight.controls.weapon")} />
+          )}
+        </button>
+      </Tooltip>
+    ) : null;
+  const slotRow = <div className={styles.slots}>{shown.map(renderSlot)}</div>;
+
   return (
     // biome-ignore lint/a11y/useSemanticElements: un fieldset arrastraría estilos de formulario
     <div
@@ -645,6 +692,7 @@ export function QuickBar({
       data-session={sessionId}
       data-mode={mode}
       data-layout={layout}
+      data-compact={compact || undefined}
       aria-label={t(banner ? "hud.quickBar" : "hud.movableBar")}
       style={
         banner
@@ -657,45 +705,58 @@ export function QuickBar({
           {t("hud.quickBar.controlled", { name: controlledName })}
         </span>
       )}
-      {banner && fight && weapon !== undefined && (
-        <Tooltip
-          content={
-            <HudTip
-              title={t("fight.controls.weapon")}
-              detail={t("fight.controls.weaponHint")}
-            />
-          }
-        >
+      {compact ? (
+        // Móvil (sprint 55, maqueta v17 `.p-qb`): el primer botón cambia Hechizos / Objetos y las
+        // casillas van en una fila que se desliza de lado, con la página al final.
+        <>
           <button
             type="button"
-            className={styles.slot}
-            data-weapon="true"
-            data-selected={weapon.active || undefined}
-            aria-label={t("fight.controls.weapon")}
-            aria-pressed={weapon.active}
-            aria-disabled={!weapon.myTurn || undefined}
+            className={styles.toggle}
+            data-part="tab-toggle"
+            aria-label={t(
+              tab === "spells"
+                ? "hud.quickBar.showItems"
+                : "hud.quickBar.showSpells",
+            )}
+            aria-disabled={fight || undefined}
             onClick={() => {
-              if (weapon.myTurn) weapon.onActivate();
+              if (!fight) onTabChange(tab === "spells" ? "items" : "spells");
             }}
           >
-            {weapon.icon === undefined || weapon.icon === null ? (
-              <svg
-                className={styles.weaponGlyph}
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <path d="M14 4l6 0 0 6-9 9-3-3z" />
-                <path d="M5 15l4 4M3 21l3-3" />
-              </svg>
-            ) : (
-              <SlotIcon icon={weapon.icon} name={t("fight.controls.weapon")} />
-            )}
+            <svg
+              className={styles.toggleIcon}
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              {tab === "spells" ? (
+                <path d="M12 3l2.2 5.6L20 9l-4.5 3.8L17 19l-5-3.2L7 19l1.5-6.2L4 9l5.8-.4z" />
+              ) : (
+                <path d="M9 3h6v4l3 3v10H6V10l3-3z" />
+              )}
+            </svg>
           </button>
-        </Tooltip>
+          <div className={styles.scroller} data-part="scroller">
+            {weaponButton}
+            {slotRow}
+            <button
+              type="button"
+              className={styles.pageToggle}
+              data-part="page-toggle"
+              aria-label={t("hud.quickBar.pageToggle", { page })}
+              onClick={() => onPageChange(page === 1 ? 2 : 1)}
+            >
+              {page}
+            </button>
+          </div>
+        </>
+      ) : (
+        <>
+          {weaponButton}
+          {slotRow}
+        </>
       )}
-      <div className={styles.slots}>{shown.map(renderSlot)}</div>
-      {banner && <span className={styles.spacer} />}
-      {banner && (
+      {banner && !compact && <span className={styles.spacer} />}
+      {banner && !compact && (
         // biome-ignore lint/a11y/useSemanticElements: un fieldset arrastraría estilos de formulario
         <div
           className={styles.tabs}
@@ -723,7 +784,7 @@ export function QuickBar({
           </button>
         </div>
       )}
-      {banner && (
+      {banner && !compact && (
         <div className={styles.pages}>
           <button
             type="button"

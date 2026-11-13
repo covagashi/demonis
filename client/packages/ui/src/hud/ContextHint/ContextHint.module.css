@@ -61,3 +61,8 @@
 .kbd[data-alt] {
   background: var(--c-wood-800);
 }
+
+/* Tableta (sprint 55, maqueta v17 `.touch .ctx`): «Mantén pulsado» es más largo que «Clic der.». */
+:global(:root[data-device="tablet"]) .hint {
+  max-width: calc(260 * var(--u));
+}

@@ -54,6 +54,13 @@ export {
   placeBar,
 } from "./MovableBar";
 export type {
+  PhoneMenuConfirm,
+  PhoneMenuEntry,
+  PhoneMenuGroup,
+  PhoneMenuProps,
+} from "./PhoneMenu";
+export { PhoneMenu } from "./PhoneMenu";
+export type {
   PlusMenuProps,
   PlusQuickEntry,
   PlusWindowId,
@@ -76,6 +83,7 @@ export {
   QuickBar,
   SPELL_DRAG_TYPE,
 } from "./QuickBar";
+export { RotateNotice } from "./RotateNotice";
 export type { HudIconName, RoundButtonProps } from "./RoundButton";
 export { HudIcon, RoundButton } from "./RoundButton";
 export type {

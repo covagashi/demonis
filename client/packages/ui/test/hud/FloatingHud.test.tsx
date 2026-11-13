@@ -8,6 +8,7 @@ import {
 import { type ReactElement, useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { publishDevice } from "../../src/device";
 import { demoState } from "../../src/hud/demoData";
 import { FloatingHud } from "../../src/hud/FloatingHud";
 import { demoFloatingHud } from "../../src/hud/FloatingHud/demo";
@@ -157,5 +158,58 @@ describe("FloatingHud", () => {
     expect(onToggleOptions).toHaveBeenCalledOnce();
     expect(onToggleMute).toHaveBeenCalledOnce();
     expect(onOpen).toHaveBeenCalledOnce();
+  });
+});
+
+describe("FloatingHud on a phone (sprint 55, T1)", () => {
+  afterEach(() => publishDevice({ mode: "desktop", portrait: false }));
+
+  it("FloatingHud phone: top buttons and a single menu with every entry", () => {
+    publishDevice({ mode: "phone", portrait: false });
+    const props = demoFloatingHud(demoState());
+    const onOpenPanel = vi.fn();
+    const { container } = render(
+      <FloatingHud {...props} menu={{ ...props.menu, onOpenPanel }} />,
+    );
+    expect(container.querySelector('[data-hud="side-menu"]')).toBeNull();
+    expect(container.querySelector('[data-hud="system"]')).toBeNull();
+    const top = container.querySelector('[data-hud="phone-top"]');
+    expect(top).not.toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Menú" }));
+    const menu = screen.getByRole("dialog", { name: "Menú" });
+    for (const id of ["inventory", "friends", "options", "sound"]) {
+      expect(menu.querySelector(`[data-entry="${id}"]`)).not.toBeNull();
+    }
+    fireEvent.click(within(menu).getByRole("button", { name: "Hechizos" }));
+    expect(onOpenPanel).toHaveBeenCalledWith("spells");
+    expect(screen.queryByRole("dialog", { name: "Menú" })).toBeNull();
+  });
+
+  it("FloatingHud phone: fight row goes first", () => {
+    publishDevice({ mode: "phone", portrait: false });
+    const onSelect = vi.fn();
+    const { container } = render(
+      <FloatingHud
+        {...demoFloatingHud(demoState({ fighting: true }))}
+        phoneMenu={{
+          fight: [
+            {
+              id: "fight-grid",
+              icon: "grid",
+              label: "Rejilla",
+              keepOpen: true,
+              onSelect,
+            },
+          ],
+        }}
+      />,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Menú" }));
+    const groups = container.querySelectorAll("[data-group]");
+    expect(groups[0]?.getAttribute("data-group")).toBe("fight");
+    fireEvent.click(screen.getByRole("button", { name: "Rejilla" }));
+    expect(onSelect).toHaveBeenCalled();
+    // Interruptor: el menú sigue abierto.
+    expect(screen.getByRole("dialog", { name: "Menú" })).toBeTruthy();
   });
 });

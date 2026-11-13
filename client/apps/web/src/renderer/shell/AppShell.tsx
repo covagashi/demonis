@@ -1,5 +1,6 @@
 import {
   ContextMenuProvider,
+  RotateNotice,
   SessionProvider,
   type SessionSource,
   startUiScale,
@@ -35,8 +36,9 @@ export interface AppShellProps {
 }
 
 /**
- * Raíz de la app (sprint 15 T6): escala `--ui-scale`, lienzo lógico de 1280×800 centrado, gestor
- * de ventanas, menú contextual y la pantalla de la fase de la sesión activa.
+ * Raíz de la app (sprint 15 T6): escala `--ui-scale`, lienzo lógico centrado (1280×800 en el PC; el
+ * de la tableta y el móvil, sprint 55), gestor de ventanas, menú contextual y la pantalla de la fase
+ * de la sesión activa.
  */
 export function AppShell({
   source,
@@ -74,6 +76,8 @@ export function AppShell({
                 {notices}
               </div>
             </div>
+            {/* Sprint 55 (T1): en vertical, en móvil y tableta; la partida sigue debajo. */}
+            <RotateNotice />
           </ContextMenuProvider>
         </WindowManager>
       </SessionProvider>

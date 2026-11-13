@@ -1,6 +1,7 @@
 import { type ReactElement, useEffect, useId, useRef, useState } from "react";
 
 import { Tooltip } from "../../components/Tooltip";
+import { isTouchDevice, useDeviceMode } from "../../device";
 import { t } from "../../i18n";
 import { HudTip } from "../HudTip";
 import { HudIcon, RoundButton } from "../RoundButton";
@@ -83,6 +84,8 @@ export function PlusMenu({
   onOpenWindow,
   quick = [],
 }: PlusMenuProps): ReactElement | null {
+  // Sprint 55 (T1): sin ratón no hay «pasar por encima»; los nombres no salen al tocar.
+  const touch = isTouchDevice(useDeviceMode());
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const cardId = useId();
@@ -205,7 +208,11 @@ export function PlusMenu({
             })}
         </div>
       )}
-      <Tooltip disabled={open} side="left" content={<HudTip title={label} />}>
+      <Tooltip
+        disabled={open || touch}
+        side="left"
+        content={<HudTip title={label} />}
+      >
         <RoundButton
           aria-label={label}
           aria-haspopup="menu"

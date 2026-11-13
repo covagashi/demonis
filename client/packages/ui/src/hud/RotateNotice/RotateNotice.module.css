@@ -1,0 +1,69 @@
+/* Capa a pantalla completa por encima de todo (también de las ventanas y los avisos). */
+.notice {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-toast) + 1);
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--u));
+  align-items: center;
+  justify-content: center;
+  padding: 0 calc(24 * var(--u));
+  font-family: var(--font-ui);
+  font-size: calc(14 * var(--u));
+  color: var(--c-white);
+  text-align: center;
+  /* Como en la maqueta: el mundo sigue detrás, desenfocado y oscurecido. */
+  background: var(--c-shade-45);
+  -webkit-backdrop-filter: blur(calc(10 * var(--u))) brightness(0.45);
+  backdrop-filter: blur(calc(10 * var(--u))) brightness(0.45);
+}
+
+@supports not (
+    (backdrop-filter: blur(0)) or
+    (-webkit-backdrop-filter: blur(0))
+  ) {
+  .notice {
+    background: var(--c-wood-950);
+  }
+}
+
+.icon {
+  width: calc(64 * var(--u));
+  height: calc(64 * var(--u));
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: rotate-notice 2.4s ease-in-out infinite;
+}
+
+@keyframes rotate-notice {
+  0%,
+  25% {
+    transform: rotate(0deg);
+  }
+
+  55%,
+  100% {
+    transform: rotate(-90deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon {
+    animation: none;
+    transform: rotate(-90deg);
+  }
+}
+
+.title {
+  font-size: calc(17 * var(--u));
+}
+
+.text {
+  max-width: calc(300 * var(--u));
+  font-size: calc(13 * var(--u));
+  color: var(--c-parch-200);
+}

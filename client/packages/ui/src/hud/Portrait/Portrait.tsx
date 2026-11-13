@@ -3,6 +3,7 @@ import { type ReactElement, useId, useState } from "react";
 
 import { gaugeRatio } from "../../components/Gauge";
 import { Tooltip } from "../../components/Tooltip";
+import { isTouchDevice, useDeviceMode } from "../../device";
 import { formatNumber, toRoman } from "../../format";
 import { t } from "../../i18n";
 import { CompanionBadge, type CompanionBadgeProps } from "../CompanionBadge";
@@ -99,6 +100,7 @@ export function Portrait({
 }: PortraitProps): ReactElement {
   const [tipOpen, setTipOpen] = useState(false);
   const tipId = useId();
+  const touch = isTouchDevice(useDeviceMode());
   const hpValue = hp?.current ?? 0;
   const hpMax = hp?.max ?? 0;
   const hpRatio = gaugeRatio(hpValue, hpMax);
@@ -330,7 +332,9 @@ export function Portrait({
               <span />
             </div>
             <div className={styles.tipAct}>
-              <kbd className={styles.tipKey}>{t("hud.hint.click")}</kbd>
+              <kbd className={styles.tipKey}>
+                {t(touch ? "hud.hint.tap" : "hud.hint.click")}
+              </kbd>
               {t("hud.portrait.openHint")}
             </div>
           </div>

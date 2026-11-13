@@ -8,3 +8,14 @@
   gap: calc(6 * var(--u));
   align-items: flex-start;
 }
+
+/*
+ * Móvil (sprint 55, T1; maqueta v17 `.p-buffs`): bajo el retrato reducido, a 0,8 (casillas de 24 y
+ * chips de 10).
+ */
+:global(:root[data-device="phone"]) .column {
+  left: var(--phone-left);
+  top: calc(var(--phone-top) + 72 * var(--u));
+  transform: scale(0.8);
+  transform-origin: 0 0;
+}

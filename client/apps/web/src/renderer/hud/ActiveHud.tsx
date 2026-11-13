@@ -30,6 +30,7 @@ import {
   selectMapInfo,
   selectMinimap,
   selectMovableBar,
+  selectPlayedId,
   selectQuickBar,
   selectSpellBar,
   selectXpBar,
@@ -44,13 +45,16 @@ import {
   getSettings,
   MovableBar,
   type MovableBarPlace,
+  type PhoneMenuEntry,
   type QuickBarProps,
   quickSetIconUrl,
   setSetting,
   showItemSheet,
   subscribeChatDemand,
+  t,
   useActiveSession,
   useActiveSessionDo,
+  useDeviceMode,
   useSetting,
   useShortcut,
   useShortcuts,
@@ -66,10 +70,15 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-
 import { FightStatusHost } from "../fight/FightStatusHost";
+import {
+  closeFighterInfo,
+  openFighterInfo,
+  useFighterInfo,
+} from "../fight/fighterInfoStore";
 import { fightCommands, useFightUi } from "../fight/fightUi";
 import { openFightResult } from "../fight/resultStore";
+import { toggleTacticMode, useTacticMode } from "../fight/tacticStore";
 import { useHeroesPanel } from "../heroes/HeroesHost";
 import { useItemIconResolver } from "../panels/itemIcons";
 import { toggleMountWindow, useMountWindowOpen } from "../panels/MountHost";
@@ -77,6 +86,11 @@ import { togglePanel } from "../panels/panelStore";
 import { spellAtlasCrop, useSpellIconAtlas } from "../panels/spellIcons";
 import { openWindow, toggleWindow } from "../panels/windowStore";
 import { useFightSettings } from "../settings/useFightSettings";
+import {
+  fullscreenAvailable,
+  toggleFullscreen,
+  useFullscreen,
+} from "../shell/fullscreen";
 import { censorLines, useCensor } from "./censor";
 import { mergeChatLines, recordFightLog, useFightLog } from "./fightLog";
 import { setMapFlag, useMapFlag } from "./flagStore";
@@ -204,6 +218,8 @@ export function ActiveHudLeft({
 }): ReactElement | null {
   const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
+  // Sprint 55 (T1): en el móvil el registro suelto enseña 3 líneas (maqueta v17 `.p-log`).
+  const phone = useDeviceMode() === "phone";
   // Sprint 30 (T6a): ajustes de chat y de pelea desde el almacén de ajustes.
   const generalWarned = useSetting("chat.generalWarned");
   const showTime = useSetting("chat.timestamps");
@@ -286,6 +302,7 @@ export function ActiveHudLeft({
           lines={lines}
           channels={state.chat.channels}
           fighting={state.fight != null}
+          {...(phone ? { maxLines: 3 } : {})}
         />
       ) : (
         <div
@@ -511,6 +528,11 @@ export function ActiveBanner({
   const minimapOpen = useSetting("display.minimapOpen");
   const chatFolded = useSetting("display.chatFolded");
   const [wheelOpen, setWheelOpen] = useState(false);
+  // Sprint 55 (T1): fila «Combate» y pantalla completa del menú del móvil.
+  const showGrid = useSetting("display.showGrid");
+  const tactic = useTacticMode(sessionId);
+  const fighterInfoOpen = useFighterInfo(sessionId) !== null;
+  const fullscreen = useFullscreen();
   const shortcuts = useSetting("shortcuts");
   const minimapKey = shortcuts.toggleMinimap?.main;
   const slotKeys = useMemo(
@@ -600,6 +622,14 @@ export function ActiveBanner({
   );
   if (flag !== null) markers.unshift({ x: flag.x, y: flag.y, kind: "flag" });
   const cells = selectMinimap(state, lang, markers);
+  const phoneFight = fighting
+    ? phoneFightEntries(state, {
+        tactic,
+        showGrid,
+        fighterInfoOpen,
+        onLeave: () => void send({ type: "leaveFight" }),
+      })
+    : undefined;
   const gfx = state.character?.gfx ?? null;
   let unread = 0;
   for (const count of state.chat.unread.values()) unread += count;
@@ -762,8 +792,91 @@ export function ActiveBanner({
         open: wheelEnabled && wheelOpen,
         onClose: () => setWheelOpen(false),
       }}
+      phoneMenu={{
+        ...(phoneFight === undefined ? {} : { fight: phoneFight }),
+        ...(fullscreenAvailable()
+          ? {
+              fullscreen: {
+                active: fullscreen,
+                onToggle: () => toggleFullscreen(),
+              },
+            }
+          : {}),
+      }}
     />
   );
+}
+
+/**
+ * Fila «Combate» del menú del móvil (sprint 55, T1): las mismas acciones que la fila de «Abandonar»
+ * del PC (`FightOptionsButton`, `LeaveButton`): abandonar (con su confirmación), modo táctico,
+ * rejilla e información de los luchadores (la ficha del jugado o, al espectador, la del turno; solo
+ * en el turno, como en el PC).
+ */
+function phoneFightEntries(
+  state: SessionState,
+  {
+    tactic,
+    showGrid,
+    fighterInfoOpen,
+    onLeave,
+  }: {
+    tactic: boolean;
+    showGrid: boolean;
+    fighterInfoOpen: boolean;
+    onLeave: () => void;
+  },
+): PhoneMenuEntry[] {
+  const fight = state.fight;
+  if (fight == null) return [];
+  const sessionId = state.sessionId;
+  const entries: PhoneMenuEntry[] = [];
+  if (!fight.spectator) {
+    entries.push({
+      id: "fight-leave",
+      icon: "flag",
+      label: t("fight.placement.leave"),
+      confirm: {
+        title: t("fight.placement.leaveTitle"),
+        description: t("fight.placement.leaveText"),
+        confirmLabel: t("fight.placement.leave"),
+      },
+      onSelect: onLeave,
+    });
+  }
+  entries.push(
+    {
+      id: "fight-tactic",
+      icon: "tactic",
+      label: t("fight.options.tactic"),
+      pressed: tactic,
+      keepOpen: true,
+      onSelect: () => toggleTacticMode(sessionId),
+    },
+    {
+      id: "fight-grid",
+      icon: "grid",
+      label: t("fight.options.grid"),
+      pressed: showGrid,
+      keepOpen: true,
+      onSelect: () => setSetting("display.showGrid", !showGrid),
+    },
+  );
+  const infoTarget =
+    selectPlayedId(state) ?? fight.turn?.actorId ?? fight.turnOrder[0] ?? null;
+  if (fight.phase === "active" && infoTarget !== null) {
+    entries.push({
+      id: "fight-info",
+      icon: "info",
+      label: t("fight.options.info"),
+      pressed: fighterInfoOpen,
+      onSelect: () =>
+        fighterInfoOpen
+          ? closeFighterInfo(sessionId)
+          : openFighterInfo(sessionId, infoTarget),
+    });
+  }
+  return entries;
 }
 
 /** Lo que se guarda de la barra móvil por servidor y personaje (`MovableBarCoord` del Flash). */

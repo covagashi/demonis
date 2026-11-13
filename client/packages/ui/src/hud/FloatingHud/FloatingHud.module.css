@@ -21,3 +21,12 @@
   left: 50%;
   transform: translateX(-50%);
 }
+
+/* Móvil (sprint 55, maqueta v17 `.p-top`): Inventario, Chat y Menú de 44 arriba a la derecha. */
+.phoneTop {
+  position: absolute;
+  right: var(--phone-right);
+  top: var(--phone-top);
+  display: flex;
+  gap: calc(8 * var(--u));
+}

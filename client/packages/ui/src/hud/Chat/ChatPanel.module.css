@@ -49,3 +49,19 @@
   border: var(--bw-1) solid var(--c-wood-500);
   border-radius: calc(7 * var(--u));
 }
+
+/*
+ * Móvil (sprint 55, T1): el panel abierto cabe entre el borde de arriba y la barra (el diseño con el
+ * teclado del sistema es de la T5).
+ */
+:global(:root[data-device="phone"]) .panel,
+:global(:root[data-device="phone"]) .panel[data-collapsed="false"],
+:global(:root[data-device="phone"]) .panel[data-size="max"] {
+  left: var(--phone-left);
+  bottom: calc(var(--phone-bottom) + 64 * var(--u));
+  height: min(
+    calc(330 * var(--u)),
+    calc(100% - var(--phone-bottom) - var(--phone-top) - 64 * var(--u))
+  );
+  max-height: none;
+}

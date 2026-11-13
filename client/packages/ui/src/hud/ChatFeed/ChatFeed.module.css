@@ -62,3 +62,15 @@
     animation-name: none;
   }
 }
+
+/* Móvil (sprint 55, T1; maqueta v17 `.p-log`): 3 líneas sobre la barra de 56, dentro de la zona segura. */
+:global(:root[data-device="phone"]) .feed,
+:global(:root[data-device="phone"]) .feed[data-fighting] {
+  left: var(--phone-left);
+  bottom: calc(var(--phone-bottom) + 64 * var(--u));
+  width: calc(330 * var(--u));
+  padding: calc(4 * var(--u)) calc(8 * var(--u));
+  font-size: calc(11 * var(--u));
+  line-height: 1.45;
+  border-radius: calc(10 * var(--u));
+}

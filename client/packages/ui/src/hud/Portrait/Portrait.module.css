@@ -257,3 +257,11 @@
   background: var(--c-accent);
   border-radius: calc(9 * var(--u));
 }
+
+/* Móvil (sprint 55, T1; maqueta v17 `.pstage .me`): el mismo retrato a 0,58 en la esquina segura. */
+:global(:root[data-device="phone"]) .root {
+  left: var(--phone-left);
+  top: var(--phone-top);
+  transform: scale(0.58);
+  transform-origin: 0 0;
+}

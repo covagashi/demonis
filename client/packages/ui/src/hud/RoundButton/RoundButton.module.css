@@ -32,6 +32,40 @@
   height: calc(40 * var(--u));
 }
 
+/* Arriba a la derecha del móvil (sprint 55, maqueta v17 `.pstage .ob`): 44, icono de 22. */
+.button[data-size="xs"] {
+  width: calc(44 * var(--u));
+  height: calc(44 * var(--u));
+}
+
+.button[data-size="xs"] .icon {
+  width: calc(22 * var(--u));
+  height: calc(22 * var(--u));
+}
+
+/*
+ * Tableta (sprint 55, maqueta v17 `.touch`): botones de 52 (sistema 48) para que midan 44 o más en
+ * pantalla, y sin la tecla de la esquina (no hay teclado).
+ */
+:global(:root[data-device="tablet"]) .button[data-size="m"] {
+  width: calc(52 * var(--u));
+  height: calc(52 * var(--u));
+}
+
+:global(:root[data-device="tablet"]) .button[data-size="m"] .icon {
+  width: calc(26 * var(--u));
+  height: calc(26 * var(--u));
+}
+
+:global(:root[data-device="tablet"]) .button[data-size="s"] {
+  width: calc(48 * var(--u));
+  height: calc(48 * var(--u));
+}
+
+:global(:root:is([data-device="tablet"], [data-device="phone"])) .key {
+  display: none;
+}
+
 .button:hover:not([aria-disabled="true"]) {
   background-color: var(--c-crystal-tint-hover);
   border-color: var(--c-white);

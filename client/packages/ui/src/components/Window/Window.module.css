@@ -114,3 +114,24 @@
   gap: var(--space-3);
   padding: 0 calc(14 * var(--u)) var(--space-3);
 }
+
+/*
+ * Tableta y móvil (sprint 55, T1): el botón de cerrar se toca en 44 aunque se dibuje en 22. En el
+ * móvil la ventana no sale del lienzo (el cuerpo se desplaza); las hojas a pantalla completa son de
+ * la T4.
+ */
+:global(:root:is([data-device="tablet"], [data-device="phone"])) .close {
+  position: relative;
+}
+
+:global(:root:is([data-device="tablet"], [data-device="phone"]))
+  .close::before {
+  position: absolute;
+  inset: calc(-11 * var(--u));
+  content: "";
+}
+
+:global(:root[data-device="phone"]) .window {
+  max-width: 100%;
+  max-height: 100%;
+}

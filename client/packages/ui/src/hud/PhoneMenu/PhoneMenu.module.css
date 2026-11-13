@@ -1,0 +1,100 @@
+/*
+ * Menú del móvil (sprint 55, T1; maqueta v17 `.pdim` y `.p-menu`): velo oscuro y rejilla de cristal
+ * de 7 columnas dentro de los márgenes seguros, botones de 46 con su nombre debajo.
+ */
+.veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 0;
+  background: var(--c-shade-45);
+  border: 0;
+  cursor: default;
+}
+
+.menu {
+  position: absolute;
+  left: calc(var(--phone-left) - 3 * var(--u));
+  right: calc(var(--phone-right) - 3 * var(--u));
+  top: max(calc(8 * var(--u)), calc(var(--safe-top) + 14 * var(--u)));
+  bottom: max(calc(8 * var(--u)), calc(var(--safe-bottom) + 3 * var(--u)));
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  padding: calc(8 * var(--u)) calc(14 * var(--u));
+  overflow: hidden;
+  font-family: var(--font-ui);
+  color: var(--c-white);
+  background: var(--crystal-shine), var(--c-crystal-tint-strong);
+  -webkit-backdrop-filter: var(--crystal-filter);
+  backdrop-filter: var(--crystal-filter);
+  border: var(--bw-1) solid var(--c-crystal-line);
+  border-radius: calc(18 * var(--u));
+  box-shadow: var(--shadow-crystal);
+}
+
+.header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(40 * var(--u));
+  font-size: calc(13 * var(--u));
+  font-weight: var(--fw-bold);
+}
+
+.grid {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-content: start;
+  gap: calc(4 * var(--u)) calc(6 * var(--u));
+  min-height: 0;
+  padding-top: calc(4 * var(--u));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.grid::-webkit-scrollbar {
+  display: none;
+}
+
+/* Cada grupo reparte sus entradas en la misma rejilla; su título o su línea ocupan la fila entera. */
+.group {
+  display: contents;
+}
+
+.groupLabel {
+  grid-column: 1 / -1;
+  margin: 0 calc(4 * var(--u));
+  font-size: calc(11 * var(--u));
+  font-weight: var(--fw-bold);
+  color: var(--c-parch-100);
+  text-shadow: 0 var(--bw-1) calc(2 * var(--u)) var(--c-black);
+}
+
+.rule {
+  grid-column: 1 / -1;
+  height: 0;
+  margin: 0 calc(4 * var(--u)) calc(2 * var(--u));
+  border: 0;
+  border-top: var(--bw-1) solid var(--c-light-35);
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(4 * var(--u));
+  min-height: calc(72 * var(--u));
+}
+
+.label {
+  max-width: 100%;
+  font-size: calc(10 * var(--u));
+  line-height: 1.2;
+  text-align: center;
+  text-shadow: 0 var(--bw-1) calc(2 * var(--u)) var(--c-black);
+  overflow-wrap: anywhere;
+}

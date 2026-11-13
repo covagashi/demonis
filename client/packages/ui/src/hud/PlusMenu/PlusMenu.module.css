@@ -5,6 +5,12 @@
   height: calc(46 * var(--u));
 }
 
+/* Tableta (sprint 55): el «+» mide lo mismo que los demás botones de la columna. */
+:global(:root[data-device="tablet"]) .root {
+  width: calc(52 * var(--u));
+  height: calc(52 * var(--u));
+}
+
 .card {
   position: absolute;
   right: calc(100% + 14 * var(--u));
