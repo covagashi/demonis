@@ -16,6 +16,7 @@ import { Checkbox } from "../../components/Checkbox";
 import { Dialog } from "../../components/Dialog";
 import { Tabs } from "../../components/Tabs";
 import { Window } from "../../components/Window";
+import { parseDeviceSetting } from "../../device";
 import { type I18nKey, setLanguage, t, useLanguage } from "../../i18n";
 import { applyGraphicsTier } from "../../settings/graphicsQuality";
 import { HIDDEN_SETTINGS } from "../../settings/uiSchema";
@@ -217,6 +218,25 @@ function graphicsRows(fullscreen: OptionsFullscreen | undefined): RowDef[] {
           ]}
           toValue={(v) => String(v)}
           fromValue={(v) => (v === "auto" ? "auto" : Number(v))}
+          disabled={d}
+        />
+      ),
+    },
+    {
+      // Sprint 55 (T6): modo de dispositivo; «Automático» lo detecta, el resto lo fuerza.
+      id: "device",
+      render: (d) => (
+        <SelectRow
+          path="display.device"
+          label="options.row.display.device"
+          options={[
+            { value: "auto", label: t("options.device.auto") },
+            { value: "desktop", label: t("options.device.desktop") },
+            { value: "tablet", label: t("options.device.tablet") },
+            { value: "phone", label: t("options.device.phone") },
+          ]}
+          toValue={(v) => String(v)}
+          fromValue={(v) => parseDeviceSetting(v) ?? "auto"}
           disabled={d}
         />
       ),

@@ -10,11 +10,13 @@ import {
   type CSSProperties,
   type ReactElement,
   type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
   useEffect,
   useRef,
   useState,
 } from "react";
 
+import { isTouchDevice, useDeviceMode } from "../../device";
 import { t } from "../../i18n";
 import { useShortcut } from "../../shortcuts/useShortcut";
 import { subscribeChatInput } from "./bus";
@@ -62,6 +64,11 @@ export interface ChatInputProps {
   names?: () => Iterable<string>;
   /** Sprint 51 (H34): selector de caritas junto al campo; sin la prop no hay botón. */
   smileys?: ChatSmileys;
+  /**
+   * Sprint 55 (T5): objetos que se pueden enlazar con el botón «Objeto» de la barra táctil (sin
+   * `Mayús`+clic en el móvil). Sin la prop no hay botón.
+   */
+  linkableItems?: () => readonly ChatItemRef[];
 }
 
 /** Caritas del chat (`Smileys.as`): de la 1 a `count`, cada una con su icono. */
@@ -110,7 +117,11 @@ export function ChatInput({
   now = Date.now,
   names,
   smileys,
+  linkableItems,
 }: ChatInputProps): ReactElement {
+  // Sprint 55 (T5): en móvil y tableta no hay teclas de atajo; las acciones van en botones.
+  const touch = isTouchDevice(useDeviceMode());
+  const [itemsOpen, setItemsOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const [value, setValue] = useState("");
   const [letter, setLetter] = useState("s");
@@ -369,9 +380,37 @@ export function ChatInput({
     inputRef.current?.focus();
   };
 
+  /** Los botones táctiles no roban el foco al campo: así el teclado del sistema no se cierra. */
+  const keepFocus = (event: ReactPointerEvent<HTMLElement>): void => {
+    if (touch) event.preventDefault();
+  };
+  const insertItem = (item: ChatItemRef): void => {
+    const tag = `[${item.name}]`;
+    const v = valueRef.current;
+    const next = v === "" || v.endsWith(" ") ? `${v}${tag}` : `${v} ${tag}`;
+    if (next.length <= MAX_LENGTH) {
+      refs.current.push(item);
+      valueRef.current = next;
+      setValue(next);
+    }
+    setItemsOpen(false);
+    inputRef.current?.focus();
+  };
+  const items = touch && itemsOpen ? (linkableItems?.() ?? []) : [];
+  const privateStep = (): void => {
+    // «Privado»: el último destinatario de `/w`; sin historial, deja `/w ` para escribir el nombre.
+    if (whispers.current.length > 0) browseWhispers(-1);
+    else setValue("/w ");
+    inputRef.current?.focus();
+  };
+
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: solo recoge el `Esc` de sus hijos interactivos
-    <div className={styles.bar} onKeyDown={onBarKeyDown}>
+    <div
+      className={styles.bar}
+      data-touch={touch || undefined}
+      onKeyDown={onBarKeyDown}
+    >
       <button
         type="button"
         className={styles.channel}
@@ -379,10 +418,24 @@ export function ChatInput({
         aria-expanded={menuOpen}
         aria-label={t("hud.chat.channelButton")}
         disabled={!connected}
+        onPointerDown={keepFocus}
         onClick={() => setMenuOpen((o) => !o)}
       >
         {whisperTo === null ? `/${letter}` : "/w"}
       </button>
+      {touch && (
+        <button
+          type="button"
+          className={styles.touchButton}
+          aria-label={t("hud.chat.private")}
+          disabled={!connected}
+          data-part="private"
+          onPointerDown={keepFocus}
+          onClick={privateStep}
+        >
+          {t("hud.chat.privateShort")}
+        </button>
+      )}
       <input
         ref={inputRef}
         className={styles.field}
@@ -419,10 +472,92 @@ export function ChatInput({
           aria-label={t("hud.chat.smileys")}
           disabled={!connected}
           data-part="smileys"
+          onPointerDown={keepFocus}
           onClick={() => setSmileysOpen((o) => !o)}
         >
           <SmileyIcon url={smileys.url(1)} />
         </button>
+      )}
+      {touch && linkableItems !== undefined && (
+        <button
+          type="button"
+          className={styles.touchButton}
+          aria-label={t("hud.chat.linkItem")}
+          aria-haspopup="menu"
+          aria-expanded={itemsOpen}
+          disabled={!connected}
+          data-part="item"
+          onPointerDown={keepFocus}
+          onClick={() => {
+            setItemsOpen((o) => !o);
+            setMenuOpen(false);
+            setSmileysOpen(false);
+          }}
+        >
+          {t("hud.chat.linkItemShort")}
+        </button>
+      )}
+      {touch && (
+        <>
+          <button
+            type="button"
+            className={styles.touchButton}
+            aria-label={t("hud.chat.historyUp")}
+            disabled={!connected}
+            data-part="history-up"
+            onPointerDown={keepFocus}
+            onClick={() => browseHistory(1)}
+          >
+            ↑
+          </button>
+          <button
+            type="button"
+            className={styles.touchButton}
+            aria-label={t("hud.chat.historyDown")}
+            disabled={!connected}
+            data-part="history-down"
+            onPointerDown={keepFocus}
+            onClick={() => browseHistory(-1)}
+          >
+            ↓
+          </button>
+          <button
+            type="button"
+            className={`${styles.touchButton} ${styles.send}`}
+            aria-label={t("hud.chat.send")}
+            disabled={!connected || blocked}
+            data-part="send"
+            onPointerDown={keepFocus}
+            onClick={() => submit()}
+          >
+            {t("hud.chat.send")}
+          </button>
+        </>
+      )}
+      {touch && itemsOpen && (
+        <div
+          className={styles.itemList}
+          role="menu"
+          aria-label={t("hud.chat.linkItem")}
+        >
+          {items.length === 0 ? (
+            <span className={styles.itemEmpty}>{t("hud.chat.noItems")}</span>
+          ) : (
+            items.map((item) => (
+              <button
+                key={`${item.templateId}-${item.effects ?? ""}`}
+                type="button"
+                role="menuitem"
+                className={styles.touchButton}
+                data-part="item-option"
+                onPointerDown={keepFocus}
+                onClick={() => insertItem(item)}
+              >
+                {item.name}
+              </button>
+            ))
+          )}
+        </div>
       )}
       {hint !== null && (
         <span className={styles.hint} role="status" data-part="hint">

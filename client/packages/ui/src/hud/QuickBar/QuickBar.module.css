@@ -287,6 +287,11 @@
   padding: 0 calc(6 * var(--u));
 }
 
+/* Escribiendo con el teclado del sistema (sprint 55, T5): la barra se esconde. */
+:global(:root[data-keyboard="open"]) .bar {
+  visibility: hidden;
+}
+
 .bar[data-compact][data-mode="fight"] {
   right: calc(var(--phone-right) + 88 * var(--u));
 }

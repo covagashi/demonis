@@ -1,4 +1,5 @@
 import {
+  type ChatItemRef,
   type ChatLine,
   type ChatTab,
   type IntentResult,
@@ -6,10 +7,19 @@ import {
   privateTabName,
   tabForChannel,
 } from "@dc/game-core";
-import { type ReactElement, useEffect, useMemo, useRef, useState } from "react";
+import {
+  type CSSProperties,
+  type ReactElement,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 
+import { isTouchDevice, useDeviceMode } from "../../device";
 import { t } from "../../i18n";
 import { useShortcut } from "../../shortcuts/useShortcut";
+import { HudIcon, RoundButton } from "../RoundButton";
 import { chatPrefill } from "./bus";
 import { ChatFilters, isGroupChecked } from "./ChatFilters";
 import {
@@ -22,6 +32,7 @@ import { ChatLog } from "./ChatLog";
 import styles from "./ChatPanel.module.css";
 import { ChatTabs } from "./ChatTabs";
 import { CHAT_GROUPS, type ChatGroupId, isLocalLine } from "./groups";
+import { chatPanelBox, useKeyboardBox } from "./keyboard";
 
 export interface ChatPanelProps {
   sessionId: string;
@@ -73,6 +84,10 @@ export interface ChatPanelProps {
   /** Sprint 51: nombres del autocompletado y selector de caritas (`ChatInput`). */
   names?: () => Iterable<string>;
   smileys?: ChatSmileys;
+  /** Sprint 55 (T5): objetos del botón «Objeto» de la barra táctil (ver `ChatInput`). */
+  linkableItems?: () => readonly ChatItemRef[];
+  /** Sprint 55 (T5): el ✕ de cristal del panel en móvil y tableta (cierra el chat). */
+  onClose?: () => void;
 }
 
 const NO_UNREAD: ReadonlyMap<string, number> = new Map();
@@ -162,7 +177,21 @@ export function ChatPanel({
   defaultTab = "general",
   names,
   smileys,
+  linkableItems,
+  onClose,
 }: ChatPanelProps): ReactElement {
+  // Sprint 55 (T5): en móvil y tableta el panel sube con el teclado del sistema (`visualViewport`).
+  const touch = isTouchDevice(useDeviceMode());
+  const keyboard = useKeyboardBox(touch);
+  const panelBox = keyboard === null ? null : chatPanelBox(keyboard);
+  useEffect(() => {
+    if (keyboard === null) return;
+    const root = document.documentElement;
+    root.dataset.keyboard = "open";
+    return () => {
+      delete root.dataset.keyboard;
+    };
+  }, [keyboard]);
   // Sprint 51 (H33): plegado, normal o grande (`MINI` y `MAXI`, `Banner.as:2870-2883`).
   const [size, setSize] = useState<ChatSize>(
     defaultCollapsed ? "min" : defaultSize,
@@ -261,7 +290,28 @@ export function ChatPanel({
       aria-label={t("hud.chat")}
       data-collapsed={collapsed}
       data-size={size}
+      data-touch={touch || undefined}
+      data-keyboard={panelBox === null ? undefined : "open"}
+      style={
+        panelBox === null
+          ? undefined
+          : ({
+              "--kb-top": `${panelBox.top}px`,
+              "--kb-height": `${panelBox.height}px`,
+            } as CSSProperties)
+      }
     >
+      {touch && onClose !== undefined && (
+        <RoundButton
+          size="s"
+          className={styles.closeButton}
+          aria-label={t("hud.chat.closePanel")}
+          data-part="close-panel"
+          onClick={onClose}
+        >
+          <HudIcon name="close" />
+        </RoundButton>
+      )}
       <ChatTabs
         privates={privates}
         unread={unread}
@@ -279,34 +329,36 @@ export function ChatPanel({
           onToggle: () => setSize((s) => (s === "max" ? "normal" : "max")),
         }}
       />
-      <ChatFilters
-        channels={channels}
-        localHidden={localHidden}
-        onToggleLocal={(group) =>
-          setLocalHidden((prev) => {
-            const next = new Set(prev);
-            if (next.has(group)) next.delete(group);
-            else next.add(group);
-            return next;
-          })
-        }
-        onSetChannel={onSetChannel}
-        searchOpen={searchOpen}
-        onToggleSearch={() => {
-          setSearchOpen((open) => !open);
-          setQuery("");
-        }}
-        collapsed={collapsed}
-        onToggleCollapsed={() =>
-          setSize((s) => (s === "min" ? "normal" : "min"))
-        }
-        onClear={() => {
-          setClearedBefore(lastId);
-          setLocals([]);
-        }}
-        {...(generalWarned === undefined ? {} : { generalWarned })}
-        {...(onGeneralWarned === undefined ? {} : { onGeneralWarned })}
-      />
+      {panelBox === null && (
+        <ChatFilters
+          channels={channels}
+          localHidden={localHidden}
+          onToggleLocal={(group) =>
+            setLocalHidden((prev) => {
+              const next = new Set(prev);
+              if (next.has(group)) next.delete(group);
+              else next.add(group);
+              return next;
+            })
+          }
+          onSetChannel={onSetChannel}
+          searchOpen={searchOpen}
+          onToggleSearch={() => {
+            setSearchOpen((open) => !open);
+            setQuery("");
+          }}
+          collapsed={collapsed}
+          onToggleCollapsed={() =>
+            setSize((s) => (s === "min" ? "normal" : "min"))
+          }
+          onClear={() => {
+            setClearedBefore(lastId);
+            setLocals([]);
+          }}
+          {...(generalWarned === undefined ? {} : { generalWarned })}
+          {...(onGeneralWarned === undefined ? {} : { onGeneralWarned })}
+        />
+      )}
       {!collapsed && searchOpen && (
         <div className={styles.search}>
           <input
@@ -360,6 +412,7 @@ export function ChatPanel({
         {...(onEscape === undefined ? {} : { onEscape })}
         {...(names === undefined ? {} : { names })}
         {...(smileys === undefined ? {} : { smileys })}
+        {...(linkableItems === undefined ? {} : { linkableItems })}
       />
     </aside>
   );

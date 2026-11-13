@@ -527,6 +527,7 @@ export {
 export {
   getShortcutHandler,
   registerShortcutHandler,
+  runShortcut,
   type ShortcutEntry,
   type ShortcutHandler,
   type ShortcutOptions,

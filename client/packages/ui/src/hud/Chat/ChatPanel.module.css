@@ -51,17 +51,66 @@
 }
 
 /*
- * Móvil (sprint 55, T1): el panel abierto cabe entre el borde de arriba y la barra (el diseño con el
- * teclado del sistema es de la T5).
+ * Táctil (sprint 55, T5; maqueta v17 `.p-chat`): panel de cristal. En el móvil ocupa de borde a
+ * borde (dentro de los márgenes seguros) entre el borde de arriba y la barra; en la tableta, 560 de
+ * ancho. Con el teclado del sistema abierto (`data-keyboard`, de `visualViewport`) se coloca en el
+ * área visible: la línea de escribir queda justo encima del teclado.
  */
-:global(:root[data-device="phone"]) .panel,
-:global(:root[data-device="phone"]) .panel[data-collapsed="false"],
-:global(:root[data-device="phone"]) .panel[data-size="max"] {
+.panel[data-touch] {
+  color: var(--c-white);
+  background: var(--crystal-shine), var(--c-crystal-panel);
+  -webkit-backdrop-filter: var(--crystal-panel-filter);
+  backdrop-filter: var(--crystal-panel-filter);
+  border: var(--bw-1) solid var(--c-crystal-panel-line);
+  border-radius: calc(16 * var(--u));
+  box-shadow: var(--shadow-crystal);
+}
+
+.panel[data-touch] .search {
+  border-bottom-color: var(--c-crystal-panel-line);
+}
+
+.closeButton {
+  position: absolute;
+  top: calc(3 * var(--u));
+  right: calc(6 * var(--u));
+  z-index: 2;
+}
+
+:global(:root[data-device="phone"]) .panel[data-touch],
+:global(:root[data-device="phone"]) .panel[data-touch][data-collapsed="false"],
+:global(:root[data-device="phone"]) .panel[data-touch][data-size="max"] {
+  right: var(--phone-right);
   left: var(--phone-left);
+  width: auto;
+  max-height: none;
   bottom: calc(var(--phone-bottom) + 64 * var(--u));
   height: min(
     calc(330 * var(--u)),
     calc(100% - var(--phone-bottom) - var(--phone-top) - 64 * var(--u))
   );
+}
+
+:global(:root[data-device="tablet"]) .panel[data-touch] {
+  width: calc(560 * var(--u));
+}
+
+.panel[data-touch][data-keyboard="open"],
+:global(:root[data-device]) .panel[data-touch][data-keyboard="open"],
+:global(:root[data-device])
+  .panel[data-touch][data-keyboard="open"][data-size] {
+  position: fixed;
+  top: var(--kb-top);
+  bottom: auto;
+  height: var(--kb-height);
   max-height: none;
+}
+
+@supports not (
+    (backdrop-filter: blur(0)) or
+    (-webkit-backdrop-filter: blur(0))
+  ) {
+  .panel[data-touch] {
+    background: var(--c-crystal-tint-strong);
+  }
 }

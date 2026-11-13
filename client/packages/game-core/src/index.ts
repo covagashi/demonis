@@ -1171,6 +1171,7 @@ export {
 } from "./settings/index";
 export {
   type ActiveContext,
+  actionsWithoutTouchSubstitute,
   type Binding,
   BROWSER_SHORTCUTS,
   type BrowserShortcut,
@@ -1193,6 +1194,9 @@ export {
   type ShortcutPair,
   type ShortcutValidation,
   sameBinding,
+  type TouchSubstitute,
+  type TouchVia,
+  touchSubstituteOf,
   validateBindings,
 } from "./shortcuts/index";
 export {

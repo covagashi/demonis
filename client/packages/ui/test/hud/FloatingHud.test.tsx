@@ -1,3 +1,4 @@
+import { SHORTCUT_ACTIONS, touchSubstituteOf } from "@dc/game-core";
 import {
   cleanup,
   fireEvent,
@@ -211,5 +212,67 @@ describe("FloatingHud on a phone (sprint 55, T1)", () => {
     expect(onSelect).toHaveBeenCalled();
     // Interruptor: el menú sigue abierto.
     expect(screen.getByRole("dialog", { name: "Menú" })).toBeTruthy();
+  });
+});
+
+describe("FloatingHud phone: touch substitutes (sprint 55, T6)", () => {
+  afterEach(() => publishDevice({ mode: "desktop", portrait: false }));
+
+  /** `data-entry` de todas las entradas del menú, fuera y dentro de pelea, con cuenta de MJ. */
+  function menuEntries(): Set<string> {
+    publishDevice({ mode: "phone", portrait: false });
+    const found = new Set<string>();
+    for (const fighting of [false, true]) {
+      const props = demoFloatingHud(demoState({ fighting }));
+      const { container } = render(
+        <FloatingHud
+          {...props}
+          phoneMenu={{
+            console: { onToggle: vi.fn() },
+            fullscreen: { active: false, onToggle: vi.fn() },
+            fight: fighting
+              ? ["fight-tactic", "fight-info"].map((id) => ({
+                  id,
+                  icon: "grid" as const,
+                  label: id,
+                  onSelect: vi.fn(),
+                }))
+              : [],
+          }}
+        />,
+      );
+      fireEvent.click(screen.getByRole("button", { name: "Menú" }));
+      for (const el of container.querySelectorAll("[data-entry]")) {
+        found.add(el.getAttribute("data-entry") ?? "");
+      }
+      cleanup();
+    }
+    return found;
+  }
+
+  it("every shortcut that points at a menu entry has that entry in the phone menu", () => {
+    const entries = menuEntries();
+    const missing: string[] = [];
+    for (const action of SHORTCUT_ACTIONS) {
+      const sub = touchSubstituteOf(action.id);
+      if (sub?.via === "menu" && !entries.has(sub.entry ?? "")) {
+        missing.push(`${action.id} -> ${sub.entry}`);
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+
+  it("the console entry only shows up for a GM account", () => {
+    publishDevice({ mode: "phone", portrait: false });
+    const props = demoFloatingHud(demoState());
+    const { container } = render(<FloatingHud {...props} />);
+    fireEvent.click(screen.getByRole("button", { name: "Menú" }));
+    expect(container.querySelector('[data-entry="console"]')).toBeNull();
+    cleanup();
+    const onToggle = vi.fn();
+    render(<FloatingHud {...props} phoneMenu={{ console: { onToggle } }} />);
+    fireEvent.click(screen.getByRole("button", { name: "Menú" }));
+    fireEvent.click(screen.getByRole("button", { name: "Consola" }));
+    expect(onToggle).toHaveBeenCalledOnce();
   });
 });

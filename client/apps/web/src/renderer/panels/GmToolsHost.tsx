@@ -17,7 +17,25 @@ import {
   useActiveSessionDo,
   useShortcut,
 } from "@dc/ui";
-import { type ReactElement, useCallback, useState } from "react";
+import { type ReactElement, useCallback, useSyncExternalStore } from "react";
+
+// Estado abierto/cerrado de la consola: lo comparten la tecla (`openConsole`) y la entrada
+// «Consola» del menú del móvil (sprint 55, T6).
+let consoleOpen = false;
+const consoleListeners = new Set<() => void>();
+function setConsoleOpen(open: boolean): void {
+  if (consoleOpen === open) return;
+  consoleOpen = open;
+  for (const listener of [...consoleListeners]) listener();
+}
+/** Abre o cierra la consola de MJ (sin comprobar la cuenta: `GmToolsHost` solo la enseña a un MJ). */
+export function toggleGmConsole(): void {
+  setConsoleOpen(!consoleOpen);
+}
+function subscribeConsole(listener: () => void): () => void {
+  consoleListeners.add(listener);
+  return () => consoleListeners.delete(listener);
+}
 
 const selectIsGm = (s: SessionState | null): boolean =>
   s?.phase === "world" && s.account?.isGm === true;
@@ -35,12 +53,12 @@ export function GmToolsHost({
   const isGm = useActiveSession(selectIsGm);
   const lines = useActiveSession(selectLines);
   const send = useActiveSessionDo();
-  const [open, setOpen] = useState(false);
+  const open = useSyncExternalStore(subscribeConsole, () => consoleOpen);
   useShortcut(
     "openConsole",
     () => {
       if (!isGm) return false;
-      setOpen((v) => !v);
+      toggleGmConsole();
     },
     { context: "all" },
   );
@@ -60,7 +78,7 @@ export function GmToolsHost({
       searchMonsters={searchMonsters}
       onCommand={(command) => send({ type: "adminCommand", command })}
       artworkUrl={(gfx) => `${assetsBaseUrl}artworks/big/${gfx}.webp`}
-      onClose={() => setOpen(false)}
+      onClose={() => setConsoleOpen(false)}
     />
   );
 }

@@ -6,6 +6,7 @@ import {
 } from "@dc/game-core";
 import { type CSSProperties, type ReactElement, useState } from "react";
 
+import { isTouchDevice, useDeviceMode } from "../../device";
 import { t } from "../../i18n";
 import { isGroupChecked } from "./ChatFilters";
 import styles from "./ChatTabs.module.css";
@@ -70,8 +71,9 @@ export function ChatTabs({
   maximize,
 }: ChatTabsProps): ReactElement {
   const [gearOpen, setGearOpen] = useState(false);
+  const touch = isTouchDevice(useDeviceMode());
   return (
-    <div className={styles.row}>
+    <div className={styles.row} data-touch={touch || undefined}>
       <div
         className={styles.tabs}
         role="tablist"
