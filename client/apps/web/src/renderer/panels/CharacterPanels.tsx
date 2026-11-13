@@ -20,7 +20,6 @@ import {
   ForgetSpellDialog,
   SpellsPanel,
   t,
-  useActiveSession,
   useActiveSessionDo,
   useShortcuts,
 } from "@dc/ui";
@@ -32,13 +31,12 @@ import {
   useRef,
   useState,
 } from "react";
+import { withDeferredSession } from "../hud/deferredSession";
 
 import { JobsHost } from "./JobsHost";
 import { setPanelOpen, togglePanel, useOpenPanels } from "./panelStore";
 import { SpellFileIcon, SpellIcon, useSpellIconAtlas } from "./spellIcons";
 import { openWindow } from "./windowStore";
-
-const selectState = (s: SessionState | null): SessionState | null => s;
 
 const PANEL_SHORTCUTS: Readonly<
   Record<string, "character" | "spells" | "jobs" | "friends" | "guild">
@@ -254,14 +252,15 @@ function ForgetSpellHost({
 }
 
 /** Hueco `hudWindows`: Ficha y Hechizos de la sesión activa. */
-export function CharacterPanels({
+function CharacterPanelsBody({
   lang,
   assetsBaseUrl,
+  state,
 }: {
   lang: LangData;
   assetsBaseUrl: string;
+  state: SessionState | null;
 }): ReactElement | null {
-  const state = useActiveSession(selectState);
   const open = useOpenPanels();
   usePanelShortcuts(state?.phase === "world");
   if (state === null) return null;
@@ -284,3 +283,5 @@ export function CharacterPanels({
     </>
   );
 }
+
+export const CharacterPanels = withDeferredSession(CharacterPanelsBody);

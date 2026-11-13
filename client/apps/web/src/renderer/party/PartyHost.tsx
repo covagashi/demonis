@@ -5,15 +5,9 @@
  */
 
 import type { SessionState } from "@dc/game-core";
-import {
-  chatPrefill,
-  PartyFrames,
-  useActiveSession,
-  useActiveSessionDo,
-} from "@dc/ui";
+import { chatPrefill, PartyFrames, useActiveSessionDo } from "@dc/ui";
 import { type ReactElement, useCallback, useEffect, useMemo } from "react";
-
-const selectState = (s: SessionState | null): SessionState | null => s;
+import { withDeferredSession } from "../hud/deferredSession";
 
 /** Clave de lo que cambia la posición de los miembros: mi mapa y quién está en el grupo. */
 function locateKey(state: SessionState | null): string | null {
@@ -22,12 +16,13 @@ function locateKey(state: SessionState | null): string | null {
   return `${state.map?.id ?? "-"}:${[...party.members.keys()].join(",")}`;
 }
 
-export function PartyHost({
+function PartyHostBody({
   assetsBaseUrl,
+  state,
 }: {
   assetsBaseUrl: string;
+  state: SessionState | null;
 }): ReactElement | null {
-  const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   const sessionId = state?.sessionId ?? null;
   const key = locateKey(state);
@@ -65,3 +60,5 @@ export function PartyHost({
     />
   );
 }
+
+export const PartyHost = withDeferredSession(PartyHostBody);

@@ -5,18 +5,11 @@
  */
 
 import type { LangData, SessionState } from "@dc/game-core";
-import {
-  Dialog,
-  MerchantWindow,
-  t,
-  useActiveSession,
-  useActiveSessionDo,
-} from "@dc/ui";
+import { Dialog, MerchantWindow, t, useActiveSessionDo } from "@dc/ui";
 import type { ReactElement } from "react";
+import { withDeferredSession } from "../hud/deferredSession";
 
 import { useItemIconResolver } from "./itemIcons";
-
-const selectState = (s: SessionState | null): SessionState | null => s;
 
 function sellerName(state: SessionState): string {
   const id = state.exchange?.peerId ?? state.exchange?.npcId;
@@ -26,15 +19,16 @@ function sellerName(state: SessionState): string {
     : "";
 }
 
-export function MerchantHost({
+function MerchantHostBody({
   lang,
   assetsBaseUrl,
+  state,
 }: {
   lang: LangData;
   assetsBaseUrl: string;
+  state: SessionState | null;
 }): ReactElement | null {
   const iconFor = useItemIconResolver(lang, assetsBaseUrl);
-  const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   if (state === null || state.phase !== "world") return null;
   const tax = state.world.merchantTax;
@@ -64,3 +58,5 @@ export function MerchantHost({
     </>
   );
 }
+
+export const MerchantHost = withDeferredSession(MerchantHostBody);

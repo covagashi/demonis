@@ -13,18 +13,16 @@ import {
 import {
   InventoryPanel,
   quickSetIconUrl,
-  useActiveSession,
   useActiveSessionDo,
   useShortcut,
 } from "@dc/ui";
 import { type ReactElement, useCallback, useMemo } from "react";
+import { withDeferredSession } from "../hud/deferredSession";
 import { ActorPreviewCanvas } from "../screens/ActorPreviewCanvas";
 import { useShell } from "../shell/ShellContext";
 import { useItemIconResolver } from "./itemIcons";
 import { viewCertificateMount } from "./MountCertificateHost";
 import { setPanelOpen, togglePanel, useOpenPanels } from "./panelStore";
-
-const selectState = (s: SessionState | null): SessionState | null => s;
 
 /** Atajo `openInventory` (`I`): abre y cierra el inventario con el mundo en pantalla. */
 function useInventoryShortcut(active: boolean): void {
@@ -51,17 +49,18 @@ function Doll({ state }: { state: SessionState }): ReactElement | null {
 }
 
 /** Hueco `hudWindows`: Inventario de la sesión activa. */
-export function InventoryPanels({
+function InventoryPanelsBody({
   lang,
   assetsBaseUrl,
   now,
+  state,
 }: {
   lang: LangData;
   assetsBaseUrl: string;
   /** Reloj de la sesión (pendiente de los conjuntos rápidos). */
   now?: () => number;
+  state: SessionState | null;
 }): ReactElement | null {
-  const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   const open = useOpenPanels();
   const iconFor = useItemIconResolver(lang, assetsBaseUrl);
@@ -88,3 +87,5 @@ export function InventoryPanels({
     />
   );
 }
+
+export const InventoryPanels = withDeferredSession(InventoryPanelsBody);

@@ -11,21 +11,14 @@ import {
   type SessionState,
   selectMountView,
 } from "@dc/game-core";
-import {
-  MountPanel,
-  t,
-  useActiveSession,
-  useActiveSessionDo,
-  useShortcut,
-} from "@dc/ui";
+import { MountPanel, t, useActiveSessionDo, useShortcut } from "@dc/ui";
 import {
   type ReactElement,
   useMemo,
   useState,
   useSyncExternalStore,
 } from "react";
-
-const selectState = (s: SessionState | null): SessionState | null => s;
+import { withDeferredSession } from "../hud/deferredSession";
 
 // Ventana abierta o cerrada, compartida con el botón del banner.
 let mountOpen = false;
@@ -68,8 +61,13 @@ function refusedText(result: IntentResult): string | null {
   }
 }
 
-export function MountHost({ lang }: { lang: LangData }): ReactElement | null {
-  const state = useActiveSession(selectState);
+function MountHostBody({
+  lang,
+  state,
+}: {
+  lang: LangData;
+  state: SessionState | null;
+}): ReactElement | null {
   const send = useActiveSessionDo();
   const open = useMountWindowOpen();
   const setOpen = setMountOpen;
@@ -121,3 +119,5 @@ export function MountHost({ lang }: { lang: LangData }): ReactElement | null {
     />
   );
 }
+
+export const MountHost = withDeferredSession(MountHostBody);

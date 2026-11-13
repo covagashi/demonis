@@ -21,12 +21,10 @@ import {
   ParkSaleDialog,
   ParkWindow,
   t,
-  useActiveSession,
   useActiveSessionDo,
 } from "@dc/ui";
 import { type ReactElement, useEffect, useMemo, useState } from "react";
-
-const selectState = (s: SessionState | null): SessionState | null => s;
+import { withDeferredSession } from "../hud/deferredSession";
 
 /** `ITEM_TYPE_CERTIF_MONTURE` del Java de Demonis. */
 const CERTIFICATE_TYPE = 97;
@@ -69,8 +67,13 @@ function refusedText(result: IntentResult): string | null {
   }
 }
 
-export function ParkHost({ lang }: { lang: LangData }): ReactElement | null {
-  const state = useActiveSession(selectState);
+function ParkHostBody({
+  lang,
+  state,
+}: {
+  lang: LangData;
+  state: SessionState | null;
+}): ReactElement | null {
   const send = useActiveSessionDo();
   const [error, setError] = useState<string | null>(null);
   const [known, setKnown] = useState<ReadonlyMap<number, CertificateMount>>(
@@ -141,3 +144,5 @@ export function ParkHost({ lang }: { lang: LangData }): ReactElement | null {
     </>
   );
 }
+
+export const ParkHost = withDeferredSession(ParkHostBody);

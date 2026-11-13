@@ -13,24 +13,23 @@ import {
 } from "@dc/game-core";
 import {
   StorageWindow,
-  useActiveSession,
   useActiveSessionDo,
   useActiveSessionHandle,
 } from "@dc/ui";
 import type { ReactElement } from "react";
+import { withDeferredSession } from "../hud/deferredSession";
 
 import { useItemIconResolver } from "./itemIcons";
 
-const selectState = (s: SessionState | null): SessionState | null => s;
-
-export function StorageHost({
+function StorageHostBody({
   lang,
   assetsBaseUrl,
+  state,
 }: {
   lang: LangData;
   assetsBaseUrl: string;
+  state: SessionState | null;
 }): ReactElement | null {
-  const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   const session = useActiveSessionHandle();
   const iconFor = useItemIconResolver(lang, assetsBaseUrl);
@@ -64,3 +63,5 @@ export function StorageHost({
     />
   );
 }
+
+export const StorageHost = withDeferredSession(StorageHostBody);

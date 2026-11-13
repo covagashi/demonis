@@ -16,7 +16,6 @@ import {
   HdvWindow,
   MarketStats,
   SalesHistory,
-  useActiveSession,
   useActiveSessionDo,
 } from "@dc/ui";
 import {
@@ -26,25 +25,25 @@ import {
   useRef,
   useState,
 } from "react";
+import { withDeferredSession } from "../hud/deferredSession";
 
 import { useItemIconResolver } from "./itemIcons";
-
-const selectState = (s: SessionState | null): SessionState | null => s;
 
 /** Tipos de intercambio del mercadillo: 10 venta, 11 compra (`GameClient.java:5644, 5694`). */
 const HDV_EXCHANGE_TYPES: readonly number[] = [10, 11];
 
-export function HdvHost({
+function HdvHostBody({
   lang,
   assetsBaseUrl,
   now,
+  state,
 }: {
   lang: LangData;
   assetsBaseUrl: string;
   /** Reloj de la sesión (el mismo que el mundo y el banner). */
   now: () => number;
+  state: SessionState | null;
 }): ReactElement | null {
-  const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   const iconFor = useItemIconResolver(lang, assetsBaseUrl);
   const [statsFor, setStatsFor] = useState<number | null>(null);
@@ -123,3 +122,5 @@ export function HdvHost({
     </>
   );
 }
+
+export const HdvHost = withDeferredSession(HdvHostBody);

@@ -15,24 +15,23 @@ import {
   setSetting,
   TURN_ILLUSTRATION_MS,
   TurnIllustration,
-  useActiveSession,
   useSetting,
   useShortcut,
 } from "@dc/ui";
 import { type ReactElement, useEffect, useMemo, useState } from "react";
+import { withDeferredSession } from "../hud/deferredSession";
 
 import { portraitUrl } from "./fighterData";
 
-const selectState = (s: SessionState | null): SessionState | null => s;
-
-export function TurnIllustrationHost({
+function TurnIllustrationHostBody({
   lang,
   assetsBaseUrl,
+  state,
 }: {
   lang: LangData;
   assetsBaseUrl: string;
+  state: SessionState | null;
 }): ReactElement | null {
-  const state = useActiveSession(selectState);
   const on = useSetting("combat.turnIllustration");
   useShortcut(
     "toggleTurnIllustration",
@@ -81,3 +80,7 @@ export function TurnIllustrationHost({
     />
   );
 }
+
+export const TurnIllustrationHost = withDeferredSession(
+  TurnIllustrationHostBody,
+);

@@ -4,14 +4,20 @@
  */
 
 import type { LangData, SessionState } from "@dc/game-core";
-import { HousePanel, useActiveSession, useActiveSessionDo } from "@dc/ui";
+import { HousePanel, useActiveSessionDo } from "@dc/ui";
 import type { ReactElement } from "react";
+import { withDeferredSession } from "../hud/deferredSession";
 
-const selectState = (s: SessionState | null): SessionState | null => s;
-
-export function HouseHost({ lang }: { lang: LangData }): ReactElement | null {
-  const state = useActiveSession(selectState);
+function HouseHostBody({
+  lang,
+  state,
+}: {
+  lang: LangData;
+  state: SessionState | null;
+}): ReactElement | null {
   const send = useActiveSessionDo();
   if (state === null || state.phase !== "world") return null;
   return <HousePanel state={state} lang={lang} onIntent={send} />;
 }
+
+export const HouseHost = withDeferredSession(HouseHostBody);

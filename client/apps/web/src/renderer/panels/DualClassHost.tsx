@@ -9,26 +9,26 @@ import {
   type DualClassInfo,
   type DualClassSpell,
   DualClassWindow,
-  useActiveSession,
   useActiveSessionDo,
 } from "@dc/ui";
 import { type ReactElement, useEffect, useMemo } from "react";
+import { withDeferredSession } from "../hud/deferredSession";
 
 import { buildClassViews, buildSpellViews } from "./dualClassView";
 import { SpellFileIcon, SpellIcon, useSpellIconAtlas } from "./spellIcons";
 import { setWindowOpen, useWindowOpen } from "./windowStore";
 
-const selectState = (s: SessionState | null): SessionState | null => s;
 const closeWindow = (): void => setWindowOpen("dual-class", false);
 
-export function DualClassHost({
+function DualClassHostBody({
   lang,
   assetsBaseUrl,
+  state,
 }: {
   lang: LangData;
   assetsBaseUrl: string;
+  state: SessionState | null;
 }): ReactElement | null {
-  const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   const open = useWindowOpen("dual-class");
   const atlas = useSpellIconAtlas(assetsBaseUrl);
@@ -84,3 +84,5 @@ export function DualClassHost({
     />
   );
 }
+
+export const DualClassHost = withDeferredSession(DualClassHostBody);

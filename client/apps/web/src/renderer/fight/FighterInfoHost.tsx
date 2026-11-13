@@ -11,22 +11,22 @@ import {
   selectPlayedTeam,
   selectTimeline,
 } from "@dc/game-core";
-import { FighterInfoWindow, useActiveSession } from "@dc/ui";
+import { FighterInfoWindow } from "@dc/ui";
 import { type ReactElement, useEffect, useMemo } from "react";
+import { withDeferredSession } from "../hud/deferredSession";
 
 import { portraitUrl } from "./fighterData";
 import { closeFighterInfo, useFighterInfo } from "./fighterInfoStore";
 
-const selectState = (s: SessionState | null): SessionState | null => s;
-
-export function FighterInfoHost({
+function FighterInfoHostBody({
   lang,
   assetsBaseUrl,
+  state,
 }: {
   lang: LangData;
   assetsBaseUrl: string;
+  state: SessionState | null;
 }): ReactElement | null {
-  const state = useActiveSession(selectState);
   const sessionId = state?.sessionId ?? "";
   const fighterId = useFighterInfo(sessionId);
   const inFight = state?.fight != null;
@@ -55,3 +55,5 @@ export function FighterInfoHost({
     />
   );
 }
+
+export const FighterInfoHost = withDeferredSession(FighterInfoHostBody);

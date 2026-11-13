@@ -10,19 +10,13 @@ import {
   type SessionState,
   selectWorldMapView,
 } from "@dc/game-core";
-import {
-  useActiveSession,
-  useActiveSessionDo,
-  useShortcut,
-  WorldMapWindow,
-} from "@dc/ui";
+import { useActiveSessionDo, useShortcut, WorldMapWindow } from "@dc/ui";
 import { type ReactElement, useCallback, useEffect, useMemo } from "react";
+import { withDeferredSession } from "../hud/deferredSession";
 
 import { setMapFlag } from "../hud/flagStore";
 import { setPanelOpen, togglePanel, useOpenPanels } from "./panelStore";
 import { setWorldMapPin, useWorldMapPin } from "./worldMapPin";
-
-const selectState = (s: SessionState | null): SessionState | null => s;
 
 /** Atajo `openWorldMap` (`M`): abre y cierra el mapa del mundo con el mundo en pantalla. */
 function useWorldMapShortcut(active: boolean): void {
@@ -36,14 +30,15 @@ function useWorldMapShortcut(active: boolean): void {
   );
 }
 
-export function WorldMapHost({
+function WorldMapHostBody({
   lang,
   assetsBaseUrl,
+  state,
 }: {
   lang: LangData;
   assetsBaseUrl: string;
+  state: SessionState | null;
 }): ReactElement | null {
-  const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   const open = useOpenPanels().includes("worldMap");
   const inWorld = state !== null && state.phase === "world";
@@ -88,3 +83,5 @@ export function WorldMapHost({
     />
   );
 }
+
+export const WorldMapHost = withDeferredSession(WorldMapHostBody);

@@ -24,15 +24,13 @@ import {
   GuildInviteDialog,
   GuildPanel,
   type GuildRankInfo,
-  useActiveSession,
   useActiveSessionDo,
 } from "@dc/ui";
 import { type ReactElement, useCallback, useEffect, useMemo } from "react";
+import { withDeferredSession } from "../hud/deferredSession";
 
 import { setPanelOpen, useOpenPanels } from "./panelStore";
 import { SpellIcon, useSpellIconAtlas } from "./spellIcons";
-
-const selectState = (s: SessionState | null): SessionState | null => s;
 
 function classNameOf(lang: LangData, classId: number): string {
   const modern = modernClassById(classId);
@@ -79,16 +77,17 @@ function mountModelOf(lang: LangData, model: number): string | null {
   return typeof n === "string" && n !== "" ? n : null;
 }
 
-export function GuildHost({
+function GuildHostBody({
   lang,
   assetsBaseUrl,
   now,
+  state,
 }: {
   lang: LangData;
   assetsBaseUrl: string;
   now: () => number;
+  state: SessionState | null;
 }): ReactElement | null {
-  const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   const open = useOpenPanels().includes("guild");
   const request = state?.social.guildTab ?? null;
@@ -175,3 +174,5 @@ export function GuildHost({
     </>
   );
 }
+
+export const GuildHost = withDeferredSession(GuildHostBody);

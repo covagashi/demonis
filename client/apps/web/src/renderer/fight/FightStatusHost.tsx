@@ -10,26 +10,26 @@ import {
   type SessionState,
   selectPlayedId,
 } from "@dc/game-core";
-import { FightStatus, t, useActiveSession, useActiveSessionDo } from "@dc/ui";
+import { FightStatus, t, useActiveSessionDo } from "@dc/ui";
 import type { ReactElement } from "react";
+import { withDeferredSession } from "../hud/deferredSession";
 
 import { pushFightNotice } from "../hud/fightLog";
 import { fightReasonText } from "../world/WorldInput";
 import { challengeInfo, effectChips, timelineRows } from "./fighterData";
 
-const selectState = (s: SessionState | null): SessionState | null => s;
-
-export function FightStatusHost({
+function FightStatusHostBody({
   lang,
   assetsBaseUrl,
   now = Date.now,
+  state,
 }: {
   lang: LangData;
   assetsBaseUrl: string;
   /** Reloj de la sesión (`Clock.now`), para las líneas de rechazo en el chat. */
   now?: () => number;
+  state: SessionState | null;
 }): ReactElement | null {
-  const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   const fight = state?.fight ?? null;
   if (state === null || fight === null) return null;
@@ -70,3 +70,5 @@ export function FightStatusHost({
     />
   );
 }
+
+export const FightStatusHost = withDeferredSession(FightStatusHostBody);

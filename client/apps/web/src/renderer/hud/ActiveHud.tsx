@@ -54,7 +54,6 @@ import {
   showItemSheet,
   subscribeChatDemand,
   t,
-  useActiveSession,
   useActiveSessionDo,
   useDeviceMode,
   useSetting,

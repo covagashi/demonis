@@ -10,17 +10,11 @@ import {
   modernClassById,
   type SessionState,
 } from "@dc/game-core";
-import {
-  chatPrefill,
-  FriendsPanel,
-  useActiveSession,
-  useActiveSessionDo,
-} from "@dc/ui";
+import { chatPrefill, FriendsPanel, useActiveSessionDo } from "@dc/ui";
 import { type ReactElement, useCallback } from "react";
+import { withDeferredSession } from "../hud/deferredSession";
 
 import { setPanelOpen, useOpenPanels } from "./panelStore";
-
-const selectState = (s: SessionState | null): SessionState | null => s;
 
 function classNameOf(lang: LangData, classId: number): string {
   const modern = modernClassById(classId);
@@ -32,14 +26,15 @@ function classNameOf(lang: LangData, classId: number): string {
   return typeof sn === "string" ? sn : "";
 }
 
-export function FriendsHost({
+function FriendsHostBody({
   lang,
   assetsBaseUrl,
+  state,
 }: {
   lang: LangData;
   assetsBaseUrl: string;
+  state: SessionState | null;
 }): ReactElement | null {
-  const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   const open = useOpenPanels().includes("friends");
   const className = useCallback(
@@ -64,3 +59,5 @@ export function FriendsHost({
     />
   );
 }
+
+export const FriendsHost = withDeferredSession(FriendsHostBody);

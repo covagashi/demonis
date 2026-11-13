@@ -5,10 +5,9 @@
  */
 
 import type { LangData, SessionState } from "@dc/game-core";
-import { Dialog, t, useActiveSession, useActiveSessionDo } from "@dc/ui";
+import { Dialog, t, useActiveSessionDo } from "@dc/ui";
 import type { ReactElement } from "react";
-
-const selectState = (s: SessionState | null): SessionState | null => s;
+import { withDeferredSession } from "../hud/deferredSession";
 
 function langText(lang: LangData, key: string): string | null {
   const base = lang.lang as Record<string, unknown> | undefined;
@@ -21,12 +20,13 @@ function nameOf(state: SessionState, id: number): string {
   return actor?.wire.type === "player" ? actor.wire.name : String(id);
 }
 
-export function MarriageHost({
+function MarriageHostBody({
   lang,
+  state,
 }: {
   lang: LangData;
+  state: SessionState | null;
 }): ReactElement | null {
-  const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   const asked = state?.world.marriage ?? null;
   if (state === null || asked === null) return null;
@@ -49,3 +49,5 @@ export function MarriageHost({
     />
   );
 }
+
+export const MarriageHost = withDeferredSession(MarriageHostBody);

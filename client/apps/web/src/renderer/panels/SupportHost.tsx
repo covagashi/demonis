@@ -6,16 +6,18 @@
  */
 
 import type { SessionState } from "@dc/game-core";
-import { SupportWindow, useActiveSession } from "@dc/ui";
+import { SupportWindow } from "@dc/ui";
 import type { ReactElement } from "react";
+import { withDeferredSession } from "../hud/deferredSession";
 
 import { useShell } from "../shell/ShellContext";
 import { setWindowOpen, useWindowOpen } from "./windowStore";
 
-const selectState = (s: SessionState | null): SessionState | null => s;
-
-export function SupportHost(): ReactElement | null {
-  const state = useActiveSession(selectState);
+function SupportHostBody({
+  state,
+}: {
+  state: SessionState | null;
+}): ReactElement | null {
   const open = useWindowOpen("support");
   const shell = useShell();
   if (!open || state === null || state.phase !== "world") return null;
@@ -28,3 +30,5 @@ export function SupportHost(): ReactElement | null {
     />
   );
 }
+
+export const SupportHost = withDeferredSession(SupportHostBody);

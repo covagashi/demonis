@@ -11,22 +11,22 @@
  */
 
 import { type LangData, type SessionState, selectFmView } from "@dc/game-core";
-import { FmWindow, useActiveSession, useActiveSessionDo } from "@dc/ui";
+import { FmWindow, useActiveSessionDo } from "@dc/ui";
 import { type ReactElement, useEffect, useRef } from "react";
+import { withDeferredSession } from "../hud/deferredSession";
 
 import { clearFmClosing, closeFmWorkshop, useFmClosing } from "./fmClosing";
 import { useItemIconResolver } from "./itemIcons";
 
-const selectState = (s: SessionState | null): SessionState | null => s;
-
-export function FmHost({
+function FmHostBody({
   lang,
   assetsBaseUrl,
+  state,
 }: {
   lang: LangData;
   assetsBaseUrl: string;
+  state: SessionState | null;
 }): ReactElement | null {
-  const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   const iconFor = useItemIconResolver(lang, assetsBaseUrl);
   const fm = state?.demonis.fm ?? null;
@@ -71,3 +71,5 @@ export function FmHost({
     />
   );
 }
+
+export const FmHost = withDeferredSession(FmHostBody);

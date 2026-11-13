@@ -5,17 +5,11 @@
  */
 
 import type { LangData, SessionState } from "@dc/game-core";
-import {
-  type ItemPrices,
-  NpcShop,
-  useActiveSession,
-  useActiveSessionDo,
-} from "@dc/ui";
+import { type ItemPrices, NpcShop, useActiveSessionDo } from "@dc/ui";
 import type { ReactElement } from "react";
+import { withDeferredSession } from "../hud/deferredSession";
 
 import { useItemIconResolver } from "./itemIcons";
-
-const selectState = (s: SessionState | null): SessionState | null => s;
 
 function npcNameOf(state: SessionState, lang: LangData): string {
   const id = state.exchange?.npcId;
@@ -27,17 +21,18 @@ function npcNameOf(state: SessionState, lang: LangData): string {
   return typeof name === "string" ? name : "";
 }
 
-export function ShopHost({
+function ShopHostBody({
   lang,
   assetsBaseUrl,
   prices,
+  state,
 }: {
   lang: LangData;
   assetsBaseUrl: string;
   /** `prix` del servidor (`session/itemPrices.ts`); `null` si no se pudo leer. */
   prices?: ItemPrices | null;
+  state: SessionState | null;
 }): ReactElement | null {
-  const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   const iconFor = useItemIconResolver(lang, assetsBaseUrl);
   const exchange = state?.exchange;
@@ -63,3 +58,5 @@ export function ShopHost({
     />
   );
 }
+
+export const ShopHost = withDeferredSession(ShopHostBody);

@@ -4,17 +4,11 @@
  */
 
 import type { LangData, SessionState } from "@dc/game-core";
-import {
-  chatPrefill,
-  SecureCraftPanel,
-  useActiveSession,
-  useActiveSessionDo,
-} from "@dc/ui";
+import { chatPrefill, SecureCraftPanel, useActiveSessionDo } from "@dc/ui";
 import type { ReactElement } from "react";
+import { withDeferredSession } from "../hud/deferredSession";
 
 import { useItemIconResolver } from "./itemIcons";
-
-const selectState = (s: SessionState | null): SessionState | null => s;
 
 function rec(value: unknown): Record<string, unknown> | undefined {
   return typeof value === "object" && value !== null
@@ -22,14 +16,15 @@ function rec(value: unknown): Record<string, unknown> | undefined {
     : undefined;
 }
 
-export function SecureCraftHost({
+function SecureCraftHostBody({
   lang,
   assetsBaseUrl,
+  state,
 }: {
   lang: LangData;
   assetsBaseUrl: string;
+  state: SessionState | null;
 }): ReactElement | null {
-  const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   const iconFor = useItemIconResolver(lang, assetsBaseUrl);
   if (state === null || state.phase !== "world") return null;
@@ -48,3 +43,5 @@ export function SecureCraftHost({
     />
   );
 }
+
+export const SecureCraftHost = withDeferredSession(SecureCraftHostBody);

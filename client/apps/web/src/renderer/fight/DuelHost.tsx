@@ -6,13 +6,15 @@
  */
 
 import type { SessionState } from "@dc/game-core";
-import { DuelDialog, useActiveSession, useActiveSessionDo } from "@dc/ui";
+import { DuelDialog, useActiveSessionDo } from "@dc/ui";
 import type { ReactElement } from "react";
+import { withDeferredSession } from "../hud/deferredSession";
 
-const selectState = (s: SessionState | null): SessionState | null => s;
-
-export function DuelHost(): ReactElement | null {
-  const state = useActiveSession(selectState);
+function DuelHostBody({
+  state,
+}: {
+  state: SessionState | null;
+}): ReactElement | null {
   const send = useActiveSessionDo();
   const duel = state?.duel ?? null;
   const ownId = state?.character?.id;
@@ -33,3 +35,5 @@ export function DuelHost(): ReactElement | null {
     />
   );
 }
+
+export const DuelHost = withDeferredSession(DuelHostBody);

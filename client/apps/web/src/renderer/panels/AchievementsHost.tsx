@@ -22,7 +22,6 @@ import {
 import {
   AchievementsWindow,
   PinnedAchievements,
-  useActiveSession,
   useActiveSessionDo,
 } from "@dc/ui";
 import {
@@ -32,10 +31,9 @@ import {
   useMemo,
   useState,
 } from "react";
+import { withDeferredSession } from "../hud/deferredSession";
 
 import { setWindowOpen, useWindowOpen } from "./windowStore";
-
-const selectState = (s: SessionState | null): SessionState | null => s;
 
 const iconFilesCache = new Map<string, Promise<ReadonlySet<string>>>();
 
@@ -93,12 +91,13 @@ function backend(): AchievementsStoreBackend | null {
   };
 }
 
-export function AchievementsHost({
+function AchievementsHostBody({
   assetsBaseUrl,
+  state,
 }: {
   assetsBaseUrl: string;
+  state: SessionState | null;
 }): ReactElement | null {
-  const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   const open = useWindowOpen("achievements");
   const iconFiles = useIconFiles(assetsBaseUrl);
@@ -189,3 +188,5 @@ export function AchievementsHost({
     </>
   );
 }
+
+export const AchievementsHost = withDeferredSession(AchievementsHostBody);

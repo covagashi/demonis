@@ -16,18 +16,12 @@ import {
   selectMapGrid,
 } from "@dc/game-core";
 import { cellToScreen } from "@dc/game-core/rules";
-import {
-  dialogLocalAnswers,
-  NpcDialog,
-  useActiveSession,
-  useActiveSessionDo,
-} from "@dc/ui";
+import { dialogLocalAnswers, NpcDialog, useActiveSessionDo } from "@dc/ui";
 import { clientFrame, fitStage } from "@dc/world";
 import { type ReactElement, useMemo, useState } from "react";
+import { withDeferredSession } from "../hud/deferredSession";
 
 import styles from "./DialogHost.module.css";
-
-const selectState = (s: SessionState | null): SessionState | null => s;
 
 /** Lienzo del mundo en px de interfaz (`GameLayout`: 1280×800 desde el sprint 54). */
 const WORLD_W = 1280;
@@ -74,17 +68,18 @@ function bubbleSpot(
   };
 }
 
-export function DialogHost({
+function DialogHostBody({
   lang,
   assetsBaseUrl,
   typewriter = true,
+  state,
 }: {
   lang: LangData;
   assetsBaseUrl: string;
   /** `false` enseña siempre el texto entero (capturas). */
   typewriter?: boolean;
+  state: SessionState | null;
 }): ReactElement | null {
-  const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   const view = useMemo(
     () =>
@@ -140,3 +135,5 @@ export function DialogHost({
     </>
   );
 }
+
+export const DialogHost = withDeferredSession(DialogHostBody);

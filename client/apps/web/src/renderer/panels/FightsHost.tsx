@@ -4,15 +4,19 @@
  */
 
 import type { LangData, SessionState } from "@dc/game-core";
-import { FightsWindow, useActiveSession, useActiveSessionDo } from "@dc/ui";
+import { FightsWindow, useActiveSessionDo } from "@dc/ui";
 import { type ReactElement, useEffect } from "react";
+import { withDeferredSession } from "../hud/deferredSession";
 
 import { setWindowOpen, useWindowOpen } from "./windowStore";
 
-const selectState = (s: SessionState | null): SessionState | null => s;
-
-export function FightsHost({ lang }: { lang: LangData }): ReactElement | null {
-  const state = useActiveSession(selectState);
+function FightsHostBody({
+  lang,
+  state,
+}: {
+  lang: LangData;
+  state: SessionState | null;
+}): ReactElement | null {
   const send = useActiveSessionDo();
   const open = useWindowOpen("fights");
   const inFight = state?.fight != null;
@@ -31,3 +35,5 @@ export function FightsHost({ lang }: { lang: LangData }): ReactElement | null {
     />
   );
 }
+
+export const FightsHost = withDeferredSession(FightsHostBody);

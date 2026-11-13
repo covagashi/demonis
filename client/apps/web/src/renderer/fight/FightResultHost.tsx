@@ -11,13 +11,9 @@ import {
   type SessionState,
   selectFightResultView,
 } from "@dc/game-core";
-import {
-  FightResultCompact,
-  FightResultWindow,
-  useActiveSession,
-  useSetting,
-} from "@dc/ui";
+import { FightResultCompact, FightResultWindow, useSetting } from "@dc/ui";
 import { type ReactElement, useEffect, useRef } from "react";
+import { withDeferredSession } from "../hud/deferredSession";
 
 import { useItemIconResolver } from "../panels/itemIcons";
 import { useFightSettings } from "../settings/useFightSettings";
@@ -28,23 +24,22 @@ import {
   useFightResultPanel,
 } from "./resultStore";
 
-const selectState = (s: SessionState | null): SessionState | null => s;
-
 /** Último resultado de la sesión: el de la pelea que acaba de terminar o el de la anterior. */
 export function currentFightResult(state: SessionState): FightResult | null {
   return state.fight?.result ?? state.lastFightResult;
 }
 
-export function FightResultHost({
+function FightResultHostBody({
   lang,
   assetsBaseUrl,
+  state,
 }: {
   lang: LangData;
   assetsBaseUrl: string;
+  state: SessionState | null;
 }): ReactElement | null {
   // Sin esto el botín salía con el «?» de relleno aunque el inventario tuviera el icono.
   const itemIcon = useItemIconResolver(lang, assetsBaseUrl);
-  const state = useActiveSession(selectState);
   const { resultMode } = useFightSettings();
   // Sprint 30 (T6a): `combat.hideFightResult` no abre la ventana sola; el enlace del chat la reabre.
   const hideFightResult = useSetting("combat.hideFightResult");
@@ -97,3 +92,5 @@ export function FightResultHost({
     />
   );
 }
+
+export const FightResultHost = withDeferredSession(FightResultHostBody);

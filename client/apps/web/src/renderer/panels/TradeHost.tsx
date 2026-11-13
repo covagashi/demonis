@@ -5,21 +5,21 @@
  */
 
 import type { LangData, SessionState } from "@dc/game-core";
-import { TradePanel, useActiveSession, useActiveSessionDo } from "@dc/ui";
+import { TradePanel, useActiveSessionDo } from "@dc/ui";
 import type { ReactElement } from "react";
+import { withDeferredSession } from "../hud/deferredSession";
 
 import { useItemIconResolver } from "./itemIcons";
 
-const selectState = (s: SessionState | null): SessionState | null => s;
-
-export function TradeHost({
+function TradeHostBody({
   lang,
   assetsBaseUrl,
+  state,
 }: {
   lang: LangData;
   assetsBaseUrl: string;
+  state: SessionState | null;
 }): ReactElement | null {
-  const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   const iconFor = useItemIconResolver(lang, assetsBaseUrl);
   if (state === null || state.phase !== "world") return null;
@@ -27,3 +27,5 @@ export function TradeHost({
     <TradePanel state={state} lang={lang} onIntent={send} iconFor={iconFor} />
   );
 }
+
+export const TradeHost = withDeferredSession(TradeHostBody);

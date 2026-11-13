@@ -17,13 +17,7 @@ import {
   selectPlayedTeam,
   selectTurnDurationMs,
 } from "@dc/game-core";
-import {
-  FightHud,
-  type FightHudProps,
-  t,
-  useActiveSession,
-  useActiveSessionDo,
-} from "@dc/ui";
+import { FightHud, type FightHudProps, t, useActiveSessionDo } from "@dc/ui";
 import {
   type ReactElement,
   type ReactNode,

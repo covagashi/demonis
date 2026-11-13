@@ -10,24 +10,19 @@ import {
   type SessionState,
   selectCrafterBook,
 } from "@dc/game-core";
-import {
-  CrafterBook,
-  chatPrefill,
-  useActiveSession,
-  useActiveSessionDo,
-} from "@dc/ui";
+import { CrafterBook, chatPrefill, useActiveSessionDo } from "@dc/ui";
 import { type ReactElement, useCallback } from "react";
+import { withDeferredSession } from "../hud/deferredSession";
 
 import { setMapFlag } from "../hud/flagStore";
 
-const selectState = (s: SessionState | null): SessionState | null => s;
-
-export function CrafterBookHost({
+function CrafterBookHostBody({
   lang,
+  state,
 }: {
   lang: LangData;
+  state: SessionState | null;
 }): ReactElement | null {
-  const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   const pick = useCallback(
     (jobId: number) => void send({ type: "findCrafters", jobId }),
@@ -48,3 +43,5 @@ export function CrafterBookHost({
     />
   );
 }
+
+export const CrafterBookHost = withDeferredSession(CrafterBookHostBody);

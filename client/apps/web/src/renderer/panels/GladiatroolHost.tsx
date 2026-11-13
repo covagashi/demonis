@@ -24,7 +24,6 @@ import {
 import {
   type GladiatroolResolvers,
   GladiatroolWindow,
-  useActiveSession,
   useActiveSessionDo,
 } from "@dc/ui";
 import {
@@ -34,6 +33,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import { withDeferredSession } from "../hud/deferredSession";
 
 import {
   type GladiatroolCatalogs,
@@ -42,8 +42,6 @@ import {
 import { itemIconLibrary } from "./itemIcons";
 import { SpellIcon, useSpellIconAtlas } from "./spellIcons";
 import { openWindow, setWindowOpen, useWindowOpen } from "./windowStore";
-
-const selectState = (s: SessionState | null): SessionState | null => s;
 
 /** `run.id` de la partida en la que el jugador cerró la ventana a mano, por sesión. */
 const closedRun = new Map<string, string>();
@@ -127,16 +125,17 @@ function useResolvers(
   }, [lang, catalogs, atlas, library, version]);
 }
 
-export function GladiatroolHost({
+function GladiatroolHostBody({
   lang,
   assetsBaseUrl,
   now,
+  state,
 }: {
   lang: LangData;
   assetsBaseUrl: string;
   now: () => number;
+  state: SessionState | null;
 }): ReactElement | null {
-  const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   const open = useWindowOpen("gladiatrool");
   const catalogs = useCatalogs(assetsBaseUrl);
@@ -177,3 +176,5 @@ export function GladiatroolHost({
     />
   );
 }
+
+export const GladiatroolHost = withDeferredSession(GladiatroolHostBody);

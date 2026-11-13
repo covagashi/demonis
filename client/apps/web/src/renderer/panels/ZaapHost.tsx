@@ -8,13 +8,17 @@ import {
   type SessionState,
   selectZaapView,
 } from "@dc/game-core";
-import { useActiveSession, useActiveSessionDo, ZaapWindow } from "@dc/ui";
+import { useActiveSessionDo, ZaapWindow } from "@dc/ui";
 import type { ReactElement } from "react";
+import { withDeferredSession } from "../hud/deferredSession";
 
-const selectState = (s: SessionState | null): SessionState | null => s;
-
-export function ZaapHost({ lang }: { lang: LangData }): ReactElement | null {
-  const state = useActiveSession(selectState);
+function ZaapHostBody({
+  lang,
+  state,
+}: {
+  lang: LangData;
+  state: SessionState | null;
+}): ReactElement | null {
   const send = useActiveSessionDo();
   if (state === null || state.phase !== "world") return null;
   const view = selectZaapView(state, lang);
@@ -33,3 +37,5 @@ export function ZaapHost({ lang }: { lang: LangData }): ReactElement | null {
     />
   );
 }
+
+export const ZaapHost = withDeferredSession(ZaapHostBody);

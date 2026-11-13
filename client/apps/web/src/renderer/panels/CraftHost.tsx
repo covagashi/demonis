@@ -17,16 +17,14 @@ import {
   BankCraftWindow,
   CraftWindow,
   DecraftWindow,
-  useActiveSession,
   useActiveSessionDo,
 } from "@dc/ui";
 import { type ReactElement, useEffect, useState } from "react";
+import { withDeferredSession } from "../hud/deferredSession";
 
 import { closeFmWorkshop, useFmClosing } from "./fmClosing";
 import { useItemIconResolver } from "./itemIcons";
 import { JobMedallion } from "./jobIcons";
-
-const selectState = (s: SessionState | null): SessionState | null => s;
 
 function rec(value: unknown): Record<string, unknown> | undefined {
   return typeof value === "object" && value !== null && !Array.isArray(value)
@@ -50,14 +48,15 @@ function jobGfxOf(lang: LangData, jobId: number | null): number | null {
   return typeof g === "number" && g > 0 ? g : null;
 }
 
-export function CraftHost({
+function CraftHostBody({
   lang,
   assetsBaseUrl,
+  state,
 }: {
   lang: LangData;
   assetsBaseUrl: string;
+  state: SessionState | null;
 }): ReactElement | null {
-  const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   const iconFor = useItemIconResolver(lang, assetsBaseUrl);
   const closing = useFmClosing();
@@ -148,3 +147,5 @@ export function CraftHost({
     />
   );
 }
+
+export const CraftHost = withDeferredSession(CraftHostBody);

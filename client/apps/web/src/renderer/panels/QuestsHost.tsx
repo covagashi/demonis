@@ -13,19 +13,17 @@ import {
 } from "@dc/game-core";
 import {
   QuestJournalWindow,
-  useActiveSession,
   useActiveSessionDo,
   useActiveSessionHandle,
   useShortcut,
 } from "@dc/ui";
 import { type ReactElement, useCallback, useEffect, useMemo } from "react";
+import { withDeferredSession } from "../hud/deferredSession";
 
 import { setMapFlag } from "../hud/flagStore";
 import { JobItemIcon } from "./jobIcons";
 import { setPanelOpen, togglePanel, useOpenPanels } from "./panelStore";
 import { setWorldMapPin } from "./worldMapPin";
-
-const selectState = (s: SessionState | null): SessionState | null => s;
 
 /** Atajo `openQuests` (`Q`): abre y cierra el diario con el mundo en pantalla. */
 function useQuestsShortcut(active: boolean): void {
@@ -39,14 +37,15 @@ function useQuestsShortcut(active: boolean): void {
   );
 }
 
-export function QuestsHost({
+function QuestsHostBody({
   lang,
   assetsBaseUrl,
+  state,
 }: {
   lang: LangData;
   assetsBaseUrl: string;
+  state: SessionState | null;
 }): ReactElement | null {
-  const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   const session = useActiveSessionHandle();
   const open = useOpenPanels().includes("quests");
@@ -109,3 +108,5 @@ export function QuestsHost({
     />
   );
 }
+
+export const QuestsHost = withDeferredSession(QuestsHostBody);

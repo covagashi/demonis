@@ -14,23 +14,22 @@ import {
 import {
   type KolizeumResolvers,
   KolizeumWindow,
-  useActiveSession,
   useActiveSessionDo,
 } from "@dc/ui";
 import { type ReactElement, useEffect, useMemo, useState } from "react";
+import { withDeferredSession } from "../hud/deferredSession";
 
 import { setWindowOpen, useWindowOpen } from "./windowStore";
 
-const selectState = (s: SessionState | null): SessionState | null => s;
-
-export function LeagueHost({
+function LeagueHostBody({
   lang,
   now,
+  state,
 }: {
   lang: LangData;
   now: () => number;
+  state: SessionState | null;
 }): ReactElement | null {
-  const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   const open = useWindowOpen("league");
   const sessionId = state?.sessionId ?? null;
@@ -82,3 +81,5 @@ export function LeagueHost({
     />
   );
 }
+
+export const LeagueHost = withDeferredSession(LeagueHostBody);

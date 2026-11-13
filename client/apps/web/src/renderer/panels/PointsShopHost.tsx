@@ -9,22 +9,22 @@ import {
   type SessionState,
   selectPointsShop,
 } from "@dc/game-core";
-import { PointsShop, useActiveSession, useActiveSessionDo } from "@dc/ui";
+import { PointsShop, useActiveSessionDo } from "@dc/ui";
 import type { ReactElement } from "react";
+import { withDeferredSession } from "../hud/deferredSession";
 
 import { useItemIconResolver } from "./itemIcons";
 import { openWindow } from "./windowStore";
 
-const selectState = (s: SessionState | null): SessionState | null => s;
-
-export function PointsShopHost({
+function PointsShopHostBody({
   lang,
   assetsBaseUrl,
+  state,
 }: {
   lang: LangData;
   assetsBaseUrl: string;
+  state: SessionState | null;
 }): ReactElement | null {
-  const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   const iconFor = useItemIconResolver(lang, assetsBaseUrl);
   if (state === null) return null;
@@ -42,3 +42,5 @@ export function PointsShopHost({
     />
   );
 }
+
+export const PointsShopHost = withDeferredSession(PointsShopHostBody);
