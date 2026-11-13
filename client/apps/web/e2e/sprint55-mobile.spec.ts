@@ -143,17 +143,22 @@ async function box(
   return b;
 }
 
-/** Todos los botones de `locator` miden 44 px CSS o más y caben en la zona segura. */
+/**
+ * Todos los botones de `locator` miden 44 px CSS o más y caben en la zona segura. Con `scroll`, cada
+ * uno se lleva antes a la vista (rejillas que se desplazan, como el menú del móvil).
+ */
 async function expectTouchTargets(
   page: Page,
   locator: Locator,
   safe = { left: 0, right: 0, top: 0, bottom: 0 },
+  scroll = false,
 ): Promise<void> {
   const viewport = page.viewportSize();
   if (viewport === null) throw new Error("sin viewport");
   const count = await locator.count();
   expect(count).toBeGreaterThan(0);
   for (let i = 0; i < count; i++) {
+    if (scroll) await locator.nth(i).scrollIntoViewIfNeeded();
     const b = await box(locator.nth(i));
     expect(Math.round(b.width)).toBeGreaterThanOrEqual(44);
     expect(Math.round(b.height)).toBeGreaterThanOrEqual(44);
@@ -244,11 +249,23 @@ test("sprint55: iPhone full screen world and menu (844x390, safe area)", async (
     ]) {
       await expect(menu.locator(`[data-entry="${id}"]`)).toHaveCount(1);
     }
-    await expectTouchTargets(page, menu.locator("button[data-entry]"), {
-      ...IPHONE_SAFE,
-      left: IPHONE_SAFE.left - 3,
-      right: IPHONE_SAFE.right - 3,
-    });
+    // La rejilla se desplaza: con los interruptores de vista de la T6 no cabe entera en 390 de alto.
+    // El menú queda en la zona segura y cada botón, al llevarlo a la vista, también.
+    const menuBox = await box(menu);
+    expect(menuBox.y + menuBox.height).toBeLessThanOrEqual(
+      390 - IPHONE_SAFE.bottom,
+    );
+    await expectTouchTargets(
+      page,
+      menu.locator("button[data-entry]"),
+      {
+        ...IPHONE_SAFE,
+        left: IPHONE_SAFE.left - 3,
+        right: IPHONE_SAFE.right - 3,
+      },
+      true,
+    );
+    await menu.locator("button[data-entry]").first().scrollIntoViewIfNeeded();
     await expect(page).toHaveScreenshot("s55-iphone-menu.png", shot);
 
     // Una entrada abre su ventana con la acción del PC y cierra el menú; la ventana se puede cerrar.

@@ -147,7 +147,8 @@ async function expectSheet(page: Page, win: Locator): Promise<void> {
   expect(close.x + close.width).toBeLessThanOrEqual(
     844 - IPHONE_SAFE.right + 1,
   );
-  expect(close.y + close.height).toBeLessThanOrEqual(52);
+  // La cabecera de 52 empieza bajo `--phone-top` (8 o la zona segura de arriba, T1), como el HUD.
+  expect(close.y + close.height).toBeLessThanOrEqual(8 + 52);
   // Sin arrastre: tirar de la cabecera no mueve la hoja.
   await page.mouse.move(300, 20);
   await page.mouse.down();
@@ -224,7 +225,7 @@ test("sprint55: inventory to the quick bar with 'A la barra'", async () => {
     await expect(page).toHaveScreenshot("s55-sheet-inventory-bar.png", shot);
     await bar.locator("[data-target]").first().tap();
     await expect
-      .poll(async () => (await sent(page)).some((l) => l.startsWith("OS")))
+      .poll(async () => (await sent(page)).some((l) => l.startsWith("OrA")))
       .toBe(true);
     await expect(win).not.toHaveAttribute("data-peek", "true");
   } finally {
