@@ -15,7 +15,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { ITEM_DRAG_TYPE } from "../../components/ItemSlot";
+import { clearPick, ITEM_DRAG_TYPE, usePick } from "../../components/ItemSlot";
 import { Tooltip } from "../../components/Tooltip";
 import { isTouchDevice, useDeviceMode } from "../../device";
 import { formatNumber } from "../../format";
@@ -206,6 +206,22 @@ function hasType(event: DragEvent, type: string): boolean {
   return Array.from(event.dataTransfer.types).includes(type);
 }
 
+/** Lo que se suelta en una casilla: un arrastre del ratón o el objeto elegido con un toque. */
+interface DropPayload {
+  has(type: string): boolean;
+  get(type: string): string;
+  /** Marca el soltado como aceptado (`preventDefault` en un arrastre). */
+  accept(): void;
+}
+
+function dragPayload(event: DragEvent): DropPayload {
+  return {
+    has: (type) => hasType(event, type),
+    get: (type) => event.dataTransfer.getData(type),
+    accept: () => event.preventDefault(),
+  };
+}
+
 /** Lado del icono dentro de la casilla de 48, en unidades lógicas. */
 const ICON_SIZE = 42;
 
@@ -315,6 +331,14 @@ export function QuickBar({
   const compact = banner && device === "phone";
   const fight = mode === "fight";
   const tab: QuickBarTab = fight ? "spells" : tabProp;
+  // Elegir y soltar (sprint 55, T4): un objeto elegido en el inventario se suelta tocando una casilla.
+  const pick = usePick();
+  // biome-ignore lint/correctness/useExhaustiveDependencies: solo cuenta el objeto elegido
+  useEffect(() => {
+    if (touch && !fight && tab === "spells" && pick?.type === ITEM_DRAG_TYPE) {
+      onTabChange("items");
+    }
+  }, [touch, fight, pick]);
   const barRef = useRef<HTMLDivElement>(null);
   // Huecos a la espera de confirmación: clave `<pestaña>:<posición>` y firma del contenido al soltar.
   const [pending, setPending] = useState<ReadonlyMap<string, string>>(
@@ -368,40 +392,55 @@ export function QuickBar({
     );
   };
 
-  const onDropSlot = (event: DragEvent, position: number): void => {
-    const data = event.dataTransfer;
+  const onDropSlot = (drop: DropPayload, position: number): void => {
     if (tab === "spells") {
-      if (!hasType(event, SPELL_DRAG_TYPE)) return;
-      const spellId = Number(data.getData(SPELL_DRAG_TYPE));
+      if (!drop.has(SPELL_DRAG_TYPE)) return;
+      const spellId = Number(drop.get(SPELL_DRAG_TYPE));
       if (!Number.isSafeInteger(spellId)) return;
-      event.preventDefault();
+      drop.accept();
       // Soltar un hechizo sobre su propio hueco no cambia nada: ni `SM` ni pendiente.
       const here = slots.find((s) => s.position === position)?.content;
       if (here?.kind === "spell" && here.spellId === spellId) return;
       emit({ type: "moveSpellShortcut", spellId, position }, position);
       return;
     }
-    if (hasType(event, QUICK_SET_DRAG_TYPE)) {
-      const index = Number(data.getData(QUICK_SET_DRAG_TYPE));
+    if (drop.has(QUICK_SET_DRAG_TYPE)) {
+      const index = Number(drop.get(QUICK_SET_DRAG_TYPE));
       if (!Number.isSafeInteger(index) || index < 0 || index > 9) return;
-      event.preventDefault();
+      drop.accept();
       emit({ type: "setQuickSetShortcut", position, index }, position);
       return;
     }
-    if (hasType(event, QUICK_ITEM_DRAG_TYPE)) {
-      const from = Number(data.getData(QUICK_ITEM_DRAG_TYPE));
+    if (drop.has(QUICK_ITEM_DRAG_TYPE)) {
+      const from = Number(drop.get(QUICK_ITEM_DRAG_TYPE));
       if (!Number.isSafeInteger(from) || from === position) return;
-      event.preventDefault();
+      drop.accept();
       emit({ type: "moveItemShortcut", from, to: position }, position);
       return;
     }
-    if (hasType(event, ITEM_DRAG_TYPE)) {
+    if (drop.has(ITEM_DRAG_TYPE)) {
       // El inventario (`ASK`, `OAKO`) trae el guid en hex; `setItemShortcut` lo quiere numérico.
-      const guid = Number.parseInt(data.getData(ITEM_DRAG_TYPE), 16);
+      const guid = Number.parseInt(drop.get(ITEM_DRAG_TYPE), 16);
       if (!Number.isSafeInteger(guid) || guid <= 0) return;
-      event.preventDefault();
+      drop.accept();
       emit({ type: "setItemShortcut", position, guid }, position);
     }
+  };
+
+  /** Toque sobre una casilla con un objeto elegido: lo suelta ahí. `true` si lo gestionó. */
+  const tapDrop = (position: number): boolean => {
+    if (!touch || pick === null) return false;
+    if (tab === "spells" && pick.type !== SPELL_DRAG_TYPE) return false;
+    clearPick();
+    onDropSlot(
+      {
+        has: (type) => type === pick.type,
+        get: () => pick.data,
+        accept: () => {},
+      },
+      position,
+    );
+    return true;
   };
 
   /** Soltar fuera de la barra quita el acceso (el aviso del navegador de «sin destino» es `none`). */
@@ -469,9 +508,17 @@ export function QuickBar({
       },
       onDragLeave: (event: DragEvent) =>
         event.currentTarget.removeAttribute("data-over"),
+      "data-target":
+        (touch &&
+          pick !== null &&
+          (tab === "items" || pick.type === SPELL_DRAG_TYPE)) ||
+        undefined,
+      onClick: () => {
+        tapDrop(position);
+      },
       onDrop: (event: DragEvent) => {
         event.currentTarget.removeAttribute("data-over");
-        onDropSlot(event, position);
+        onDropSlot(dragPayload(event), position);
       },
     };
     if (content === null) {
@@ -529,6 +576,7 @@ export function QuickBar({
             aria-description={reason ?? undefined}
             draggable
             onClick={(event) => {
+              if (tapDrop(position)) return;
               if (
                 fight &&
                 onSpellSelfCast !== undefined &&
@@ -601,6 +649,7 @@ export function QuickBar({
           data-disabled={blocked || undefined}
           aria-disabled={blocked || undefined}
           onClick={() => {
+            if (tapDrop(position)) return;
             if (content.kind !== "quickSet" || blocked) return;
             emit({ type: "quickSetEquip", index: content.index - 1 }, position);
           }}

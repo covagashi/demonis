@@ -2557,5 +2557,10 @@
   "gm.look.apply": "Me transformer",
   "gameBegin.ok": "Valider",
   "gameBegin.title": "Bienvenue dans DOFUS !",
-  "gameBegin.subtitle": "Bienvenue dans le Monde des Douze !"
+  "gameBegin.subtitle": "Bienvenue dans le Monde des Douze !",
+  "ui.window.pickBar": "Touchez une case de la barre",
+  "ui.window.pickCancel": "Annuler",
+  "inventory.phone.hint": "Touchez un objet pour le choisir, puis sa destination ou une action.",
+  "inventory.phone.toBar": "A la barre",
+  "inventory.phone.more": "Plus"
 }
