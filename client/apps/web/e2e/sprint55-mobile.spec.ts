@@ -93,13 +93,14 @@ function cutFight(stop: (line: string) => boolean): string {
 async function open(
   options: BrowserContextOptions,
   file: string = scenario,
+  env: Record<string, string> = {},
 ): Promise<Launched> {
   requireAssets();
   const userData = mkdtempSync(join(tmpdir(), "dc-s55-ud-"));
   temps.push(userData);
   const launched = await launchApp(
     [`--replay=${file}`, `--dc-user-data=${userData}`],
-    { DC_TEST_CLOCK: String(CLOCK) },
+    { DC_TEST_CLOCK: String(CLOCK), ...env },
     options,
   );
   await launched.page.emulateMedia({ reducedMotion: "reduce" });
@@ -407,6 +408,93 @@ test("sprint55: phone fight keeps working and the menu has the fight row", async
     );
     await menu.locator('[data-part="close"]').click();
     await expect(menu).toHaveCount(0);
+  } finally {
+    await closeApp(launched);
+  }
+});
+
+/** Celdas pintadas ahora con la clave `key` (`window.__dcTest.highlights`). */
+async function drawnCells(page: Page, key: string): Promise<number[]> {
+  return page.evaluate(
+    (k) =>
+      (window.__dcTest?.highlights() ?? [])
+        .filter((h) => h.key === k)
+        .flatMap((h) => [...h.cells]),
+    key,
+  );
+}
+
+/**
+ * La celda de `cells` más cercana al centro de la ventana cuyo centro cae en el lienzo y no bajo el
+ * HUD, con su punto de la página.
+ */
+async function tappableCell(
+  page: Page,
+  cells: readonly number[],
+): Promise<{ cell: number; x: number; y: number }> {
+  const hit = await page.evaluate((list) => {
+    const cx = window.innerWidth / 2;
+    const cy = window.innerHeight / 2;
+    let best: { cell: number; x: number; y: number; d: number } | null = null;
+    for (const cell of list) {
+      const p = window.__dcTest?.cellToScreen(cell) ?? null;
+      if (p === null) continue;
+      const el = document.elementFromPoint(p.x, p.y);
+      if (!(el instanceof HTMLCanvasElement)) continue;
+      if (el.closest(".world-canvas") === null) continue;
+      const d = Math.hypot(p.x - cx, p.y - cy);
+      if (best === null || d < best.d) best = { cell, x: p.x, y: p.y, d };
+    }
+    return best;
+  }, cells);
+  if (hit === null) throw new Error("ninguna celda del alcance se puede tocar");
+  return { cell: hit.cell, x: hit.x, y: hit.y };
+}
+
+test("sprint55: phone fight two-tap move preview with a crystal card (T3)", async () => {
+  let launched: Launched | undefined;
+  try {
+    // `NODE_ENV=test`: `window.__dcTest` (marcas pintadas y celdas en px de la página).
+    launched = await open(
+      IPHONE_FULL,
+      cutFight((line) => line.startsWith("GTS38|")),
+      { NODE_ENV: "test" },
+    );
+    const { page } = launched;
+    await simulateSafeArea(page, IPHONE_SAFE);
+    await expect(
+      page.locator('[data-fight="turn-controls"][data-turn="mine"]'),
+    ).toBeVisible({ timeout: 20000 });
+    await page.waitForTimeout(1500);
+    const reach = await drawnCells(page, "move.reach");
+    expect(reach.length).toBeGreaterThan(0);
+    const target = await tappableCell(page, reach);
+    const card = page.locator('[data-world="touch-aim"]');
+
+    // Primer toque: camino y tarjeta de cristal con el coste, sin moverse.
+    await page.touchscreen.tap(target.x, target.y);
+    await expect(card).toBeVisible();
+    await expect(card).toHaveAttribute("data-kind", "move");
+    await expect(card.getByRole("heading")).toHaveText("Ir aquí");
+    expect(await drawnCells(page, "move.path")).toContain(target.cell);
+    const glass = await card.evaluate((el) => {
+      const s = getComputedStyle(el);
+      return s.backdropFilter || s.getPropertyValue("-webkit-backdrop-filter");
+    });
+    expect(glass).toContain("blur");
+    await expectTouchTargets(page, card.locator("button"), IPHONE_SAFE);
+    await reportShot(page, "t3-iphone-mover-tarjeta", "sprint-55");
+
+    // ✕ quita la vista previa.
+    await card.locator("button").first().tap();
+    await expect(card).toHaveCount(0);
+    expect(await drawnCells(page, "move.path")).toEqual([]);
+
+    // Dos toques en la misma casilla: la tarjeta se va (se pidió moverse).
+    await page.touchscreen.tap(target.x, target.y);
+    await expect(card).toBeVisible();
+    await page.touchscreen.tap(target.x, target.y);
+    await expect(card).toHaveCount(0);
   } finally {
     await closeApp(launched);
   }

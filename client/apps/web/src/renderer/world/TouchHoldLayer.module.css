@@ -1,0 +1,30 @@
+/* Maqueta v17 `.p-hold`: aro de 56 con borde blanco y halo naranja. Lo pinta `TouchHoldLayer`. */
+.ring {
+  position: absolute;
+  z-index: var(--z-hud);
+  width: calc(56 * var(--u));
+  height: calc(56 * var(--u));
+  margin: calc(-28 * var(--u)) 0 0 calc(-28 * var(--u));
+  box-sizing: border-box;
+  border: calc(3 * var(--u)) solid var(--c-touch-hold-ring);
+  border-radius: 50%;
+  box-shadow: var(--shadow-touch-hold);
+  pointer-events: none;
+  /* Un toque corto no llega a enseñarlo: aparece a los 150 ms y se cierra hasta los 500. */
+  animation: hold-close 350ms 150ms ease-out both;
+}
+
+.ring[data-fired] {
+  animation: none;
+}
+
+@keyframes hold-close {
+  from {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

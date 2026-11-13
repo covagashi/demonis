@@ -146,3 +146,10 @@
   background: var(--c-accent);
   outline: none;
 }
+
+/* Sprint 55 (T2): mantener pulsado el lienzo no abre la lupa ni el menú de copiar de iOS. */
+.world-canvas {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}

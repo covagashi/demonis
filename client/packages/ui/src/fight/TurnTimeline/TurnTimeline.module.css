@@ -261,3 +261,48 @@
   cursor: default;
   opacity: 0.4;
 }
+
+/* Sprint 55 (T3; maqueta v17 `.pstage .tl`): línea compacta en el móvil, retratos de 34 y 42. */
+:global(:root[data-device="phone"]) .timeline,
+:global(:root[data-device="phone"]) .list {
+  gap: calc(8 * var(--u));
+}
+
+:global(:root[data-device="phone"]) .round {
+  margin-top: calc(-8 * var(--u));
+  font-size: calc(11 * var(--u));
+}
+
+:global(:root[data-device="phone"]) .pic {
+  width: calc(34 * var(--u));
+  height: calc(34 * var(--u));
+}
+
+:global(:root[data-device="phone"]) .card[data-current] .pic {
+  width: calc(42 * var(--u));
+  height: calc(42 * var(--u));
+}
+
+:global(:root[data-device="phone"]) .card[data-current] .pic::before {
+  inset: calc(-6 * var(--u));
+}
+
+:global(:root[data-device="phone"]) .ring {
+  inset: calc(-8 * var(--u));
+  width: calc(100% + 16 * var(--u));
+  height: calc(100% + 16 * var(--u));
+}
+
+:global(:root[data-device="phone"]) .name {
+  max-width: calc(64 * var(--u));
+  font-size: calc(9 * var(--u));
+}
+
+:global(:root[data-device="phone"]) .card[data-current] .name {
+  margin-top: calc(5 * var(--u));
+}
+
+:global(:root[data-device="phone"]) .bonus,
+:global(:root[data-device="phone"]) .malus {
+  font-size: calc(8 * var(--u));
+}

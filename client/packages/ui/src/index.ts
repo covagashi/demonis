@@ -265,6 +265,8 @@ export {
 } from "./i18n";
 export { formatDate, formatNumber } from "./i18n/format";
 export { getLangOverrides } from "./i18n/langOverrides";
+export type { LongPressHandlers } from "./longPress";
+export { isTouchPointer, useLongPress } from "./longPress";
 export type {
   CharacteristicsPanelProps,
   ForgetSpellDialogProps,

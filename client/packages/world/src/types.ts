@@ -200,7 +200,13 @@ export type WorldEventName =
    * Sprint 29 (T8): clic en una barra de borde o en su sol (`dir`). Gana a actores, objetos y
    * celdas: ese clic no emite `cellClick`.
    */
-  | "edgeClick";
+  | "edgeClick"
+  /**
+   * Sprint 55 (T2): pulsación de un dedo, para el aro de la maqueta v17 (`hold`): `start` al
+   * apoyarlo, `fire` al cumplirse la pulsación larga (justo antes del clic derecho) y `end` al
+   * soltarlo, moverlo o cancelarlo. `screen` es el punto pulsado.
+   */
+  | "touchHold";
 
 export interface WorldEvent {
   /** Celda bajo el puntero (`pickCell` dentro de la máscara), o `null`. */
@@ -213,6 +219,13 @@ export interface WorldEvent {
   from?: { cellId: number | null; actorId?: number };
   /** Solo en `edgeClick` (sprint 29): borde de la salida. */
   dir?: WorldEdgeDir;
+  /**
+   * Sprint 55 (T2): el clic, el arrastre o la pulsación vienen de un dedo (`pointerType` `touch` o
+   * `pen`). Ausente con el ratón.
+   */
+  touch?: true;
+  /** Solo en `touchHold` (sprint 55). */
+  hold?: "start" | "fire" | "end";
   /** 0 izquierdo, 1 central, 2 derecho (`PointerEvent.button`); 0 en los `*Hover`. */
   button: 0 | 1 | 2;
   shift: boolean;

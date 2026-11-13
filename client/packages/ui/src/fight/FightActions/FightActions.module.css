@@ -92,3 +92,11 @@
   color: var(--c-text-muted);
   white-space: normal;
 }
+
+/*
+ * Sprint 55 (T3; maqueta v17, estado `spell`): el móvil no lleva la fila de «Abandonar» ni los
+ * botones cuadrados; esas acciones van en la fila «Combate» del Menú.
+ */
+:global(:root[data-device="phone"]) .row {
+  display: none;
+}

@@ -5,6 +5,12 @@
  * `Espacio` + izquierdo panean; doble clic central restablece la cámara; `cellHover` solo al
  * cambiar de celda. Sprint 18: soltar el izquierdo tras arrastrar (sin paneo) emite `dragDrop`
  * si la celda de destino es otra (colocación, `docs/fight-ui.md` §2).
+ *
+ * Sprint 55 (T2): con `pointerType` `touch` o `pen` (Pointer Events, iguales en Chromium, Firefox y
+ * Safari) tocar es el clic izquierdo con 10 px de tolerancia; mantener pulsado 500 ms sin salir de
+ * ella es el clic derecho (se emite al cumplirse el plazo, con `touchHold` para el aro) y deja el
+ * hover en el punto pulsado hasta soltar; dos dedos panean y hacen zoom con la cámara (el paneo lo
+ * limita `Camera`: un mapa que cabe no se mueve). El dedo no deja hover. El ratón no cambia.
  */
 
 import type { Camera } from "./camera";
@@ -17,6 +23,10 @@ export const DOUBLE_CLICK_MS = 400;
 /** px de rueda por muesca (`WheelEvent.deltaMode = 0`); líneas por muesca con `deltaMode = 1`. */
 export const WHEEL_PX_PER_NOTCH = 100;
 export const WHEEL_LINES_PER_NOTCH = 3;
+/** Sprint 55 (T2): plazo de la pulsación larga (el clic derecho táctil). */
+export const LONG_PRESS_MS = 500;
+/** Sprint 55 (T2): recorrido máximo (px CSS) de un dedo para que cuente como toque o pulsación. */
+export const TOUCH_SLOP_PX = 10;
 
 export interface PointerSample {
   /** px CSS relativos al lienzo. */
@@ -28,6 +38,40 @@ export interface PointerSample {
   ctrl: boolean;
   /** ms (`event.timeStamp`). */
   time: number;
+  /** `PointerEvent.pointerId` (sprint 55): distingue los dedos. */
+  pointerId?: number;
+  /** `PointerEvent.pointerType` (sprint 55); ausente = ratón. */
+  pointerType?: string;
+}
+
+/** Dedo o lápiz: sin hover ni botón derecho, con gestos (sprint 55, T2). */
+export function isTouchSample(p: Pick<PointerSample, "pointerType">): boolean {
+  return p.pointerType === "touch" || p.pointerType === "pen";
+}
+
+interface TouchPress {
+  id: number;
+  startX: number;
+  startY: number;
+  shift: boolean;
+  ctrl: boolean;
+  time: number;
+  moved: boolean;
+  /** Ya se cumplió la pulsación larga (clic derecho emitido). */
+  fired: boolean;
+  timer: ReturnType<typeof setTimeout> | null;
+  from: { cellId: number | null; actorId: number | null } | null;
+}
+
+/**
+ * Gesto de dos dedos: punto medio de la última muestra (el paneo es incremental) y distancia y zoom
+ * al empezar (el zoom es `zoom0 * dist / dist0`, así el tope de `[1, 3]` no se acumula).
+ */
+interface Pinch {
+  cx: number;
+  cy: number;
+  dist0: number;
+  zoom0: number;
 }
 
 /** Lo que hay bajo un punto del lienzo. */
@@ -91,12 +135,24 @@ export class WorldInput {
     ctrl: boolean;
   } | null = null;
   private lastMiddle: { x: number; y: number; time: number } | null = null;
+  /** Sprint 55: dedos sobre el lienzo, por `pointerId`. */
+  private readonly touches = new Map<number, { x: number; y: number }>();
+  private touchPress: TouchPress | null = null;
+  private pinch: Pinch | null = null;
+  /** Hubo dos dedos: hasta levantarlos todos no hay toques. */
+  private touchLocked = false;
+  /** Hover sujeto por la pulsación larga (el punto pulsado). */
+  private touchHover = false;
 
   constructor(host: InputHost) {
     this.host = host;
   }
 
   pointerDown(p: PointerSample): void {
+    if (isTouchSample(p)) {
+      this.touchDown(p);
+      return;
+    }
     this.pointer = { x: p.x, y: p.y, shift: p.shift, ctrl: p.ctrl };
     if (p.button === 1) {
       const prev = this.lastMiddle;
@@ -133,6 +189,10 @@ export class WorldInput {
   }
 
   pointerMove(p: PointerSample): void {
+    if (isTouchSample(p)) {
+      this.touchMove(p);
+      return;
+    }
     this.pointer = { x: p.x, y: p.y, shift: p.shift, ctrl: p.ctrl };
     const press = this.press;
     if (press !== null) {
@@ -150,6 +210,10 @@ export class WorldInput {
   }
 
   pointerUp(p: PointerSample): void {
+    if (isTouchSample(p)) {
+      this.touchUp(p);
+      return;
+    }
     this.pointer = { x: p.x, y: p.y, shift: p.shift, ctrl: p.ctrl };
     const press = this.press;
     if (press === null || press.button !== p.button) return;
@@ -165,8 +229,9 @@ export class WorldInput {
     this.refreshHover();
   }
 
-  /** El puntero sale del lienzo (sin captura): hover a `null`. */
-  pointerLeave(): void {
+  /** El puntero sale del lienzo (sin captura): hover a `null`. Un dedo no tenía hover. */
+  pointerLeave(touch = false): void {
+    if (touch) return;
     this.pointer = null;
     if (this.press === null) this.refreshHover();
   }
@@ -175,6 +240,10 @@ export class WorldInput {
   cancel(): void {
     this.press = null;
     this.space = false;
+    this.touches.clear();
+    this.pinch = null;
+    this.touchLocked = false;
+    this.endTouchPress();
     this.refreshHover();
   }
 
@@ -275,10 +344,179 @@ export class WorldInput {
     this.refreshHover();
   }
 
+  // ---- Sprint 55 (T2): dedos ----
+
+  private touchDown(p: PointerSample): void {
+    const id = p.pointerId ?? 0;
+    this.touches.set(id, { x: p.x, y: p.y });
+    if (this.touches.size >= 2) {
+      // Segundo dedo: se acabó el toque; empieza (o sigue) el gesto de cámara.
+      this.endTouchPress();
+      this.touchLocked = true;
+      this.pinch = this.measurePinch();
+      return;
+    }
+    if (this.touchLocked) return;
+    const start = this.host.pick(p.x, p.y);
+    const press: TouchPress = {
+      id,
+      startX: p.x,
+      startY: p.y,
+      shift: p.shift,
+      ctrl: p.ctrl,
+      time: p.time,
+      moved: false,
+      fired: false,
+      timer: null,
+      from: { cellId: start.cellId, actorId: start.actorId ?? null },
+    };
+    press.timer = setTimeout(() => this.longPress(press), LONG_PRESS_MS);
+    this.touchPress = press;
+    this.emitHold("start", p.x, p.y);
+  }
+
+  private touchMove(p: PointerSample): void {
+    const id = p.pointerId ?? 0;
+    if (!this.touches.has(id)) return;
+    this.touches.set(id, { x: p.x, y: p.y });
+    if (this.pinch !== null) {
+      const next = this.measurePinch();
+      if (next === null) return;
+      const camera = this.host.camera;
+      const pinch = this.pinch;
+      camera.panBy(next.cx - pinch.cx, next.cy - pinch.cy);
+      if (pinch.dist0 > 0 && next.dist0 > 0) {
+        camera.zoomAt(
+          next.cx,
+          next.cy,
+          pinch.zoom0 * (next.dist0 / pinch.dist0),
+        );
+      }
+      pinch.cx = next.cx;
+      pinch.cy = next.cy;
+      this.host.cameraChanged();
+      return;
+    }
+    const press = this.touchPress;
+    if (press === null || press.id !== id || press.moved) return;
+    if (Math.hypot(p.x - press.startX, p.y - press.startY) > TOUCH_SLOP_PX) {
+      press.moved = true;
+      if (!press.fired) {
+        this.clearTimer(press);
+        this.emitHold("end", press.startX, press.startY);
+      }
+    }
+  }
+
+  private touchUp(p: PointerSample): void {
+    const id = p.pointerId ?? 0;
+    this.touches.delete(id);
+    if (this.touchLocked) {
+      this.pinch = this.touches.size >= 2 ? this.measurePinch() : null;
+      if (this.touches.size === 0) this.touchLocked = false;
+      return;
+    }
+    const press = this.touchPress;
+    if (press === null || press.id !== id) return;
+    const sample: PointerSample = {
+      ...p,
+      shift: press.shift,
+      ctrl: press.ctrl,
+    };
+    if (press.fired) {
+      this.endTouchPress();
+      return;
+    }
+    const moved =
+      press.moved ||
+      Math.hypot(p.x - press.startX, p.y - press.startY) > TOUCH_SLOP_PX;
+    this.endTouchPress();
+    if (!moved) {
+      this.click(
+        { ...sample, x: press.startX, y: press.startY, button: 0 },
+        true,
+      );
+    } else if (press.from !== null) {
+      this.drop(sample, press.from, true);
+    }
+  }
+
+  /** Plazo cumplido sin moverse: hover en el punto pulsado y clic derecho. */
+  private longPress(press: TouchPress): void {
+    if (this.touchPress !== press || press.moved) return;
+    press.timer = null;
+    press.fired = true;
+    this.emitHold("fire", press.startX, press.startY);
+    this.touchHover = true;
+    this.pointer = {
+      x: press.startX,
+      y: press.startY,
+      shift: press.shift,
+      ctrl: press.ctrl,
+    };
+    this.refreshHover();
+    this.click(
+      {
+        x: press.startX,
+        y: press.startY,
+        button: 2,
+        shift: press.shift,
+        ctrl: press.ctrl,
+        time: press.time + LONG_PRESS_MS,
+      },
+      true,
+    );
+  }
+
+  /** Quita el toque en curso (con su temporizador, su aro y el hover sujeto). */
+  private endTouchPress(): void {
+    const press = this.touchPress;
+    if (press === null) return;
+    this.touchPress = null;
+    this.clearTimer(press);
+    if (!press.moved || press.fired)
+      this.emitHold("end", press.startX, press.startY);
+    if (this.touchHover) {
+      this.touchHover = false;
+      this.pointer = null;
+      this.refreshHover();
+    }
+  }
+
+  private clearTimer(press: TouchPress): void {
+    if (press.timer !== null) clearTimeout(press.timer);
+    press.timer = null;
+  }
+
+  private measurePinch(): Pinch | null {
+    const [a, b] = [...this.touches.values()];
+    if (a === undefined || b === undefined) return null;
+    return {
+      cx: (a.x + b.x) / 2,
+      cy: (a.y + b.y) / 2,
+      dist0: Math.hypot(a.x - b.x, a.y - b.y),
+      zoom0: this.host.camera.zoom,
+    };
+  }
+
+  private emitHold(hold: "start" | "fire" | "end", x: number, y: number): void {
+    this.host.emit("touchHold", {
+      cellId: null,
+      button: 0,
+      shift: false,
+      ctrl: false,
+      screen: { x, y },
+      world: { x: 0, y: 0 },
+      touch: true,
+      hold,
+    });
+  }
+
   /** Sprint 18: arrastre con el izquierdo soltado en otra celda. */
   private drop(
     p: PointerSample,
     from: { cellId: number | null; actorId: number | null },
+    touch = false,
   ): void {
     const pick = this.host.pick(p.x, p.y);
     if (pick.cellId === null || pick.cellId === from.cellId) return;
@@ -291,6 +529,7 @@ export class WorldInput {
       ctrl: p.ctrl,
       screen: { x: p.x, y: p.y },
       world: pick.world,
+      ...(touch ? { touch: true as const } : {}),
       from: {
         cellId: from.cellId,
         ...(from.actorId === null ? {} : { actorId: from.actorId }),
@@ -298,7 +537,7 @@ export class WorldInput {
     });
   }
 
-  private click(p: PointerSample): void {
+  private click(p: PointerSample, touch = false): void {
     const pick = this.host.pick(p.x, p.y);
     const button = p.button as 0 | 2;
     const base = {
@@ -307,6 +546,7 @@ export class WorldInput {
       ctrl: p.ctrl,
       screen: { x: p.x, y: p.y },
       world: pick.world,
+      ...(touch ? { touch: true as const } : {}),
     };
     const actorId = pick.actorId ?? null;
     const edge = pick.edge ?? null;
@@ -321,7 +561,9 @@ export class WorldInput {
         cellId: pick.object.cellId,
         gfxId: pick.object.gfxId,
       });
-    } else if (pick.cellId !== null) {
+    } else if (pick.cellId !== null || touch) {
+      // Sprint 55 (T3): un toque fuera del mapa también llega (`cellId: null`), porque cancela
+      // la vista previa del combate; el clic del ratón fuera del mapa sigue sin emitir nada.
       this.host.emit("cellClick", { ...base, cellId: pick.cellId });
     }
   }

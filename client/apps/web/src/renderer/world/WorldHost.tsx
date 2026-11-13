@@ -45,6 +45,7 @@ import {
   registerFightCommands,
   resetFightUi,
 } from "../fight/fightUi";
+import { TouchAimCard } from "../fight/TouchAimCard";
 import { useTacticMode } from "../fight/tacticStore";
 import { applyTacticMode } from "../fight/tacticView";
 import { registerWorldContainer } from "../heroes/focus";
@@ -58,6 +59,7 @@ import { DirectionLayer } from "./DirectionLayer";
 import { HarvestLayer } from "./HarvestLayer";
 import { HouseDoorLayer } from "./HouseDoorLayer";
 import { recordSceneReady, recordShowSession } from "./showStats";
+import { TouchHoldLayer } from "./TouchHoldLayer";
 import { installWorldTestHooks } from "./testHooks";
 import { useDaylight } from "./useDaylight";
 import { useOverheads } from "./useOverheads";
@@ -666,6 +668,17 @@ export function WorldHost({
         />
       ) : null}
       <DirectionLayer state={state} view={view} onIntent={onIntent} />
+      {inFight ? (
+        <TouchAimCard
+          state={state}
+          lang={lang}
+          getSize={() => ({
+            width: hostRef.current?.clientWidth ?? 0,
+            height: hostRef.current?.clientHeight ?? 0,
+          })}
+        />
+      ) : null}
+      <TouchHoldLayer view={view} />
       {showPerf ? <PerfBadge stats={stats} /> : null}
       <SoftwareRenderNotice software={software} />
     </div>

@@ -74,3 +74,13 @@ textarea {
   }
 }
 /* biome-ignore-end lint/complexity/noImportantStyles: fin del bloque de movimiento reducido */
+
+/*
+ * Sprint 55 (T2): con el dedo, el doble toque no amplía la página (se sigue pudiendo deslizar,
+ * como la barra del móvil, `pan-x`) y no sale el resaltado gris de WebKit al tocar. El lienzo del
+ * mundo lleva `touch-action: none` (gestos propios).
+ */
+:root:is([data-device="tablet"], [data-device="phone"]) body {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}

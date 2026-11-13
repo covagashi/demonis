@@ -1,0 +1,126 @@
+/*
+ * Maqueta v17 `.pstage .p-card` (sprint 55, T3): tarjeta de cristal del apuntado de dos toques, de
+ * 236 de ancho, con botones de 44. Solo sale con el dedo (`TouchAimCard`).
+ */
+.card {
+  position: absolute;
+  z-index: var(--z-hud);
+  box-sizing: border-box;
+  width: calc(236 * var(--u));
+  padding: calc(9 * var(--u)) calc(10 * var(--u));
+  font-family: var(--font-ui);
+  font-size: calc(11 * var(--u));
+  color: var(--c-white);
+  text-shadow: 0 var(--bw-1) calc(2 * var(--u)) var(--c-hud-text-shadow);
+  background: var(--crystal-shine), var(--c-crystal-panel);
+  border: var(--bw-1) solid var(--c-crystal-panel-line);
+  border-radius: calc(16 * var(--u));
+  box-shadow: var(--shadow-crystal);
+  -webkit-backdrop-filter: var(--crystal-panel-filter);
+  backdrop-filter: var(--crystal-panel-filter);
+  touch-action: manipulation;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-m);
+}
+
+.sub,
+.detail,
+.reason {
+  margin: calc(3 * var(--u)) 0 0;
+  color: var(--c-parch-200);
+}
+
+.reason {
+  color: var(--c-white);
+  font-weight: var(--fw-bold);
+}
+
+.hpBar {
+  height: calc(6 * var(--u));
+  margin-top: calc(6 * var(--u));
+  overflow: hidden;
+  background: var(--c-crystal-panel-item);
+  border-radius: calc(3 * var(--u));
+}
+
+.hpBar i {
+  display: block;
+  height: 100%;
+  background: var(--c-hp-ring-light);
+  border-radius: calc(3 * var(--u));
+}
+
+.cost {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(6 * var(--u));
+  margin-top: calc(6 * var(--u));
+}
+
+.cost b {
+  padding: var(--bw-1) calc(7 * var(--u));
+  font-size: calc(10 * var(--u));
+  border: var(--bw-1) solid var(--c-crystal-line);
+  border-radius: calc(8 * var(--u));
+}
+
+.cost b[data-tone="mp"] {
+  background: var(--c-crystal-ok);
+}
+
+.cost b[data-tone="ap"] {
+  background: var(--c-crystal-ap);
+}
+
+.buttons {
+  display: flex;
+  gap: calc(6 * var(--u));
+  margin-top: calc(8 * var(--u));
+}
+
+.cancel,
+.go {
+  display: grid;
+  place-items: center;
+  height: calc(44 * var(--u));
+  padding: 0 calc(8 * var(--u));
+  font: inherit;
+  font-weight: var(--fw-bold);
+  color: var(--c-white);
+  text-shadow: inherit;
+  cursor: pointer;
+  background: var(--c-crystal-panel-item);
+  border: var(--bw-1) solid var(--c-crystal-panel-item-line);
+  border-radius: calc(12 * var(--u));
+}
+
+.cancel {
+  flex: 0 0 calc(44 * var(--u));
+}
+
+.go {
+  flex: 1;
+  background: var(--c-crystal-accent);
+  border-color: var(--c-crystal-line);
+}
+
+.go[data-tone="ok"] {
+  background: var(--c-crystal-ok);
+}
+
+.go:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+@supports not (
+    (backdrop-filter: blur(0)) or
+    (-webkit-backdrop-filter: blur(0))
+  ) {
+  .card {
+    background: var(--c-crystal-tint-strong);
+  }
+}

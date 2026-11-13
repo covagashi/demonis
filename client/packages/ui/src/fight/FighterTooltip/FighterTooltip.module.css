@@ -154,3 +154,42 @@
 .effect[data-positive] {
   background: var(--c-ok-strong);
 }
+
+/*
+ * Sprint 55 (T2 y T3; usuario 13-nov-2026): con el dedo, la ficha que sale al tocar un luchador o
+ * al mantener pulsado su retrato es un panel de cristal. En el PC no cambia.
+ */
+:global(:root:is([data-device="tablet"], [data-device="phone"])) .card {
+  color: var(--c-white);
+  background: var(--crystal-shine), var(--c-crystal-panel);
+  border: var(--bw-1) solid var(--c-crystal-panel-line);
+  border-radius: calc(16 * var(--u));
+  box-shadow: var(--shadow-crystal);
+  text-shadow: 0 var(--bw-1) calc(2 * var(--u)) var(--c-hud-text-shadow);
+  -webkit-backdrop-filter: var(--crystal-panel-filter);
+  backdrop-filter: var(--crystal-panel-filter);
+}
+
+:global(:root:is([data-device="tablet"], [data-device="phone"])) .level,
+:global(:root:is([data-device="tablet"], [data-device="phone"])) .states,
+:global(:root:is([data-device="tablet"], [data-device="phone"]))
+  .resist::after {
+  color: var(--c-parch-200);
+}
+
+:global(:root:is([data-device="tablet"], [data-device="phone"])) .dodge {
+  color: var(--c-white);
+}
+
+:global(:root:is([data-device="tablet"], [data-device="phone"])) .bar {
+  background: var(--c-crystal-panel-item);
+}
+
+@supports not (
+    (backdrop-filter: blur(0)) or
+    (-webkit-backdrop-filter: blur(0))
+  ) {
+  :global(:root:is([data-device="tablet"], [data-device="phone"])) .card {
+    background: var(--c-crystal-tint-strong);
+  }
+}

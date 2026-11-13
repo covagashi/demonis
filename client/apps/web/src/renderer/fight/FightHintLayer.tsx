@@ -47,38 +47,57 @@ function aliveAt(fight: FightState, cell: number): boolean {
   return false;
 }
 
-/** Datos del hechizo preparado al grado del jugado: nombre, coste, alcance y efectos del lang. */
-function spellLine(
+/** Hechizo preparado al grado del jugado: nombre, PA, alcance (texto) y efectos del lang. */
+export interface SpellFacts {
+  name: string;
+  ap: number | null;
+  range: string | null;
+  effects: readonly string[];
+}
+
+export function spellFacts(
   state: SessionState,
   lang: LangData,
   spellId: number,
-): { name: string; details: string[] } {
+): SpellFacts {
   const info = spellInfo(spellId, lang, modernCatalogOf(lang));
   const level = selectSpellBar(state, lang, 0).find(
     (e) => e.spellId === spellId,
   )?.level;
   const row =
     info.levels.find((l) => l.level === level) ?? info.levels.at(-1) ?? null;
-  const parts = [
-    row?.ap == null
-      ? info.name
-      : t("fight.hint.spell", { spell: info.name, ap: row.ap }),
-  ];
+  let range: string | null = null;
   if (row?.rangeMax != null) {
     const min = row.rangeMin ?? row.rangeMax;
-    parts.push(
-      t("fight.hint.range", {
-        range:
-          min === row.rangeMax
-            ? String(row.rangeMax)
-            : t("fight.hint.rangeSpan", { min, max: row.rangeMax }),
-      }),
-    );
+    range = t("fight.hint.range", {
+      range:
+        min === row.rangeMax
+          ? String(row.rangeMax)
+          : t("fight.hint.rangeSpan", { min, max: row.rangeMax }),
+    });
   }
   return {
     name: info.name,
-    details: [parts.join(" · "), ...(row?.effects ?? []).slice(0, MAX_EFFECTS)],
+    ap: row?.ap ?? null,
+    range,
+    effects: (row?.effects ?? []).slice(0, MAX_EFFECTS),
   };
+}
+
+/** Datos del hechizo preparado al grado del jugado: nombre, coste, alcance y efectos del lang. */
+function spellLine(
+  state: SessionState,
+  lang: LangData,
+  spellId: number,
+): { name: string; details: string[] } {
+  const facts = spellFacts(state, lang, spellId);
+  const parts = [
+    facts.ap === null
+      ? facts.name
+      : t("fight.hint.spell", { spell: facts.name, ap: facts.ap }),
+  ];
+  if (facts.range !== null) parts.push(facts.range);
+  return { name: facts.name, details: [parts.join(" · "), ...facts.effects] };
 }
 
 export function FightHintLayer({

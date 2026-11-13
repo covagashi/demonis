@@ -6,6 +6,7 @@ import { Tooltip } from "../../components/Tooltip";
 import { isTouchDevice, useDeviceMode } from "../../device";
 import { formatNumber, toRoman } from "../../format";
 import { t } from "../../i18n";
+import { isTouchPointer, useLongPress } from "../../longPress";
 import { CompanionBadge, type CompanionBadgeProps } from "../CompanionBadge";
 import { HudTip } from "../HudTip";
 import styles from "./Portrait.module.css";
@@ -101,6 +102,8 @@ export function Portrait({
   const [tipOpen, setTipOpen] = useState(false);
   const tipId = useId();
   const touch = isTouchDevice(useDeviceMode());
+  // Sprint 55 (T2): con el dedo, la ficha rápida sale al mantener pulsado (el toque abre la Ficha).
+  const hold = useLongPress(setTipOpen);
   const hpValue = hp?.current ?? 0;
   const hpMax = hp?.max ?? 0;
   const hpRatio = gaugeRatio(hpValue, hpMax);
@@ -143,8 +146,13 @@ export function Portrait({
       <div className={styles.me}>
         <button
           type="button"
-          onPointerEnter={() => setTipOpen(true)}
-          onPointerLeave={() => setTipOpen(false)}
+          {...hold}
+          onPointerEnter={(e) => {
+            if (!isTouchPointer(e.pointerType)) setTipOpen(true);
+          }}
+          onPointerLeave={(e) => {
+            if (!isTouchPointer(e.pointerType)) setTipOpen(false);
+          }}
           onFocus={() => setTipOpen(true)}
           onBlur={() => setTipOpen(false)}
           className={styles.faceButton}

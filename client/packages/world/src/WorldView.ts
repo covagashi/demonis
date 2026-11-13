@@ -33,7 +33,12 @@ import { Points } from "./fight/Points";
 import { RetainedChanges, unsyncedActors } from "./fight/Retained";
 import { FX_FPS, SpellFxPlayer } from "./fight/SpellFxPlayer";
 import { TeamMarks } from "./fight/TeamMarks";
-import { type InputHost, type PickResult, WorldInput } from "./input";
+import {
+  type InputHost,
+  isTouchSample,
+  type PickResult,
+  WorldInput,
+} from "./input";
 import { HOVER_COLOR_MATRIX } from "./layers";
 import { CellFlashes } from "./map/flash";
 import { MapRenderer, preloadMap } from "./map/MapRenderer";
@@ -856,6 +861,8 @@ export function createWorldView(
         shift: e.shiftKey,
         ctrl: e.ctrlKey,
         time: e.timeStamp,
+        pointerId: e.pointerId,
+        pointerType: e.pointerType,
       });
       const on = <K extends keyof HTMLElementEventMap>(
         target: HTMLElement | Window,
@@ -881,7 +888,7 @@ export function createWorldView(
         }
       });
       on(canvas, "pointercancel", () => input.cancel());
-      on(canvas, "pointerleave", () => input.pointerLeave());
+      on(canvas, "pointerleave", (e) => input.pointerLeave(isTouchSample(e)));
       on(canvas, "contextmenu", (e) => e.preventDefault());
       on(
         canvas,

@@ -5,3 +5,9 @@
   bottom: calc(8 * var(--u));
   pointer-events: none;
 }
+
+/* Sprint 55 (T3; maqueta v17, estado `spell`): en el móvil, en la esquina segura. */
+:global(:root[data-device="phone"]) .controls {
+  right: var(--phone-right);
+  bottom: var(--phone-bottom);
+}

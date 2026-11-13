@@ -57,3 +57,12 @@
     animation: none;
   }
 }
+
+/* Sprint 55 (T3; maqueta v17 `.pstage .tl`): en el móvil, la línea pegada arriba. */
+:global(:root[data-device="phone"]) .top {
+  top: calc(4 * var(--u));
+}
+
+:global(:root[data-device="phone"]) .center {
+  top: calc(70 * var(--u));
+}

@@ -15,6 +15,7 @@ import {
 } from "@dc/game-core";
 import type { CellHighlight, WorldEvent, WorldEventName } from "@dc/world";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import type { FightUiState } from "../src/renderer/fight/fightUi";
 
 const cast = vi.hoisted(() => ({
   ok: new Set<number>(),
@@ -175,6 +176,8 @@ function setup(
   const notices: string[] = [];
   const highlights: CellHighlight[][] = [];
   const cursors: string[] = [];
+  /** Estado de UI de pelea acumulado (lo que va recibiendo `patch`). */
+  const ui: Partial<FightUiState> = {};
   const handle = attachWorldInput({
     view: {
       on(name, cb) {
@@ -194,7 +197,13 @@ function setup(
     openMenu: vi.fn(),
     warn: vi.fn(),
     notify: (text) => notices.push(text),
-    fightUi: { patch: patchFightUi, register: registerFightCommands },
+    fightUi: {
+      patch: (patch) => {
+        Object.assign(ui, patch);
+        patchFightUi(patch);
+      },
+      register: registerFightCommands,
+    },
     ...(fightSettings === undefined
       ? {}
       : { getFightSettings: () => fightSettings }),
@@ -202,7 +211,7 @@ function setup(
   handle.sync();
   const emit = (name: WorldEventName, over: Partial<WorldEvent>) =>
     handlers.get(name)?.(event(over));
-  return { handle, emit, intents, notices, highlights, cursors };
+  return { handle, emit, intents, notices, highlights, cursors, ui };
 }
 
 const key = (k: string) => ({
@@ -439,5 +448,100 @@ describe("WorldInput fight", () => {
     expect(reach(on.highlights)).toBe(true);
     const off = setup(fightState({}), { showMoveRange: false });
     expect(reach(off.highlights)).toBe(false);
+  });
+});
+
+/**
+ * Sprint 55 (T3): con el dedo (`touch: true`) el clic en pelea pasa por el apuntado de dos toques
+ * (`fight/touchAim.ts`): primer toque = vista previa y tarjeta (`aim`), segundo en la misma casilla
+ * o «Ir» / «Lanzar» = la intención del clic; ✕, fuera del mapa o del alcance cancela.
+ */
+describe("WorldInput fight touch", () => {
+  beforeEach(() => {
+    cast.ok.clear();
+    resetFightUi();
+  });
+
+  it("two taps on a reachable cell move; the first one only previews", () => {
+    const { emit, intents, ui } = setup(fightState({}));
+    emit("cellClick", { cellId: 61, touch: true, screen: { x: 40, y: 50 } });
+    expect(intents).toEqual([]);
+    expect(ui.aim).toEqual({
+      kind: "move",
+      cell: 61,
+      screen: { x: 40, y: 50 },
+      targetId: null,
+      reason: null,
+    });
+    // Otra casilla del alcance cambia la vista previa.
+    emit("cellClick", { cellId: 60, touch: true });
+    expect(ui.aim?.cell).toBe(60);
+    expect(intents).toEqual([]);
+    emit("cellClick", { cellId: 60, touch: true });
+    expect(intents).toEqual([{ type: "fightMove", cell: 60 }]);
+    expect(ui.aim).toBeNull();
+  });
+
+  it("«Ir» confirms and ✕ or a tap off the map cancels", () => {
+    const { emit, intents, ui } = setup(fightState({}));
+    emit("cellClick", { cellId: 61, touch: true });
+    fightCommands.cancelAim?.();
+    expect(ui.aim).toBeNull();
+    emit("cellClick", { cellId: 61, touch: true });
+    emit("cellClick", { cellId: null, touch: true });
+    expect(ui.aim).toBeNull();
+    expect(intents).toEqual([]);
+    emit("cellClick", { cellId: 61, touch: true });
+    fightCommands.confirmAim?.();
+    expect(intents).toEqual([{ type: "fightMove", cell: 61 }]);
+    // Fuera del alcance: ni vista previa ni movimiento.
+    emit("cellClick", { cellId: 999, touch: true });
+    expect(ui.aim).toBeNull();
+    expect(intents).toHaveLength(1);
+  });
+
+  it("a tap on a fighter shows its card; a second tap closes it", () => {
+    const { emit, intents, ui } = setup(fightState({}));
+    emit("actorClick", {
+      actorId: FOE,
+      cellId: 300,
+      touch: true,
+      screen: { x: 7, y: 8 },
+    });
+    expect(ui.hover).toEqual({ actorId: FOE, screen: { x: 7, y: 8 } });
+    expect(ui.aim ?? null).toBeNull();
+    emit("actorClick", { actorId: FOE, cellId: 300, touch: true });
+    expect(ui.hover).toBeNull();
+    expect(intents).toEqual([]);
+  });
+
+  it("spell: first tap shows the zone, second casts; out of range cancels the spell", () => {
+    const { handle, emit, intents, ui } = setup(fightState({}));
+    fightCommands.selectSpell(141, false);
+    cast.ok.add(102);
+    emit("cellClick", { cellId: 102, touch: true });
+    expect(intents).toEqual([]);
+    expect(handle.highlights().get("spell.zone")).toEqual([102]);
+    expect(ui.aim).toMatchObject({ kind: "spell", cell: 102, reason: null });
+    emit("cellClick", { cellId: 102, touch: true });
+    expect(intents).toEqual([{ type: "castSpell", spellId: 141, cell: 102 }]);
+    expect(handle.mode()).toEqual({ kind: "move" });
+
+    // En el alcance pero sin línea de visión: vista previa con el motivo, y «Lanzar» no envía.
+    fightCommands.selectSpell(141, false);
+    emit("cellClick", { cellId: 101, touch: true });
+    expect(ui.aim).toMatchObject({ cell: 101, reason: "los" });
+    // Fuera del alcance: se sale del hechizo.
+    emit("cellClick", { cellId: 5, touch: true });
+    expect(handle.mode()).toEqual({ kind: "move" });
+    expect(ui.aim).toBeNull();
+    expect(intents).toHaveLength(1);
+  });
+
+  it("the mouse keeps the one-click behaviour", () => {
+    const { emit, intents, ui } = setup(fightState({}));
+    emit("cellClick", { cellId: 61 });
+    expect(intents).toEqual([{ type: "fightMove", cell: 61 }]);
+    expect(ui.aim ?? null).toBeNull();
   });
 });

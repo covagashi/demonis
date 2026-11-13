@@ -27,6 +27,22 @@ export interface FightUiState {
   hover: { actorId: number; screen: { x: number; y: number } } | null;
   /** PM del camino bajo el ratón en modo `move`; `null` si no hay camino. */
   pathCost: number | null;
+  /**
+   * Sprint 55 (T3): vista previa del apuntado de dos toques (`touchAim.ts`): casilla tocada, dónde
+   * (px CSS del lienzo) y, con un hechizo o el arma, el objetivo y el motivo si no se puede lanzar
+   * ahí. Solo la pone un dedo; con el ratón es siempre `null`.
+   */
+  aim: FightAim | null;
+}
+
+export interface FightAim {
+  kind: "move" | "spell" | "weapon";
+  cell: number;
+  screen: { x: number; y: number };
+  /** Luchador vivo y visible en la casilla (objetivo del hechizo), o `null`. */
+  targetId: number | null;
+  /** Motivo de `selectSpellPreview` si no se puede lanzar en la casilla. */
+  reason: string | null;
 }
 
 /** Órdenes de la UI que atiende la entrada del mundo. */
@@ -48,6 +64,10 @@ export interface FightUiCommands {
   focusFighter(id: number): void;
   /** Ratón sobre la línea de turnos: ficha del luchador junto a él (`TimelineItem.onRollOver`). */
   hoverFighter(id: number | null): void;
+  /** Sprint 55 (T3): «Ir» o «Lanzar» de la tarjeta del apuntado de dos toques. */
+  confirmAim?(): void;
+  /** Sprint 55 (T3): ✕ de la tarjeta (con un hechizo, también sale de él). */
+  cancelAim?(): void;
 }
 
 const IDLE: FightUiState = {
@@ -55,6 +75,7 @@ const IDLE: FightUiState = {
   mode: { kind: "idle" },
   hover: null,
   pathCost: null,
+  aim: null,
 };
 
 let current: FightUiState = IDLE;
@@ -98,6 +119,8 @@ export const fightCommands: FightUiCommands = {
   targetFighter: (id) => commands?.targetFighter(id) ?? false,
   focusFighter: (id) => commands?.focusFighter(id),
   hoverFighter: (id) => commands?.hoverFighter(id),
+  confirmAim: () => commands?.confirmAim?.(),
+  cancelAim: () => commands?.cancelAim?.(),
 };
 
 function subscribe(listener: () => void): () => void {

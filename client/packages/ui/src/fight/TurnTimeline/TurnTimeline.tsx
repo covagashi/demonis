@@ -1,7 +1,8 @@
 import type { TimelineRow } from "@dc/game-core";
-import { type ReactElement, useState } from "react";
+import { type ReactElement, useRef, useState } from "react";
 
 import { t } from "../../i18n";
+import { isTouchPointer, useLongPress } from "../../longPress";
 import { useNow } from "../FightClock";
 import styles from "./TurnTimeline.module.css";
 
@@ -112,6 +113,9 @@ export function TurnTimeline({
     rows.length > 0 && turnStartedAt !== null && turnDurationMs !== null;
   const time = useNow(now, running);
   const [offset, setOffset] = useState(0);
+  // Sprint 55 (T2): con el dedo, la ficha del luchador sale al mantener pulsado su retrato.
+  const heldId = useRef<number | null>(null);
+  const hold = useLongPress((held) => onHover?.(held ? heldId.current : null));
   if (rows.length === 0) return null;
   const ratio =
     turnStartedAt === null || turnDurationMs === null || turnDurationMs <= 0
@@ -181,9 +185,18 @@ export function TurnTimeline({
                 data-hidden={row.hidden || undefined}
                 aria-current={row.current ? "step" : undefined}
                 aria-label={ariaLabel}
+                {...hold}
+                onPointerDown={(e) => {
+                  heldId.current = row.id;
+                  hold.onPointerDown(e);
+                }}
                 onClick={() => onSelect?.(row.id)}
-                onPointerEnter={() => onHover?.(row.id)}
-                onPointerLeave={() => onHover?.(null)}
+                onPointerEnter={(e) => {
+                  if (!isTouchPointer(e.pointerType)) onHover?.(row.id);
+                }}
+                onPointerLeave={(e) => {
+                  if (!isTouchPointer(e.pointerType)) onHover?.(null);
+                }}
               >
                 <span className={styles.pic}>
                   <svg

@@ -59,6 +59,13 @@ import type {
   FightUiCommands,
   FightUiState,
 } from "../fight/fightUi";
+import {
+  type AimContext,
+  type AimEvent,
+  type AimState,
+  NO_AIM,
+  stepTouchAim,
+} from "../fight/touchAim";
 import { itemName } from "../hud/langLookup";
 
 /** Menú de habilidades que hay que enseñar. */
@@ -166,6 +173,23 @@ const MOVE: FightInputMode = { kind: "move" };
 const PLACEMENT: FightInputMode = { kind: "placement" };
 
 const ALL_KEYS: readonly HighlightKey[] = Object.values(HIGHLIGHT_KEYS);
+
+/**
+ * Sprint 55 (T2; maqueta v17, estado `hold`): con el dedo, el menú de mantener pulsado sale a la
+ * derecha del aro y algo más arriba, para que el dedo no tape su principio. Con el ratón, en el
+ * cursor, como siempre.
+ */
+const TOUCH_MENU_DX = 34;
+const TOUCH_MENU_DY = -100;
+
+function menuPoint(e: WorldEvent): { x: number; y: number } {
+  return e.touch === true
+    ? {
+        x: e.screen.x + TOUCH_MENU_DX,
+        y: Math.max(0, e.screen.y + TOUCH_MENU_DY),
+      }
+    : e.screen;
+}
 
 /** Texto en español del motivo de un rechazo (`IntentFailure` o `SpellAvailability`). */
 export function fightReasonText(reason: string): string {
@@ -305,8 +329,23 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
     if (fight !== null) deps.fightUi?.patch({ pathCost });
   };
 
+  // ---- Sprint 55 (T3): apuntado de dos toques (`fight/touchAim.ts`) ----
+  let aim: AimState = NO_AIM;
+  /** Punto del último toque que dejó vista previa o ficha (px CSS del lienzo). */
+  let aimScreen: { x: number; y: number } = { x: 0, y: 0 };
+
+  /** Olvida la vista previa táctil (sin repintar: lo hace quien llama). */
+  const dropAim = (): void => {
+    if (aim.kind === "none") return;
+    if (aim.kind === "cell") hoverCell = null;
+    if (aim.kind === "fighter") deps.fightUi?.patch({ hover: null });
+    aim = NO_AIM;
+    deps.fightUi?.patch({ aim: null });
+  };
+
   const setMode = (next: FightInputMode): void => {
     mode = next;
+    dropAim();
     deps.fightUi?.patch({ mode });
     paint();
   };
@@ -314,6 +353,7 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
   const sync = (): void => {
     const state = deps.getState();
     const fight = state?.fight ?? null;
+    const before = mode;
     const map =
       state === null ? null : `${state.sessionId}|${state.map?.id ?? ""}`;
     if (map !== mapScene) {
@@ -323,6 +363,10 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
       paintedColor.clear();
       cursor = "default";
       hoverCell = null;
+      if (aim.kind !== "none") {
+        aim = NO_AIM;
+        deps.fightUi?.patch({ aim: null });
+      }
     }
     if (state === null || fight === null) {
       if (fightScene !== null) {
@@ -332,18 +376,21 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
         paintedColor.clear();
         cursor = "default";
         mode = IDLE;
+        aim = NO_AIM;
         deps.fightUi?.patch({
           sessionId: null,
           mode,
           hover: null,
           pathCost: null,
+          aim: null,
         });
       }
       return;
     }
     const scene = `${state.sessionId}|${fight.fightKey}`;
     const base = baseMode(state) ?? IDLE;
-    if (scene !== fightScene) {
+    const newScene = scene !== fightScene;
+    if (newScene) {
       fightScene = scene;
       mode = base;
       deps.fightUi?.patch({ sessionId: state.sessionId, hover: null });
@@ -356,6 +403,8 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
     ) {
       mode = base;
     }
+    // Otro modo (fin del turno, otra pelea): la vista previa táctil ya no vale.
+    if (mode !== before || newScene) dropAim();
     deps.fightUi?.patch({ mode });
     paint();
   };
@@ -468,6 +517,22 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
     targetFighter,
     focusFighter,
     hoverFighter,
+    // Botones de la tarjeta del apuntado de dos toques (sprint 55, T3).
+    confirmAim: () => {
+      const state = inFight();
+      if (state === null || aim.kind !== "cell") return;
+      applyAim(
+        state,
+        { type: "confirm" },
+        aimContext(state, aim.cell, null),
+        null,
+      );
+    },
+    cancelAim: () => {
+      const state = inFight();
+      if (state === null) return;
+      applyAim(state, { type: "cancel" }, aimContext(state, null, null), null);
+    },
   });
 
   /** Clic en una celda en pelea (también sobre un actor u objeto de esa celda). */
@@ -533,6 +598,126 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
     }
   };
 
+  /** Contexto del apuntado de dos toques para una casilla (`fight/touchAim.ts`). */
+  const aimContext = (
+    state: SessionState,
+    cell: number | null,
+    actorId: number | null,
+  ): AimContext => {
+    const fight = state.fight;
+    const kind =
+      mode.kind === "move"
+        ? "move"
+        : mode.kind === "spell" || mode.kind === "weapon"
+          ? "spell"
+          : mode.kind === "idle"
+            ? "idle"
+            : "direct";
+    let fighterAt: number | null = null;
+    if (fight !== null) {
+      const byActor =
+        actorId === null ? undefined : fight.fighters.get(actorId);
+      const f =
+        byActor !== undefined && !byActor.dead && !byActor.hidden
+          ? byActor
+          : aliveFighterAt(fight, cell);
+      fighterAt = f?.id ?? null;
+    }
+    let previewable = false;
+    if (cell !== null) {
+      if (kind === "move") {
+        previewable = selectMovePreview(state, null).reach.has(cell);
+      } else if (kind === "spell") {
+        const preview = selectSpellPreview(
+          state,
+          deps.getLang(),
+          mode.kind === "spell" ? mode.spellId : "weapon",
+          null,
+        );
+        previewable = preview.rangeCells.includes(cell);
+      }
+    }
+    return { mode: kind, fighterAt, previewable };
+  };
+
+  /** Aplica un paso del apuntado de dos toques: vista previa, ficha o la acción del clic. */
+  const applyAim = (
+    state: SessionState,
+    event: AimEvent,
+    ctx: AimContext,
+    screen: { x: number; y: number } | null,
+  ): void => {
+    const step = stepTouchAim(aim, event, ctx);
+    const prev = aim;
+    aim = step.state;
+    if (screen !== null) aimScreen = screen;
+    if (prev.kind === "fighter" && aim.kind !== "fighter") {
+      deps.fightUi?.patch({ hover: null });
+    }
+    if (aim.kind === "fighter") {
+      const at = view.actorToScreen?.(aim.id) ?? aimScreen;
+      deps.fightUi?.patch({
+        hover: { actorId: aim.id, screen: { x: at.x, y: at.y } },
+      });
+    }
+    if (aim.kind === "cell") {
+      const cell = aim.cell;
+      hoverCell = cell;
+      const targeting = mode.kind === "spell" || mode.kind === "weapon";
+      const preview = targeting
+        ? selectSpellPreview(
+            state,
+            deps.getLang(),
+            mode.kind === "spell" ? mode.spellId : "weapon",
+            cell,
+          )
+        : null;
+      deps.fightUi?.patch({
+        aim: {
+          kind: mode.kind === "spell" ? "spell" : targeting ? "weapon" : "move",
+          cell,
+          screen: aimScreen,
+          targetId: ctx.fighterAt,
+          reason: preview === null || preview.canCast ? null : preview.reason,
+        },
+      });
+    } else {
+      if (prev.kind === "cell") hoverCell = null;
+      deps.fightUi?.patch({ aim: null });
+    }
+    const effect = step.effect;
+    if (effect === null) {
+      paint();
+      return;
+    }
+    switch (effect.type) {
+      case "commit":
+      case "direct":
+        // Lo mismo que el clic del ratón; antes se quita la vista previa (el camino ya no vale).
+        paint();
+        fightClick(state, effect.cell, 0);
+        return;
+      case "cancelMode":
+        setMode(MOVE);
+        return;
+    }
+  };
+
+  /** Toque (dedo) en pelea, sobre una casilla, un luchador o un objeto. */
+  const touchFightTap = (
+    state: SessionState,
+    cell: number | null,
+    actorId: number | null,
+    screen: { x: number; y: number },
+  ): void => {
+    applyAim(
+      state,
+      { type: "tap", cell },
+      aimContext(state, cell, actorId),
+      screen,
+    );
+  };
+
   // ---- Eventos del mundo ----
   const inTutorial = (): boolean =>
     deps.getState()?.world?.tutorial?.phase === "running";
@@ -545,6 +730,11 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
   const onCell = (e: WorldEvent): void => {
     const fightState = inFight();
     if (fightState !== null) {
+      if (e.touch === true && e.button === 0) {
+        touchFightTap(fightState, e.cellId, null, e.screen);
+        return;
+      }
+      if (e.button === 2) dropAim();
       fightClick(fightState, e.cellId, e.button);
       return;
     }
@@ -601,6 +791,11 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
     if (cell === null || state === null) return;
     if (state.fight != null) {
       // En pelea los objetos son celdas: nada de menús ni habilidades.
+      if (e.touch === true && e.button === 0) {
+        touchFightTap(state, cell, null, e.screen);
+        return;
+      }
+      if (e.button === 2) dropAim();
       fightClick(state, cell, e.button);
       return;
     }
@@ -630,8 +825,7 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
         // Estado «vacío»: sin entradas no se abre.
         if (menu.entries.length === 0) return;
         deps.openMenu({
-          x: e.screen.x,
-          y: e.screen.y,
+          ...menuPoint(e),
           title: menu.title,
           cell,
           entries: menu.entries,
@@ -654,9 +848,20 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
     const fightState = inFight();
     if (fightState?.fight != null) {
       const targeting = mode.kind === "spell" || mode.kind === "weapon";
+      if (e.touch === true && e.button === 0) {
+        const fighter = fightState.fight.fighters.get(e.actorId);
+        touchFightTap(
+          fightState,
+          fighter?.cell ?? e.cellId,
+          e.actorId,
+          e.screen,
+        );
+        return;
+      }
       if (e.button === 2) {
+        dropAim();
         if (targeting) setMode(MOVE);
-        else deps.openActorMenu?.(e.actorId, e.screen);
+        else deps.openActorMenu?.(e.actorId, menuPoint(e));
         return;
       }
       // Con un hechizo o el arma, el clic en un luchador apunta a su celda.
@@ -675,7 +880,7 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
       return;
     }
     if (e.button === 2) {
-      deps.openActorMenu?.(e.actorId, e.screen);
+      deps.openActorMenu?.(e.actorId, menuPoint(e));
       return;
     }
     if (e.button !== 0) return;
@@ -689,7 +894,7 @@ export function attachWorldInput(deps: WorldInputDeps): WorldInputHandle {
         t - lastNpcClick.at <= NPC_DOUBLE_CLICK_MS;
       lastNpcClick = double ? null : { id: actor.id, at: t };
       if (double && deps.talkToNpc?.(actor.id) === true) return;
-      deps.openActorMenu?.(actor.id, e.screen);
+      deps.openActorMenu?.(actor.id, menuPoint(e));
       return;
     }
     if (actor?.kind !== "monsterGroup") return;
