@@ -3,10 +3,15 @@
 // a 5) con 20 ms de latencia, para la página, el service worker y el WebSocket por igual.
 //
 //   node apps/web/scripts/first-load.mjs --target 127.0.0.1:8099 --profile <dir> [--runs 2]
-//     [--account dctest2] [--browser chromium] [--mbit 10]
+//     [--account dctest2] [--browser chromium] [--mbit 10] [--latency 20]
+//     [--device "Pixel 7 landscape"] [--cpu 4]
 //
 // `--target` es el Caddy local (`docker run ... caddy` con `PIPPOP_DOMAIN=":8099"`, ver
 // `docs/assets-web.md`). Con el mismo `--profile` la segunda pasada es la visita en caliente.
+//
+// Sprint 55 (T8): `--device` emula un móvil con su descriptor de Playwright (en Chromium) y `--cpu`
+// ralentiza la CPU (`Emulation.setCPUThrottlingRate`, solo Chromium). Para una red 4G, `--mbit 9
+// --latency 85`.
 import { mkdirSync } from "node:fs";
 import net from "node:net";
 import { parseArgs } from "node:util";
@@ -27,8 +32,19 @@ const { values } = parseArgs({
     port: { type: "string", default: "0" },
     shots: { type: "string" },
     caches: { type: "boolean", default: false },
+    device: { type: "string" },
+    cpu: { type: "string", default: "1" },
   },
 });
+
+/** Descriptor de Playwright sin su navegador por defecto (`--browser` manda). */
+function deviceOptions(name) {
+  if (name === undefined) return { viewport: { width: 1280, height: 800 } };
+  const descriptor = pw.devices[name];
+  if (descriptor === undefined) throw new Error(`sin descriptor ${name}`);
+  const { defaultBrowserType: _browser, ...options } = descriptor;
+  return options;
+}
 if (values.profile === undefined) throw new Error("falta --profile <dir>");
 mkdirSync(values.profile, { recursive: true });
 const [targetHost, targetPort] = values.target.split(":");
@@ -145,11 +161,15 @@ for (let run = 1; run <= Number(values.runs); run++) {
   stats.requests = [];
   const context = await pw[values.browser].launchPersistentContext(
     values.profile,
-    {
-      viewport: { width: 1280, height: 800 },
-    },
+    deviceOptions(values.device),
   );
   const page = context.pages()[0] ?? (await context.newPage());
+  if (Number(values.cpu) > 1) {
+    const cdp = await context.newCDPSession(page);
+    await cdp.send("Emulation.setCPUThrottlingRate", {
+      rate: Number(values.cpu),
+    });
+  }
   const pending = new Set();
   context.on("request", (r) => pending.add(r));
   context.on("requestfinished", (r) => pending.delete(r));
@@ -192,6 +212,9 @@ for (let run = 1; run <= Number(values.runs); run++) {
       run,
       browser: values.browser,
       mbit: Number(values.mbit),
+      latencyMs: latency,
+      device: values.device ?? "desktop",
+      cpu: Number(values.cpu),
       serviceWorker: sw,
       loginScreenMs: Math.round(tLogin),
       loginScreenMB: +(loginBytes / 1e6).toFixed(2),

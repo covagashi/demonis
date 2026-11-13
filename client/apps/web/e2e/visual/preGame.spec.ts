@@ -135,7 +135,11 @@ test("preGame: servers, characters and delete dialog", async () => {
 test("preGame: empty account, creation and AAEa", async () => {
   let launched: Launched | undefined;
   try {
-    launched = await open("ui-pregame-create-error.jsonl");
+    // Las capturas entre `AL` y `AA` pasan de los 5 s de la puerta (inestable desde el sprint 54):
+    // con más plazo, `AAEa` espera al clic en «Crear».
+    launched = await open("ui-pregame-create-error.jsonl", [
+      "--replay-gate-ms=60000",
+    ]);
     const { page } = launched;
     await toCharacters(page);
     await expect(page.getByText("0 / 5 personajes")).toBeVisible();

@@ -16,7 +16,12 @@ import { type FixtureRecord, parseRecord } from "@dc/protocol";
 import { rendererQuery, replayInfo } from "./replayInfo";
 
 /** Parámetros propios de la réplica: no llegan al renderer. */
-const REPLAY_PARAMS = ["replaySrc", "replaySpeed", "replayInteractive"];
+const REPLAY_PARAMS = [
+  "replaySrc",
+  "replaySpeed",
+  "replayInteractive",
+  "replayGateMs",
+];
 /** Los que reescribe `rendererQuery`. */
 const RENDERER_PARAMS = [
   "replay",
@@ -31,6 +36,11 @@ export interface ReplayRequest {
   src: string;
   speed: number;
   interactive: boolean;
+  /**
+   * Plazo de la puerta (`replayGateMs`, sprint 55): una prueba que se para a hacer capturas entre
+   * dos envíos lo alarga para que la réplica no siga sin ella. `null`, el del transporte.
+   */
+  gateTimeoutMs: number | null;
 }
 
 /** `null` sin `replaySrc`. Solo rutas del mismo origen (`/x`, nunca `//host/x`). */
@@ -46,7 +56,14 @@ export function replayRequest(search: string): ReplayRequest | null {
     src,
     speed: Number.isFinite(speed) && speed >= 0 ? speed : 1,
     interactive: params.get("replayInteractive") === "1",
+    gateTimeoutMs: positiveInt(params.get("replayGateMs")),
   };
+}
+
+function positiveInt(text: string | null): number | null {
+  if (text === null || !/^\d{1,7}$/.test(text)) return null;
+  const value = Number(text);
+  return value > 0 ? value : null;
 }
 
 /** Registros C9 de un `.jsonl`; lanza con el número de línea si alguna no vale. */
@@ -111,6 +128,9 @@ export async function loadReplay(
       clock,
       speed: request.speed,
       gate: request.interactive,
+      ...(request.gateTimeoutMs === null
+        ? {}
+        : { gateTimeoutMs: request.gateTimeoutMs }),
     }),
     search: replayRendererSearch(search, records, request.interactive),
   };

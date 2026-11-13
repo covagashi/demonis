@@ -4,6 +4,7 @@
  *
  * - `--replay=<ruta>`, `--replay-speed=<n>` y `--replay-interactive`: la página descarga el
  *   escenario de `/__dc-replay/` (lo sirve una ruta de Playwright) con `?replaySrc=`.
+ *   `--replay-gate-ms=<n>` alarga el plazo de la puerta de la réplica (`?replayGateMs=`).
  * - `--dc-user-data=<dir>`: el `localStorage` de la pestaña se guarda en `<dir>` al cerrar y se
  *   carga al volver a abrir con la misma carpeta.
  * - `NODE_ENV=test`, `DC_TEST_CLOCK` y `DC_PERF=1`: `?test=1`, `?clock=` y `?perf=1`.
@@ -50,6 +51,7 @@ interface WebArgs {
   replay: string | null;
   replaySpeed: string | null;
   replayInteractive: boolean;
+  replayGateMs: string | null;
   userData: string | null;
 }
 
@@ -58,6 +60,7 @@ function parseWebArgs(args: readonly string[]): WebArgs {
     replay: null,
     replaySpeed: null,
     replayInteractive: false,
+    replayGateMs: null,
     userData: null,
   };
   for (const arg of args) {
@@ -73,6 +76,9 @@ function parseWebArgs(args: readonly string[]): WebArgs {
         break;
       case "--replay-interactive":
         out.replayInteractive = true;
+        break;
+      case "--replay-gate-ms":
+        out.replayGateMs = value;
         break;
       case "--dc-user-data":
         out.userData = value;
@@ -111,6 +117,8 @@ export async function launchApp(
     if (parsed.replaySpeed !== null)
       params.set("replaySpeed", parsed.replaySpeed);
     if (parsed.replayInteractive) params.set("replayInteractive", "1");
+    if (parsed.replayGateMs !== null)
+      params.set("replayGateMs", parsed.replayGateMs);
   }
   if (env.DC_TEST_CLOCK !== undefined) params.set("clock", env.DC_TEST_CLOCK);
   if (env.DC_PERF === "1") params.set("perf", "1");

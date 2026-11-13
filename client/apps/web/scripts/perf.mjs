@@ -4,10 +4,15 @@
 //
 //   node apps/web/scripts/perf.mjs --target http://127.0.0.1:8099 --quality low|medium|high
 //     [--cpu 4] [--gpu hardware|software] [--seconds 10] [--account dctest1] [--shots <dir>]
+//     [--device "iPhone 14 landscape"] [--full]
 //
 // `--gpu hardware` pide a Chromium sin ventana la GPU por Vulkan; `software` deja SwiftShader
 // (lo que ve un equipo sin aceleración). Necesita el servidor de `server/` y el build web servido
 // (ver `docs/assets-web.md`). La cuenta debe ser MJ (usa `TP` y `SPAWN`).
+//
+// `--device` (sprint 55, T8) emula un móvil con su descriptor de Playwright (pantalla, táctil, escala
+// de píxeles y agente de usuario) en Chromium; `--full` le da el lienzo entero del iPhone a pantalla
+// completa (844×390) en lugar del de Safari con sus barras.
 import { mkdirSync } from "node:fs";
 import { parseArgs } from "node:util";
 
@@ -23,8 +28,19 @@ const { values } = parseArgs({
     account: { type: "string", default: "dctest1" },
     password: { type: "string", default: "dctest" },
     shots: { type: "string" },
+    device: { type: "string" },
+    full: { type: "boolean", default: false },
   },
 });
+
+/** Descriptor de Playwright sin su navegador por defecto: se mide siempre en Chromium (CDP). */
+function deviceOptions(name, full) {
+  if (name === undefined) return { viewport: { width: 1280, height: 800 } };
+  const descriptor = pw.devices[name];
+  if (descriptor === undefined) throw new Error(`sin descriptor ${name}`);
+  const { defaultBrowserType: _browser, ...options } = descriptor;
+  return full ? { ...options, viewport: { width: 844, height: 390 } } : options;
+}
 
 const PRESETS = {
   low: {
@@ -55,7 +71,11 @@ const PRESETS = {
 const preset = PRESETS[values.quality];
 if (preset === undefined) throw new Error(`--quality ${values.quality}`);
 const seconds = Number(values.seconds);
-const log = (...a) => console.error(`[${values.quality}/${values.gpu}]`, ...a);
+const log = (...a) =>
+  console.error(
+    `[${values.quality}/${values.gpu}/${values.device ?? "desktop"}]`,
+    ...a,
+  );
 
 const browser = await pw.chromium.launch({
   args:
@@ -67,9 +87,9 @@ const browser = await pw.chromium.launch({
         ]
       : [],
 });
-const context = await browser.newContext({
-  viewport: { width: 1280, height: 800 },
-});
+const context = await browser.newContext(
+  deviceOptions(values.device, values.full),
+);
 // Ajustes del nivel antes de que arranque la página (`localStorage`, clave `pippop:settings`).
 await context.addInitScript((p) => {
   const { spellEffects, ...display } = p;
@@ -152,6 +172,7 @@ async function measure(name, during) {
     quality: values.quality,
     gpu: values.gpu,
     cpu: Number(values.cpu),
+    device: values.device ?? "desktop",
     /** Fotogramas del mundo que dibuja Pixi (con el tope de fps). */
     renderFps: +renderFps.toFixed(1),
     /** Fotogramas del navegador (`requestAnimationFrame`): lo que responde el hilo principal. */

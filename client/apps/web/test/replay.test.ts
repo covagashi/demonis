@@ -24,7 +24,18 @@ describe("web replay (sprint 39)", () => {
       replayRequest(
         "?replaySrc=/__dc/a.jsonl&replaySpeed=0&replayInteractive=1",
       ),
-    ).toEqual({ src: "/__dc/a.jsonl", speed: 0, interactive: true });
+    ).toEqual({
+      src: "/__dc/a.jsonl",
+      speed: 0,
+      interactive: true,
+      gateTimeoutMs: null,
+    });
+    expect(
+      replayRequest("?replaySrc=/a.jsonl&replayGateMs=60000")?.gateTimeoutMs,
+    ).toBe(60000);
+    expect(
+      replayRequest("?replaySrc=/a.jsonl&replayGateMs=-5")?.gateTimeoutMs,
+    ).toBeNull();
     expect(replayRequest("?replaySrc=/a.jsonl&replaySpeed=-2")?.speed).toBe(1);
   });
 
