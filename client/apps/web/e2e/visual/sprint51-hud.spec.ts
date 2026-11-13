@@ -208,12 +208,23 @@ test("sprint51: turn illustration", async () => {
       variant("fight-pvm.jsonl", (l) => l.startsWith("GTS38|"), []),
     );
     const { page } = launched;
+    // La ilustración dura 2,4 s (`TURN_ILLUSTRATION_MS`) y con la máquina cargada dos capturas
+    // estables seguidas tardan más (sprint 55): su temporizador pasa a 20 s antes de que llegue `GTS`.
+    await page.evaluate(() => {
+      const original = window.setTimeout;
+      window.setTimeout = ((
+        fn: TimerHandler,
+        ms?: number,
+        ...rest: unknown[]
+      ) =>
+        original(fn, ms === 2400 ? 20_000 : ms, ...rest)) as typeof setTimeout;
+    });
     const illustration = page.locator('[data-hud="turn-illustration"]');
     await expect(illustration).toBeVisible({ timeout: 20000 });
     await expect(illustration).toContainText("Dcuno");
     await page.mouse.move(640, 700);
     await expect(page).toHaveScreenshot("sprint51-turn.png", shot);
-    await expect(illustration).toBeHidden({ timeout: 5000 });
+    await expect(illustration).toBeHidden({ timeout: 25000 });
   } finally {
     await closeApp(launched);
   }

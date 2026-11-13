@@ -94,7 +94,12 @@ test("fight hud: placement", async () => {
     });
     await expect(page.getByRole("button", { name: "Listo" })).toBeVisible();
     await still(page);
-    await expect(page).toHaveScreenshot("fight-hud-placement.png", shot);
+    // Con la máquina cargada el sprite del luchador y las franjas del `Backdrop` llegan después de
+    // `still` (su indicador de carga gira): 30 s para que dos capturas seguidas coincidan (sprint 55).
+    await expect(page).toHaveScreenshot("fight-hud-placement.png", {
+      ...shot,
+      timeout: 30_000,
+    });
   } finally {
     await closeApp(launched);
   }

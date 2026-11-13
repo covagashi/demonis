@@ -24,7 +24,7 @@ Este fichero manda sobre cualquier costumbre propia del agente.
 7. **Versiones fijadas**: ninguna dependencia con `latest`, `^` ni `~`; siempre versión exacta y lockfile versionado.
 8. **Textos de UI en español** con tildes y eñes (ya no hay Flash, así que no hay problema de codificación). Las claves de i18n van en inglés.
 9. **Cada paquete de red** tiene parser, emisor (si aplica), un ejemplo real en `fixtures/golden/` y un test.
-10. **Navegadores**: el juego corre en Chromium, Firefox y Safari recientes, en Windows, macOS y Linux (decisión del usuario, 21-oct-2026; desde el sprint 43 solo hay cliente web). Nada de APIs que solo existan en un navegador o sistema sin su alternativa en los demás. Las capturas aprobadas de `test:ui` son por plataforma (`-win32`, `-darwin`, `-linux`) y las genera Chromium; Firefox y Safari se miran a mano (`docs/qa-release.md`).
+10. **Navegadores**: el juego corre en Chromium, Firefox y Safari recientes, en Windows, macOS y Linux (decisión del usuario, 21-oct-2026; desde el sprint 43 solo hay cliente web). Nada de APIs que solo existan en un navegador o sistema sin su alternativa en los demás. Las capturas aprobadas de `test:ui` son por plataforma (`-win32`, `-darwin`, `-linux`) y las genera Chromium; Firefox y Safari se miran a mano (`docs/qa-release.md`). Desde el sprint 55 también se juega en móvil y tableta, en horizontal: Safari de iOS y Chrome de Android recientes. Las pruebas de `test:ui` emulan un iPhone, un Pixel y un iPad en Chromium (`e2e/sprint55-*.spec.ts`); los móviles reales se miran a mano. Lo táctil no cambia el PC: va detrás de `data-device` (`tablet`, `phone`) o de `pointer: coarse`.
 
 ## Ejecutores
 

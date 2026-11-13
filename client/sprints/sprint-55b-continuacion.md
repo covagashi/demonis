@@ -1,6 +1,6 @@
 # Sprint 55b: continuación de la interfaz para móvil
 
-**Estado:** PENDIENTE (13-nov-2026). Traspaso del sprint 55 al cerrar la sesión por contexto. **Depende de:**
+**Estado:** HECHO (13-nov-2026; C1 a C5, informe en `reports/sprint-55.md`). Traspaso del sprint 55 al cerrar la sesión por contexto. **Depende de:**
 lo hecho del 55 (`sprint-55-ui-movil.md`). **Ejecutor:** orquestador Opus; T2 y T3 OPUS, el resto SONNET
 como en el 55.
 

@@ -1,6 +1,6 @@
 # Sprint 55: interfaz para móvil
 
-**Estado:** EN CURSO (13-nov-2026; T0 hecha: maqueta v17 publicada en el artifact de la v16b, fuente en `../docs/maquetas/fuente/hud-v17.html`; preguntas con la opción propuesta en `../docs/decisions.md`). Fase W12. **Depende de:** sprint 54 (el HUD flotante es la base: una banda fija de
+**Estado:** PARCIAL (13-nov-2026): T0 a T7 hechas y la T8 medida con emulación; falta la pasada a mano en iPhone y Android y la medida en un móvil real. Informe en `reports/sprint-55.md`. Fase W12. **Depende de:** sprint 54 (el HUD flotante es la base: una banda fija de
 150 px no cabe en un móvil).
 **Ejecutor:** OPUS para el modelo de entrada táctil y el apuntado de hechizos (T2 y T3), que tocan el
 renderer del mundo y el combate; SONNET para el diseño, las ventanas, la PWA y las pruebas (T1 y T4 a T8).
