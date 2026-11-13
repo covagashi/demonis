@@ -311,12 +311,34 @@ section[hidden]{display:none}
 .touch .ob .k,.touch .ob .lbl,.touch .slot .hk{display:none!important}
 .touch .plusmenu{right:84px;top:84px}
 .touch .ctx{width:250px}
+/* v17b: modales táctiles en cristal (usuario, 13-nov) */
+.pstage .pop,.touch .pop,.pstage .p-chat,.pstage .sheet{background:linear-gradient(165deg,rgba(255,255,255,.26),rgba(255,255,255,.05) 50%,rgba(255,255,255,.1)),rgba(30,28,24,.62);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 24px rgba(0,0,0,.35);color:#fff;border-radius:16px}
+.pstage .pop h4,.touch .pop h4{text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.pstage .pop .m,.touch .pop .m{color:var(--parch-200)}
+.touch .pop:after{background:rgba(48,45,38,.9)}
+.touch .pop .act kbd{background:rgba(239,107,39,.75)}.touch .pop .act kbd.alt{background:rgba(255,255,255,.18)}
+.pstage .p-ctx .gr span,.pstage .p-card .bt span,.pstage .iva span.btn,.pstage .ivt span,.pstage .p-chat .in .b,.pstage .p-chat .tabsr span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:12px}
+.pstage .p-ctx .gr span{gap:9px}.pstage .p-ctx .gr span svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pstage .p-card .bt span.go,.pstage .iva span.btn.go,.pstage .p-chat .in .send,.pstage .p-chat .tabsr span.on,.pstage .ivt span.on{background:rgba(239,107,39,.62);border-color:rgba(255,255,255,.5)}
+.pstage .p-card .bt span.go.ok{background:rgba(62,155,58,.65)}
+.pstage .p-card .bt span.x{background:rgba(255,255,255,.1)}
+.pstage .p-card .cost{display:flex;gap:6px;margin-top:6px}.pstage .p-card .cost b{font-size:10px;border-radius:8px;padding:1px 7px;border:1px solid rgba(255,255,255,.4)}
+.pstage .p-card .hb{height:6px;border-radius:3px;background:rgba(255,255,255,.15);margin-top:6px;overflow:hidden}.pstage .p-card .hb i{display:block;height:100%;background:var(--hp-light);border-radius:3px}
+.pstage .p-card .hb i.dmg{background:repeating-linear-gradient(45deg,#fff8 0 3px,transparent 3px 6px),var(--hp-light);opacity:.6}
+.pstage .sheet{border-radius:0;border:0;color:#fff}
+.pstage .sheet .sh-h{border-bottom-color:rgba(255,255,255,.2)}.pstage .sheet .sh-h .pods{color:var(--parch-200)}
+.pstage .eqg div{color:var(--parch-200)}
+.pstage .eqg i,.pstage .ivg i,.pstage .iva i{background-color:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
+.pstage .ivg i.sel{border:2px solid var(--accent)}
+.pstage .iva{border-top-color:rgba(255,255,255,.2)}
+.pstage .p-chat .in .t{background:#fffdf3}
+.pstage .p-chat .tabsr span{height:30px}.pstage .p-chat .tabsr span.f{background:none;border:0}
 </style>
 </head>
 <body>
 <header>
   <h1>Maqueta v17: móvil y tableta (sprint 55), botones de cristal</h1>
-  <p>v17 sobre la v16b aprobada. Los botones redondos pasan a cristal (tinte oscuro translúcido que desenfoca el mundo, borde y reflejo claros) en el PC, la tableta y el móvil; el de pasar turno es cristal teñido de naranja, verde o gris según el estado. Nuevas las pestañas Móvil, Tableta y Gestos; Mundo y Combate son el PC.</p>
+  <p>v17b sobre la v16b aprobada. En táctil, los menús, las tarjetas de moverse y de hechizo, el chat y las ventanas también son de cristal. Los botones redondos pasan a cristal (tinte oscuro translúcido que desenfoca el mundo, borde y reflejo claros) en el PC, la tableta y el móvil; el de pasar turno es cristal teñido de naranja, verde o gris según el estado. Nuevas las pestañas Móvil, Tableta y Gestos; Mundo y Combate son el PC.</p>
   <div class="tabs" role="tablist">
     <button role="tab" aria-selected="true" data-tab="movil">Móvil</button>
     <button role="tab" aria-selected="false" data-tab="tableta">Tableta</button>
@@ -800,7 +822,7 @@ function drawPhone() {
   if (pst.s === 'hold') {
     const [x, y] = P(684, 330);
     h += `<div class="p-hold" style="left:${x}px;top:${y - 6}px"></div>`;
-    h += `<div class="pop p-ctx noarrow" style="left:${x + 34}px;top:${y - 120}px"><div class="hd"><h4>Dcdos</h4><span class="m">Yopuka · nivel 12 · en tu grupo</span></div><div class="gr"><span>Intercambiar</span><span>Desafiar</span><span>Mensaje privado</span><span>Ver la ficha</span><span>Expulsar del grupo</span><span>Ignorar</span></div></div>`;
+    h += `<div class="pop p-ctx noarrow" style="left:${x + 34}px;top:${y - 120}px"><div class="hd"><h4>Dcdos</h4><span class="m">Yopuka · nivel 12 · en tu grupo</span></div><div class="gr">${[['swap','Intercambiar'],['arena','Desafiar'],['chat','Mensaje privado'],['user','Ver la ficha'],['friends','Expulsar del grupo'],['close','Ignorar']].map(([k,n])=>`<span><svg viewBox="0 0 24 24">${IC[k]}</svg>${n}</span>`).join('')}</div></div>`;
     note = 'Mantener pulsado medio segundo sobre un jugador (el aro marca la pulsación) abre su menú contextual completo, con botones de 44 en dos columnas. Es el clic derecho del PC. Tocarlo sin mantener va hacia él. Tocar fuera cierra el menú.';
   }
   if (fight) {
@@ -817,13 +839,13 @@ function drawPhone() {
       for (let i = 0; i < 2; i++) svg += `<circle cx="${pts[i][0]}" cy="${pts[i][1]}" r="4" fill="#3e9b3a" stroke="#fff" stroke-width="1.5"/>`;
       svg += diamond(pts[2][0], pts[2][1], 'rgba(62,155,58,.55)', '#fff');
       h += `<svg style="position:absolute;inset:0;width:844px;height:390px;pointer-events:none">${svg}</svg>`;
-      h += `<div class="pop p-card noarrow" style="left:${pts[2][0] - 260}px;top:${pts[2][1] + 30}px;--ax:96%"><h4>Ir aquí · 3 PM</h4><div class="m">Te quedarían 0 PM. Sin placaje en el camino.</div><div class="bt"><span class="x">✕</span><span class="go" style="background:var(--mp)">Toca otra vez o «Ir»</span></div></div>`;
+      h += `<div class="pop p-card noarrow" style="left:${pts[2][0] - 260}px;top:${pts[2][1] + 30}px;--ax:96%"><h4>Ir aquí</h4><div class="cost"><b style="background:rgba(62,155,58,.6)">3 PM</b><b>quedan 0</b></div><div class="m" style="margin-top:5px">Sin placaje en el camino.</div><div class="bt"><span class="x">✕</span><span class="go ok">Ir · o toca otra vez</span></div></div>`;
       note = 'Combate, moverse: el primer toque en una casilla enseña el camino y lo que cuesta; el segundo toque en la misma casilla (o «Ir») mueve. Tocar otra casilla cambia la vista previa; ✕ o tocar fuera del mapa cancela. Sin hechizo elegido, el toque en un luchador enseña su ficha.';
     } else {
       const [x, y] = P(636, 306);
       svg += diamond(x, y, 'rgba(200,55,43,.55)', '#fff');
       h += `<svg style="position:absolute;inset:0;width:844px;height:390px;pointer-events:none">${svg}</svg>`;
-      h += `<div class="pop p-card noarrow" style="left:${x + 36}px;top:${y - 40}px"><h4>Larva Azul · 6 / 10 PV</h4><div class="m">Presión · 3 PA · alcance 1 · 8 a 12 de daño · golpe crítico 1/50</div><div class="bt"><span class="x">✕</span><span class="go">Toca otra vez o «Lanzar»</span></div></div>`;
+      h += `<div class="pop p-card noarrow" style="left:${x + 36}px;top:${y - 40}px"><div style="display:flex;gap:9px;align-items:center"><i style="width:38px;height:38px;border-radius:10px;flex:none;background:url(${SP[0].src}) center/88% no-repeat,rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3)"></i><div><h4>Presión</h4><div class="m">sobre Larva Azul · 6 / 10 PV</div></div></div><div class="hb"><i style="width:60%"></i></div><div class="cost"><b style="background:rgba(0,102,255,.6)">3 PA</b><b>8 a 12 de daño</b><b>alcance 1</b></div><div class="bt"><span class="x">✕</span><span class="go">Lanzar · o toca otra vez</span></div></div>`;
       note = 'Combate, hechizo: con Presión elegida en la barra, el primer toque en la Larva enseña la zona (aquí una casilla), el coste y el daño; el segundo toque en la misma casilla (o «Lanzar») lo lanza. Tocar otra vez el hechizo en la barra, ✕ o fuera del alcance lo cancela. Es lo que en el PC sale al pasar el ratón.';
     }
   }
