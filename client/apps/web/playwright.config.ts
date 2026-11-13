@@ -3,8 +3,11 @@ import { resolve } from "node:path";
 import { defineConfig } from "@playwright/test";
 
 const clientRoot = resolve(import.meta.dirname, "../..");
-/** Sprint 39, T5: puerto del build web de las pruebas (`vite preview`, fuera del 5175 de a mano). */
-const WEB_PORT = 5176;
+/**
+ * Sprint 39, T5: puerto del build web de las pruebas (`vite preview`, fuera del 5175 de a mano).
+ * `PIPPOP_WEB_PORT` lo cambia si otro agente ocupa el 5176 (usar con `DC_UI_ORIGIN`).
+ */
+const WEB_PORT = Number(process.env.PIPPOP_WEB_PORT ?? 5176);
 
 export default defineConfig({
   testDir: "./e2e",

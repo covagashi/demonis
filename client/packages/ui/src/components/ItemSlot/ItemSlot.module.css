@@ -89,3 +89,59 @@
 .s .quantity {
   font-size: calc(9 * var(--u));
 }
+
+/*
+ * Elegir y soltar (sprint 55, T4): objeto elegido con borde naranja y destinos posibles con el
+ * pulso naranja (maqueta v17 `.ivg i.sel`, `.eqg i.tgt`). En el móvil, en cristal.
+ */
+.slot[data-picked] {
+  border-color: var(--c-accent);
+  outline: var(--bw-3) solid var(--c-accent-soft);
+}
+
+.slot[data-target] {
+  border-color: var(--c-accent);
+  animation: slot-target 1.2s ease-in-out infinite;
+}
+
+@keyframes slot-target {
+  0%,
+  100% {
+    box-shadow: 0 0 0 calc(4 * var(--u)) var(--c-crystal-accent);
+  }
+
+  50% {
+    box-shadow: 0 0 0 calc(7 * var(--u)) var(--c-accent-pulse);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slot[data-target] {
+    animation: none;
+    box-shadow: 0 0 0 calc(4 * var(--u)) var(--c-crystal-accent);
+  }
+}
+
+:global(:root[data-device="phone"]) .slot {
+  background: var(--c-crystal-panel-item);
+  border: var(--bw-1) solid var(--c-crystal-panel-item-line);
+  border-radius: calc(10 * var(--u));
+  box-shadow: none;
+  color: var(--c-white);
+}
+
+:global(:root[data-device="phone"]) .slot[data-empty] {
+  background: var(--c-crystal-panel-item);
+  opacity: 0.7;
+}
+
+:global(:root[data-device="phone"]) .slot[aria-pressed="true"],
+:global(:root[data-device="phone"]) .slot[data-picked] {
+  background: var(--c-crystal-panel-item);
+  border: var(--bw-2) solid var(--c-accent);
+  outline: var(--bw-3) solid var(--c-crystal-accent);
+}
+
+:global(:root[data-device="phone"]) .marker {
+  color: var(--c-parch-200);
+}

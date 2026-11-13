@@ -2742,5 +2742,10 @@
   "gm.look.apply": "Transformarme",
   "gameBegin.ok": "Aceptar",
   "gameBegin.title": "¡Bienvenido/a en DOFUS!",
-  "gameBegin.subtitle": "¡Bienvenido(a) al Mundo de los Doce!"
+  "gameBegin.subtitle": "¡Bienvenido(a) al Mundo de los Doce!",
+  "ui.window.pickBar": "Toca una casilla de la barra",
+  "ui.window.pickCancel": "Cancelar",
+  "inventory.phone.hint": "Toca un objeto para elegirlo; luego toca su destino o una acción.",
+  "inventory.phone.toBar": "A la barra",
+  "inventory.phone.more": "Más"
 }

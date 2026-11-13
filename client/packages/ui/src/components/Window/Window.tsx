@@ -8,8 +8,11 @@ import {
   useState,
 } from "react";
 
+import { useDeviceMode } from "../../device";
+import { HudIcon, RoundButton } from "../../hud/RoundButton";
 import { t } from "../../i18n";
 import { useUiScale } from "../../scale";
+import { clearPick, usePick } from "../ItemSlot/pick";
 import {
   centeredPosition,
   clampWindowPosition,
@@ -69,6 +72,11 @@ export function Window({
 }: WindowProps): ReactElement {
   const manager = useWindowManager();
   const scale = useUiScale();
+  // Móvil (sprint 55, T4): hoja a pantalla completa del lienzo, sin arrastre.
+  const sheet = useDeviceMode() === "phone";
+  const pick = usePick();
+  // Un objeto elegido no sobrevive a la ventana que lo eligió.
+  useEffect(() => () => clearPick(), []);
   const titleId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -114,7 +122,11 @@ export function Window({
   }, []);
 
   const startDrag = (event: ReactPointerEvent<HTMLElement>): void => {
-    if (event.button !== 0 || (event.target as Element).closest("button"))
+    if (
+      sheet ||
+      event.button !== 0 ||
+      (event.target as Element).closest("button")
+    )
       return;
     event.preventDefault();
     const start = { x: event.clientX, y: event.clientY };
@@ -156,16 +168,26 @@ export function Window({
       data-window-id={id}
       data-top={isTop || undefined}
       data-tone={tone}
-      className={[styles.window, resizable ? styles.resizable : undefined]
+      data-sheet={sheet || undefined}
+      data-peek={(sheet && pick?.peek) || undefined}
+      className={[
+        styles.window,
+        resizable && !sheet ? styles.resizable : undefined,
+        sheet ? styles.sheet : undefined,
+      ]
         .filter(Boolean)
         .join(" ")}
       style={{
-        left: `calc(${pos.x} * var(--u))`,
-        top: `calc(${pos.y} * var(--u))`,
-        width: `calc(${width} * var(--u))`,
-        ...(height === undefined
+        ...(sheet
           ? {}
-          : { height: `calc(${height} * var(--u))` }),
+          : {
+              left: `calc(${pos.x} * var(--u))`,
+              top: `calc(${pos.y} * var(--u))`,
+              width: `calc(${width} * var(--u))`,
+              ...(height === undefined
+                ? {}
+                : { height: `calc(${height} * var(--u))` }),
+            }),
         zIndex: `calc(var(--z-window) + ${Math.max(0, depth)})`,
       }}
       onPointerDownCapture={() => manager.bringToFront(id)}
@@ -174,28 +196,47 @@ export function Window({
         <h2 id={titleId} className={styles.title}>
           {title}
         </h2>
-        {shortcut !== undefined && (
+        {shortcut !== undefined && !sheet && (
           <kbd className={styles.shortcut}>{shortcut}</kbd>
         )}
         {headerActions !== undefined && (
           <div className={styles.actions}>{headerActions}</div>
         )}
-        <button
-          type="button"
-          className={styles.close}
-          aria-label={t("ui.window.close")}
-          onClick={() => onCloseRef.current()}
-        >
-          <svg viewBox="0 0 12 12" aria-hidden="true">
-            <path d="M2.5 2.5 9.5 9.5M9.5 2.5 2.5 9.5" />
-          </svg>
-        </button>
+        {sheet ? (
+          <RoundButton
+            size="xs"
+            className={styles.xbig}
+            aria-label={t("ui.window.close")}
+            onClick={() => onCloseRef.current()}
+          >
+            <HudIcon name="close" />
+          </RoundButton>
+        ) : (
+          <button
+            type="button"
+            className={styles.close}
+            aria-label={t("ui.window.close")}
+            onClick={() => onCloseRef.current()}
+          >
+            <svg viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M2.5 2.5 9.5 9.5M9.5 2.5 2.5 9.5" />
+            </svg>
+          </button>
+        )}
       </header>
       <div ref={bodyRef} className={styles.body}>
         {children}
       </div>
       {footer !== undefined && (
         <footer className={styles.footer}>{footer}</footer>
+      )}
+      {sheet && pick?.peek === true && (
+        <div className={styles.peekBar} role="status">
+          <span>{t("ui.window.pickBar")}</span>
+          <button type="button" onClick={() => clearPick()}>
+            {t("ui.window.pickCancel")}
+          </button>
+        </div>
       )}
     </div>
   );

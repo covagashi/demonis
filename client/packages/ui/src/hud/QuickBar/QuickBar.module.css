@@ -364,3 +364,26 @@
   border-radius: calc(10 * var(--u));
   cursor: pointer;
 }
+
+/* Elegir y soltar (sprint 55, T4): destinos posibles con el pulso naranja. */
+.slot[data-target] {
+  outline: var(--bw-2) solid var(--c-accent);
+  animation: slot-target 1.2s ease-in-out infinite;
+}
+
+@keyframes slot-target {
+  0%,
+  100% {
+    box-shadow: 0 0 0 calc(3 * var(--u)) var(--c-crystal-accent);
+  }
+
+  50% {
+    box-shadow: 0 0 0 calc(6 * var(--u)) var(--c-accent-pulse);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slot[data-target] {
+    animation: none;
+  }
+}

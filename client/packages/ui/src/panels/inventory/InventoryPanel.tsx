@@ -44,13 +44,17 @@ import { type MenuEntry, useContextMenu } from "../../components/ContextMenu";
 import { Dialog } from "../../components/Dialog";
 import { Gauge } from "../../components/Gauge";
 import {
+  clearPick,
   ITEM_DRAG_TYPE,
   ItemSlot,
   type ItemSlotItem,
+  setPick,
+  usePick,
 } from "../../components/ItemSlot";
 import { NumberInput } from "../../components/NumberInput";
 import { Tooltip } from "../../components/Tooltip";
 import { Window } from "../../components/Window";
+import { isTouchDevice, useDeviceMode } from "../../device";
 import { formatNumber } from "../../format";
 import { type I18nKey, t } from "../../i18n";
 import { useSetting } from "../../settings/useSettings";
@@ -133,6 +137,12 @@ export function InventoryPanel({
   onViewMount,
 }: InventoryPanelProps): ReactElement {
   const menu = useContextMenu();
+  // Sprint 55 (T4): en el móvil, hoja con equipo, mochila y franja de acciones; en táctil, el
+  // objeto elegido con un toque hace de arrastre.
+  const device = useDeviceMode();
+  const phone = device === "phone";
+  const touch = isTouchDevice(device);
+  const pick = usePick();
   // Sprint 30 (T6a): `general.confirmDropItem` (`OPTION_CONFIRM_DROPITEM`).
   const confirmDropItem = useSetting("general.confirmDropItem");
   const inFight = state.fight != null;
@@ -288,9 +298,14 @@ export function InventoryPanel({
     if (item !== undefined && item.position >= 0) unequip(item);
   };
 
+  const pickedGuid =
+    touch && pick?.type === ITEM_DRAG_TYPE
+      ? Number.parseInt(pick.data, 16)
+      : null;
+  const activeGuid = dragGuid ?? pickedGuid;
   const validTarget = (def: EquipSlotDef): boolean => {
-    if (dragGuid === null) return false;
-    const item = items.get(dragGuid);
+    if (activeGuid === null) return false;
+    const item = items.get(activeGuid);
     return (
       item !== undefined &&
       item.position !== def.position &&
@@ -448,6 +463,7 @@ export function InventoryPanel({
       selected={selected === item.guid}
       {...(size === undefined ? {} : { size })}
       {...(dragOk && !inFight ? { dragData: guidData(item.guid) } : {})}
+      pickable
       onDragStart={() => setDragGuid(item.guid)}
       onClick={() => setSelected(item.guid)}
       onDoubleClick={() => (item.position >= 0 ? unequip(item) : equip(item))}
@@ -475,83 +491,179 @@ export function InventoryPanel({
     return [...found.values()];
   }, [equipped, lang]);
 
-  return (
-    <Window
-      id="inventory"
-      title={t("inventory.title")}
-      shortcut="I"
-      width={884}
-      height={540}
-      initialPosition={{ x: 388, y: 40 }}
-      onClose={onClose}
-      initialFocus='[role="tab"][aria-selected="true"]'
+  const renderEquip = (def: EquipSlotDef, phoneSlot: boolean): ReactElement => {
+    const item = equipped.get(def.position);
+    const label = t(def.label);
+    const valid = validTarget(def);
+    // En táctil solo los huecos válidos reciben el soltado (y pulsan); con ratón, todos.
+    const dropHere = !touch || valid;
+    const wrapProps = phoneSlot
+      ? { className: styles.eqCell }
+      : {
+          className: styles.equip,
+          style: {
+            left: `calc(${def.x} * var(--u))`,
+            top: `calc(${def.y} * var(--u))`,
+          },
+        };
+    return (
+      <div
+        key={def.position}
+        {...wrapProps}
+        data-dofus={def.dofus || undefined}
+        data-valid={valid || undefined}
+        data-slot={def.position}
+      >
+        {item === undefined ? (
+          <>
+            <ItemSlot
+              ariaLabel={t("inventory.slot.empty", { slot: label })}
+              {...(dropHere
+                ? { onDrop: (data: string) => dropOnSlot(def.position, data) }
+                : {})}
+            />
+            <span className={styles.slotLabel} aria-hidden="true">
+              {label}
+            </span>
+          </>
+        ) : (
+          <Tooltip content={<ItemTip item={item} lang={lang} />}>
+            <span className={styles.tipTarget}>
+              <ItemSlot
+                item={toSlotItem(item)}
+                selected={selected === item.guid}
+                {...(inFight ? {} : { dragData: guidData(item.guid) })}
+                pickable
+                onDragStart={() => setDragGuid(item.guid)}
+                onClick={() => setSelected(item.guid)}
+                onDoubleClick={() => unequip(item)}
+                onContextMenu={(event) => openMenu(event, item)}
+                {...(dropHere
+                  ? { onDrop: (data: string) => dropOnSlot(def.position, data) }
+                  : {})}
+              />
+            </span>
+          </Tooltip>
+        )}
+      </div>
+    );
+  };
+
+  // Tocar la mochila (fuera de un objeto) con un objeto equipado elegido lo quita (como soltarlo en
+  // la rejilla con el ratón).
+  const tapGrid = (): void => {
+    if (pickedGuid === null) return;
+    const item = items.get(pickedGuid);
+    clearPick();
+    if (item !== undefined && item.position >= 0) unequip(item);
+  };
+
+  const bagGrid = (
+    // biome-ignore lint/a11y/useSemanticElements: la rejilla recibe soltados y no es un conjunto de campos
+    // biome-ignore lint/a11y/useKeyWithClickEvents: toque táctil de «elegir y soltar»; el teclado usa Quitar
+    // biome-ignore lint/a11y/noStaticElementInteractions: ídem
+    <div
+      className={styles.grid}
+      onClick={(event) => {
+        if ((event.target as Element).closest("button:not([data-empty])"))
+          return;
+        tapGrid();
+      }}
+      data-over={overGrid || undefined}
+      data-valid={
+        activeGuid !== null && (items.get(activeGuid)?.position ?? -1) >= 0
+          ? true
+          : undefined
+      }
+      role="group"
+      aria-label={t("inventory.title")}
+      data-testid="inventory-grid"
+      aria-busy={loading || undefined}
+      onDragOver={(event) => {
+        if (!event.dataTransfer.types.includes(ITEM_DRAG_TYPE)) return;
+        event.preventDefault();
+        setOverGrid(true);
+      }}
+      onDragLeave={() => setOverGrid(false)}
+      onDrop={dropOnGrid}
     >
-      <div className={styles.root} data-fight={inFight || undefined}>
-        <div className={styles.doll} data-doll>
-          <span className={styles.shadow} aria-hidden="true" />
-          <div className={styles.dollCanvas}>{doll}</div>
-          {EQUIPMENT_SLOTS.map((def) => {
-            const item = equipped.get(def.position);
-            const label = t(def.label);
+      {loading
+        ? Array.from({ length: MIN_CELLS }, (_, i) => (
+            <div
+              // biome-ignore lint/suspicious/noArrayIndexKey: esqueleto sin identidad
+              key={i}
+              className={styles.skeleton}
+              aria-hidden="true"
+            />
+          ))
+        : Array.from({ length: cells }, (_, i) => {
+            const item = visible[i];
+            if (item === undefined) {
+              return (
+                <div
+                  // biome-ignore lint/suspicious/noArrayIndexKey: casilla vacía
+                  key={`empty-${i}`}
+                  className={styles.cell}
+                >
+                  <ItemSlot />
+                </div>
+              );
+            }
             return (
-              <div
-                key={def.position}
-                className={styles.equip}
-                data-dofus={def.dofus || undefined}
-                data-valid={validTarget(def) || undefined}
-                data-slot={def.position}
-                style={{
-                  left: `calc(${def.x} * var(--u))`,
-                  top: `calc(${def.y} * var(--u))`,
-                }}
+              <Tooltip
+                key={item.guid}
+                content={<ItemTip item={item} lang={lang} />}
               >
-                {item === undefined ? (
-                  <>
-                    <ItemSlot
-                      ariaLabel={t("inventory.slot.empty", { slot: label })}
-                      onDrop={(data) => dropOnSlot(def.position, data)}
-                    />
-                    <span className={styles.slotLabel} aria-hidden="true">
-                      {label}
-                    </span>
-                  </>
-                ) : (
-                  <Tooltip content={<ItemTip item={item} lang={lang} />}>
-                    <span className={styles.tipTarget}>
-                      <ItemSlot
-                        item={toSlotItem(item)}
-                        selected={selected === item.guid}
-                        {...(inFight ? {} : { dragData: guidData(item.guid) })}
-                        onDragStart={() => setDragGuid(item.guid)}
-                        onClick={() => setSelected(item.guid)}
-                        onDoubleClick={() => unequip(item)}
-                        onContextMenu={(event) => openMenu(event, item)}
-                        onDrop={(data) => dropOnSlot(def.position, data)}
-                      />
-                    </span>
-                  </Tooltip>
-                )}
-              </div>
+                <span className={styles.cell}>{cellFor(item, true)}</span>
+              </Tooltip>
             );
           })}
-          <div className={styles.sets}>
-            {sets.length === 0 ? (
-              <span className={styles.muted}>{t("inventory.sets")}</span>
-            ) : (
-              sets.map((set) => (
-                <div key={set.name}>
-                  <b>{set.name}</b>{" "}
-                  {t("inventory.setCount", {
-                    count: set.count,
-                    total: set.total,
-                  })}
-                </div>
-              ))
-            )}
-          </div>
-        </div>
+    </div>
+  );
 
-        <div className={styles.mid}>
+  // Acción principal de la franja del móvil: la misma que el botón del detalle del PC.
+  const primaryOf = (
+    item: ItemInstance,
+  ): { label: string; run: () => void } | null => {
+    if ((allowedPositionsOf(lang, item.templateId) ?? []).length > 0) {
+      return item.position >= 0
+        ? { label: t("inventory.action.unequip"), run: () => unequip(item) }
+        : { label: t("inventory.action.equip"), run: () => equip(item) };
+    }
+    if (itemSuperTypeOf(lang, item.templateId) === CONSUMABLE_SUPERTYPE) {
+      return { label: t("inventory.action.use"), run: () => equip(item) };
+    }
+    return null;
+  };
+
+  const phoneHead = phone ? (
+    <div className={styles.phoneHead}>
+      <span className={styles.phonePods}>
+        {t("inventory.pods")}
+        <PodsBar
+          used={state.inventory.pods.used}
+          max={state.inventory.pods.max}
+        />
+        {t("inventory.podsValue", {
+          used: formatNumber(state.inventory.pods.used),
+          max: formatNumber(state.inventory.pods.max),
+        })}
+      </span>
+      <span>
+        <b>{formatNumber(state.inventory.kamas)}</b> {t("inventory.kamas")}
+      </span>
+    </div>
+  ) : undefined;
+
+  const stripItem = selectedItem;
+  const stripPrimary = stripItem === undefined ? null : primaryOf(stripItem);
+  const phoneBody = (
+    <div className={styles.phone} data-fight={inFight || undefined}>
+      <div className={styles.phoneMain}>
+        <div className={styles.eqg}>
+          {EQUIPMENT_SLOTS.map((def) => renderEquip(def, true))}
+        </div>
+        <div className={styles.phoneBag}>
           <div
             className={styles.tabs}
             role="tablist"
@@ -570,14 +682,6 @@ export function InventoryPanel({
               </button>
             ))}
           </div>
-          <input
-            type="search"
-            className={styles.search}
-            placeholder={t("inventory.search")}
-            aria-label={t("inventory.search")}
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-          />
           {(error !== null || quickSetError !== null || inFight) && (
             <div
               className={styles.band}
@@ -591,136 +695,230 @@ export function InventoryPanel({
               {error ?? quickSetError ?? t("inventory.fight")}
             </div>
           )}
-          {/* biome-ignore lint/a11y/useSemanticElements: la rejilla recibe soltados y no es un conjunto de campos */}
-          <div
-            className={styles.grid}
-            data-over={overGrid || undefined}
-            data-valid={
-              dragGuid !== null && (items.get(dragGuid)?.position ?? -1) >= 0
-                ? true
-                : undefined
-            }
-            role="group"
-            aria-label={t("inventory.title")}
-            data-testid="inventory-grid"
-            aria-busy={loading || undefined}
-            onDragOver={(event) => {
-              if (!event.dataTransfer.types.includes(ITEM_DRAG_TYPE)) return;
-              event.preventDefault();
-              setOverGrid(true);
-            }}
-            onDragLeave={() => setOverGrid(false)}
-            onDrop={dropOnGrid}
-          >
-            {loading
-              ? Array.from({ length: MIN_CELLS }, (_, i) => (
-                  <div
-                    // biome-ignore lint/suspicious/noArrayIndexKey: esqueleto sin identidad
-                    key={i}
-                    className={styles.skeleton}
-                    aria-hidden="true"
-                  />
-                ))
-              : Array.from({ length: cells }, (_, i) => {
-                  const item = visible[i];
-                  if (item === undefined) {
-                    return (
-                      <div
-                        // biome-ignore lint/suspicious/noArrayIndexKey: casilla vacía
-                        key={`empty-${i}`}
-                        className={styles.cell}
-                      >
-                        <ItemSlot />
-                      </div>
-                    );
-                  }
-                  return (
-                    <Tooltip
-                      key={item.guid}
-                      content={<ItemTip item={item} lang={lang} />}
-                    >
-                      <span className={styles.cell}>{cellFor(item, true)}</span>
-                    </Tooltip>
-                  );
-                })}
-          </div>
+          {bagGrid}
           {!loading && visible.length === 0 && (
             <p className={styles.empty}>{t("inventory.empty")}</p>
           )}
-          <div className={styles.foot}>
-            <div className={styles.pods}>
-              <b>{t("inventory.pods")}</b>
-              <PodsBar
-                used={state.inventory.pods.used}
-                max={state.inventory.pods.max}
-              />
-              <span>
-                {t("inventory.podsValue", {
-                  used: formatNumber(state.inventory.pods.used),
-                  max: formatNumber(state.inventory.pods.max),
-                })}
-              </span>
-            </div>
-            <div className={styles.kamas}>
-              <span>{t("inventory.kamas")}</span>
-              <b>{formatNumber(state.inventory.kamas)}</b>
+        </div>
+      </div>
+      <div className={styles.strip} data-testid="inventory-strip">
+        {stripItem === undefined ? (
+          <span className={styles.stripHint}>{t("inventory.phone.hint")}</span>
+        ) : (
+          <>
+            <span className={styles.stripIcon}>
+              <ItemSlot item={toSlotItem(stripItem)} />
+            </span>
+            <span className={styles.stripName}>
+              <b>{itemName(lang, stripItem.templateId)}</b>
+              <br />
+              {itemTypeName(lang, stripItem.templateId)}
+            </span>
+            <button
+              type="button"
+              className={styles.stripBtn}
+              disabled={inFight}
+              onClick={() =>
+                setPick({
+                  type: ITEM_DRAG_TYPE,
+                  data: guidData(stripItem.guid),
+                  peek: true,
+                })
+              }
+            >
+              {t("inventory.phone.toBar")}
+            </button>
+            <button
+              type="button"
+              className={styles.stripBtn}
+              disabled={inFight}
+              onClick={() => askQuantity("drop", stripItem)}
+            >
+              {t("inventory.action.drop")}
+            </button>
+            <button
+              type="button"
+              className={styles.stripBtn}
+              onClick={(event) => openMenu(event, stripItem)}
+            >
+              {t("inventory.phone.more")}
+            </button>
+            {stripPrimary !== null && (
+              <button
+                type="button"
+                className={styles.stripBtn}
+                data-primary
+                disabled={inFight}
+                onClick={() => {
+                  clearPick();
+                  stripPrimary.run();
+                }}
+              >
+                {stripPrimary.label}
+              </button>
+            )}
+          </>
+        )}
+      </div>
+    </div>
+  );
+
+  return (
+    <Window
+      id="inventory"
+      title={t("inventory.title")}
+      shortcut="I"
+      width={884}
+      height={540}
+      initialPosition={{ x: 388, y: 40 }}
+      onClose={onClose}
+      initialFocus='[role="tab"][aria-selected="true"]'
+      {...(phoneHead === undefined ? {} : { headerActions: phoneHead })}
+    >
+      {phone ? (
+        phoneBody
+      ) : (
+        <div className={styles.root} data-fight={inFight || undefined}>
+          <div className={styles.doll} data-doll>
+            <span className={styles.shadow} aria-hidden="true" />
+            <div className={styles.dollCanvas}>{doll}</div>
+            {EQUIPMENT_SLOTS.map((def) => renderEquip(def, false))}
+            <div className={styles.sets}>
+              {sets.length === 0 ? (
+                <span className={styles.muted}>{t("inventory.sets")}</span>
+              ) : (
+                sets.map((set) => (
+                  <div key={set.name}>
+                    <b>{set.name}</b>{" "}
+                    {t("inventory.setCount", {
+                      count: set.count,
+                      total: set.total,
+                    })}
+                  </div>
+                ))
+              )}
             </div>
           </div>
-        </div>
 
-        <div className={styles.quickSets}>
-          <QuickSetStrip
-            slots={quickSlots}
-            blocked={blocked}
-            onEquip={equipQuickSet}
-            onOpen={setQuickSetIndex}
-            {...(quickSetIconFor === undefined
-              ? {}
-              : { iconFor: quickSetIconFor })}
-          />
-        </div>
-
-        <aside className={styles.detail} aria-live="polite">
-          {selectedItem === undefined ? (
-            <div className={styles.none}>
-              {t("inventory.detail.empty")}
-              <br />
-              <br />
-              {t("inventory.detail.hint")}
+          <div className={styles.mid}>
+            <div
+              className={styles.tabs}
+              role="tablist"
+              aria-label={t("inventory.tabs")}
+            >
+              {BAG_CATEGORIES.map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  className={styles.tab}
+                  aria-selected={category === id}
+                  onClick={() => setCategory(id)}
+                >
+                  {t(`inventory.tab.${id}` as I18nKey)}
+                </button>
+              ))}
             </div>
-          ) : (
-            <ItemDetail
-              item={selectedItem}
-              lang={lang}
-              icon={iconFor?.(selectedItem.templateId) ?? ""}
-              level={level}
-              action={
-                (allowedPositionsOf(lang, selectedItem.templateId) ?? [])
-                  .length > 0 ? (
-                  selectedItem.position >= 0 ? (
-                    <Button
-                      size="s"
-                      variant="secondary"
-                      onClick={() => unequip(selectedItem)}
-                    >
-                      {t("inventory.action.unequip")}
-                    </Button>
-                  ) : (
-                    <Button size="s" onClick={() => equip(selectedItem)}>
-                      {t("inventory.action.equip")}
-                    </Button>
-                  )
-                ) : itemSuperTypeOf(lang, selectedItem.templateId) ===
-                  CONSUMABLE_SUPERTYPE ? (
-                  <Button size="s" onClick={() => equip(selectedItem)}>
-                    {t("inventory.action.use")}
-                  </Button>
-                ) : null
-              }
+            <input
+              type="search"
+              className={styles.search}
+              placeholder={t("inventory.search")}
+              aria-label={t("inventory.search")}
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
             />
-          )}
-        </aside>
-      </div>
+            {(error !== null || quickSetError !== null || inFight) && (
+              <div
+                className={styles.band}
+                role={
+                  error === null && quickSetError === null ? "status" : "alert"
+                }
+                data-tone={
+                  error === null && quickSetError === null ? "info" : "error"
+                }
+              >
+                {error ?? quickSetError ?? t("inventory.fight")}
+              </div>
+            )}
+            {bagGrid}
+            {!loading && visible.length === 0 && (
+              <p className={styles.empty}>{t("inventory.empty")}</p>
+            )}
+            <div className={styles.foot}>
+              <div className={styles.pods}>
+                <b>{t("inventory.pods")}</b>
+                <PodsBar
+                  used={state.inventory.pods.used}
+                  max={state.inventory.pods.max}
+                />
+                <span>
+                  {t("inventory.podsValue", {
+                    used: formatNumber(state.inventory.pods.used),
+                    max: formatNumber(state.inventory.pods.max),
+                  })}
+                </span>
+              </div>
+              <div className={styles.kamas}>
+                <span>{t("inventory.kamas")}</span>
+                <b>{formatNumber(state.inventory.kamas)}</b>
+              </div>
+            </div>
+          </div>
+
+          <div className={styles.quickSets}>
+            <QuickSetStrip
+              slots={quickSlots}
+              blocked={blocked}
+              onEquip={equipQuickSet}
+              onOpen={setQuickSetIndex}
+              {...(quickSetIconFor === undefined
+                ? {}
+                : { iconFor: quickSetIconFor })}
+            />
+          </div>
+
+          <aside className={styles.detail} aria-live="polite">
+            {selectedItem === undefined ? (
+              <div className={styles.none}>
+                {t("inventory.detail.empty")}
+                <br />
+                <br />
+                {t("inventory.detail.hint")}
+              </div>
+            ) : (
+              <ItemDetail
+                item={selectedItem}
+                lang={lang}
+                icon={iconFor?.(selectedItem.templateId) ?? ""}
+                level={level}
+                action={
+                  (allowedPositionsOf(lang, selectedItem.templateId) ?? [])
+                    .length > 0 ? (
+                    selectedItem.position >= 0 ? (
+                      <Button
+                        size="s"
+                        variant="secondary"
+                        onClick={() => unequip(selectedItem)}
+                      >
+                        {t("inventory.action.unequip")}
+                      </Button>
+                    ) : (
+                      <Button size="s" onClick={() => equip(selectedItem)}>
+                        {t("inventory.action.equip")}
+                      </Button>
+                    )
+                  ) : itemSuperTypeOf(lang, selectedItem.templateId) ===
+                    CONSUMABLE_SUPERTYPE ? (
+                    <Button size="s" onClick={() => equip(selectedItem)}>
+                      {t("inventory.action.use")}
+                    </Button>
+                  ) : null
+                }
+              />
+            )}
+          </aside>
+        </div>
+      )}
       <QuickSetDialog
         open={quickSetIndex !== null}
         index={quickSetIndex}
