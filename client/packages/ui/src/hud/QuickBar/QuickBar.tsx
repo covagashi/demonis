@@ -338,6 +338,10 @@ export function QuickBar({
     if (touch && !fight && tab === "spells" && pick?.type === ITEM_DRAG_TYPE) {
       onTabChange("items");
     }
+    // Un hechizo elegido en el libro (C2) se suelta en la pestaña de hechizos.
+    if (touch && !fight && tab === "items" && pick?.type === SPELL_DRAG_TYPE) {
+      onTabChange("spells");
+    }
   }, [touch, fight, pick]);
   const barRef = useRef<HTMLDivElement>(null);
   // Huecos a la espera de confirmación: clave `<pestaña>:<posición>` y firma del contenido al soltar.
@@ -431,6 +435,7 @@ export function QuickBar({
   const tapDrop = (position: number): boolean => {
     if (!touch || pick === null) return false;
     if (tab === "spells" && pick.type !== SPELL_DRAG_TYPE) return false;
+    if (tab === "items" && pick.type === SPELL_DRAG_TYPE) return false;
     clearPick();
     onDropSlot(
       {
@@ -511,7 +516,9 @@ export function QuickBar({
       "data-target":
         (touch &&
           pick !== null &&
-          (tab === "items" || pick.type === SPELL_DRAG_TYPE)) ||
+          (tab === "items"
+            ? pick.type !== SPELL_DRAG_TYPE
+            : pick.type === SPELL_DRAG_TYPE)) ||
         undefined,
       onClick: () => {
         tapDrop(position);

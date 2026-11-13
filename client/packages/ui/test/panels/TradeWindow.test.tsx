@@ -7,11 +7,13 @@ import {
   type LangData,
   type SessionState,
 } from "@dc/game-core";
-import { fireEvent, render, screen, within } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { ContextMenuProvider } from "../../src/components/ContextMenu";
+import { getPick, setPick } from "../../src/components/ItemSlot";
 import { memoryStore, WindowManager } from "../../src/components/Window";
+import { publishDevice } from "../../src/device";
 import { TradePanel } from "../../src/panels/trade";
 
 const LANG: LangData = {
@@ -156,5 +158,61 @@ describe("TradeWindow", () => {
   it("TradePanel toasts a finished trade", () => {
     mount(makeState(exchange({ phase: "closing", result: "done" })));
     expect(screen.getByText("Intercambio realizado")).toBeTruthy();
+  });
+});
+
+describe("TradeWindow en táctil (sprint 55, C2)", () => {
+  afterEach(() => {
+    act(() => {
+      setPick(null);
+      publishDevice({ mode: "desktop", portrait: false });
+    });
+  });
+
+  it("elige un objeto de la bolsa y lo ofrece al tocar la rejilla de la oferta", () => {
+    publishDevice({ mode: "phone", portrait: false });
+    const onIntent = vi.fn<(i: Intent) => IntentResult>(() => ({ ok: true }));
+    mount(makeState(exchange()), onIntent);
+    const ring = screen.getByRole("button", { name: "Anillo del Alba" });
+    fireEvent.click(ring);
+    // El primer toque solo elige: nada se ofrece todavía.
+    expect(onIntent).not.toHaveBeenCalled();
+    expect(ring.dataset.picked).toBe("true");
+    const offerGrid = screen.getByRole("group", { name: "Tu oferta" });
+    expect(offerGrid.dataset.target).toBe("true");
+    const empty = offerGrid.querySelector(
+      "button[data-empty]",
+    ) as HTMLButtonElement;
+    fireEvent.click(empty);
+    expect(onIntent).toHaveBeenCalledWith({
+      type: "offerItem",
+      guid: 10,
+      quantity: 1,
+    });
+    expect(getPick()).toBeNull();
+  });
+
+  it("elige lo ofrecido y lo retira al tocar la bolsa", () => {
+    publishDevice({ mode: "phone", portrait: false });
+    const onIntent = vi.fn<(i: Intent) => IntentResult>(() => ({ ok: true }));
+    mount(
+      makeState(
+        exchange({
+          local: { items: new Map([[10, { qty: 1, rarity: null }]]), kamas: 0 },
+        }),
+      ),
+      onIntent,
+    );
+    const mine = screen.getByTestId("trade-mine");
+    fireEvent.click(
+      within(mine).getByRole("button", { name: "Anillo del Alba" }),
+    );
+    expect(onIntent).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: /Pan de Amakna/ }));
+    expect(onIntent).toHaveBeenCalledWith({
+      type: "withdrawOffer",
+      guid: 10,
+      quantity: 1,
+    });
   });
 });

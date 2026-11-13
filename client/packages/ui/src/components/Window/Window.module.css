@@ -161,7 +161,7 @@
     var(--phone-left);
   border: 0;
   border-radius: 0;
-  background: var(--crystal-shine), var(--c-crystal-panel);
+  background: var(--crystal-panel-shine), var(--c-crystal-panel);
   -webkit-backdrop-filter: var(--crystal-panel-filter);
   backdrop-filter: var(--crystal-panel-filter);
   box-shadow: none;
@@ -173,7 +173,7 @@
     (-webkit-backdrop-filter: blur(0))
   ) {
   .sheet {
-    background: var(--c-crystal-tint-strong);
+    background: var(--c-crystal-panel-solid);
   }
 }
 

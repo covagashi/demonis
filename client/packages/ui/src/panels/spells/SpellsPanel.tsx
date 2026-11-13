@@ -12,8 +12,10 @@ import {
 } from "react";
 
 import { Button } from "../../components/Button";
+import { setPick } from "../../components/ItemSlot";
 import { Tooltip } from "../../components/Tooltip";
 import { Window } from "../../components/Window";
+import { isTouchDevice, useDeviceMode } from "../../device";
 import { HudTip } from "../../hud/HudTip";
 import { SPELL_DRAG_TYPE } from "../../hud/QuickBar";
 import { t } from "../../i18n";
@@ -128,6 +130,9 @@ function Detail({
   const automatic = !row.upgrade.ok && row.upgrade.reason === "automatic";
   const why = whyBlocked(row, book);
   const canDown = have > 1 && row.downgradeRefund > 0 && !book.inFight;
+  // Elegir y soltar (sprint 55, C2): sin arrastre, «Elegir casilla» deja tocar una casilla de la
+  // barra (la hoja se aparta en el móvil), como soltar la fila encima con el ratón.
+  const touch = isTouchDevice(useDeviceMode());
   const label = row.upgrade.ok
     ? t("panels.spells.upgrade", { level: row.upgrade.nextLevel })
     : have >= SPELL_MAX_LEVEL
@@ -252,6 +257,23 @@ function Detail({
         >
           {t("panels.spells.toBar")}
         </Button>
+        {touch && (
+          <Button
+            variant="secondary"
+            size="m"
+            data-action="pick-slot"
+            disabled={have === 0}
+            onClick={() =>
+              setPick({
+                type: SPELL_DRAG_TYPE,
+                data: String(row.id),
+                peek: true,
+              })
+            }
+          >
+            {t("panels.spells.pickSlot")}
+          </Button>
+        )}
         {!automatic && have > 1 && (
           <Tooltip
             disabled={book.inFight === false}

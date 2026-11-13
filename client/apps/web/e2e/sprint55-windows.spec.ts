@@ -254,3 +254,29 @@ for (const [entry, name] of [
     }
   });
 }
+
+test("sprint55: spells sheet, 'Elegir casilla' and tap a quick bar slot (C2)", async () => {
+  let launched: Launched | undefined;
+  try {
+    launched = await open();
+    const { page } = launched;
+    const win = await openFromMenu(page, "spells");
+    const pick = win.getByRole("button", { name: "Elegir casilla" });
+    await expect(pick).toBeVisible();
+    await pick.tap();
+    // La hoja se aparta y la barra pasa a la pestaña de hechizos con los destinos resaltados.
+    await expect(win).toHaveAttribute("data-peek", "true");
+    const bar = page.locator('[data-hud="spell-bar"]');
+    const targets = bar.locator("[data-target]");
+    await expect(targets.first()).toBeVisible();
+    await expect(page.getByText("Toca una casilla de la barra")).toBeVisible();
+    await reportShot(page, "c2-iphone-hechizo-a-la-barra", "sprint-55");
+    await targets.last().tap();
+    await expect
+      .poll(async () => (await sent(page)).some((l) => l.startsWith("SM")))
+      .toBe(true);
+    await expect(win).not.toHaveAttribute("data-peek", "true");
+  } finally {
+    await closeApp(launched);
+  }
+});

@@ -6,7 +6,8 @@ import {
 import { act, createEvent, fireEvent, render } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { ITEM_DRAG_TYPE } from "../../src/components/ItemSlot";
+import { ITEM_DRAG_TYPE, setPick } from "../../src/components/ItemSlot";
+import { publishDevice } from "../../src/device";
 import { demoSpellInfo, demoState } from "../../src/hud/demoData";
 import {
   QUICK_BAR_PENDING_MS,
@@ -332,5 +333,30 @@ describe("QuickBar", () => {
       view.container.querySelectorAll<HTMLElement>("[data-position]"),
     ).map((el) => Number(el.getAttribute("data-position")));
     expect(positions).toEqual(Array.from({ length: 11 }, (_, i) => 21 + i));
+  });
+});
+
+describe("QuickBar en táctil con un hechizo elegido (sprint 55, C2)", () => {
+  afterEach(() => {
+    act(() => {
+      setPick(null);
+      publishDevice({ mode: "desktop", portrait: false });
+    });
+  });
+
+  it("pasa a la pestaña de hechizos y lo suelta en la casilla tocada", () => {
+    publishDevice({ mode: "phone", portrait: false });
+    act(() => setPick({ type: SPELL_DRAG_TYPE, data: "150", peek: true }));
+    const first = renderBar("items");
+    expect(first.props.onTabChange).toHaveBeenCalledWith("spells");
+    first.unmount();
+    const { slot, onIntent } = renderBar("spells");
+    expect(slot(15).dataset.target).toBe("true");
+    fireEvent.click(slot(15));
+    expect(onIntent).toHaveBeenCalledWith({
+      type: "moveSpellShortcut",
+      spellId: 150,
+      position: 15,
+    });
   });
 });

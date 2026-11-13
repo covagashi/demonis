@@ -8,7 +8,9 @@ import type {
 import { createFakeClock } from "@dc/game-core";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { getPick, setPick } from "../../src/components/ItemSlot";
 import { memoryStore, WindowManager } from "../../src/components/Window";
+import { publishDevice } from "../../src/device";
 import { createSettingsStore, installSettingsStore } from "../../src/index";
 import { CraftWindow, HarvestBar } from "../../src/panels/craft";
 
@@ -402,5 +404,32 @@ describe("CraftWindow in the fm native phase", () => {
     expect(screen.queryByText("Receta desconocida")).toBeNull();
     expect(onIntent).toHaveBeenLastCalledWith({ type: "craft" });
     installSettingsStore(undefined);
+  });
+});
+
+describe("CraftWindow en táctil (sprint 55, C2)", () => {
+  afterEach(() => {
+    act(() => {
+      setPick(null);
+      publishDevice({ mode: "desktop", portrait: false });
+    });
+  });
+
+  it("elige un ingrediente de la bolsa y lo pone al tocar una casilla del taller", () => {
+    publishDevice({ mode: "phone", portrait: false });
+    const { onIntent } = mount(view());
+    const water = screen.getByRole("button", { name: /Cubo de agua/u });
+    fireEvent.click(water);
+    expect(onIntent).not.toHaveBeenCalled();
+    expect(water.dataset.picked).toBe("true");
+    const slot = screen.getByRole("button", { name: "Casilla 1 vacía" });
+    expect(slot.dataset.target).toBe("true");
+    fireEvent.click(slot);
+    expect(onIntent).toHaveBeenCalledWith({
+      type: "addIngredient",
+      guid: 2,
+      quantity: 1,
+    });
+    expect(getPick()).toBeNull();
   });
 });

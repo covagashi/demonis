@@ -1325,6 +1325,7 @@
   "panels.spells.automatic": "Sube solo con tu nivel",
   "panels.spells.downgrade": "Bajar a nivel {level}",
   "panels.spells.toBar": "A la barra",
+  "panels.spells.pickSlot": "Elegir casilla",
   "panels.spells.onBar": "En la barra: hueco {position}",
   "panels.spells.costNote": "Cuesta {cost} puntos de hechizo",
   "panels.spells.costNote.one": "Cuesta 1 punto de hechizo",

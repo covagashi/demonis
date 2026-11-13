@@ -31,13 +31,16 @@ import {
 import { Button } from "../../components/Button";
 import { Dialog } from "../../components/Dialog";
 import {
+  clearPick,
   ITEM_DRAG_TYPE,
   ItemSlot,
   type ItemSlotItem,
+  usePick,
 } from "../../components/ItemSlot";
 import { NumberInput } from "../../components/NumberInput";
 import { Tooltip } from "../../components/Tooltip";
 import { Window } from "../../components/Window";
+import { isTouchDevice, useDeviceMode } from "../../device";
 import { formatNumber } from "../../format";
 import { t } from "../../i18n";
 import { itemName } from "../inventory/lookup";
@@ -108,6 +111,15 @@ export function TradeWindow({
   const [overBag, setOverBag] = useState(false);
   const [locked, setLocked] = useState(false);
   const [draft, setDraft] = useState<string | null>(null);
+  // Elegir y soltar (sprint 55, C2): en táctil, el primer toque elige el objeto y el segundo toca la
+  // otra rejilla, como el arrastre del PC. Con el ratón, el clic sigue ofreciendo o retirando.
+  const touch = isTouchDevice(useDeviceMode());
+  const pick = usePick();
+  const itemPick =
+    touch && pick !== null && pick.type === ITEM_DRAG_TYPE ? pick.data : null;
+  const pickedOffer = itemPick?.startsWith(OFFERED_PREFIX) === true;
+  const targetMine = itemPick !== null && !pickedOffer;
+  const targetBag = itemPick !== null && pickedOffer;
 
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const showError = (text: string | null): void => {
@@ -226,10 +238,7 @@ export function TradeWindow({
 
   const accepts = (event: DragEvent<HTMLElement>): boolean =>
     event.dataTransfer.types.includes(ITEM_DRAG_TYPE);
-  const dropOnMine = (event: DragEvent<HTMLElement>): void => {
-    event.preventDefault();
-    setOverMine(false);
-    const data = event.dataTransfer.getData(ITEM_DRAG_TYPE);
+  const offerData = (data: string): void => {
     if (data === "" || data.startsWith(OFFERED_PREFIX)) return;
     const item = items.get(Number.parseInt(data, 16));
     if (item === undefined || item.position !== -1) return;
@@ -237,16 +246,34 @@ export function TradeWindow({
       item.quantity - (exchange.local.items.get(item.guid)?.qty ?? 0);
     if (free > 0) offer(item, free);
   };
-  const dropOnBag = (event: DragEvent<HTMLElement>): void => {
-    event.preventDefault();
-    setOverBag(false);
-    const data = event.dataTransfer.getData(ITEM_DRAG_TYPE);
+  const withdrawData = (data: string): void => {
     if (!data.startsWith(OFFERED_PREFIX)) return;
     const guid = Number.parseInt(data.slice(OFFERED_PREFIX.length), 16);
     const item = items.get(guid);
     const offered = exchange.local.items.get(guid)?.qty ?? 0;
     if (item !== undefined && offered > 0) withdraw(item, offered);
   };
+  const dropOnMine = (event: DragEvent<HTMLElement>): void => {
+    event.preventDefault();
+    setOverMine(false);
+    offerData(event.dataTransfer.getData(ITEM_DRAG_TYPE));
+  };
+  const dropOnBag = (event: DragEvent<HTMLElement>): void => {
+    event.preventDefault();
+    setOverBag(false);
+    withdrawData(event.dataTransfer.getData(ITEM_DRAG_TYPE));
+  };
+  /** Toque en la rejilla fuera de un objeto: suelta ahí lo elegido. */
+  const tapGrid =
+    (drop: (data: string) => void, accepts: boolean) =>
+    (event: { target: EventTarget }): void => {
+      if (!accepts || itemPick === null) return;
+      if ((event.target as Element).closest("button:not([data-empty])")) {
+        return;
+      }
+      clearPick();
+      drop(itemPick);
+    };
   useEffect(() => {
     const end = (): void => {
       setOverMine(false);
@@ -325,11 +352,14 @@ export function TradeWindow({
             )}
           </h3>
           {/* biome-ignore lint/a11y/useSemanticElements: la rejilla recibe soltados */}
+          {/* biome-ignore lint/a11y/useKeyWithClickEvents: toque táctil de «elegir y soltar»; el teclado usa el clic de cada objeto */}
           <div
             className={styles.grid}
             role="group"
             aria-label={t("trade.offerGrid")}
             data-over={overMine || undefined}
+            data-target={targetMine || undefined}
+            onClick={tapGrid(offerData, targetMine)}
             onDragOver={(event) => {
               if (!accepts(event)) return;
               event.preventDefault();
@@ -358,7 +388,12 @@ export function TradeWindow({
                     <ItemSlot
                       item={toSlotItem(item.templateId, qty, item.rarity.tier)}
                       dragData={`${OFFERED_PREFIX}${item.guid.toString(16)}`}
-                      onClick={() => withdraw(item, qty)}
+                      pickable
+                      {...(touch
+                        ? targetMine
+                          ? { onDrop: offerData }
+                          : {}
+                        : { onClick: () => withdraw(item, qty) })}
                       onContextMenu={sheetOf(
                         item.templateId,
                         item.effects,
@@ -445,11 +480,14 @@ export function TradeWindow({
         <section className={styles.col} aria-label={t("trade.bag")}>
           <h3>{t("trade.bag")}</h3>
           {/* biome-ignore lint/a11y/useSemanticElements: la rejilla recibe soltados */}
+          {/* biome-ignore lint/a11y/useKeyWithClickEvents: toque táctil de «elegir y soltar»; el teclado usa el clic de cada objeto */}
           <div
             className={styles.grid}
             role="group"
             aria-label={t("trade.bagGrid")}
             data-over={overBag || undefined}
+            data-target={targetBag || undefined}
+            onClick={tapGrid(withdrawData, targetBag)}
             onDragOver={(event) => {
               if (!accepts(event)) return;
               event.preventDefault();
@@ -467,7 +505,12 @@ export function TradeWindow({
                   <ItemSlot
                     item={toSlotItem(item.templateId, free, item.rarity.tier)}
                     dragData={item.guid.toString(16)}
-                    onClick={() => offer(item, free)}
+                    pickable
+                    {...(touch
+                      ? targetBag
+                        ? { onDrop: withdrawData }
+                        : {}
+                      : { onClick: () => offer(item, free) })}
                     onContextMenu={sheetOf(item.templateId, item.effects, free)}
                   />
                 </span>

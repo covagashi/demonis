@@ -1,7 +1,10 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { getPick, setPick } from "../../src/components/ItemSlot";
 import { memoryStore, WindowManager } from "../../src/components/Window";
+import { publishDevice } from "../../src/device";
+import { SPELL_DRAG_TYPE } from "../../src/hud/QuickBar";
 import { SpellsPanel } from "../../src/panels";
 import { detailOf, makeBook, spellRow } from "./fixtures";
 
@@ -104,5 +107,26 @@ describe("SpellsPanel", () => {
   it("SpellsPanel: shows the loading state without book", () => {
     mount(null);
     expect(screen.getByText("Cargando el grimorio…")).toBeTruthy();
+  });
+});
+
+describe("SpellsPanel en táctil (sprint 55, C2)", () => {
+  afterEach(() => {
+    act(() => {
+      setPick(null);
+      publishDevice({ mode: "desktop", portrait: false });
+    });
+  });
+
+  it("«Elegir casilla» elige el hechizo para soltarlo en la barra", () => {
+    publishDevice({ mode: "phone", portrait: false });
+    mount(makeBook([spellRow({ id: 7, name: "Salto", level: 3 })]));
+    fireEvent.click(screen.getByRole("button", { name: "Elegir casilla" }));
+    expect(getPick()).toEqual({ type: SPELL_DRAG_TYPE, data: "7", peek: true });
+  });
+
+  it("en el PC no sale «Elegir casilla»", () => {
+    mount(makeBook([spellRow({ id: 7, name: "Salto", level: 3 })]));
+    expect(screen.queryByRole("button", { name: "Elegir casilla" })).toBeNull();
   });
 });

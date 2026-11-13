@@ -104,10 +104,10 @@
   width: calc(300 * var(--u));
   min-width: 0;
   padding: calc(8 * var(--u));
-  background: var(--crystal-shine), var(--c-crystal-panel);
+  background: var(--crystal-panel-shine), var(--c-crystal-panel);
   border: var(--bw-1) solid var(--c-crystal-panel-line);
   border-radius: calc(16 * var(--u));
-  box-shadow: var(--shadow-crystal);
+  box-shadow: var(--shadow-crystal-panel);
   color: var(--c-white);
   -webkit-backdrop-filter: var(--crystal-panel-filter);
   backdrop-filter: var(--crystal-panel-filter);
@@ -162,6 +162,6 @@
     (-webkit-backdrop-filter: blur(0))
   ) {
   :global(:root:is([data-device="tablet"], [data-device="phone"])) .popup {
-    background: var(--c-crystal-tint-strong);
+    background: var(--c-crystal-panel-solid);
   }
 }

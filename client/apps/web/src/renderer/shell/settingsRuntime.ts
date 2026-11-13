@@ -73,6 +73,11 @@ export function useSettingsRuntime(store: SettingsStore): void {
   useLanguage();
   const language = useSetting("general.language");
   useEffect(() => setLanguage(language), [language]);
+  // Sprint 55 (C2): los paneles de cristal táctiles pierden el desenfoque con la calidad baja.
+  const quality = useSetting("display.quality");
+  useEffect(() => {
+    document.documentElement.dataset.quality = quality;
+  }, [quality]);
   useEffect(() => {
     const offShortcuts = attachShortcutDispatcher({
       getShortcuts: () => store.get().shortcuts,

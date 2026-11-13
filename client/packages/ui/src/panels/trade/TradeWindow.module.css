@@ -60,6 +60,12 @@
   outline-offset: calc(-2 * var(--u));
 }
 
+/* Elegir y soltar en táctil (sprint 55, C2): la rejilla que puede recibir lo elegido. */
+.grid[data-target] {
+  outline: var(--bw-3) solid var(--c-accent);
+  outline-offset: calc(-2 * var(--u));
+}
+
 .cell {
   display: block;
   width: var(--slot-m);

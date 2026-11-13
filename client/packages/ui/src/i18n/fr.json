@@ -1233,6 +1233,7 @@
   "panels.spells.automatic": "Monte seul avec ton niveau",
   "panels.spells.downgrade": "Redescendre au niveau {level}",
   "panels.spells.toBar": "Dans la barre",
+  "panels.spells.pickSlot": "Choisir la case",
   "panels.spells.onBar": "Dans la barre : emplacement {position}",
   "panels.spells.costNote": "Coûte {cost} points de sort",
   "panels.spells.costNote.one": "Coûte 1 point de sort",

@@ -108,6 +108,17 @@
   --c-crystal-panel-item-line: rgba(255, 255, 255, 0.22);
   --crystal-panel-filter: blur(calc(18 * var(--u))) saturate(1.4);
   --c-crystal-ap: rgba(0, 102, 255, 0.6);
+  /* Sin backdrop-filter o en el modo bajo, el mismo tinte más opaco (sprint 55, C2; v17b) */
+  --c-crystal-panel-solid: rgba(30, 28, 24, 0.9);
+  --crystal-panel-shine: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.26),
+    rgba(255, 255, 255, 0.05) 50%,
+    rgba(255, 255, 255, 0.1)
+  );
+  --shadow-crystal-panel:
+    inset 0 var(--bw-1) 0 rgba(255, 255, 255, 0.5),
+    0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(0, 0, 0, 0.35);
 
   /* Texto */
   --c-text: #2e2a22;
@@ -279,4 +290,23 @@
   /* Duraciones */
   --t-fast: 120ms;
   --t-med: 200ms;
+}
+
+/*
+ * Paneles de cristal en táctil (sprint 55, C2; maqueta v17b): sin backdrop-filter o con la calidad
+ * gráfica baja (`data-quality`, de `display.quality`), el mismo tinte más opaco y sin desenfoque.
+ * Estos tokens solo los usan reglas de tableta y móvil: el PC no cambia.
+ */
+@supports not (
+    (backdrop-filter: blur(0)) or
+    (-webkit-backdrop-filter: blur(0))
+  ) {
+  :root {
+    --c-crystal-panel: var(--c-crystal-panel-solid);
+  }
+}
+
+:root[data-quality="low"] {
+  --c-crystal-panel: var(--c-crystal-panel-solid);
+  --crystal-panel-filter: none;
 }

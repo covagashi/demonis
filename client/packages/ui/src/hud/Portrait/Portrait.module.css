@@ -265,3 +265,52 @@
   transform: scale(0.58);
   transform-origin: 0 0;
 }
+
+/*
+ * Táctil (sprint 55, C2; maqueta v17b `.touch .pop`): la ficha rápida, en cristal como las demás
+ * fichas y menús de la tableta y el móvil.
+ */
+:global(:root:is([data-device="tablet"], [data-device="phone"])) .tip {
+  color: var(--c-white);
+  background: var(--crystal-panel-shine), var(--c-crystal-panel);
+  border: var(--bw-1) solid var(--c-crystal-panel-line);
+  border-radius: calc(16 * var(--u));
+  box-shadow: var(--shadow-crystal-panel);
+  -webkit-backdrop-filter: var(--crystal-panel-filter);
+  backdrop-filter: var(--crystal-panel-filter);
+}
+
+:global(:root:is([data-device="tablet"], [data-device="phone"])) .tipName {
+  text-shadow: 0 var(--bw-1) calc(2 * var(--u)) var(--c-hud-text-shadow);
+}
+
+:global(:root:is([data-device="tablet"], [data-device="phone"])) .tipMuted,
+:global(:root:is([data-device="tablet"], [data-device="phone"])) .tipFigure {
+  color: var(--c-parch-200);
+}
+
+:global(:root:is([data-device="tablet"], [data-device="phone"])) .tipKamas {
+  color: var(--c-accent);
+}
+
+:global(:root:is([data-device="tablet"], [data-device="phone"])) .tip .bar {
+  background: var(--c-crystal-panel-item);
+}
+
+:global(:root:is([data-device="tablet"], [data-device="phone"])) .tipKey {
+  background: var(--c-crystal-accent);
+}
+
+@supports not (
+    (backdrop-filter: blur(0)) or
+    (-webkit-backdrop-filter: blur(0))
+  ) {
+  :global(:root:is([data-device="tablet"], [data-device="phone"])) .tip {
+    background: var(--c-crystal-panel-solid);
+  }
+}
+
+/* Móvil con el teclado del sistema abierto (sprint 55, C2): el chat sube arriba y el retrato no lo tapa. */
+:global(:root[data-device="phone"][data-keyboard="open"]) .root {
+  visibility: hidden;
+}

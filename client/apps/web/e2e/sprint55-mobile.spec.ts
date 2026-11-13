@@ -499,3 +499,153 @@ test("sprint55: phone fight two-tap move preview with a crystal card (T3)", asyn
     await closeApp(launched);
   }
 });
+
+/** Lo que el cliente envía al servidor desde ahora (la réplica no contesta, pero se ve el paquete). */
+async function recordSent(page: Page): Promise<() => Promise<string[]>> {
+  await page.evaluate(() => {
+    const w = window as unknown as { __sent: string[] };
+    w.__sent = [];
+    const net = window.dc.net;
+    const send = net.send.bind(net);
+    net.send = (sessionId: string, line: string) => {
+      w.__sent.push(line);
+      return send(sessionId, line);
+    };
+  });
+  return () =>
+    page.evaluate(() => (window as unknown as { __sent: string[] }).__sent);
+}
+
+/** El panel es de cristal: desenfoque y el tinte de `--c-crystal-panel`. */
+async function expectCrystal(locator: Locator): Promise<void> {
+  const style = await locator.evaluate((el) => {
+    const s = getComputedStyle(el);
+    return {
+      filter: s.backdropFilter || s.getPropertyValue("-webkit-backdrop-filter"),
+      background: s.backgroundColor,
+    };
+  });
+  expect(style.filter).toContain("blur");
+  expect(style.background).toBe("rgba(30, 28, 24, 0.62)");
+}
+
+test("sprint55: phone fight casts a spell with two taps (C2)", async () => {
+  let launched: Launched | undefined;
+  try {
+    launched = await open(
+      IPHONE_FULL,
+      cutFight((line) => line.startsWith("GTS38|")),
+      { NODE_ENV: "test" },
+    );
+    const { page } = launched;
+    await simulateSafeArea(page, IPHONE_SAFE);
+    await expect(
+      page.locator('[data-fight="turn-controls"][data-turn="mine"]'),
+    ).toBeVisible({ timeout: 20000 });
+    await page.waitForTimeout(1500);
+    const sent = await recordSent(page);
+
+    // Un hechizo de la barra con casillas a tiro que se puedan tocar.
+    const spells = page.locator(
+      '[data-hud="spell-bar"] [data-part="scroller"] button[data-position]:not([data-empty])',
+    );
+    const count = await spells.count();
+    expect(count).toBeGreaterThan(0);
+    let target: { cell: number; x: number; y: number } | null = null;
+    for (let i = 0; i < count && target === null; i++) {
+      const slot = spells.nth(i);
+      if (await slot.isDisabled()) continue;
+      await slot.tap();
+      await page.waitForTimeout(300);
+      const range = await drawnCells(page, "spell.range");
+      if (range.length === 0) continue;
+      try {
+        target = await tappableCell(page, range);
+      } catch {
+        target = null;
+      }
+    }
+    if (target === null) throw new Error("ningún hechizo con casillas a tiro");
+    const card = page.locator('[data-world="touch-aim"]');
+
+    // Primer toque: la zona y la tarjeta de cristal con el coste; no se lanza nada.
+    await page.touchscreen.tap(target.x, target.y);
+    await expect(card).toBeVisible();
+    await expect(card).toHaveAttribute("data-kind", "spell");
+    expect(await drawnCells(page, "spell.zone")).toContain(target.cell);
+    expect((await sent()).some((l) => l.startsWith("GA300"))).toBe(false);
+    await expectCrystal(card);
+    await expectTouchTargets(page, card.locator("button"), IPHONE_SAFE);
+    await reportShot(page, "c2-iphone-hechizo-tarjeta", "sprint-55");
+
+    // Segundo toque en la misma casilla: `GA300<hechizo>;<celda>`.
+    await page.touchscreen.tap(target.x, target.y);
+    await expect
+      .poll(async () =>
+        (await sent()).some(
+          (l) => l.startsWith("GA300") && l.endsWith(`;${target.cell}`),
+        ),
+      )
+      .toBe(true);
+    await expect(card).toHaveCount(0);
+  } finally {
+    await closeApp(launched);
+  }
+});
+
+test("sprint55: phone chat stays above the emulated system keyboard (C2)", async () => {
+  let launched: Launched | undefined;
+  try {
+    launched = await open(IPHONE_FULL);
+    const { page } = launched;
+    await simulateSafeArea(page, IPHONE_SAFE);
+    await still(page);
+    await page.locator('[data-panel="chat"]').tap();
+    const panel = page.locator('[data-hud="chat"] aside');
+    await expect(panel).toBeVisible();
+    await expectCrystal(panel);
+    const field = page.locator(
+      '[data-hud="chat"] input[type="text"], [data-hud="chat"] input:not([type])',
+    );
+    await field.first().tap();
+
+    // Teclado del sistema emulado: el área visible baja a 170 de alto (Chromium no lo simula).
+    const visible = 170;
+    await page.evaluate((h) => {
+      const vv = window.visualViewport;
+      if (vv === null) throw new Error("sin visualViewport");
+      Object.defineProperty(vv, "height", { configurable: true, get: () => h });
+      Object.defineProperty(vv, "offsetTop", {
+        configurable: true,
+        get: () => 0,
+      });
+      vv.dispatchEvent(new Event("resize"));
+    }, visible);
+    await expect(panel).toHaveAttribute("data-keyboard", "open");
+    await expect(page.locator("html")).toHaveAttribute("data-keyboard", "open");
+    const input = await box(field.first());
+    expect(input.y).toBeGreaterThanOrEqual(0);
+    expect(input.y + input.height).toBeLessThanOrEqual(visible);
+    const send = await box(
+      page.locator('[data-hud="chat"] [data-part="send"]'),
+    );
+    expect(send.y + send.height).toBeLessThanOrEqual(visible);
+    await field.first().fill("Hola desde el móvil");
+    await expect(field.first()).toBeInViewport();
+    await reportShot(page, "c2-iphone-chat-teclado", "sprint-55");
+
+    // Al cerrar el teclado el panel vuelve a su sitio.
+    await page.evaluate(() => {
+      const vv = window.visualViewport;
+      if (vv === null) return;
+      Object.defineProperty(vv, "height", {
+        configurable: true,
+        get: () => window.innerHeight,
+      });
+      vv.dispatchEvent(new Event("resize"));
+    });
+    await expect(panel).not.toHaveAttribute("data-keyboard", "open");
+  } finally {
+    await closeApp(launched);
+  }
+});

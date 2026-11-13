@@ -21,6 +21,7 @@ import type {
 } from "@dc/game-core";
 import { itemTemplateOf, recipesForSkill } from "@dc/game-core";
 import {
+  type MouseEvent,
   type ReactElement,
   type ReactNode,
   useEffect,
@@ -36,6 +37,7 @@ import { NumberInput } from "../../components/NumberInput";
 import { Tabs } from "../../components/Tabs";
 import { Tooltip } from "../../components/Tooltip";
 import { Window } from "../../components/Window";
+import { isTouchDevice, useDeviceMode } from "../../device";
 import { formatNumber } from "../../format";
 import { t } from "../../i18n";
 import { useSetting } from "../../settings/useSettings";
@@ -250,6 +252,9 @@ export function CraftWindow({
 
   // Sprint 30 (T6a): `general.confirmUnknownRecipe` (`OPTION_WRONG_CRAFT_CONFIRM`).
   const confirmUnknownRecipe = useSetting("general.confirmUnknownRecipe");
+  // Elegir y soltar (sprint 55, C2): en táctil, tocar un objeto de la bolsa lo elige y tocar una
+  // casilla del taller lo pone, como el arrastre del PC; con el ratón, el clic lo pone directo.
+  const touch = isTouchDevice(useDeviceMode());
   const [askUnknown, setAskUnknown] = useState(false);
 
   const run = (): void => {
@@ -425,9 +430,13 @@ export function CraftWindow({
               size="l"
               disabled={busy}
               dragData={item.guid.toString(16)}
-              onClick={(event) =>
-                add(item.guid, Math.min(event.shiftKey ? 10 : 1, free))
-              }
+              pickable
+              {...(touch
+                ? {}
+                : {
+                    onClick: (event: MouseEvent<HTMLButtonElement>) =>
+                      add(item.guid, Math.min(event.shiftKey ? 10 : 1, free)),
+                  })}
               ariaLabel={t("craft.bagItem", { name, n: free })}
             />
           ))}

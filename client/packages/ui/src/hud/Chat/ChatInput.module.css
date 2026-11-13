@@ -261,7 +261,7 @@
   padding: calc(6 * var(--u));
   overflow-y: auto;
   color: var(--c-white);
-  background: var(--crystal-shine), var(--c-crystal-panel);
+  background: var(--crystal-panel-shine), var(--c-crystal-panel);
   -webkit-backdrop-filter: var(--crystal-panel-filter);
   backdrop-filter: var(--crystal-panel-filter);
   border: var(--bw-1) solid var(--c-crystal-panel-line);
@@ -324,6 +324,6 @@
   .bar[data-touch] .menu,
   .bar[data-touch] .smileys,
   .itemList {
-    background: var(--c-crystal-tint-strong);
+    background: var(--c-crystal-panel-solid);
   }
 }
