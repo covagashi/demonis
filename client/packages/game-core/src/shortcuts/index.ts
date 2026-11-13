@@ -28,6 +28,12 @@ export {
   type ShortcutPair,
 } from "./registry";
 export {
+  actionsWithoutTouchSubstitute,
+  type TouchSubstitute,
+  type TouchVia,
+  touchSubstituteOf,
+} from "./touch";
+export {
   type ShortcutConflict,
   type ShortcutValidation,
   validateBindings,

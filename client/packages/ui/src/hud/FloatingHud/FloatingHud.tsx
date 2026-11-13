@@ -1,8 +1,10 @@
-import type { BannerSheet, MapInfo } from "@dc/game-core";
+import type { BannerSheet, MapInfo, SettingPath } from "@dc/game-core";
 import { type ReactElement, type ReactNode, useState } from "react";
 
 import { useDeviceMode } from "../../device";
 import { t } from "../../i18n";
+import { setSetting, useSetting } from "../../settings/useSettings";
+import { runShortcut } from "../../shortcuts/useShortcut";
 import type { AutopilotChipProps } from "../AutopilotChip";
 import type { BuffBarProps } from "../BuffBar";
 import type { CompanionBadgeProps } from "../CompanionBadge";
@@ -91,6 +93,8 @@ export interface FloatingHudProps {
   phoneMenu?: {
     fight?: readonly PhoneMenuEntry[];
     fullscreen?: { active: boolean; onToggle: () => void };
+    /** Sprint 55 (T6): «Consola» de MJ (la tecla `openConsole`); solo se pasa a una cuenta de MJ. */
+    console?: { onToggle: () => void };
   };
 }
 
@@ -125,6 +129,8 @@ interface PhoneMenuInput {
   plusMenu: FloatingHudProps["plusMenu"] | undefined;
   system: SystemButtonsProps;
   phoneMenu: FloatingHudProps["phoneMenu"] | undefined;
+  /** Interruptores de vista (Salidas, Transparencia, Bonificaciones, Barra móvil, Rejilla, Turnos). */
+  view: readonly PhoneMenuEntry[];
 }
 
 /** Entradas de la rejilla del móvil: columna, «+» y grupo de sistema, con las acciones del PC. */
@@ -136,6 +142,7 @@ function phoneEntries({
   phoneMenu,
 }: PhoneMenuInput): PhoneMenuEntry[] {
   const fullscreen = phoneMenu?.fullscreen;
+  const gmConsole = phoneMenu?.console;
   const available = menu.availablePanels ?? [];
   const panel = (
     id:
@@ -223,6 +230,14 @@ function phoneEntries({
       onSelect: fullscreen.onToggle,
     });
   }
+  if (gmConsole !== undefined) {
+    entries.push({
+      id: "console",
+      icon: "console",
+      label: t("hud.phone.console"),
+      onSelect: gmConsole.onToggle,
+    });
+  }
   if (system.onExit !== undefined) {
     entries.push({
       id: "exit",
@@ -253,7 +268,81 @@ function phoneGroups(input: PhoneMenuInput): PhoneMenuGroup[] {
     id: "main",
     entries: phoneEntries(input),
   });
+  // Sprint 55 (T6): lo que en el PC son teclas de vista (`A`, Mayús+2, Mayús+6, Mayús+4...).
+  groups.push({ id: "view", entries: input.view });
   return groups;
+}
+
+/**
+ * Interruptores de vista del menú del móvil (sprint 55, T6): lo que en el PC se hace con teclas
+ * (`showTriggers`, `toggleTransparency`, `toggleBuffs`, `toggleMovableBar`, `toggleGrid` y
+ * `toggleTurnIllustration`). Escriben los mismos ajustes que los atajos. La rejilla de pelea ya va en
+ * la fila «Combate»; los turnos solo se enseñan en pelea.
+ */
+function useViewEntries(fighting: boolean): PhoneMenuEntry[] {
+  const transparent = useSetting("display.transparentPlayers");
+  const buffBar = useSetting("display.buffBar");
+  const movableBar = useSetting("display.movableBar");
+  const grid = useSetting("display.showGrid");
+  const turns = useSetting("combat.turnIllustration");
+  const flip = (path: SettingPath, value: boolean): (() => void) => {
+    return () => setSetting(path, !value);
+  };
+  const entries: PhoneMenuEntry[] = [];
+  if (!fighting) {
+    entries.push({
+      id: "triggers",
+      icon: "arena",
+      label: t("hud.phone.triggers"),
+      onSelect: () => void runShortcut("showTriggers"),
+    });
+  }
+  entries.push(
+    {
+      id: "transparency",
+      icon: "person",
+      label: t("hud.phone.transparency"),
+      pressed: transparent,
+      keepOpen: true,
+      onSelect: flip("display.transparentPlayers", transparent),
+    },
+    {
+      id: "buffs",
+      icon: "potion",
+      label: t("hud.phone.buffs"),
+      pressed: buffBar,
+      keepOpen: true,
+      onSelect: flip("display.buffBar", buffBar),
+    },
+    {
+      id: "movable-bar",
+      icon: "star",
+      label: t("hud.phone.movableBar"),
+      pressed: movableBar,
+      keepOpen: true,
+      onSelect: flip("display.movableBar", movableBar),
+    },
+  );
+  if (!fighting) {
+    entries.push({
+      id: "grid",
+      icon: "grid",
+      label: t("hud.phone.grid"),
+      pressed: grid,
+      keepOpen: true,
+      onSelect: flip("display.showGrid", grid),
+    });
+  } else {
+    entries.push({
+      id: "turn-illustration",
+      icon: "info",
+      label: t("hud.phone.turns"),
+      pressed: turns,
+      keepOpen: true,
+      onSelect: flip("combat.turnIllustration", turns),
+    });
+  }
+  return entries;
 }
 
 /**
@@ -293,6 +382,7 @@ export function FloatingHud({
   const phone = useDeviceMode() === "phone";
   const [menuOpen, setMenuOpen] = useState(false);
   const claimable = plusMenu?.claimable ?? null;
+  const view = useViewEntries(fighting);
   return (
     <section
       className={styles.root}
@@ -400,6 +490,7 @@ export function FloatingHud({
             plusMenu,
             system,
             phoneMenu,
+            view,
           })}
           onClose={() => setMenuOpen(false)}
         />

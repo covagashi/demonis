@@ -60,6 +60,16 @@ export function getShortcutHandler(
 }
 
 /**
+ * Ejecuta el manejador vigente de una acción sin teclado (botones y menús táctiles, sprint 55, T6).
+ * Devuelve `false` si no hay manejador o si este lo rechaza.
+ */
+export function runShortcut(actionId: string): boolean {
+  const entry = getShortcutHandler(actionId);
+  if (entry === undefined) return false;
+  return entry.handler(new KeyboardEvent("keydown")) !== false;
+}
+
+/**
  * Registra `handler` para la acción mientras el componente está montado. Siempre se llama a la
  * última versión de `handler` y de `onRelease`, sin volver a registrar en cada render.
  */

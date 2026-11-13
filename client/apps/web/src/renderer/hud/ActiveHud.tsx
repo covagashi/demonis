@@ -6,6 +6,7 @@
  */
 
 import {
+  type ChatItemRef,
   COMPANION_MAX_LEVEL,
   COMPANION_MIN_LEVEL,
   companionSigns,
@@ -43,6 +44,7 @@ import {
   chatPrefill,
   FloatingHud,
   getSettings,
+  isTouchDevice,
   MovableBar,
   type MovableBarPlace,
   type PhoneMenuEntry,
@@ -80,6 +82,7 @@ import { fightCommands, useFightUi } from "../fight/fightUi";
 import { openFightResult } from "../fight/resultStore";
 import { toggleTacticMode, useTacticMode } from "../fight/tacticStore";
 import { useHeroesPanel } from "../heroes/HeroesHost";
+import { toggleGmConsole } from "../panels/GmToolsHost";
 import { useItemIconResolver } from "../panels/itemIcons";
 import { toggleMountWindow, useMountWindowOpen } from "../panels/MountHost";
 import { togglePanel } from "../panels/panelStore";
@@ -207,6 +210,9 @@ export function useHudEscape(): void {
   }, [hasWindow, closeTop]);
 }
 
+/** Tope de objetos del botón «Objeto» del chat táctil. */
+const LINKABLE_ITEMS_MAX = 40;
+
 /** Zona y coordenadas arriba a la izquierda y chat abajo a la izquierda, sobre el mundo. */
 export function ActiveHudLeft({
   lang,
@@ -219,7 +225,9 @@ export function ActiveHudLeft({
   const state = useActiveSession(selectState);
   const send = useActiveSessionDo();
   // Sprint 55 (T1): en el móvil el registro suelto enseña 3 líneas (maqueta v17 `.p-log`).
-  const phone = useDeviceMode() === "phone";
+  const deviceMode = useDeviceMode();
+  const phone = deviceMode === "phone";
+  const touch = isTouchDevice(deviceMode);
   // Sprint 30 (T6a): ajustes de chat y de pelea desde el almacén de ajustes.
   const generalWarned = useSetting("chat.generalWarned");
   const showTime = useSetting("chat.timestamps");
@@ -261,6 +269,17 @@ export function ActiveHudLeft({
     focusAfterOpen = false;
     focusChatInput();
   }, [chatFolded]);
+  // Sprint 55 (T5): en móvil y tableta, tocar el mundo con el chat abierto lo cierra (sin Esc).
+  useEffect(() => {
+    if (!touch || chatFolded) return;
+    const onDown = (event: PointerEvent): void => {
+      if (event.target instanceof HTMLCanvasElement) {
+        setSetting("display.chatFolded", true);
+      }
+    };
+    document.addEventListener("pointerdown", onDown, true);
+    return () => document.removeEventListener("pointerdown", onDown, true);
+  }, [touch, chatFolded]);
   // Sprint 18: los mensajes de pelea viven en el registro de la app y se mezclan por `at`.
   useEffect(() => {
     if (state !== null) recordFightLog(state, lang);
@@ -287,6 +306,25 @@ export function ActiveHudLeft({
     [privatesMap],
   );
   const sessionId = state?.sessionId ?? null;
+  // Sprint 55 (T5): objetos del inventario para el botón «Objeto» del chat táctil.
+  const inventoryItems = state?.inventory.items;
+  const linkableItems = useCallback((): ChatItemRef[] => {
+    const out: ChatItemRef[] = [];
+    const seen = new Set<string>();
+    for (const item of inventoryItems?.values() ?? []) {
+      const effects = item.raw.split("~")[4] ?? "";
+      const key = `${item.templateId}~${effects}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push({
+        templateId: item.templateId,
+        name: itemName(lang, item.templateId) ?? `#${item.templateId}`,
+        effects,
+      });
+      if (out.length >= LINKABLE_ITEMS_MAX) break;
+    }
+    return out;
+  }, [inventoryItems, lang]);
   const onPosition = useCallback(
     (x: number, y: number) => {
       if (sessionId !== null) setMapFlag(sessionId, { x, y });
@@ -351,6 +389,8 @@ export function ActiveHudLeft({
             }
             itemType={itemType}
             names={() => selectChatNames(state)}
+            linkableItems={linkableItems}
+            onClose={() => setSetting("display.chatFolded", true)}
             smileys={{
               count: SMILEY_COUNT,
               url: (n) =>
@@ -794,6 +834,10 @@ export function ActiveBanner({
       }}
       phoneMenu={{
         ...(phoneFight === undefined ? {} : { fight: phoneFight }),
+        // Sprint 55 (T6): la consola de MJ (tecla `openConsole`) en el menú del móvil, solo para MJ.
+        ...(state.phase === "world" && state.account?.isGm === true
+          ? { console: { onToggle: toggleGmConsole } }
+          : {}),
         ...(fullscreenAvailable()
           ? {
               fullscreen: {

@@ -102,6 +102,13 @@
     0 var(--bw-1) var(--bw-1) rgba(0, 0, 0, 0.55)
   );
 
+  /* Paneles de cristal en táctil (sprint 55, usuario 13-nov-2026) */
+  --c-crystal-panel: rgba(30, 28, 24, 0.62);
+  --c-crystal-panel-line: rgba(255, 255, 255, 0.35);
+  --c-crystal-panel-item: rgba(255, 255, 255, 0.1);
+  --c-crystal-panel-item-line: rgba(255, 255, 255, 0.22);
+  --crystal-panel-filter: blur(calc(18 * var(--u))) saturate(1.4);
+
   /* Texto */
   --c-text: #2e2a22;
   --c-text-muted: #6b6352;

@@ -187,3 +187,143 @@
   border-radius: calc(7 * var(--u));
   box-shadow: var(--shadow-popover);
 }
+
+/*
+ * Táctil (sprint 55, T5; maqueta v17 `.p-chat .in`): botones de 40, sin atajos de teclado, en
+ * cristal. La barra crece a 52 y los menús se abren en rejilla para que quepan sobre el teclado.
+ */
+.bar[data-touch] {
+  gap: calc(6 * var(--u));
+  height: calc(52 * var(--u));
+  padding: 0 calc(6 * var(--u));
+  border-top-color: var(--c-crystal-panel-line);
+}
+
+.bar[data-touch] .channel,
+.bar[data-touch] .smileyButton,
+.touchButton {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-width: calc(40 * var(--u));
+  height: calc(40 * var(--u));
+  padding: 0 calc(9 * var(--u));
+  font: inherit;
+  font-size: calc(12 * var(--u));
+  font-weight: var(--fw-bold);
+  color: var(--c-white);
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  background: var(--c-crystal-panel-item);
+  border: var(--bw-1) solid var(--c-crystal-panel-item-line);
+  border-radius: calc(12 * var(--u));
+}
+
+.bar[data-touch] .smileyButton {
+  width: calc(40 * var(--u));
+  padding: 0;
+}
+
+.touchButton:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.send,
+.bar[data-touch] .send {
+  min-width: calc(64 * var(--u));
+  background: var(--c-crystal-accent);
+  border-color: var(--c-crystal-panel-line);
+}
+
+.bar[data-touch] .field {
+  height: calc(40 * var(--u));
+  font-size: calc(14 * var(--u));
+  border-radius: calc(12 * var(--u));
+}
+
+.bar[data-touch] .field:focus {
+  outline: 0;
+  box-shadow: 0 0 0 var(--bw-2) var(--c-accent);
+}
+
+.bar[data-touch] .menu,
+.bar[data-touch] .smileys,
+.itemList {
+  position: absolute;
+  right: calc(6 * var(--u));
+  bottom: calc(56 * var(--u));
+  left: calc(6 * var(--u));
+  z-index: var(--z-popover);
+  width: auto;
+  max-height: calc(100% - 60 * var(--u));
+  padding: calc(6 * var(--u));
+  overflow-y: auto;
+  color: var(--c-white);
+  background: var(--crystal-shine), var(--c-crystal-panel);
+  -webkit-backdrop-filter: var(--crystal-panel-filter);
+  backdrop-filter: var(--crystal-panel-filter);
+  border: var(--bw-1) solid var(--c-crystal-panel-line);
+  border-radius: calc(16 * var(--u));
+}
+
+.bar[data-touch] .menu {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(4 * var(--u));
+}
+
+.bar[data-touch] .menuItem {
+  min-height: calc(36 * var(--u));
+  color: var(--c-white);
+  background: var(--c-crystal-panel-item);
+  border: var(--bw-1) solid var(--c-crystal-panel-item-line);
+  border-radius: calc(12 * var(--u));
+}
+
+.bar[data-touch] .command {
+  color: var(--c-parch-200);
+}
+
+.bar[data-touch] .smileys {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, calc(40 * var(--u)));
+  gap: calc(4 * var(--u));
+}
+
+.bar[data-touch] .smiley {
+  width: calc(40 * var(--u));
+  height: calc(40 * var(--u));
+  background: var(--c-crystal-panel-item);
+  border-radius: calc(12 * var(--u));
+}
+
+.itemList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(4 * var(--u));
+}
+
+.itemEmpty {
+  padding: calc(8 * var(--u));
+  font-size: var(--fs-s);
+}
+
+.bar[data-touch] .hint {
+  bottom: calc(56 * var(--u));
+  color: var(--c-white);
+  background: var(--c-crystal-panel);
+  border-color: var(--c-crystal-panel-line);
+}
+
+@supports not (
+    (backdrop-filter: blur(0)) or
+    (-webkit-backdrop-filter: blur(0))
+  ) {
+  .bar[data-touch] .menu,
+  .bar[data-touch] .smileys,
+  .itemList {
+    background: var(--c-crystal-tint-strong);
+  }
+}

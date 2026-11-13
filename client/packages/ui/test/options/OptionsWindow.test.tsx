@@ -173,6 +173,8 @@ describe("OptionsWindow", () => {
     expect(rows()).toEqual([
       "quality",
       "uiScale",
+      // Sprint 55 (T6): modo de dispositivo.
+      "device",
       "fpsCap",
       "renderScale",
       "textureMemory",

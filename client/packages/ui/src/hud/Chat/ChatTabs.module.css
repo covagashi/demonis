@@ -187,3 +187,45 @@
   background: var(--c);
   border-radius: calc(3 * var(--u));
 }
+
+/*
+ * Táctil (sprint 55, T5; maqueta v17 `.p-chat .tabsr`): pestañas de 32, engranaje de 36 y sitio a
+ * la derecha para el ✕ de cristal del panel. Sin «maximizar»: el panel ya ocupa el área visible.
+ */
+.row[data-touch] {
+  min-height: calc(46 * var(--u));
+  padding: calc(7 * var(--u)) calc(88 * var(--u)) calc(7 * var(--u))
+    calc(8 * var(--u));
+  border-bottom-color: var(--c-crystal-panel-line);
+}
+
+.row[data-touch] .tab {
+  height: calc(32 * var(--u));
+  padding: 0 calc(12 * var(--u));
+  font-size: calc(12 * var(--u));
+  border-radius: calc(10 * var(--u));
+}
+
+.row[data-touch] .tab[aria-selected="true"] {
+  background: var(--c-crystal-accent);
+  border-color: var(--c-crystal-panel-line);
+}
+
+.row[data-touch] .gear {
+  top: calc(5 * var(--u));
+  right: calc(52 * var(--u));
+  width: calc(36 * var(--u));
+  height: calc(36 * var(--u));
+  background: var(--c-crystal-panel-item);
+  border: var(--bw-1) solid var(--c-crystal-panel-item-line);
+  border-radius: calc(12 * var(--u));
+}
+
+.row[data-touch] .maximize {
+  display: none;
+}
+
+.row[data-touch] .close {
+  width: calc(28 * var(--u));
+  height: calc(32 * var(--u));
+}
