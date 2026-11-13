@@ -19,6 +19,7 @@ import { join } from "node:path";
 import {
   type Browser,
   type BrowserContext,
+  type BrowserContextOptions,
   chromium,
   type Page,
 } from "@playwright/test";
@@ -94,9 +95,14 @@ function chromiumArgs(): string[] {
       ];
 }
 
+/**
+ * `contextOptions` (sprint 55) se mezcla con las opciones de la pestaña: emulación de un móvil o una
+ * tableta con los descriptores de Playwright (`viewport`, `isMobile`, `hasTouch`...).
+ */
 export async function launchApp(
   args: string[] = [],
   env: Record<string, string> = {},
+  contextOptions: BrowserContextOptions = {},
 ): Promise<Launched> {
   const parsed = parseWebArgs(args);
   const params = new URLSearchParams();
@@ -116,6 +122,7 @@ export async function launchApp(
   try {
     const context = await browser.newContext({
       viewport: { width: 1280, height: 800 },
+      ...contextOptions,
       serviceWorkers: "block",
       ...(storageFile !== null && existsSync(storageFile)
         ? { storageState: storageFile }
