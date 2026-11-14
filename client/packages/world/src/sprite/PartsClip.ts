@@ -330,8 +330,11 @@ class TimelineNode {
 
   /** Reparte las colocaciones de la pose en piezas, huecos, subs y máscaras. */
   private layout(meta: PartsSpriteMeta, tMs: number): void {
-    // Suelta lo de la pose anterior (sin destruir) y vacía el contenedor.
-    this.container.removeChildren();
+    // Suelta lo de la pose anterior (sin destruir). El contenedor no se vacía aquí: al final solo se
+    // cambian sus hijos si la pose nueva no deja los mismos en el mismo orden (sprint 56). Quitar y
+    // poner hijos hace que Pixi rehaga las instrucciones de toda la escena, y una animación suele
+    // mover las mismas piezas de una pose a otra.
+    const direct: Container[] = [];
     this.freeSprites = this.usedSprites.concat(this.freeSprites);
     this.usedSprites = [];
     for (const g of this.usedGroups) {
@@ -403,7 +406,8 @@ class TimelineNode {
         const group = this.takeGroup();
         group.addChild(node);
         group.mask = node;
-        target.addChild(group);
+        if (target === this.container) direct.push(group);
+        else target.addChild(group);
         masks.push({
           container: group,
           prefix: path.slice(0, -1),
@@ -412,7 +416,16 @@ class TimelineNode {
         });
         continue;
       }
-      target.addChild(node);
+      if (target === this.container) direct.push(node);
+      else target.addChild(node);
+    }
+    const children = this.container.children;
+    if (
+      children.length !== direct.length ||
+      direct.some((node, i) => children[i] !== node)
+    ) {
+      this.container.removeChildren();
+      if (direct.length > 0) this.container.addChild(...direct);
     }
 
     // Subs que ya no están en la pose: fuera.

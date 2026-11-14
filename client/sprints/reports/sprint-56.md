@@ -70,10 +70,65 @@ node apps/web/scripts/perf.mjs --quality low --cpu 4 --react --profile combate.c
 pnpm test:ui -- --trace off                  # 122 y 188 en verde (52,8 min), sin capturas cambiadas
 ```
 
+## Segunda pasada (14-nov-2026)
+
+### Qué es «(program)» y qué mide `--cpu 4`
+
+La traza de la línea de tiempo (`perf.mjs --trace`) del combate da 1,5 s de estilos, maquetación y
+pintado en 17 s; el resto del «(program)» del perfil (un 57 %) es el propio freno de CDP, que duerme el
+hilo dentro de `V8.InvokeApiInterruptCallbacks`. No hay trabajo nativo de estilos que recortar. Sin freno
+(`--cpu 1`), en la Ally todo llega al tope: 29,4 a 29,6 fps en el modo bajo (tope 30) y 56,6 a 58,5 en el
+alto (tope 60), combate incluido.
+
+Con el freno x4, el modo alto dibuja el mundo más deprisa que el bajo (Astrub 30,3 frente a 20,2; combate
+32,3 frente a 19,7), y con `--set fpsCap=60` el bajo sube a 32. Es una interacción del freno de CDP con el
+tope de 30: con Chromium en uno o dos núcleos (`taskset`, sin freno de CDP) el tope a 60 no ayuda, y en
+dos núcleos el combate ya va a 27 a 29 fps de mundo. Un limitador de fps propio en lugar del `maxFPS` de
+Pixi se probó y medía peor; descartado.
+
+### Escena rehecha en cada fotograma
+
+Con un gancho temporal sobre `structureDidChange` del grupo de render: en Astrub, Pixi rehacía las
+instrucciones de toda la escena en 144 de 144 fotogramas, siempre desde `TimelineNode.layout`, que
+vaciaba y volvía a llenar sus hijos en cada cambio de pose de cualquier actor. Ahora solo los cambia si
+la pose nueva no deja los mismos en el mismo orden: 0 de 148 fotogramas. Test en rojo antes:
+
+```
+× PartsClip: a new pose with the same pieces keeps the children
+  → expected 4 to be +0 // Object.is equality
+```
+
+Descartados: el `gfx` de cada actor como `RenderGroup` (mejoraba algo más, pero
+`sprint28-modern-preview` falló 2 de 3 veces con piezas de la pose anterior; sin el cambio, 3 de 3 en
+verde) y el suelo y la capa 1 como grupos (sin mejora medible).
+
+A/B, mediana de 4 pares, `--quality low --cpu 4`, build sin minificar en los dos lados:
+
+| Escenario | `main` navegador / mundo | Rama navegador / mundo | p95 | Fotogramas largos |
+|---|---|---|---|---|
+| Astrub | 39,2 / 20,5 | 41,2 / 20,9 | 33 → 17 ms | 17 → 13 |
+| Mapa cargado | 58,1 / 28,8 | 58,2 / 28,9 | 16,8 → 16,8 ms | 1,5 → 4 |
+| Combate | 34,3 / 21,6 | 38,4 / 22,5 | 92 → 83 ms | 67 → 49 |
+
+### Herramientas
+
+`perf.mjs` gana `--trace <fichero>` (traza de la línea de tiempo), `--at <escenario>` (dónde se toman
+perfil, traza y commits de React), `--set clave=valor` (cambia un ajuste del nivel) y la columna
+`requests` (peticiones durante la medida: en Astrub, 13 en 10 s, sin descargas en bucle).
+
+### Comprobaciones
+
+`pnpm check`: biome, tsc, depcruise y knip como en `main`; 6 fallos de `ui` por tiempos agotados de 5 s
+bajo carga, que pasan sueltos (48 de 48). `pnpm test:ui -- --trace off`: 122 y 187 de 188 en verde
+(57 min); el que falla, `sprint53-pregame` (un `toBeVisible`), pasa 2 de 2 suelto. Sin capturas cambiadas.
+
 ## Pendiente
 
-- Mundo en combate a 22,5 frente a 25 (objetivo) y 28,7 (sprint 38). Lo que queda en el perfil: el tick
-  de Pixi (un 21 %), trabajo nativo de estilos y pintado (un 33 % en «(program)») y el render síncrono
-  del mundo (`ActiveWorld`, `WorldHost` y sus capas).
-- Astrub (20,5 frente a 29,5 del sprint 38) no depende de React: por mirar en Pixi.
+- Mundo en combate a 22,5 con el freno x4 frente a 25 (objetivo). El «(program)» resultó ser el freno,
+  no estilos ni pintado (ver la segunda pasada); lo que queda es el tick de Pixi y el render síncrono del
+  mundo (`ActiveWorld`, `WorldHost` y sus capas). Con 2 núcleos sin freno de CDP el combate ya va a
+  27-29 y sin freno llega al tope: el objetivo del freno x4 puede ser más exigente que un equipo real.
+- Astrub (20,9 con el freno x4) no depende de React. Lo que queda es el tick de Pixi en sí (recorrer y
+  empaquetar los sprites de la escena) y la carga de sprites que entran (`gzipJson` y `JSON.parse` de las
+  `meta.json.gz` en el hilo principal, un 7 % del perfil): candidato a un worker.
 - La visita en caliente (2,7 s frente a 0,4 s del sprint 37), del informe del 55.

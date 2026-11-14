@@ -224,6 +224,35 @@ describe("PartsClip (sprint 13, T6)", () => {
     expect(poseChildren(clip)).toEqual(children);
     clip.destroy();
   });
+
+  it("PartsClip: a new pose with the same pieces keeps the children", async () => {
+    // Sprint 56: quitar y poner hijos hace que Pixi rehaga las instrucciones de la escena entera.
+    const sprites = fakeSprites();
+    const meta = await sprites.load("sprite", 80);
+    if (meta === null) throw new Error("sin meta");
+    const clip = new PartsClip({
+      meta,
+      texture: (n) => sprites.texture("sprite", 80, n),
+    });
+    clip.play("walkR", 0);
+    // La sub `8` cambia de pose en cada frame (x = 0, 5, -3) con la misma pieza.
+    const sub = poseChildren(clip)[5] as Container;
+    const piece = sub.children[0];
+    let changes = 0;
+    sub.on("childAdded", () => changes++);
+    sub.on("childRemoved", () => changes++);
+    clip.tick(1000 / 60);
+    clip.tick(2000 / 60);
+    expect(sub.children[0]).toBe(piece);
+    expect(sub.children[0]?.x).toBe(-3);
+    expect(changes).toBe(0);
+    // Otra pose de la raíz con piezas distintas: los hijos sí cambian.
+    const root = clip.root.children[0] as Container;
+    const before = [...root.children];
+    clip.play("staticR", 0);
+    expect((clip.root.children[0] as Container).children).not.toEqual(before);
+    clip.destroy();
+  });
 });
 
 function actorModel(

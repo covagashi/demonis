@@ -5,6 +5,7 @@
 //   node apps/web/scripts/perf.mjs --target http://127.0.0.1:8099 --quality low|medium|high
 //     [--cpu 4] [--gpu hardware|software] [--seconds 10] [--account dctest1] [--shots <dir>]
 //     [--device "iPhone 14 landscape"] [--full] [--profile combate.cpuprofile] [--react]
+//     [--trace combate.json] [--at astrub|cargado|combate] [--set fpsCap=60 ...]
 //
 // `--gpu hardware` pide a Chromium sin ventana la GPU por Vulkan; `software` deja SwiftShader
 // (lo que ve un equipo sin aceleración). Necesita el servidor de `server/` y el build web servido
@@ -16,7 +17,9 @@
 //
 // Sprint 56 (T1): `--profile` guarda el perfil de CPU del combate (`Profiler` de CDP; se abre en las
 // DevTools de Chromium) y `--react` cuenta los commits de React del combate y los componentes que
-// se renderizan en ellos, por el gancho de DevTools (sin extensión).
+// se renderizan en ellos, por el gancho de DevTools (sin extensión). `--trace` guarda la traza de la
+// línea de tiempo del combate (estilos, maquetación, pintado), que se abre en el panel Performance.
+// `--at` elige el escenario de `--profile`, `--react` y `--trace` (el combate si no se da).
 import { mkdirSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 
@@ -36,6 +39,9 @@ const { values } = parseArgs({
     full: { type: "boolean", default: false },
     profile: { type: "string" },
     react: { type: "boolean", default: false },
+    trace: { type: "string" },
+    at: { type: "string", default: "combate" },
+    set: { type: "string", multiple: true, default: [] },
   },
 });
 
@@ -74,8 +80,15 @@ const PRESETS = {
     spellEffects: true,
   },
 };
-const preset = PRESETS[values.quality];
-if (preset === undefined) throw new Error(`--quality ${values.quality}`);
+const base = PRESETS[values.quality];
+if (base === undefined) throw new Error(`--quality ${values.quality}`);
+/** `--set clave=valor` cambia un ajuste del nivel (para medir cada uno por separado). */
+const preset = { ...base };
+for (const kv of values.set) {
+  const [k, v] = kv.split("=");
+  if (!(k in preset)) throw new Error(`--set ${kv}`);
+  preset[k] = typeof preset[k] === "boolean" ? v === "true" : Number(v);
+}
 const seconds = Number(values.seconds);
 const log = (...a) =>
   console.error(
@@ -148,6 +161,11 @@ if (values.react) {
   });
 }
 const page = await context.newPage();
+/** Peticiones de la página: si sube durante la medida, el caché está descargando y recargando. */
+let requests = 0;
+page.on("request", () => {
+  requests++;
+});
 const cdp = await context.newCDPSession(page);
 
 const phase = (p, timeout = 60_000) =>
@@ -175,9 +193,54 @@ const ready = () =>
     .expect(page.locator('[data-world-status="ready"]'))
     .toBeVisible({ timeout: 60_000 });
 
+/** Perfil de CPU, commits de React y traza del escenario de `--at`. */
+async function startProbes() {
+  if (values.profile !== undefined) {
+    await cdp.send("Profiler.enable");
+    await cdp.send("Profiler.start");
+  }
+  if (values.react)
+    await page.evaluate(() => {
+      window.__perfReact.on = true;
+    });
+  if (values.trace !== undefined)
+    await browser.startTracing(page, {
+      path: values.trace,
+      screenshots: false,
+    });
+}
+
+async function stopProbes() {
+  if (values.react) {
+    const rc = await page.evaluate(() => {
+      const r = window.__perfReact;
+      r.on = false;
+      return {
+        commits: r.commits,
+        by: Object.entries(r.by)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 25),
+      };
+    });
+    log("react", JSON.stringify(rc));
+  }
+  if (values.trace !== undefined) {
+    await browser.stopTracing();
+    log("traza", values.trace);
+  }
+  if (values.profile !== undefined) {
+    const { profile } = await cdp.send("Profiler.stop");
+    writeFileSync(values.profile, JSON.stringify(profile));
+    log("perfil", values.profile);
+  }
+}
+
 /** Fotogramas durante `seconds` (rAF, como `perfHarness.ts` de escritorio) y memoria. */
 async function measure(name, during) {
+  const probe = name === values.at;
+  if (probe) await startProbes();
   const renders0 = await page.evaluate(() => window.__dcTest.renders());
+  const requests0 = requests;
   const t0 = Date.now();
   await page.evaluate(() => {
     window.__perfDeltas = [];
@@ -238,8 +301,10 @@ async function measure(name, during) {
             2 ** 20
           ).toFixed(1),
     jsHeapMB: +(heap / 2 ** 20).toFixed(1),
+    requests: requests - requests0,
   };
   console.log(JSON.stringify(row));
+  if (probe) await stopProbes();
   if (values.shots !== undefined) {
     mkdirSync(values.shots, { recursive: true });
     await page.screenshot({
@@ -340,33 +405,7 @@ try {
       await act({ type: "passTurn" });
     }
   };
-  if (values.profile !== undefined) {
-    await cdp.send("Profiler.enable");
-    await cdp.send("Profiler.start");
-  }
-  if (values.react)
-    await page.evaluate(() => {
-      window.__perfReact.on = true;
-    });
   await measure("combate", () => turn(false));
-  if (values.react) {
-    const rc = await page.evaluate(() => {
-      const r = window.__perfReact;
-      r.on = false;
-      return {
-        commits: r.commits,
-        by: Object.entries(r.by)
-          .sort((a, b) => b[1] - a[1])
-          .slice(0, 25),
-      };
-    });
-    log("react", JSON.stringify(rc));
-  }
-  if (values.profile !== undefined) {
-    const { profile } = await cdp.send("Profiler.stop");
-    writeFileSync(values.profile, JSON.stringify(profile));
-    log("perfil", values.profile);
-  }
   await poll(
     async () => {
       await turn(true);

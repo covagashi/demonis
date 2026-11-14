@@ -1,6 +1,6 @@
 # Sprint 56: fps del combate en el modo bajo
 
-**Estado:** PARCIAL (13-nov-2026; T1 a T6 hechas, informe en `reports/sprint-56.md`; faltan el mundo a 25 fps en combate y Astrub). **Depende de:** nada; recoge la deuda de fps del 54 que midió el
+**Estado:** PARCIAL (14-nov-2026; T1 a T6 hechas y segunda pasada, informe en `reports/sprint-56.md`; sin freno todo va al tope; con `--cpu 4` faltan el mundo a 25 fps en combate y Astrub). **Depende de:** nada; recoge la deuda de fps del 54 que midió el
 55 (C4). **Ejecutor:** orquestador Opus, todo en directo (la API rechaza a los subagentes desde el 13-nov).
 
 ## Por qué
