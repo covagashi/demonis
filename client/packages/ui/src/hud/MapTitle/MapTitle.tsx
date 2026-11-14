@@ -9,8 +9,6 @@ export interface MapTitleProps {
   sessionId: string;
   /** Resultado de `selectMapInfo`; `null` si el lang no conoce el mapa. */
   info: MapInfoData | null;
-  /** En pelea: `turn` si es tu turno, `wait` en el resto. Ausente fuera de pelea. */
-  fight?: "turn" | "wait";
   /** `display.showCoords` (sprint 30): `false` oculta la zona y las coordenadas. Por defecto `true`. */
   showCoords?: boolean;
   /** Minimapa abierto (`display.minimapOpen`). */
@@ -26,21 +24,19 @@ export interface MapTitleProps {
  * Nombre del mapa y coordenadas arriba en el centro (sprint 54, T6; maqueta v16b `.maptitle`): texto
  * blanco con sombra, sin caja, y un clic abre o cierra el minimapa. Fuera de pelea lleva la zona
  * (con la subárea entre paréntesis) y debajo las coordenadas; en pelea el nombre se oculta, porque
- * ese sitio es de la línea de turnos. La pastilla «En combate» (`fight`) sigue aquí, pero desde la
- * T7 `FloatingHud` no la pide: la línea de turnos ya dice que estás en pelea. Sustituye a `MapInfo`
- * (sprint 16).
+ * ese sitio es de la línea de turnos (`FloatingHud` pasa `info = null`). La pastilla «En combate»
+ * se quitó en el sprint 57: desde la T7 del 54 no se pedía. Sustituye a `MapInfo` (sprint 16).
  */
 export function MapTitle({
   sessionId,
   info,
-  fight,
   showCoords = true,
   open = false,
   onToggle,
   keyLabel = "N",
   className,
 }: MapTitleProps): ReactElement {
-  const showName = fight === undefined && info !== null && showCoords;
+  const showName = info !== null && showCoords;
   return (
     <div
       className={[styles.root, className].filter(Boolean).join(" ")}
@@ -67,11 +63,6 @@ export function MapTitle({
             {info.x}, {info.y}
           </span>
         </button>
-      )}
-      {fight !== undefined && (
-        <span className={styles.fight} role="status">
-          {t(fight === "turn" ? "hud.mapInfo.fightTurn" : "hud.mapInfo.fight")}
-        </span>
       )}
     </div>
   );

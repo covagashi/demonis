@@ -11,13 +11,7 @@ const INFO = {
   y: -19,
 };
 
-function Frame({
-  fight,
-  open = false,
-}: {
-  fight?: "turn" | "wait";
-  open?: boolean;
-}): ReactElement {
+function Frame({ open = false }: { open?: boolean }): ReactElement {
   const [on, setOn] = useState(open);
   return (
     <div
@@ -33,12 +27,9 @@ function Frame({
         info={INFO}
         open={on}
         onToggle={() => setOn((v) => !v)}
-        {...(fight === undefined ? {} : { fight })}
       />
     </div>
   );
 }
 
 export const World = (): ReactElement => <Frame />;
-/** En pelea el nombre se oculta y queda la pastilla. */
-export const Fight = (): ReactElement => <Frame fight="wait" />;

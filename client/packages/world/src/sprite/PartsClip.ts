@@ -39,6 +39,7 @@ import type {
   PartsSpriteMeta,
   PartsTimeline,
   Place,
+  PoseIndices,
   SpriteMeta,
   SubPlace,
   Zone,
@@ -237,7 +238,7 @@ class TimelineNode {
   private readonly holes = new Map<string, Container>();
   readonly subs = new Map<string, TimelineNode>();
   /** Colocaciones de la pose dibujada (para anclajes). */
-  places: readonly number[] = [];
+  places: PoseIndices = [];
 
   constructor(
     readonly clip: PartsClip,
@@ -308,7 +309,7 @@ class TimelineNode {
     if (pose === this.pose && !this.dirty) return;
     this.pose = pose;
     this.dirty = false;
-    this.places = meta.poses[pose] ?? [];
+    this.places = meta.poses.get(pose) ?? [];
     this.layout(meta, tMs);
   }
 
@@ -357,7 +358,7 @@ class TimelineNode {
     // Huecos de la pose por prefijo de ruta: las subs `hide` hermanas se fijan en 0 o 1.
     const hideFrames = new Map<string, number>();
     for (const pi of this.places) {
-      const place = meta.places[pi];
+      const place = meta.places.get(pi);
       if (place === undefined || "sub" in place) continue;
       const def = meta.parts[place.part];
       if (def === undefined || !("accessorySlot" in def)) continue;
@@ -370,7 +371,7 @@ class TimelineNode {
     }
 
     for (const pi of this.places) {
-      const place = meta.places[pi];
+      const place = meta.places.get(pi);
       if (place === undefined) continue;
       const path = pathOf(place.d);
       // Destino: el grupo de máscara más interior que cubre esta ruta, o el contenedor.
@@ -553,7 +554,7 @@ class TimelineNode {
 
   private findHoleDef(meta: PartsSpriteMeta, d: string): HoleDef | undefined {
     for (const pi of this.places) {
-      const p = meta.places[pi];
+      const p = meta.places.get(pi);
       if (p === undefined || p.d !== d || "sub" in p) continue;
       const def = meta.parts[p.part];
       if (def !== undefined && "accessorySlot" in def) return def;
@@ -567,7 +568,7 @@ class TimelineNode {
     want: "chevauchor" | "carried",
   ): { m: number[]; ml: readonly number[] } | null {
     for (const pi of this.places) {
-      const p = meta.places[pi];
+      const p = meta.places.get(pi);
       if (p === undefined) continue;
       if ("sub" in p) {
         const sub = this.subs.get(`${p.d}|${p.sub}|${p.i}`);
@@ -681,9 +682,11 @@ export function anchorAt(
     f: number,
     depth: number,
   ): { m: number[]; ml: readonly number[] } | null => {
-    const pose = meta.poses[tl.track[Math.min(f, tl.track.length - 1)] ?? -1];
+    const pose = meta.poses.get(
+      tl.track[Math.min(f, tl.track.length - 1)] ?? -1,
+    );
     for (const pi of pose ?? []) {
-      const p = meta.places[pi];
+      const p = meta.places.get(pi);
       if (p === undefined) continue;
       if ("sub" in p) {
         const sub = meta.subs[p.sub];

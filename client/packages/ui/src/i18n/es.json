@@ -213,8 +213,6 @@
   "hud.minimap.group": "{name} en {x}, {y}",
   "hud.minimap.hero": "Héroe en {x}, {y}",
   "hud.mapInfo.coords": "Coordenadas: {x}, {y}",
-  "hud.mapInfo.fight": "En combate",
-  "hud.mapInfo.fightTurn": "En combate · tu turno",
   "fight.result.victory": "Victoria",
   "fight.result.defeat": "Derrota",
   "fight.result.won": "Combate ganado en {time}.",

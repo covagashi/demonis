@@ -102,15 +102,38 @@ async function check(name) {
       await pw
         .expect(page.locator('[data-world-status="ready"]'))
         .toBeVisible({ timeout: 60_000 });
+      // Sprint 57: con el HUD flotante (54) las coordenadas van bajo el nombre del mapa.
       await pw
-        .expect(page.getByText("Coordenadas: 4, -19"))
+        .expect(page.getByText("4, -19", { exact: true }))
         .toBeVisible({ timeout: 30_000 });
       return "ok";
     });
+    // Sprint 57: contexto del lienzo del juego. Firefox sin ventana en la Ally no tiene WebGL (el
+    // controlador lo rechaza) y Pixi dibuja en un lienzo 2D.
+    await step("gameCanvas", () =>
+      page.evaluate(() => {
+        const canvas = document.querySelector('[data-slot="world"] canvas');
+        if (canvas === null) return "sin lienzo";
+        for (const type of ["webgl2", "webgl", "webgpu", "2d"]) {
+          try {
+            if (canvas.getContext(type) !== null) return type;
+          } catch {
+            // Un lienzo con otro contexto lanza en algunos motores.
+          }
+        }
+        return "otro";
+      }),
+    );
     await step("webgl", () =>
       page.evaluate(() => {
-        const gl = document.createElement("canvas").getContext("webgl2");
-        if (gl === null) return "sin WebGL 2";
+        const canvas = document.createElement("canvas");
+        const gl = canvas.getContext("webgl2");
+        if (gl === null) {
+          const gl1 = document.createElement("canvas").getContext("webgl");
+          return gl1 === null
+            ? "sin WebGL"
+            : `sin WebGL 2; WebGL 1: ${String(gl1.getParameter(gl1.RENDERER))}`;
+        }
         const ext = gl.getExtension("WEBGL_debug_renderer_info");
         return ext === null
           ? String(gl.getParameter(gl.RENDERER))
@@ -118,6 +141,12 @@ async function check(name) {
       }),
     );
     await watchPrevented(page);
+    // El chat flotante empieza cerrado: se abre con su botón, como en las pruebas del HUD.
+    await step("chat", async () => {
+      await page.getByRole("button", { name: "Chat" }).click();
+      await pw.expect(page.getByRole("log")).toBeVisible({ timeout: 10_000 });
+      return "ok";
+    });
     const chatLine = page.getByRole("log").locator("[data-index]").first();
     await step("audioBefore", () =>
       page.evaluate(() => window.__dcAudio?.stats().context ?? "sin audio"),
@@ -130,9 +159,9 @@ async function check(name) {
       );
     });
     await step("rightClickHud", async () => {
-      await page
-        .locator('[data-slot="hud-bottom"]')
-        .click({ button: "right", position: { x: 5, y: 5 } });
+      // Sprint 57: la capa del HUD flotante no recibe el ratón; se pulsa una casilla vacía de la
+      // barra de abajo (1280×800).
+      await page.mouse.click(900, 757, { button: "right" });
       return (await seen(page, "contextmenu")) === true
         ? "del juego"
         : "menú del navegador";

@@ -23,6 +23,7 @@ export {
   MODERN_FOREGROUND_OBJECT,
   MODERN_SUN_OBJECT,
 } from "./modernDecor";
+export { placeTableOf, poseTableOf } from "./placeTables";
 export { createSpellFxLibrary } from "./spellFx";
 export type {
   SpellFxBakedSymbol,
@@ -65,9 +66,12 @@ export type {
   PartsTimeline,
   PiecePlace,
   Place,
+  PlaceTable,
   PlainPieceDef,
   PlayableTimeline,
   Point2,
+  PoseIndices,
+  PoseTable,
   RiderAnchorDef,
   SideTex,
   SpriteKind,
@@ -76,6 +80,7 @@ export type {
   SpriteLoader,
   SpriteMemory,
   SpriteMeta,
+  SpriteMetaResult,
   SpriteMode,
   SubPlace,
   TimelineEvent,

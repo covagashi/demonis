@@ -16,9 +16,19 @@ import {
 } from "../src/sprites";
 import type {
   PartsSpriteMeta,
+  PlaceTable,
+  PoseTable,
   SpriteLoader,
   SpriteMeta,
 } from "../src/spriteTypes";
+
+/** Contenido de una tabla de colocaciones o de poses, como en el fichero. */
+function rows(table: PlaceTable | PoseTable): unknown[] {
+  return Array.from({ length: table.length }, (_, i) => {
+    const row = table.get(i);
+    return row !== undefined && Symbol.iterator in row ? [...row] : row;
+  });
+}
 
 const BASE = "test://assets/";
 const FIXTURES = fileURLToPath(new URL("./fixtures/sprites/", import.meta.url));
@@ -162,8 +172,8 @@ describe("sprites", () => {
     >;
     expect(meta.parts).toEqual(raw.parts);
     expect(meta.subs["7"]?.track).toEqual([1]);
-    expect(meta.places).toEqual(raw.places);
-    expect(meta.poses).toEqual([[0, 1, 2], [3], [4, 5]]);
+    expect(rows(meta.places)).toEqual(raw.places);
+    expect(rows(meta.poses)).toEqual([[0, 1, 2], [3], [4, 5]]);
     expect(meta.cxs).toEqual(raw.cxs);
     expect(meta.anims.walkR).toMatchObject({
       frames: 2,
@@ -556,7 +566,7 @@ describe("sprites", () => {
     expect(meta.mats).toBeInstanceOf(Float32Array);
     expect(meta.mats.length).toBe(12);
     expect(meta.animKeys.get("dier")).toBe("DieR");
-    expect(meta.poses).toEqual([[0, 1, 2], [3], [4, 5]]);
+    expect(rows(meta.poses)).toEqual([[0, 1, 2], [3], [4, 5]]);
     expect(requested).toContain(`${BASE}sprites/1/meta.json.gz`);
     expect(requested).toContain(`${BASE}sprites/1/atlas-1.json`);
 

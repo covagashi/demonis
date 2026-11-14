@@ -55,20 +55,6 @@
   text-decoration: underline;
 }
 
-/* En pelea queda solo la pastilla, a la izquierda del grupo de sistema. */
-.fight {
-  position: absolute;
-  top: calc(18 * var(--u));
-  right: calc(176 * var(--u));
-  padding: calc(5 * var(--u)) calc(14 * var(--u));
-  font-size: calc(13 * var(--u));
-  font-weight: var(--fw-bold);
-  color: var(--c-white);
-  background: var(--c-danger);
-  border: var(--bw-1) solid var(--c-hud-line);
-  border-radius: var(--radius-pill);
-}
-
 /* Sin teclado no se enseña la tecla del minimapa (sprint 55, T1). */
 :global(:root:is([data-device="tablet"], [data-device="phone"])) .key {
   display: none;

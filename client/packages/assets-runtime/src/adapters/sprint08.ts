@@ -10,6 +10,7 @@
  * convierte en aviso y `null`).
  */
 
+import { placeTableOf, poseTableOf } from "../placeTables";
 import type {
   AccessoryMeta,
   BakedAnim,
@@ -17,6 +18,7 @@ import type {
   PartsAnim,
   PartsSpriteMeta,
   PartsTimeline,
+  Place,
   SideTex,
   SpriteKind,
   SpriteMeta,
@@ -198,8 +200,8 @@ export function adaptSpriteMeta(json: unknown): SpriteMeta {
     anims: partsAnims,
     mats: Float32Array.from(mats as number[]),
     cxs: arr(o.cxs, "meta.cxs") as PartsSpriteMeta["cxs"],
-    places: arr(o.places, "meta.places") as PartsSpriteMeta["places"],
-    poses: arr(o.poses, "meta.poses") as PartsSpriteMeta["poses"],
+    places: placeTableOf(arr(o.places, "meta.places") as Place[]),
+    poses: poseTableOf(arr(o.poses, "meta.poses") as number[][]),
   };
   return meta;
 }

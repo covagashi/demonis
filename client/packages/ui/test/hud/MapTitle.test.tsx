@@ -44,38 +44,15 @@ describe("MapTitle", () => {
     expect(screen.getByText("Mayús+N")).toBeTruthy();
   });
 
-  it("MapTitle: fight hides the name and shows the plain pill", () => {
-    render(<MapTitle sessionId="s1" info={info} fight="wait" />);
-    expect(screen.queryByText("Astrub (Ciudad)")).toBeNull();
+  it("MapTitle: null info shows nothing (fight)", () => {
+    const { container } = render(<MapTitle sessionId="s1" info={null} />);
     expect(screen.queryByRole("button")).toBeNull();
-    expect(screen.getByRole("status").textContent).toBe("En combate");
-  });
-
-  it("MapTitle: fight turn shows the turn pill", () => {
-    render(<MapTitle sessionId="s1" info={info} fight="turn" />);
-    expect(screen.getByRole("status").textContent).toBe(
-      "En combate · tu turno",
-    );
-  });
-
-  it("MapTitle: null info shows no zone, only the fight pill", () => {
-    const { container } = render(
-      <MapTitle sessionId="s1" info={null} fight="turn" />,
-    );
-    expect(screen.queryByRole("button")).toBeNull();
-    expect(container.textContent).toBe("En combate · tu turno");
+    expect(container.textContent).toBe("");
   });
 
   it("showCoords hides the MapTitle name and coordinates", () => {
     render(<MapTitle sessionId="s1" info={info} showCoords={false} />);
     expect(screen.queryByText("Astrub (Ciudad)")).toBeNull();
     expect(screen.queryByText("4, -19")).toBeNull();
-  });
-
-  it("showCoords off keeps the fight pill", () => {
-    render(
-      <MapTitle sessionId="s1" info={info} showCoords={false} fight="wait" />,
-    );
-    expect(screen.getByRole("status").textContent).toBe("En combate");
   });
 });

@@ -1,7 +1,8 @@
 /**
  * Cargador de producción de la biblioteca de sprites: `fetch` para los JSON (404 = `null`),
  * `DecompressionStream("gzip")` para `meta.json.gz`, `Assets.load` y `Spritesheet` de Pixi v8 para
- * las páginas de atlas. No se exporta en `index.ts`.
+ * las páginas de atlas. No se exporta en `index.ts`. Sprint 57, T3: las metas de sprites se leen y
+ * adaptan en un worker (`spriteMetaWorker.ts`) compartido por todos los cargadores.
  */
 
 import {
@@ -11,7 +12,10 @@ import {
   type Texture,
 } from "pixi.js";
 
-import type { SpriteLoader } from "./spriteTypes";
+import { adaptSpriteMeta } from "./adapters/sprint08";
+import { unpackSpriteMeta } from "./placeTables";
+import { bodyText, type SpriteMetaReply } from "./spriteMetaDecode";
+import type { SpriteLoader, SpriteMetaResult } from "./spriteTypes";
 
 /** `null` con HTTP 404; cualquier otro fallo lanza. */
 async function fetchOk(url: string): Promise<Response | null> {
@@ -23,16 +27,67 @@ async function fetchOk(url: string): Promise<Response | null> {
   return response;
 }
 
-/** Cabecera de gzip (RFC 1952). */
-function isGzip(bytes: Uint8Array): boolean {
-  return bytes.length > 2 && bytes[0] === 0x1f && bytes[1] === 0x8b;
+/** En el hilo principal: sin worker o si el worker no arrancó. */
+async function decodeHere(bytes: Uint8Array): Promise<SpriteMetaResult> {
+  const json = JSON.parse(await bodyText(bytes)) as unknown;
+  try {
+    return { meta: adaptSpriteMeta(json) };
+  } catch (error) {
+    return { error: error instanceof Error ? error.message : String(error) };
+  }
 }
 
-async function gunzipText(bytes: Uint8Array): Promise<string> {
-  const stream = new Blob([bytes as BlobPart])
-    .stream()
-    .pipeThrough(new DecompressionStream("gzip"));
-  return new Response(stream).text();
+interface Pending {
+  bytes: Uint8Array;
+  resolve(result: SpriteMetaResult): void;
+  reject(error: Error): void;
+}
+
+type Decode = (bytes: Uint8Array) => Promise<SpriteMetaResult>;
+
+/** `undefined` hasta el primer uso; `decodeHere` si no hay worker. */
+let decode: Decode | undefined;
+
+function metaDecoder(): Decode {
+  if (decode !== undefined) return decode;
+  decode = decodeHere;
+  if (typeof Worker === "undefined") return decode;
+  let worker: Worker;
+  try {
+    worker = new Worker(new URL("./spriteMetaWorker.ts", import.meta.url), {
+      type: "module",
+    });
+  } catch {
+    return decode;
+  }
+  let next = 1;
+  const pending = new Map<number, Pending>();
+  worker.onmessage = (event: MessageEvent<SpriteMetaReply>) => {
+    const reply = event.data;
+    const task = pending.get(reply.id);
+    if (task === undefined) return;
+    pending.delete(reply.id);
+    if ("wire" in reply) task.resolve({ meta: unpackSpriteMeta(reply.wire) });
+    else if ("invalid" in reply) task.resolve({ error: reply.invalid });
+    else task.reject(new Error(reply.failed));
+  };
+  // Si el worker no carga (CSP, red), lo pendiente y lo siguiente se lee en el hilo principal.
+  worker.onerror = () => {
+    worker.terminate();
+    decode = decodeHere;
+    for (const task of pending.values()) {
+      decodeHere(task.bytes).then(task.resolve, task.reject);
+    }
+    pending.clear();
+  };
+  decode = (bytes) =>
+    new Promise((resolve, reject) => {
+      const id = next++;
+      pending.set(id, { bytes, resolve, reject });
+      // Sin transferir: la copia (unos cientos de KB) deja los bytes para el plan B de `onerror`.
+      worker.postMessage({ id, bytes });
+    });
+  return decode;
 }
 
 export function createDefaultSpriteLoader(): SpriteLoader {
@@ -47,10 +102,12 @@ export function createDefaultSpriteLoader(): SpriteLoader {
       const bytes = new Uint8Array(await response.arrayBuffer());
       // Si el protocolo de la app ya sirvió el cuerpo descomprimido (`Content-Encoding`), el
       // `fetch` entrega JSON plano y no hay nada que descomprimir.
-      const text = isGzip(bytes)
-        ? await gunzipText(bytes)
-        : new TextDecoder().decode(bytes);
-      return JSON.parse(text) as unknown;
+      return JSON.parse(await bodyText(bytes)) as unknown;
+    },
+    async spriteMeta(url) {
+      const response = await fetchOk(url);
+      if (response === null) return null;
+      return metaDecoder()(new Uint8Array(await response.arrayBuffer()));
     },
     async atlas(imageUrl, data, options) {
       const image = await Assets.load<Texture>(imageUrl);

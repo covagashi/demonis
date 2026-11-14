@@ -99,6 +99,21 @@ export interface SubPlace {
 }
 export type Place = PiecePlace | SubPlace;
 
+/**
+ * Tabla de colocaciones (sprint 57, T3). La meta de un sprite grande trae más de cien mil; desde el
+ * worker llegan empaquetadas en arrays tipados y cada una se decodifica la primera vez que se pide.
+ */
+export interface PlaceTable {
+  readonly length: number;
+  get(index: number): Place | undefined;
+}
+/** Índices en `places` de una pose, en orden de pintado (`readonly number[]` o `Int32Array`). */
+export type PoseIndices = Readonly<ArrayLike<number>> & Iterable<number>;
+export interface PoseTable {
+  readonly length: number;
+  get(index: number): PoseIndices | undefined;
+}
+
 // ---- Eventos de la línea de tiempo (README de sprites §6 y §9) ----
 
 export interface LastAnimAtom {
@@ -196,9 +211,9 @@ export interface PartsSpriteMeta extends SpriteMetaBase {
   /** Matrices únicas, 6 números por matriz (`k` -> `mats[6k .. 6k+5]`). */
   mats: Float32Array;
   cxs: readonly ColorTransform[];
-  places: readonly Place[];
+  places: PlaceTable;
   /** Frames únicos: índices en `places` en orden de pintado. */
-  poses: readonly (readonly number[])[];
+  poses: PoseTable;
 }
 export interface BakedSpriteMeta extends SpriteMetaBase {
   mode: "baked";
@@ -235,6 +250,12 @@ export interface SpriteLoader {
   json(url: string): Promise<unknown | null>;
   /** `meta.json.gz`: gzip con `DecompressionStream("gzip")` (o zlib) y `JSON.parse`. */
   gzipJson(url: string): Promise<unknown | null>;
+  /**
+   * Sprint 57, T3: `meta.json.gz` descomprimida, leída y adaptada fuera del hilo principal (un
+   * worker). `null` con HTTP 404, `{ error }` si la meta no es válida. Sin este método, la
+   * biblioteca usa `gzipJson` y adapta en el hilo principal.
+   */
+  spriteMeta?(url: string): Promise<SpriteMetaResult | null>;
   /** Página de atlas (formato spritesheet de Pixi, `meta.scale = "2"`). */
   atlas(
     imageUrl: string,
@@ -244,6 +265,8 @@ export interface SpriteLoader {
   /** Libera la memoria de vídeo de una página (`Assets.unload`). */
   release?(imageUrl: string): void;
 }
+
+export type SpriteMetaResult = { meta: SpriteMeta } | { error: string };
 
 export interface SpriteLibraryOptions {
   loader?: SpriteLoader;

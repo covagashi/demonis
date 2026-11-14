@@ -19,6 +19,7 @@ import type {
   SpriteLoader,
   SpriteMemory,
   SpriteMeta,
+  SpriteMetaResult,
 } from "./spriteTypes";
 
 /**
@@ -87,8 +88,8 @@ function collectPartsTextures(
     for (const poseIndex of track) {
       if (seenPoses.has(poseIndex)) continue;
       seenPoses.add(poseIndex);
-      for (const placeIndex of meta.poses[poseIndex] ?? []) {
-        const place = meta.places[placeIndex];
+      for (const placeIndex of meta.poses.get(poseIndex) ?? []) {
+        const place = meta.places.get(placeIndex);
         if (place === undefined) continue;
         if ("sub" in place) {
           // Las subs se colocan por la misma tabla `poses`; el conjunto evita ciclos.
@@ -423,11 +424,26 @@ export function createSpriteLibrary(
 
   function loadSprite(kind: SpriteKind, gfxId: number): Promise<Entry | null> {
     const folder = baseUrl + spriteFolder(kind, gfxId);
+    const url = `${folder}meta.json.gz`;
+    const { spriteMeta } = loader;
+    if (spriteMeta === undefined) {
+      return loadEntry(
+        spriteKey(kind, gfxId),
+        folder,
+        () => loader.gzipJson(url),
+        adaptSpriteMeta,
+      );
+    }
+    // Sprint 57, T3: leída y adaptada en el worker; aquí solo se separa la meta inválida.
     return loadEntry(
       spriteKey(kind, gfxId),
       folder,
-      () => loader.gzipJson(`${folder}meta.json.gz`),
-      adaptSpriteMeta,
+      () => spriteMeta.call(loader, url),
+      (result) => {
+        const read = result as SpriteMetaResult;
+        if ("error" in read) throw new Error(read.error);
+        return read.meta;
+      },
     );
   }
 

@@ -12,7 +12,11 @@
 // Sprint 55 (T8): `--device` emula un móvil con su descriptor de Playwright (en Chromium) y `--cpu`
 // ralentiza la CPU (`Emulation.setCPUThrottlingRate`, solo Chromium). Para una red 4G, `--mbit 9
 // --latency 85`.
-import { mkdirSync } from "node:fs";
+//
+// Sprint 57 (T3): cada pasada da también las tareas largas del hilo principal (más de 50 ms, API
+// `longtask`, solo Chromium) entre el clic en «Conectar» y el mapa asentado: número, suma y máxima.
+// `--cpu-profile <fichero>` guarda el perfil de CPU de ese tramo en la última pasada (Chromium).
+import { mkdirSync, writeFileSync } from "node:fs";
 import net from "node:net";
 import { parseArgs } from "node:util";
 
@@ -34,6 +38,7 @@ const { values } = parseArgs({
     caches: { type: "boolean", default: false },
     device: { type: "string" },
     cpu: { type: "string", default: "1" },
+    "cpu-profile": { type: "string" },
   },
 });
 
@@ -164,8 +169,25 @@ for (let run = 1; run <= Number(values.runs); run++) {
     deviceOptions(values.device),
   );
   const page = context.pages()[0] ?? (await context.newPage());
+  await page.addInitScript(() => {
+    window.__longTasks = [];
+    try {
+      new PerformanceObserver((list) => {
+        for (const e of list.getEntries()) {
+          window.__longTasks.push([e.startTime, e.duration]);
+        }
+      }).observe({ type: "longtask", buffered: true });
+    } catch {
+      // Firefox y WebKit no tienen `longtask`.
+    }
+  });
+  const profiling =
+    values["cpu-profile"] !== undefined && run === Number(values.runs);
+  const cdp =
+    Number(values.cpu) > 1 || profiling
+      ? await context.newCDPSession(page)
+      : null;
   if (Number(values.cpu) > 1) {
-    const cdp = await context.newCDPSession(page);
     await cdp.send("Emulation.setCPUThrottlingRate", {
       rate: Number(values.cpu),
     });
@@ -186,6 +208,11 @@ for (let run = 1; run <= Number(values.runs); run++) {
   await page.getByRole("textbox", { name: "Cuenta" }).fill(values.account);
   await page.getByRole("textbox", { name: "Contraseña" }).fill(values.password);
   const t1 = performance.now();
+  const pageT1 = await page.evaluate(() => performance.now());
+  if (profiling) {
+    await cdp.send("Profiler.enable");
+    await cdp.send("Profiler.start");
+  }
   await page.getByRole("button", { name: "Conectar" }).click();
   await phase("serverPick");
   await page.getByRole("button", { name: "Jugar" }).click();
@@ -204,9 +231,21 @@ for (let run = 1; run <= Number(values.runs); run++) {
     if (performance.now() - quietFrom > 120_000) break;
   }
   const tSettled = performance.now() - t1 - 2000;
+  if (profiling) {
+    const { profile } = await cdp.send("Profiler.stop");
+    writeFileSync(values["cpu-profile"], JSON.stringify(profile));
+  }
   const sw = await page.evaluate(
     () => navigator.serviceWorker?.controller !== null,
   );
+  const tasks = (await page.evaluate(() => window.__longTasks ?? [])).filter(
+    ([start]) => start >= pageT1,
+  );
+  const longTasks = {
+    count: tasks.length,
+    totalMs: Math.round(tasks.reduce((sum, [, d]) => sum + d, 0)),
+    maxMs: Math.round(Math.max(0, ...tasks.map(([, d]) => d))),
+  };
   console.log(
     JSON.stringify({
       run,
@@ -224,6 +263,7 @@ for (let run = 1; run <= Number(values.runs); run++) {
       totalMB: +(stats.down / 1e6).toFixed(2),
       requests: stats.requests.length,
       byKind: summary(stats.requests),
+      longTasks,
     }),
   );
   if (values.list) {

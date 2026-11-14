@@ -211,8 +211,6 @@
   "hud.hint.member": "{name} · Niv {level}",
   "hud.hint.bonus": "Bonus de +{percent} %",
   "hud.mapInfo.coords": "Coordonnées : {x}, {y}",
-  "hud.mapInfo.fight": "En combat",
-  "hud.mapInfo.fightTurn": "En combat · ton tour",
   "fight.result.victory": "Victoire",
   "fight.result.defeat": "Défaite",
   "fight.result.won": "Combat gagné en {time}.",

@@ -73,7 +73,11 @@ export function ChatTabs({
   const [gearOpen, setGearOpen] = useState(false);
   const touch = isTouchDevice(useDeviceMode());
   return (
-    <div className={styles.row} data-touch={touch || undefined}>
+    <div
+      className={styles.row}
+      data-touch={touch || undefined}
+      data-maximize={(maximize !== undefined && !touch) || undefined}
+    >
       <div
         className={styles.tabs}
         role="tablist"

@@ -7,6 +7,15 @@
   border-bottom: var(--bw-1) solid var(--c-hud-line);
 }
 
+/*
+ * Sprint 57: con «Agrandar el chat» hay dos botones a la derecha (22 + 4 + 22) y las pestañas
+ * deben quedarse antes del primero; en WebKit «Reclutamiento» cabía en la primera fila y se
+ * metía debajo del botón.
+ */
+.row[data-maximize] {
+  padding-right: calc(var(--space-2) + 52 * var(--u));
+}
+
 /* Las pestañas pasan a una segunda fila cuando no caben, en vez de esconderse. */
 .tabs {
   display: flex;
