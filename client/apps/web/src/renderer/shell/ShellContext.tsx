@@ -26,6 +26,8 @@ export interface PreviewHandle {
   update(look: ActorLook): void;
   setDirection(dir: number): void;
   destroy(): void;
+  /** Se cumple cuando se ha dibujado el último aspecto pedido (cambia con cada `update`). */
+  readonly ready?: Promise<void>;
 }
 
 export interface ShellServices {

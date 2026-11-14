@@ -20,7 +20,9 @@ export type GraphicsTier = "low" | "medium" | "high";
 export const GRAPHICS_PRESETS: Readonly<Record<GraphicsTier, GraphicsPreset>> =
   Object.freeze({
     low: Object.freeze({
-      fpsCap: 30,
+      // Sprint 56: 60 como los demás. Con 30, el mundo se quedaba en 30 (o en 20 con la máquina
+      // cargada) aunque el equipo diera para más; donde no da, el tope no frena nada.
+      fpsCap: 60,
       renderScale: 0.5,
       decorAnimations: false,
       dayNight: false,

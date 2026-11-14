@@ -32,7 +32,7 @@ describe("graphics quality", () => {
     const s = getSettings();
     expect(s.display).toMatchObject({
       quality: "low",
-      fpsCap: 30,
+      fpsCap: 60,
       renderScale: 0.5,
       decorAnimations: false,
       dayNight: false,

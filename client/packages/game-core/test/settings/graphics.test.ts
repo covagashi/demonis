@@ -22,7 +22,7 @@ describe("graphics presets", () => {
   it("writes the preset values and the tier as quality", () => {
     const low = presetSettings("low");
     expect(low.display).toEqual({
-      fpsCap: 30,
+      fpsCap: 60,
       renderScale: 0.5,
       decorAnimations: false,
       dayNight: false,

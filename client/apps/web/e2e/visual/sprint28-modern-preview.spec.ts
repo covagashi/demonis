@@ -80,9 +80,13 @@ async function toCreation(page: Page): Promise<void> {
 
 async function still(page: Page): Promise<void> {
   await page.mouse.move(0, 0);
-  // El muñeco (Pixi) carga sus atlas en segundo plano.
+  // El muñeco (Pixi) carga sus atlas en segundo plano. Sprint 56: se espera a que esté dibujado el
+  // último aspecto pedido; con solo el tiempo fijo, tres referencias guardaron el muñeco anterior.
   await page.waitForLoadState("networkidle");
-  await page.waitForTimeout(1500);
+  await expect(
+    page.locator('[role="img"][data-preview-state="ready"]'),
+  ).toBeVisible({ timeout: 20_000 });
+  await page.waitForTimeout(500);
 }
 
 test("sprint28-modern-preview: 7 modern classes, male and female", async () => {

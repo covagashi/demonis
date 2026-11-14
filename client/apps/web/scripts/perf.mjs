@@ -56,7 +56,7 @@ function deviceOptions(name, full) {
 
 const PRESETS = {
   low: {
-    fpsCap: 30,
+    fpsCap: 60,
     renderScale: 0.5,
     decorAnimations: false,
     dayNight: false,

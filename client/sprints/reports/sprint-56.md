@@ -1,8 +1,9 @@
 # Informe del sprint 56: fps del combate en el modo bajo
 
-**Estado:** PARCIAL (13-nov-2026). El combate pasa de 17,5 a 36,4 fps en el navegador y de 12,5 a 22,5
-en el mundo; el objetivo de unos 25 en el mundo y Astrub (20,5 frente a 29,5 del sprint 38) quedan
-pendientes. Hecho por el orquestador en directo (la API rechaza a los subagentes).
+**Estado:** HECHO (14-nov-2026): con el tope del modo bajo a 60, el mundo va a 58 fps en Astrub, el mapa
+cargado y el combate con freno x4, x6 y en 2 núcleos, y a 46,6 en combate con la máquina cargada
+(objetivo: mínimo 30, ideal 60; ver la tercera pasada). Primera pasada (13-nov, PARCIAL): el combate
+pasa de 17,5 a 36,4 fps en el navegador y de 12,5 a 22,5 en el mundo. Hecho por el orquestador en directo (la API rechaza a los subagentes).
 
 ## Diagnóstico
 
@@ -122,13 +123,52 @@ perfil, traza y commits de React), `--set clave=valor` (cambia un ajuste del niv
 bajo carga, que pasan sueltos (48 de 48). `pnpm test:ui -- --trace off`: 122 y 187 de 188 en verde
 (57 min); el que falla, `sprint53-pregame` (un `toBeVisible`), pasa 2 de 2 suelto. Sin capturas cambiadas.
 
+## Tercera pasada (14-nov-2026, tarde): objetivo nuevo y tope del modo bajo
+
+Objetivo del usuario: como mínimo 30 fps de mundo y lo ideal 60; solo web, nunca instalador.
+
+Lo que más pesaba en las medidas de las dos primeras pasadas era el estado de la máquina: otras sesiones
+con Godot, Java y emuladores de Android la tenían con carga de 30 o más. Tras un reinicio, con la máquina
+tranquila (perfil `performance`), el freno de CDP comprobado (un bucle de JS tarda 55, 217 y 329 ms con
+x1, x4 y x6) y el modo bajo con su tope de 30, el mundo da 29,4 en todo: el tope era lo único que lo
+frenaba. Con el tope a 60, el mundo en el modo bajo:
+
+| Caso | Astrub | Mapa cargado | Combate |
+|---|---|---|---|
+| Freno x4 | 58,7 | 58,6 | 58,4 |
+| 2 núcleos sin freno de CDP | 58,7 | 58,7 | 58,6 |
+| Freno x4 y 2 núcleos | 58,6 | 58,6 | 58,6 |
+| Freno x6 | 58,7 | 58,6 | 58,0 |
+| Freno x4 con los 16 hilos ocupados por otros procesos | 58,6 | 58,0 | 46,6 |
+
+Medio y alto, con freno x4 y en 2 núcleos: de 58,6 a 58,7 en los tres escenarios. Con la máquina cargada,
+el alto da 43,9 en combate. Con la carga de anoche, el tope a 60 daba 32 donde el de 30 daba 20.
+
+Decisión: el modo bajo pasa a 60 fps de tope, como el medio y el alto (`GRAPHICS_PRESETS`, tests en rojo
+antes; `docs/decisions.md`, 56). Donde el equipo no da para 60 el tope no frena nada, y 30 sigue en las
+opciones para ahorrar batería.
+
+Capturas con la máquina rápida. Dos tests visuales fallaban también sin los cambios del sprint, por
+tiempos, y se arreglan en el test:
+
+- `sprint28-modern-preview`: tres referencias guardaban el muñeco de la clase anterior (Eliotrope hombre
+  era Steamer mujer; Huppermage hombre, Eliotrope mujer; Forgelance hombre, Ouginak mujer) porque el test
+  esperaba 1,5 s fijos. `ActorPreviewCanvas` marca el hueco con `data-preview-state` (`loading` hasta que
+  se dibuja el último aspecto pedido, `ready` después) y el test espera a `ready`. Las tres referencias
+  se regeneran y revisan a ojo: cada hombre lleva el traje de su clase, como la mujer.
+- `sprint53 H79` (resultado compacto): la captura llegaba antes de que se fueran las líneas del combate
+  del chat flotante (duran 9 s); el test espera a `data-empty`.
+
+Comprobaciones de esta pasada: `pnpm check` en verde (513 ficheros, 4399 tests) y `pnpm test:ui --
+--trace off` con 122 y 188 de 188 (20,9 min).
+
+Fuera del objetivo: Chromium entero en un solo núcleo (GPU incluida) se queda en unos 11 en combate.
+Hoy no hay equipos así entre los que abren el juego en un navegador moderno.
+
 ## Pendiente
 
-- Mundo en combate a 22,5 con el freno x4 frente a 25 (objetivo). El «(program)» resultó ser el freno,
-  no estilos ni pintado (ver la segunda pasada); lo que queda es el tick de Pixi y el render síncrono del
-  mundo (`ActiveWorld`, `WorldHost` y sus capas). Con 2 núcleos sin freno de CDP el combate ya va a
-  27-29 y sin freno llega al tope: el objetivo del freno x4 puede ser más exigente que un equipo real.
-- Astrub (20,9 con el freno x4) no depende de React. Lo que queda es el tick de Pixi en sí (recorrer y
-  empaquetar los sprites de la escena) y la carga de sprites que entran (`gzipJson` y `JSON.parse` de las
-  `meta.json.gz` en el hilo principal, un 7 % del perfil): candidato a un worker.
+Nada del objetivo. Mejoras posibles, sin sprint:
+
+- La carga de sprites que entran (`gzipJson` y `JSON.parse` de las `meta.json.gz`, un 7 % del perfil de
+  Astrub con freno) en un worker.
 - La visita en caliente (2,7 s frente a 0,4 s del sprint 37), del informe del 55.

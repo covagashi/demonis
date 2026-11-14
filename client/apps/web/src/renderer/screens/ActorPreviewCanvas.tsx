@@ -11,6 +11,19 @@ export interface ActorPreviewCanvasProps {
   label?: string;
 }
 
+/**
+ * Marca el hueco con `data-preview-state`: `loading` hasta que se dibuja el último aspecto pedido y
+ * `ready` después (sprint 56: las capturas esperaban un tiempo fijo y a veces salía el muñeco anterior).
+ */
+function trackReady(el: HTMLElement | null, handle: PreviewHandle): void {
+  const ready = handle.ready;
+  if (el === null || ready === undefined) return;
+  el.dataset.previewState = "loading";
+  void ready.then(() => {
+    if (handle.ready === ready) el.dataset.previewState = "ready";
+  });
+}
+
 /** Hueco con la vista previa de un actor; la monta \`apps/web\` con \`mountActorPreview\` (C7). */
 export function ActorPreviewCanvas({
   look,
@@ -31,6 +44,7 @@ export function ActorPreviewCanvas({
       first.current.dir,
     );
     handle.current = mounted;
+    trackReady(parent.current, mounted);
     return () => {
       mounted.destroy();
       handle.current = null;
@@ -39,7 +53,10 @@ export function ActorPreviewCanvas({
 
   // Mismo actor con otro aspecto: se actualiza sin recrear la aplicación de Pixi.
   useEffect(() => {
-    if (look !== first.current.look) handle.current?.update(look);
+    const current = handle.current;
+    if (look === first.current.look || current === null) return;
+    current.update(look);
+    trackReady(parent.current, current);
   }, [look]);
 
   useEffect(() => {

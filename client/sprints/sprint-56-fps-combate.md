@@ -1,6 +1,6 @@
 # Sprint 56: fps del combate en el modo bajo
 
-**Estado:** PARCIAL (14-nov-2026; T1 a T6 hechas y segunda pasada, informe en `reports/sprint-56.md`; sin freno todo va al tope; con `--cpu 4` faltan el mundo a 25 fps en combate y Astrub). **Depende de:** nada; recoge la deuda de fps del 54 que midió el
+**Estado:** HECHO (14-nov-2026; T1 a T6 y dos pasadas más, informe en `reports/sprint-56.md`; mundo a 58 fps en todos los casos medidos, 46,6 en combate con la máquina cargada). **Depende de:** nada; recoge la deuda de fps del 54 que midió el
 55 (C4). **Ejecutor:** orquestador Opus, todo en directo (la API rechaza a los subagentes desde el 13-nov).
 
 ## Por qué
@@ -42,4 +42,6 @@ pnpm test:ui
 node apps/web/scripts/perf.mjs --quality low --cpu 4 [--profile combate.cpuprofile] [--react]
 ```
 
-Objetivo: volver a unos 25 fps en combate en el modo bajo con `--cpu 4` (sprint 38: 28,7).
+Objetivo (14-nov, del usuario): como mínimo 30 fps de mundo (`renderFps`) y lo ideal 60, en Astrub, el
+mapa cargado y el combate, también en el modo bajo con `--cpu 4` y con Chromium en 2 núcleos
+(`taskset -c 0,1 ... --cpu 1`). Antes: unos 25 en combate (sprint 38: 28,7). Solo web, nunca instalador.

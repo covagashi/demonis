@@ -192,6 +192,11 @@ test("sprint53 H79: challenge bonus on the fight result", async () => {
     await expect(
       compact.locator('[data-fight="result-challenges"] [data-status="ok"]'),
     ).toHaveCount(1);
+    // Sprint 56: las líneas del combate en el chat flotante duran 9 s; con la máquina rápida la
+    // captura llegaba antes de que se fueran (la referencia no las tiene).
+    await expect(
+      page.locator('[data-hud="chat-feed"][data-empty]'),
+    ).toHaveCount(1, { timeout: 15_000 });
     await still(page);
     await expect(page).toHaveScreenshot("sprint53-result-compact.png", shot);
   } finally {
