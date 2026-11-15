@@ -23,6 +23,7 @@ export {
   MODERN_FOREGROUND_OBJECT,
   MODERN_SUN_OBJECT,
 } from "./modernDecor";
+export { usePageBitmaps } from "./pageTextures";
 export { placeTableOf, poseTableOf } from "./placeTables";
 export { createSpellFxLibrary } from "./spellFx";
 export type {

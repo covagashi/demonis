@@ -8,7 +8,11 @@
 import { type RenderInfo, readRenderInfo } from "./renderInfo";
 import "pixi.js/unsafe-eval";
 
-import type { ModernDecor, TileLibrary } from "@dc/assets-runtime";
+import {
+  type ModernDecor,
+  type TileLibrary,
+  usePageBitmaps,
+} from "@dc/assets-runtime";
 import type { WorldMapModel } from "@dc/game-core";
 import { cellToScreen, pickCell, spriteYOffset } from "@dc/game-core/rules";
 import {
@@ -819,6 +823,8 @@ export function createWorldView(
         return;
       }
       app = created;
+      // Sprint 58: el lienzo 2D de Pixi no lee páginas de bytes premultiplicados.
+      usePageBitmaps(created.renderer.name === "canvas");
       created.ticker.maxFPS = fpsCap;
       info = readRenderInfo(
         (created.renderer as { gl?: Parameters<typeof readRenderInfo>[0] }).gl,

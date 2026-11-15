@@ -1,18 +1,14 @@
 /**
  * Cargador de producción de la biblioteca de sprites: `fetch` para los JSON (404 = `null`),
- * `DecompressionStream("gzip")` para `meta.json.gz`, `Assets.load` y `Spritesheet` de Pixi v8 para
- * las páginas de atlas. No se exporta en `index.ts`. Sprint 57, T3: las metas de sprites se leen y
- * adaptan en un worker (`spriteMetaWorker.ts`) compartido por todos los cargadores.
+ * `DecompressionStream("gzip")` para `meta.json.gz`, `loadPageTexture` (sprint 58) y `Spritesheet`
+ * de Pixi v8 para las páginas de atlas. No se exporta en `index.ts`. Sprint 57, T3: las metas de
+ * sprites se leen y adaptan en un worker (`spriteMetaWorker.ts`) compartido por todos los cargadores.
  */
 
-import {
-  Assets,
-  Spritesheet,
-  type SpritesheetData,
-  type Texture,
-} from "pixi.js";
+import { Spritesheet, type SpritesheetData, type Texture } from "pixi.js";
 
 import { adaptSpriteMeta } from "./adapters/sprint08";
+import { loadPageTexture, releasePageTexture } from "./pageTextures";
 import { unpackSpriteMeta } from "./placeTables";
 import { bodyText, type SpriteMetaReply } from "./spriteMetaDecode";
 import type { SpriteLoader, SpriteMetaResult } from "./spriteTypes";
@@ -110,7 +106,7 @@ export function createDefaultSpriteLoader(): SpriteLoader {
       return metaDecoder()(new Uint8Array(await response.arrayBuffer()));
     },
     async atlas(imageUrl, data, options) {
-      const image = await Assets.load<Texture>(imageUrl);
+      const image = await loadPageTexture(imageUrl);
       // Antes de la primera subida a la GPU; sin mipmaps queda como lo dejó el cargador (falso).
       image.source.autoGenerateMipmaps = options.mipmaps;
       // meta.scale = "2": Spritesheet fija la resolución de la fuente y las texturas miden en px de Flash.
@@ -118,9 +114,9 @@ export function createDefaultSpriteLoader(): SpriteLoader {
       return (await sheet.parse()) as Record<string, Texture>;
     },
     release(imageUrl) {
-      // `Assets.unload` destruye la textura y su fuente: WebGL borra la textura de la GPU. Las
-      // texturas de frame de la página apuntan a esa fuente y la biblioteca ya las olvidó.
-      void Assets.unload(imageUrl);
+      // Destruye la textura y su fuente: WebGL borra la textura de la GPU. Las texturas de frame
+      // de la página apuntan a esa fuente y la biblioteca ya las olvidó.
+      releasePageTexture(imageUrl);
     },
   };
 }

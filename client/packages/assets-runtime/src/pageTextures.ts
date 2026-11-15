@@ -1,0 +1,219 @@
+/**
+ * Texturas de las páginas de atlas (sprint 58). Pixi cargaba cada página como `ImageBitmap` y la
+ * premultiplicaba al subirla a la GPU: Chromium lee entonces los píxeles de vuelta y la subida bloquea
+ * el hilo principal (12 ms una página de 2052×2096, 48 una de 4064×4052, sin freno). Aquí un worker
+ * decodifica y premultiplica, y la página llega como bytes (`BufferImageSource`) que se suben sin
+ * conversión: 2,4 y 7 ms. La memoria es la misma (antes el `ImageBitmap`, ahora el buffer), y Pixi
+ * conserva el recurso para volver a subirlo si se pierde el contexto.
+ *
+ * El lienzo 2D de Pixi trata los bytes como no premultiplicados, así que con ese renderizador
+ * (`usePageBitmaps(true)`) y sin `Worker` u `OffscreenCanvas` se sigue con `Assets.load`.
+ */
+
+import {
+  Assets,
+  BufferImageSource,
+  ExtensionType,
+  extensions,
+  gpuUploadBufferImageResource,
+  Texture,
+} from "pixi.js";
+
+import type { PageReply } from "./pageTextureWorker";
+
+const PAGE_UPLOAD = "pippop-page";
+
+/**
+ * Página de bytes. Su propio `uploadMethodId`: el subidor de `BufferImageSource` de Pixi para WebGL
+ * usa `source.width`, que es lógico, y con la resolución 2 que fija `Spritesheet` subía media fila
+ * por fila (páginas a rayas). El de WebGPU ya usa `pixelWidth`.
+ */
+class PageSource extends BufferImageSource {
+  override uploadMethodId = PAGE_UPLOAD;
+}
+
+interface GlLike {
+  texImage2D(...args: unknown[]): void;
+}
+interface GlTextureLike {
+  target: number;
+  internalFormat: number;
+  format: number;
+  type: number;
+  width: number;
+  height: number;
+}
+extensions.add(
+  {
+    extension: { type: ExtensionType.TextureUploaderWebGL, name: PAGE_UPLOAD },
+    id: PAGE_UPLOAD,
+    upload(source: PageSource, glTexture: GlTextureLike, gl: GlLike) {
+      gl.texImage2D(
+        glTexture.target,
+        0,
+        glTexture.internalFormat,
+        source.pixelWidth,
+        source.pixelHeight,
+        0,
+        glTexture.format,
+        glTexture.type,
+        source.resource,
+      );
+      glTexture.width = source.pixelWidth;
+      glTexture.height = source.pixelHeight;
+    },
+  } as never,
+  {
+    ...gpuUploadBufferImageResource,
+    extension: { type: ExtensionType.TextureUploaderWebGPU, name: PAGE_UPLOAD },
+  },
+);
+
+interface Pending {
+  resolve(page: { width: number; height: number; data: Uint8Array }): void;
+  reject(error: Error): void;
+}
+
+interface Pool {
+  decode(
+    blob: Blob,
+  ): Promise<{ width: number; height: number; data: Uint8Array }>;
+}
+
+/** Workers del grupo: la entrada al mundo pide unas diez páginas a la vez. */
+const POOL_SIZE = 3;
+
+let bitmaps = false;
+/** `undefined` sin probar; `null` si no hay worker posible. */
+let pool: Pool | null | undefined;
+/** Páginas pedidas por la vía de bytes; `viaAssets` si acabaron en `Assets` por un fallo. */
+const owned = new Map<string, { task: Promise<Texture>; viaAssets: boolean }>();
+
+/**
+ * `true` con un renderizador que no es WebGL ni WebGPU (el lienzo 2D de Pixi): las páginas siguientes
+ * se cargan como `ImageBitmap`. Lo llama la vista del mundo al crear su aplicación.
+ */
+export function usePageBitmaps(on: boolean): void {
+  bitmaps = on;
+}
+
+function createPool(): Pool | null {
+  if (typeof Worker === "undefined" || typeof OffscreenCanvas === "undefined") {
+    return null;
+  }
+  const workers: Worker[] = [];
+  try {
+    for (let i = 0; i < POOL_SIZE; i++) {
+      workers.push(
+        new Worker(new URL("./pageTextureWorker.ts", import.meta.url), {
+          type: "module",
+        }),
+      );
+    }
+  } catch {
+    for (const worker of workers) worker.terminate();
+    return null;
+  }
+  let next = 1;
+  let turn = 0;
+  const pending = new Map<number, Pending>();
+  const failAll = (message: string): void => {
+    for (const task of pending.values()) task.reject(new Error(message));
+    pending.clear();
+  };
+  for (const worker of workers) {
+    worker.onmessage = (event: MessageEvent<PageReply>) => {
+      const reply = event.data;
+      const task = pending.get(reply.id);
+      if (task === undefined) return;
+      pending.delete(reply.id);
+      if ("error" in reply) task.reject(new Error(reply.error));
+      else {
+        task.resolve({
+          width: reply.width,
+          height: reply.height,
+          data: new Uint8Array(reply.buffer),
+        });
+      }
+    };
+    // Si un worker no carga (CSP, red), se deja el grupo y lo pendiente vuelve a `Assets`.
+    worker.onerror = () => {
+      pool = null;
+      for (const w of workers) w.terminate();
+      failAll("el worker de páginas no arrancó");
+    };
+  }
+  return {
+    decode(blob) {
+      return new Promise((resolve, reject) => {
+        const id = next++;
+        pending.set(id, { resolve, reject });
+        const worker = workers[turn++ % workers.length];
+        worker?.postMessage({ id, blob });
+      });
+    },
+  };
+}
+
+function pagePool(): Pool | null {
+  if (pool === undefined) pool = createPool();
+  return pool;
+}
+
+async function loadBytes(url: string, decoder: Pool): Promise<Texture> {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status} al pedir ${url}`);
+  }
+  const page = await decoder.decode(await response.blob());
+  return new Texture({
+    source: new PageSource({
+      resource: page.data,
+      width: page.width,
+      height: page.height,
+      format: "rgba8unorm",
+      alphaMode: "premultiplied-alpha",
+    }),
+    label: url,
+  });
+}
+
+/**
+ * Textura de la página `url`, como `Assets.load` (la misma promesa para la misma URL hasta
+ * `releasePageTexture`). Si la vía de bytes falla, la página se carga con `Assets`.
+ */
+export function loadPageTexture(url: string): Promise<Texture> {
+  const have = owned.get(url);
+  if (have !== undefined) return have.task;
+  const decoder = bitmaps ? null : pagePool();
+  if (decoder === null) return Assets.load<Texture>(url);
+  const entry = { task: Promise.resolve(Texture.EMPTY), viaAssets: false };
+  entry.task = loadBytes(url, decoder).catch((error: unknown) => {
+    // Un 404 o un fallo de red los daría igual `Assets`; un fallo del worker no.
+    if (error instanceof Error && error.message.startsWith("HTTP ")) {
+      owned.delete(url);
+      throw error;
+    }
+    entry.viaAssets = true;
+    return Assets.load<Texture>(url);
+  });
+  owned.set(url, entry);
+  return entry.task;
+}
+
+/** Libera la página: destruye la textura y su fuente (WebGL borra la textura de la GPU). */
+export function releasePageTexture(url: string): void {
+  const entry = owned.get(url);
+  if (entry === undefined) {
+    void Assets.unload(url);
+    return;
+  }
+  owned.delete(url);
+  void entry.task.then(
+    (texture) => {
+      if (entry.viaAssets) void Assets.unload(url);
+      else texture.destroy(true);
+    },
+    () => undefined,
+  );
+}
