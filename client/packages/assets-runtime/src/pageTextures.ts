@@ -7,7 +7,7 @@
  * conserva el recurso para volver a subirlo si se pierde el contexto.
  *
  * El lienzo 2D de Pixi trata los bytes como no premultiplicados, así que con ese renderizador
- * (`usePageBitmaps(true)`) y sin `Worker` u `OffscreenCanvas` se sigue con `Assets.load`.
+ * (`attachPageRenderer`) y sin `Worker` u `OffscreenCanvas` se sigue con `Assets.load`.
  */
 
 import {
@@ -17,6 +17,7 @@ import {
   extensions,
   gpuUploadBufferImageResource,
   Texture,
+  type TextureSource,
 } from "pixi.js";
 
 import type { PageReply } from "./pageTextureWorker";
@@ -89,12 +90,48 @@ let pool: Pool | null | undefined;
 /** Páginas pedidas por la vía de bytes; `viaAssets` si acabaron en `Assets` por un fallo. */
 const owned = new Map<string, { task: Promise<Texture>; viaAssets: boolean }>();
 
+/** Lo que se usa del renderizador de Pixi. */
+interface PageRenderer {
+  readonly name: string;
+  readonly texture: { initSource(source: TextureSource): void };
+}
+
+/** Renderizadores registrados; `true` si se les sube cada página al llegar. */
+const renderers = new Map<PageRenderer, boolean>();
+
+function updateMode(): void {
+  bitmaps = [...renderers.keys()].some((r) => r.name === "canvas");
+}
+
 /**
- * `true` con un renderizador que no es WebGL ni WebGPU (el lienzo 2D de Pixi): las páginas siguientes
- * se cargan como `ImageBitmap`. Lo llama la vista del mundo al crear su aplicación.
+ * Registra un renderizador de Pixi (la vista del mundo y la vista previa de personaje, al crear su
+ * aplicación); devuelve la baja. Con un lienzo 2D registrado (`name === "canvas"`) las páginas se
+ * cargan como `ImageBitmap`. Sprint 59: en los demás, cada página se sube a la GPU en cuanto llega
+ * del worker, en su propia tarea, y no todas juntas en el primer fotograma que las dibuja (con la GPU
+ * de verdad era la tarea más larga de la entrada al mundo). `upload: false` (la vista previa, que
+ * dura poco) no recibe esas subidas.
  */
-export function usePageBitmaps(on: boolean): void {
-  bitmaps = on;
+export function attachPageRenderer(
+  renderer: PageRenderer,
+  options?: { upload?: boolean },
+): () => void {
+  renderers.set(renderer, options?.upload ?? true);
+  updateMode();
+  return () => {
+    renderers.delete(renderer);
+    updateMode();
+  };
+}
+
+function uploadNow(source: TextureSource): void {
+  for (const [renderer, upload] of renderers) {
+    if (!upload || renderer.name === "canvas") continue;
+    try {
+      renderer.texture.initSource(source);
+    } catch {
+      // Un renderizador ya destruido: la página se sube al dibujarla, como antes.
+    }
+  }
 }
 
 function createPool(): Pool | null {
@@ -160,43 +197,52 @@ function pagePool(): Pool | null {
   return pool;
 }
 
-async function loadBytes(url: string, decoder: Pool): Promise<Texture> {
+async function loadBytes(
+  url: string,
+  decoder: Pool,
+  mipmaps: boolean,
+): Promise<Texture> {
   const response = await fetch(url);
   if (!response.ok) {
     throw new Error(`HTTP ${response.status} al pedir ${url}`);
   }
   const page = await decoder.decode(await response.blob());
-  return new Texture({
-    source: new PageSource({
-      resource: page.data,
-      width: page.width,
-      height: page.height,
-      format: "rgba8unorm",
-      alphaMode: "premultiplied-alpha",
-    }),
-    label: url,
+  const source = new PageSource({
+    resource: page.data,
+    width: page.width,
+    height: page.height,
+    format: "rgba8unorm",
+    alphaMode: "premultiplied-alpha",
+    autoGenerateMipmaps: mipmaps,
   });
+  uploadNow(source);
+  return new Texture({ source, label: url });
 }
 
 /**
  * Textura de la página `url`, como `Assets.load` (la misma promesa para la misma URL hasta
  * `releasePageTexture`). Si la vía de bytes falla, la página se carga con `Assets`.
  */
-export function loadPageTexture(url: string): Promise<Texture> {
+export function loadPageTexture(
+  url: string,
+  options?: { mipmaps?: boolean },
+): Promise<Texture> {
   const have = owned.get(url);
   if (have !== undefined) return have.task;
   const decoder = bitmaps ? null : pagePool();
   if (decoder === null) return Assets.load<Texture>(url);
   const entry = { task: Promise.resolve(Texture.EMPTY), viaAssets: false };
-  entry.task = loadBytes(url, decoder).catch((error: unknown) => {
-    // Un 404 o un fallo de red los daría igual `Assets`; un fallo del worker no.
-    if (error instanceof Error && error.message.startsWith("HTTP ")) {
-      owned.delete(url);
-      throw error;
-    }
-    entry.viaAssets = true;
-    return Assets.load<Texture>(url);
-  });
+  entry.task = loadBytes(url, decoder, options?.mipmaps ?? false).catch(
+    (error: unknown) => {
+      // Un 404 o un fallo de red los daría igual `Assets`; un fallo del worker no.
+      if (error instanceof Error && error.message.startsWith("HTTP ")) {
+        owned.delete(url);
+        throw error;
+      }
+      entry.viaAssets = true;
+      return Assets.load<Texture>(url);
+    },
+  );
   owned.set(url, entry);
   return entry.task;
 }

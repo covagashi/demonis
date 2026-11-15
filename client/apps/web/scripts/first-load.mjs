@@ -16,6 +16,10 @@
 // Sprint 57 (T3): cada pasada da también las tareas largas del hilo principal (más de 50 ms, API
 // `longtask`, solo Chromium) entre el clic en «Conectar» y el mapa asentado: número, suma y máxima.
 // `--cpu-profile <fichero>` guarda el perfil de CPU de ese tramo en la última pasada (Chromium).
+//
+// Sprint 59: `--gpu hardware` pide a Chromium la GPU por Vulkan, como `perf.mjs`. Por defecto sigue
+// en `software` (SwiftShader), como en las medidas de los sprints 37 a 58: ahí compilar los shaders y
+// pintar el primer fotograma por software alarga la tarea más larga de la entrada al mundo.
 import { mkdirSync, writeFileSync } from "node:fs";
 import net from "node:net";
 import { parseArgs } from "node:util";
@@ -39,6 +43,7 @@ const { values } = parseArgs({
     device: { type: "string" },
     cpu: { type: "string", default: "1" },
     "cpu-profile": { type: "string" },
+    gpu: { type: "string", default: "software" },
   },
 });
 
@@ -164,9 +169,17 @@ for (let run = 1; run <= Number(values.runs); run++) {
   stats.down = 0;
   stats.up = 0;
   stats.requests = [];
+  const gpuArgs =
+    values.gpu === "hardware" && values.browser === "chromium"
+      ? [
+          "--use-angle=vulkan",
+          "--enable-features=Vulkan",
+          "--ignore-gpu-blocklist",
+        ]
+      : [];
   const context = await pw[values.browser].launchPersistentContext(
     values.profile,
-    deviceOptions(values.device),
+    { ...deviceOptions(values.device), args: gpuArgs },
   );
   const page = context.pages()[0] ?? (await context.newPage());
   await page.addInitScript(() => {

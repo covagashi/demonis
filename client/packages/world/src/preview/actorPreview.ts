@@ -5,7 +5,7 @@
  * pantallas de personajes y de creación; `@dc/ui` no la importa (la pasa `apps/web`).
  */
 
-import { type SpriteLibrary, usePageBitmaps } from "@dc/assets-runtime";
+import { attachPageRenderer, type SpriteLibrary } from "@dc/assets-runtime";
 import { Application, Container } from "pixi.js";
 
 import { ActorView } from "../actors/ActorView";
@@ -51,6 +51,7 @@ const FOOT_MARGIN = 0.06;
 
 function pixiApp(): PreviewApp {
   const app = new Application();
+  let detachPages: (() => void) | null = null;
   return {
     get stage() {
       return app.stage;
@@ -72,11 +73,14 @@ function pixiApp(): PreviewApp {
         })
         .then(() => {
           // Sprint 58: el lienzo 2D de Pixi no lee páginas de bytes premultiplicados.
-          usePageBitmaps(app.renderer.name === "canvas");
+          detachPages = attachPageRenderer(app.renderer, { upload: false });
         }),
     render: () => app.render(),
     resize: (width, height) => app.renderer.resize(width, height),
-    destroy: () => app.destroy({ removeView: true }, { children: true }),
+    destroy: () => {
+      detachPages?.();
+      app.destroy({ removeView: true }, { children: true });
+    },
   };
 }
 

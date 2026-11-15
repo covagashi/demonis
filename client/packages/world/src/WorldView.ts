@@ -9,9 +9,9 @@ import { type RenderInfo, readRenderInfo } from "./renderInfo";
 import "pixi.js/unsafe-eval";
 
 import {
+  attachPageRenderer,
   type ModernDecor,
   type TileLibrary,
-  usePageBitmaps,
 } from "@dc/assets-runtime";
 import type { WorldMapModel } from "@dc/game-core";
 import { cellToScreen, pickCell, spriteYOffset } from "@dc/game-core/rules";
@@ -137,6 +137,8 @@ export function createWorldView(
   cameraNode.eventMode = "none";
 
   let app: Application | null = null;
+  /** Baja del renderizador en `pageTextures` (sprint 59). */
+  let detachPages: (() => void) | null = null;
   let hoverFilter: ColorMatrixFilter | null = null;
   /** Sprint 54 (T1): copia desenfocada del mapa en las franjas del lienzo de 1280×800. */
   let backdrop: Backdrop | null = null;
@@ -823,8 +825,8 @@ export function createWorldView(
         return;
       }
       app = created;
-      // Sprint 58: el lienzo 2D de Pixi no lee páginas de bytes premultiplicados.
-      usePageBitmaps(created.renderer.name === "canvas");
+      // Sprints 58 y 59: el lienzo 2D no lee páginas de bytes; con WebGL se suben al llegar.
+      detachPages = attachPageRenderer(created.renderer);
       created.ticker.maxFPS = fpsCap;
       info = readRenderInfo(
         (created.renderer as { gl?: Parameters<typeof readRenderInfo>[0] }).gl,
@@ -1274,6 +1276,8 @@ export function createWorldView(
       backdrop = null;
       cameraNode.destroy({ children: true });
       // `removeView` quita el lienzo; las texturas son de la biblioteca y no se tocan.
+      detachPages?.();
+      detachPages = null;
       app?.destroy({ removeView: true }, { children: false, texture: false });
       app = null;
     },

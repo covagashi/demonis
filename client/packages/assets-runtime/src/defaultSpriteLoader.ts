@@ -106,8 +106,11 @@ export function createDefaultSpriteLoader(): SpriteLoader {
       return metaDecoder()(new Uint8Array(await response.arrayBuffer()));
     },
     async atlas(imageUrl, data, options) {
-      const image = await loadPageTexture(imageUrl);
-      // Antes de la primera subida a la GPU; sin mipmaps queda como lo dejó el cargador (falso).
+      const image = await loadPageTexture(imageUrl, {
+        mipmaps: options.mipmaps,
+      });
+      // Antes de la primera subida a la GPU (las páginas de `Assets`; las de bytes ya llegan con
+      // el ajuste y quizá subidas, sprint 59); sin mipmaps queda como lo dejó el cargador (falso).
       image.source.autoGenerateMipmaps = options.mipmaps;
       // meta.scale = "2": Spritesheet fija la resolución de la fuente y las texturas miden en px de Flash.
       const sheet = new Spritesheet(image, data as SpritesheetData);
