@@ -69,6 +69,11 @@ playwright --project=ui                       186 de 188; los dos, repetidos, en
 first-load.mjs --cpu 4 --gpu hardware         tablas de arriba
 ```
 
+- Causa del fallo de la T1 (comprobada después del cierre con una marca de depuración): el estado
+  diferido del taller sí llegaba a «abierto», pero más de 15 s tarde. Con el HUD entero montándose en
+  una transición, cada actualización síncrona la interrumpe y la vuelve a empezar, y React la deja
+  esperando. Los hosts del 56 difieren renders pequeños que acaban enseguida: `withDeferredSession` no
+  tiene un fallo latente.
 - `sprint48: secure craft` falló una vez en la suite y pasa 3 de 3 aislado y 8 de 8 con su fichero,
   con y sin la T2: inestable (con la T1 fallaba siempre).
 - `sprint43 register a real account`: el login del Docker respondía «Hay demasiados registros desde
