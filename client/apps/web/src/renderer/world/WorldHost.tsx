@@ -387,6 +387,7 @@ export function WorldHost({
   useQualityProbe(
     status.kind === "ready" && view !== null,
     !testHooks && animate,
+    software,
   );
 
   // Destino de `focusWorld()` tras un cambio de héroe (sprint 19, T6 y T7).
