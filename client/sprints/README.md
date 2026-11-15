@@ -35,6 +35,7 @@ citan `sprints/...` se refieren a esas versiones.
 | [58](sprint-58-subida-texturas.md) Subida de texturas al entrar al mundo | W12 | HECHO (15-nov; páginas como bytes desde workers, subida de 5 a 7 veces más rápida) |
 | [59](sprint-59-montaje-hud.md) Entrada al mundo sin tareas largas | W12 | HECHO (15-nov; páginas a la GPU al llegar; HUD diferido descartado) |
 | [60](sprint-60-sin-aceleracion.md) Equipos sin aceleración gráfica | W12 | HECHO (15-nov; nivel bajo al momento con WebGL por software) |
+| [61](sprint-61-memoria-workers.md) Memoria de los workers de páginas | W12 | HECHO (15-nov; grupo cerrado sin trabajo, unos 80 MB menos) |
 
 Orden: 35 y 36; después 37 a 42 en cualquier orden (el 40 no depende de nada y el 41 solo del
 35); el 46 (añadido el 5-nov) conviene antes de abrir; el 43 publica; el 44 y el 45 llegan tras abrir. Desde el 10-nov-2026 el

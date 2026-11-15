@@ -83,6 +83,12 @@ interface Pool {
 
 /** Workers del grupo: la entrada al mundo pide unas diez páginas a la vez. */
 const POOL_SIZE = 3;
+/**
+ * Sprint 61: sin trabajo durante este tiempo, el grupo se cierra y se vuelve a crear con la página
+ * siguiente. Abiertos, los tres workers retenían de 50 a 120 MB del proceso de la página (sus
+ * isolates y lo que dejan los picos de decodificación).
+ */
+const POOL_IDLE_MS = 3000;
 
 let bitmaps = false;
 /** `undefined` sin probar; `null` si no hay worker posible. */
@@ -153,7 +159,14 @@ function createPool(): Pool | null {
   }
   let next = 1;
   let turn = 0;
+  let closed = false;
+  let idle: ReturnType<typeof setTimeout> | undefined;
   const pending = new Map<number, Pending>();
+  const close = (): void => {
+    closed = true;
+    for (const worker of workers) worker.terminate();
+    if (pool === self) pool = undefined;
+  };
   const failAll = (message: string): void => {
     for (const task of pending.values()) task.reject(new Error(message));
     pending.clear();
@@ -172,16 +185,27 @@ function createPool(): Pool | null {
           data: new Uint8Array(reply.buffer),
         });
       }
+      if (pending.size === 0) idle = setTimeout(close, POOL_IDLE_MS);
     };
     // Si un worker no carga (CSP, red), se deja el grupo y lo pendiente vuelve a `Assets`.
     worker.onerror = () => {
+      clearTimeout(idle);
+      closed = true;
       pool = null;
       for (const w of workers) w.terminate();
       failAll("el worker de páginas no arrancó");
     };
   }
-  return {
+  const self: Pool = {
     decode(blob) {
+      // Cerrado entre `pagePool()` y aquí (el `fetch` va en medio): a un grupo nuevo.
+      if (closed) {
+        const fresh = pagePool();
+        return fresh === null
+          ? Promise.reject(new Error("sin worker de páginas"))
+          : fresh.decode(blob);
+      }
+      clearTimeout(idle);
       return new Promise((resolve, reject) => {
         const id = next++;
         pending.set(id, { resolve, reject });
@@ -190,6 +214,7 @@ function createPool(): Pool | null {
       });
     },
   };
+  return self;
 }
 
 function pagePool(): Pool | null {
