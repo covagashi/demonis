@@ -18,7 +18,10 @@ export interface EnterWorldOptions {
   character?: string | number;
   /** Plazo total en ms (30 000 por defecto). */
   timeoutMs?: number;
-  /** Si el login contesta `AlEd`, espera 2 s y reintenta una vez (por defecto sí). */
+  /**
+   * Si el login contesta `AlEd`, o el game cierra la conexión sin código nada más abrirla (la
+   * cuenta del test anterior aún no se ha soltado), espera 2 s y reintenta una vez (por defecto sí).
+   */
   retryOnAlreadyConnected?: boolean;
 }
 
@@ -170,7 +173,13 @@ export async function enterWorld(
       }
       case "closed": {
         const code = state.account?.lastError?.code;
-        if (code === "d" && retry && !retried) {
+        // Sprint 62: en una tanda seguida el game cierra a veces la conexión sin código nada más
+        // abrirla, porque la cuenta del fichero anterior aún no se ha soltado; mismo reintento.
+        const remoteClose =
+          code === undefined &&
+          state.link.role === "game" &&
+          state.link.detail === "remote";
+        if ((code === "d" || remoteClose) && retry && !retried) {
           retried = true;
           await sleep(bs, ALREADY_CONNECTED_RETRY_MS);
           startLogin();

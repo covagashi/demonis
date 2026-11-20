@@ -166,6 +166,26 @@ async function whispers(t: Team): Promise<void> {
   );
 }
 
+/**
+ * Un gremio previo de Dcuno (de otra pasada o creado a mano) hace que `CREATEGUILD` conteste «ya
+ * tiene un gremio». Se deshace por el protocolo antes del flujo; como la foto se hizo antes,
+ * `restoreWorld` lo devuelve al final con sus miembros (sprint 62).
+ */
+async function dissolveStaleGuild(t: Team): Promise<void> {
+  const { a, b } = t;
+  const name = a.state.social.guild?.name;
+  if (name === undefined) return;
+  if (b.state.social.guild?.name === name) {
+    must(b, { type: "kickFromGuild", name: "Dcdos" });
+    await b.waitForState((s) => s.social.guild === null, T);
+  }
+  must(a, { type: "kickFromGuild", name: "Dcuno" });
+  await a.waitForState((s) => s.social.guild === null, T);
+  console.log(
+    `sprint23: gremio previo «${name}» deshecho; la foto lo devuelve`,
+  );
+}
+
 async function guild(t: Team): Promise<void> {
   const { a, b } = t;
   await admin(a, "CREATEGUILD Dcuno", {
@@ -208,6 +228,7 @@ describe("sprint23", () => {
       await tp(t, t.a, HOME_MAP, -1);
       await tp(t, t.b, HOME_MAP, -1);
       await sleep(t.h, 500);
+      await dissolveStaleGuild(t);
       await party(t);
       console.log("sprint23: grupo ok");
       await friends(t);

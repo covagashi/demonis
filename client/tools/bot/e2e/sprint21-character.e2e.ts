@@ -187,9 +187,11 @@ describe("sprint21", () => {
     ]) {
       await admin(bs, cmd, { quietMs: 500 });
     }
+    // `LEVEL` solo sube (`CommandAdmin.kt`, `if (perso.getLevel() < count)`): Dcuno puede venir en
+    // 200 de otra pasada (sprint 28) y entonces el comando no cambia nada (sprint 62).
     await bs.waitForState(
       (s) =>
-        s.character?.level === 100 &&
+        (s.character?.level ?? 0) >= 100 &&
         (s.stats?.capital ?? 0) >= 20 &&
         (s.stats?.spellPoints ?? 0) >= 10,
       { timeoutMs: 8000 },
@@ -344,13 +346,13 @@ describe("sprint21", () => {
     console.log(
       `sprint21 character flow: ok; avisos=${JSON.stringify(warnings)}`,
     );
-  });
+  }, 180_000); // Sprint 62: el flujo entero (consola, anillo, hechizo, barra, oficio) pasa de los 60 s por defecto con el game lento.
 
   it("sprint21 equip ring round trip", async () => {
     const run = await open();
     const { bs } = run;
     await admin(bs, "LEVEL 100", { quietMs: 500 });
-    await bs.waitForState((s) => s.character?.level === 100, {
+    await bs.waitForState((s) => (s.character?.level ?? 0) >= 100, {
       timeoutMs: 8000,
     });
     const ring = await give(run, RING, 1);

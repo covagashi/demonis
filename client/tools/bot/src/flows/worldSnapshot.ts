@@ -70,6 +70,22 @@ async function sql(statement: string): Promise<string> {
 }
 
 /**
+ * Id de `players` de un personaje por su nombre (sprint 62). Los e2e que entran con el lanzador de
+ * Héroes lo pasan como `expectedCharacters`: `dctest1` tiene un segundo personaje que no se toca
+ * (`Tinstastaand`, `docs/backlog.md`, sprint 36) y sin el id la cuenta se queda en `charPick`.
+ */
+export async function playerIdByName(name: string): Promise<number> {
+  const out = await sql(
+    `SELECT id FROM players WHERE name='${name.replace(/'/g, "''")}' ORDER BY id LIMIT 1`,
+  );
+  const id = Number(out);
+  if (out === "" || !Number.isInteger(id)) {
+    throw new Error(`playerIdByName: no hay personaje «${name}» en players`);
+  }
+  return id;
+}
+
+/**
  * Objetos de la casa de subastas: el game genera ventas automáticas (`AutoHdvManager`) mientras
  * está encendido, con objetos nuevos que no son de la prueba y que `hdvs_items` y
  * `demonis_system_hdv_entries` referencian; no se cuentan ni se borran.
@@ -796,4 +812,56 @@ export async function withGameStopped(
   if (statements.length > 0) await sql(statements.join("\n"));
   await startGame(uptimeBefore);
   return before;
+}
+
+/**
+ * Sprint 62: deja sin dueño las casas de las cuentas de `names` y las pone en venta a su precio base
+ * (`houses.saleBase`). El servidor no vende una segunda casa a la misma cuenta
+ * (`HouseManager.alreadyHaveHouse`, `Im132`) y Dcuno conserva la 641 de las pruebas del sprint 49. Se
+ * aplica con el game parado, que carga las casas al arrancar; una foto hecha antes las devuelve a su
+ * dueño con `restoreWorld`. Devuelve los ids liberados (vacío si no había ninguna y no se tocó nada).
+ */
+export async function freeHouses(names: readonly string[]): Promise<number[]> {
+  const set = names.map((n) => `'${n.replace(/'/g, "''")}'`).join(",");
+  const owned = await sql(
+    `SELECT h.id FROM demonis_game.houses h WHERE h.owner_id IN (SELECT account FROM players WHERE name IN (${set})) ORDER BY h.id`,
+  );
+  const ids = owned
+    .split("\n")
+    .filter((l) => l !== "")
+    .map(Number);
+  if (ids.length === 0) return [];
+  await withGameStopped([
+    `UPDATE demonis_game.houses h JOIN houses s ON s.id=h.id SET h.owner_id=0, h.sale=CAST(s.saleBase AS SIGNED), h.guild_id=0, h.guild_rights=0, h.access=0, h.\`key\`='-' WHERE h.id IN (${ids.join(",")});`,
+  ]);
+  return ids;
+}
+
+/**
+ * Sprint 62: borra los combates de la liga de los dos últimos días entre los personajes de `names`
+ * (`pippop_league_fights`). La liga limita a 3 al día los combates de la misma pareja y a 5 las
+ * defensas de un fantasma (`docs/pvp-fantasma.md`), y `LeagueService.refreshDay` solo relee la tabla
+ * al arrancar o al cambiar de día: se aplica con el game parado. Devuelve las filas borradas (0 si no
+ * había y no se tocó nada).
+ */
+export async function clearLeagueFights(
+  names: readonly string[],
+): Promise<number> {
+  const set = names.map((n) => `'${n.replace(/'/g, "''")}'`).join(",");
+  const idList = (
+    await sql(
+      `SELECT IFNULL(GROUP_CONCAT(id),'0') FROM players WHERE name IN (${set})`,
+    )
+  ).trim();
+  const where = `attacker_id IN (${idList}) AND defender_id IN (${idList}) AND started_at >= DATE_SUB(UTC_TIMESTAMP(), INTERVAL 2 DAY)`;
+  const count = Number(
+    await sql(
+      `SELECT COUNT(*) FROM demonis_game.pippop_league_fights WHERE ${where}`,
+    ),
+  );
+  if (count === 0) return 0;
+  await withGameStopped([
+    `DELETE FROM demonis_game.pippop_league_fights WHERE ${where};`,
+  ]);
+  return count;
 }

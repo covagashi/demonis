@@ -32,6 +32,7 @@ import {
 } from "../scripts/sprint20-lib";
 import { admin } from "../src/flows/admin";
 import {
+  freeHouses,
   restoreWorld,
   snapshotWorld,
   type WorldSnapshot,
@@ -105,21 +106,23 @@ async function give(
   template: number,
   quantity: number,
 ): Promise<ItemInstance> {
-  const before = new Set(target.state.inventory.items.keys());
+  const before = new Map(
+    [...target.state.inventory.items.values()].map((i) => [i.guid, i.quantity]),
+  );
   const name = target.state.character?.name ?? "";
   await admin(t.a, `ITEM ${template} ${quantity} ${name}`, { quietMs: 300 });
-  await until(
-    target,
-    (s) =>
-      [...s.inventory.items.values()].some(
-        (i) => i.templateId === template && !before.has(i.guid),
-      ),
-    { timeoutMs: 5000 },
-  );
-  const item = [...target.state.inventory.items.values()].find(
-    (i) => i.templateId === template && !before.has(i.guid),
-  );
-  if (item === undefined) throw new Error(`ITEM ${template}: sin pila nueva`);
+  // Si el personaje ya lleva una pila de la plantilla (restos de otra pasada), el servidor la amplía
+  // (`OQ`) en lugar de crear otra (`OAKO`): vale cualquier pila que haya crecido en `quantity`.
+  const grown = (i: ItemInstance): boolean =>
+    i.templateId === template &&
+    i.quantity >= (before.get(i.guid) ?? 0) + quantity;
+  await until(target, (s) => [...s.inventory.items.values()].some(grown), {
+    timeoutMs: 5000,
+  });
+  const item = [...target.state.inventory.items.values()].find(grown);
+  if (item === undefined) {
+    throw new Error(`ITEM ${template}: sin pila nueva ni ampliada`);
+  }
   return item;
 }
 
@@ -240,8 +243,8 @@ async function craft(t: Team): Promise<void> {
   // En serie de 3.
   const flourLeft = a.state.inventory.items.get(flour.guid);
   const waterLeft = a.state.inventory.items.get(water.guid);
-  expect(flourLeft?.quantity).toBe(11);
-  expect(waterLeft?.quantity).toBe(11);
+  expect(flourLeft?.quantity).toBe(flour.quantity - 1);
+  expect(waterLeft?.quantity).toBe(water.quantity - 1);
   await until(a, (s) => s.world.craft?.ingredients.size === 0, T);
   must(a, { type: "addIngredient", guid: flour.guid, quantity: 1 });
   await until(a, (s) => s.world.craft?.ingredients.size === 1, T);
@@ -389,6 +392,13 @@ async function house(t: Team): Promise<void> {
 describe("sprint24", () => {
   it("sprint24 world systems", async () => {
     const snap: WorldSnapshot = await snapshotWorld(["Dcuno", "Dcdos"]);
+    // La compra de la casa 68 exige que la cuenta no tenga otra (`Im132`); la foto devuelve las suyas.
+    const freed = await freeHouses(["Dcuno"]);
+    if (freed.length > 0) {
+      console.log(
+        `sprint24: casas ${freed.join(", ")} de Dcuno liberadas; la foto las devuelve`,
+      );
+    }
     const t = await openTeam({ accounts: 2, heroes: false });
     const t0 = Date.now();
     try {

@@ -480,7 +480,7 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
 
 ## Sprint 23: serie e2e completa
 
-- `pnpm test:e2e` sin filtro (los 16 ficheros seguidos) deja 5 fallos que pasan sueltos (`sprint17-fight`, `sprint20-fight`, `sprint20-quest`, `sprint20-transfer`, `sprint22-exchange`): tras un `restoreWorld` la huella `objects` sigue distinta porque aparecen filas nuevas en `world.entity.objects` (posición -1) creadas por el game después de la foto. No es la parte social del sprint 23. Revisar qué crea esos objetos al arrancar o al entrar y si la huella debe ignorarlos.
+- RESUELTO (sprint 62, 20-nov-2026): los 26 ficheros seguidos pasan (60 de 60) tras los arreglos de la T5 del 62 (estado de la base, reintento de `enterWorld` al cierre sin código, margen de 10 ms en `sprint19` y plazo propio de `sprint21`). Nota antigua: `pnpm test:e2e` sin filtro (los 16 ficheros seguidos) deja 5 fallos que pasan sueltos (`sprint17-fight`, `sprint20-fight`, `sprint20-quest`, `sprint20-transfer`, `sprint22-exchange`): tras un `restoreWorld` la huella `objects` sigue distinta porque aparecen filas nuevas en `world.entity.objects` (posición -1) creadas por el game después de la foto. No es la parte social del sprint 23. Revisar qué crea esos objetos al arrancar o al entrar y si la huella debe ignorarlos.
 - El filtro del criterio de aceptación `pnpm test:e2e -- sprint23` no filtra (el `--` llega a vitest como separador); usar `pnpm test:e2e sprint23`.
 
 ## Sprint 23: mejoras opcionales de las revisiones
@@ -716,6 +716,17 @@ Huecos que encontró la auditoría del sprint 53 (T1) y que el mismo sprint cier
 
 Salen igual por TCP directo que por la pasarela (4-nov-2026), así que no son del transporte.
 
+RESUELTO (sprint 62, 20-nov-2026): los cuatro puntos eran estado de la base del Docker y se tratan en los
+propios e2e sin tocar los datos. `Tinstastaand` se queda: los equipos del lanzador de Héroes pasan el id de
+Dcuno como `expectedCharacters` (`primaryCharacter()` en `sprint20-support.ts`, `playerIdByName` en
+`worldSnapshot.ts`), que es lo que haría el cliente con el personaje guardado en el hueco. `LEVEL` del
+servidor solo sube (`CommandAdmin.kt`), así que `sprint21` espera nivel 100 o más (Dcuno llegó a 200 con
+el `LEVEL 200` del `sprint28`). `sprint23` deshace por el protocolo el gremio previo de Dcuno
+(«Jajajaja», de pruebas anteriores: sale en las capturas de los sprints 48 y 49) antes del flujo y la foto lo devuelve al final. `sprint24`
+fallaba de verdad en la casa, no en el zaapi: Dcuno conserva la 641 de las pruebas del sprint 49 y el
+servidor no vende una segunda (`Im132`); `freeHouses` la libera con el game parado y la foto la devuelve.
+Además `give` acepta que el servidor amplíe una pila existente (`OQ`) en vez de crear otra.
+
 - **Personaje de más en `dctest1`.** `Tinstastaand` (id 46, nivel 7, servidor 2) no es de ningún
   script de pruebas: con dos personajes, `enterWorld` da `characterNotFound` y Héroes se queda en
   `charPick`, y por eso fallan `sprint04` (2 tests), `sprint19` y los cuatro `sprint20`. Pasándolo
@@ -788,6 +799,8 @@ Salen igual por TCP directo que por la pasarela (4-nov-2026), así que no son de
   contra 1); si se quiere, sería otro sprint.
 
 ## Revisión de la interfaz (9-nov-2026)
+
+RESUELTO (sprint 62, 17-nov-2026): las pestañas de Héroes y «Ir al taller» se conectaron en los sprints 49 y 52, «Ir junto a» en el 51 (H50), la instantánea de `bot-enter.golden` se regeneró el 11-nov y todas las intenciones de la segunda pasada las lanza alguna pantalla (`kickFromFight` desde el menú de un compañero en la colocación, `selectors/actorMenu.ts`), salvo `prestigeRefresh` (`YPR|STATE`), que no hace falta: el servidor manda `ZPR|S` al entrar y al cambiar el prestigio y la ventana pide `YPR|OPEN` al abrirse.
 
 - Menú contextual del personaje propio: «Sentarse» y «Emotes…» no hacían nada. Arreglado: intención `useEmote` (`eU<id>`) con un gesto por entrada de `eL` y nombres de `lang/emotes`. «Ver ficha» de otro jugador quitado: el servidor no tiene paquete para ver la ficha ajena.
 - Panel Héroes: las pestañas «Características» y «Hechizos» siguen deshabilitadas con «Disponible en el sprint 21» (`packages/ui/src/heroes/HeroesPanel/HeroesPanel.tsx:98-102`). Hay que conectarlas a los paneles del héroe o quitarlas.

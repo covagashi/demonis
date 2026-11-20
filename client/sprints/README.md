@@ -28,7 +28,7 @@ citan `sprints/...` se refieren a esas versiones.
 | [51](sprint-51-hud-chat.md) HUD y chat | W11 | HECHO (10-nov) |
 | [52](sprint-52-mundo-contenido.md) Mundo y contenido | W11 | HECHO (11-nov) |
 | [53](sprint-53-cierre-paridad.md) Cierre de la paridad y puerta de lanzamiento | W11 | HECHO (11-nov, firmado) |
-| [54](sprint-54-hud-moderno.md) Interfaz limpia y moderna | W12 | PARCIAL (falta el bot contra el Docker, fps y Firefox/Safari) |
+| [54](sprint-54-hud-moderno.md) Interfaz limpia y moderna | W12 | PARCIAL (bot, fps y Firefox hechos en el 54, 56 y 57; falta Safari a mano en un Mac) |
 | [55](sprint-55-ui-movil.md) Interfaz para móvil | W12 | PARCIAL (13-nov; falta la pasada a mano en iPhone y Android; [55b](sprint-55b-continuacion.md) HECHO) |
 | [56](sprint-56-fps-combate.md) Fps del combate en el modo bajo | W12 | HECHO (14-nov; mundo a 58 fps con freno x4, x6 y en 2 núcleos; modo bajo con tope 60) |
 | [57](sprint-57-carga-navegadores.md) Visita en caliente, carga de sprites y Firefox y WebKit | W12 | HECHO (14-nov; metas de sprites en un worker, tres motores en verde) |
@@ -36,6 +36,7 @@ citan `sprints/...` se refieren a esas versiones.
 | [59](sprint-59-montaje-hud.md) Entrada al mundo sin tareas largas | W12 | HECHO (15-nov; páginas a la GPU al llegar; HUD diferido descartado) |
 | [60](sprint-60-sin-aceleracion.md) Equipos sin aceleración gráfica | W12 | HECHO (15-nov; nivel bajo al momento con WebGL por software) |
 | [61](sprint-61-memoria-workers.md) Memoria de los workers de páginas | W12 | HECHO (15-nov; grupo cerrado sin trabajo, unos 80 MB menos) |
+| [62](sprint-62-cierre-w12.md) Cierre de la fase W12 | W12 | HECHO (20-nov; limpieza, documentos, verificación completa y los 26 e2e del bot en verde seguidos) |
 
 Orden: 35 y 36; después 37 a 42 en cualquier orden (el 40 no depende de nada y el 41 solo del
 35); el 46 (añadido el 5-nov) conviene antes de abrir; el 43 publica; el 44 y el 45 llegan tras abrir. Desde el 10-nov-2026 el

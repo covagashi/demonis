@@ -3,6 +3,7 @@
 
 # Ruido de sistema y editores
 .DS_Store
+._*
 Thumbs.db
 *.swp
 .idea/

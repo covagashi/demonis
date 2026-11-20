@@ -43,6 +43,7 @@ import {
 import { admin } from "../src/flows/admin";
 import { defaultPassword } from "../src/flows/enterWorld";
 import { resetCharacter } from "../src/flows/resetCharacter";
+import { playerIdByName } from "../src/flows/worldSnapshot";
 import { type BotHarness, createBotHarness } from "../src/harness";
 import type { LogEntry } from "../src/recordingTransport";
 import { type BotSession, createBotSession } from "../src/session";
@@ -81,6 +82,15 @@ export interface HeroTeam {
 const secretOf = (account: string): string =>
   JSON.stringify({ v: 1, account, password: defaultPassword(account) });
 
+/**
+ * Personaje esperado de la principal (`connectTeam`): `dctest1` tiene dos personajes (el segundo,
+ * `Tinstastaand`, no se toca) y el lanzador deja la cuenta en `charPick` si no se le dice cuál.
+ */
+export async function primaryCharacter(): Promise<ReadonlyMap<string, string>> {
+  const id = await playerIdByName(CHARACTERS[0]);
+  return new Map([["primary-1", String(id)]]);
+}
+
 export function sleep(h: BotHarness | Clock, ms: number): Promise<void> {
   const clock = "clock" in h ? h.clock : h;
   return new Promise((resolve) => {
@@ -94,15 +104,15 @@ export function sleep(h: BotHarness | Clock, ms: number): Promise<void> {
  * equipo hasta 3 veces con 6 s de espera.
  */
 export async function openHeroTeam(): Promise<HeroTeam> {
+  const expected = await primaryCharacter();
   let lastError: unknown = null;
   for (let attempt = 1; attempt <= 3; attempt++) {
     const team = buildTeam();
     try {
-      await team.launcher.connectTeam([
-        "primary-1",
-        "secondary-2",
-        "secondary-3",
-      ]);
+      await team.launcher.connectTeam(
+        ["primary-1", "secondary-2", "secondary-3"],
+        expected,
+      );
       await waitConnected(team);
       return team;
     } catch (err) {

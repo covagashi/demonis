@@ -20,7 +20,7 @@
  */
 
 import { selectIsMyTurn } from "@dc/game-core";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import {
   closeTeam,
   entries,
@@ -31,6 +31,7 @@ import {
   waitLine,
 } from "../scripts/sprint20-lib";
 import { admin } from "../src/flows/admin";
+import { clearLeagueFights } from "../src/flows/worldSnapshot";
 import type { BotSession } from "../src/session";
 
 const LEVEL = 30;
@@ -99,6 +100,17 @@ async function playUntilEnd(bs: BotSession): Promise<void> {
 }
 
 describe("sprint44", () => {
+  // La liga no empareja más de 3 veces al día a la misma pareja: los combates de otras pasadas de hoy
+  // entre Dcdos y Dctres se borran antes (con reinicio del game si había alguno), sprint 62.
+  beforeAll(async () => {
+    const cleared = await clearLeagueFights(["Dcdos", "Dctres"]);
+    if (cleared > 0) {
+      console.log(
+        `sprint44: ${cleared} combates previos de Dcdos y Dctres borrados`,
+      );
+    }
+  }, 400_000);
+
   it(
     "sprint44 ghost fight when nobody else is queued",
     async () => {

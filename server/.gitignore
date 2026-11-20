@@ -41,3 +41,8 @@ game/runtime/
 
 # Cerrojo de instancia del game (sprint S08, GameInstanceLock)
 **/management-control/game-instance.lock
+
+# Resultados de Gladiatrool que el game escribe al aplicar un combate (GladiaOutcomes, sprint 62):
+# datos de ejecución, no fuente. Se conserva la carpeta vacía con su .gitkeep.
+game/gladiatrool/outcomes/**
+!game/gladiatrool/outcomes/.gitkeep
