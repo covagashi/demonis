@@ -37,6 +37,7 @@ citan `sprints/...` se refieren a esas versiones.
 | [60](sprint-60-sin-aceleracion.md) Equipos sin aceleración gráfica | W12 | HECHO (15-nov; nivel bajo al momento con WebGL por software) |
 | [61](sprint-61-memoria-workers.md) Memoria de los workers de páginas | W12 | HECHO (15-nov; grupo cerrado sin trabajo, unos 80 MB menos) |
 | [62](sprint-62-cierre-w12.md) Cierre de la fase W12 | W12 | HECHO (20-nov; limpieza, documentos, verificación completa y los 26 e2e del bot en verde seguidos) |
+| [63](sprint-63-fallos-prueba-usuario.md) Fallos de la primera prueba del usuario | W13 | PENDIENTE (21-nov; 15 fallos de interfaz y uno del servidor) |
 
 Orden: 35 y 36; después 37 a 42 en cualquier orden (el 40 no depende de nada y el 41 solo del
 35); el 46 (añadido el 5-nov) conviene antes de abrir; el 43 publica; el 44 y el 45 llegan tras abrir. Desde el 10-nov-2026 el

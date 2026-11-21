@@ -810,3 +810,36 @@ RESUELTO (sprint 62, 17-nov-2026): las pestañas de Héroes y «Ir al taller» s
 - Amigos: el botón «Ir junto a» sale siempre deshabilitado porque el servidor no lo permite (`panels.friends.joinUnavailable`); es H50. Quitarlo o implementarlo con `FJ`.
 - Gestos (9-nov-2026): la máscara de `eL` nunca lleva «Sentarse» porque `2 shl (1 - 2)` desborda a 0 en el servidor (`server/game/src/client/Player.kt:181-184`, igual en el Java). El cliente lo añade siempre (`state/worldEntry.ts`); probado contra el Docker: `eU1` devuelve `eUK` con el gesto 1.
 - RESUELTO (10-nov-2026: la nota va junto al título de la sección) (Sprint 49, 10-nov-2026) Opciones: en el pie, la nota «Los cambios se aplican al momento» queda partida en cinco líneas junto a «Cambiar de personaje» y «Desconectar» (captura `sprint30-options-general`). Cosmético; para el sprint 51.
+
+## Informes del usuario (21-nov-2026)
+
+Errores que el usuario va encontrando al probar el cliente web (primera tanda en el servidor de pruebas
+de oracle-1, ya retirado; se sigue probando en local). Pantalla de servidores
+(`apps/web/src/renderer/screens/ServerSelectScreen.tsx`):
+
+- **No se adapta al tamaño de la ventana.** Al estrechar la ventana del navegador la pantalla no se
+  redimensiona: el panel se corta por la derecha (el apodo, «Cuenta dctes…», la tarjeta «Tus personajes
+  aquí» y el botón «Jugar» quedan fuera).
+- **«Tus personajes aquí» con círculos vacíos.** Salen tantos círculos como personajes (hasta 5,
+  `styles.portraits`, líneas 282-290) pero sin nada dentro, y el texto dice «Los verás al entrar». El
+  usuario lo ve raro: o se enseñan las caras (el servidor no manda los personajes hasta elegir servidor)
+  o se quitan los círculos.
+- **Doble clic sobre el servidor no entra y la pista sobra.** La pista «Doble clic o Intro sobre un
+  servidor para entrar» (`servers.hint`, línea 327) se quita. El doble clic de la tarjeta
+  (`onDoubleClick`, línea 195) no hace nada: revisar por qué antes de decidir si se arregla o se quita.
+
+Segunda tanda, mismo día (creación de personaje, HUD, logros y servidor):
+
+- Creación: la descripción del hechizo sale dentro de la tarjeta de la clase y no como aviso flotante;
+  el personaje de la vista previa es demasiado grande; no se separan las clases en «Dofus» y «Demonis»;
+  con una clase de Demonis no salen sus 21 hechizos.
+- HUD: el retrato sale sin la cara del personaje; las etiquetas de tecla de los atajos se ven siempre;
+  la barra inferior tapa el borde del mapa y no deja caminar ni cambiar de mapa por abajo.
+- Hechizos: no se ve cómo subir de nivel un hechizo.
+- Mapa del mundo: no enseña la vista previa del mapa como el Flash.
+- Logros: la ventana sigue con la interfaz antigua y categorías y logros están en francés; «Recuperar
+  todo» de las recompensas no hace nada.
+- Servidor: mensajes automáticos en francés («(Message Auto) : Si vous avez des questions sur Demonis…»,
+  tabla `demonis_login.pubs`).
+
+Todo pasa al [sprint 63](../sprints/sprint-63-fallos-prueba-usuario.md).
