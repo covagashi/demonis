@@ -1,11 +1,16 @@
 // @vitest-environment jsdom
-import type { LangData } from "@dc/game-core";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { type LangData, withModernSpells } from "@dc/game-core";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from "@testing-library/react";
 import type { ReactElement } from "react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
-  ClassSpellSheet,
   ClassSpellsGrid,
   classSpellsOf,
   useClassSpells,
@@ -57,9 +62,56 @@ const LANG = {
   },
 } as unknown as LangData;
 
+/** Catálogo moderno con 22 hechizos para la clase 21 (como `demonis/modern/spells.json`). */
+const MODERN_IDS = Array.from({ length: 22 }, (_, i) => 21001 + i * 2);
+const MODERN_LANG = withModernSpells(LANG, {
+  schema: 1,
+  classes: { "21": { assetKey: "roublard", spells: MODERN_IDS } },
+  spells: Object.fromEntries(
+    MODERN_IDS.map((id, i) => [
+      String(id),
+      {
+        classId: 21,
+        order: i,
+        name: `Bomba ${i}`,
+        description: "Una bomba.",
+        icon: `demonis/modern/icons/roublard/b${i}.webp`,
+        ranks: [
+          {
+            rank: 1,
+            minLevel: 1,
+            ap: 3,
+            rangeMin: 1,
+            rangeMax: 4,
+            effects: [],
+          },
+        ],
+      },
+    ]),
+  ),
+});
+
 afterEach(cleanup);
 
-/** Rejilla y ficha con la elección compartida, como en `CharacterCreateScreen`. */
+beforeEach(() => {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+});
+afterEach(() => {
+  vi.useRealTimers();
+});
+
+/** Pasa el ratón por un icono y espera el retraso del aviso. */
+async function hover(name: string): Promise<void> {
+  const button = screen.getByRole("button", { name });
+  fireEvent.pointerEnter(button, { pointerType: "mouse" });
+  fireEvent.mouseEnter(button);
+  fireEvent.mouseMove(button);
+  await act(async () => {
+    vi.advanceTimersByTime(300);
+  });
+}
+
+/** Rejilla con la elección compartida, como en `CharacterCreateScreen`. */
 function ClassSpells({
   lang,
   classId,
@@ -72,7 +124,6 @@ function ClassSpells({
   return (
     <>
       <ClassSpellsGrid state={state} />
-      <ClassSpellSheet state={state} />
     </>
   );
 }
@@ -86,23 +137,36 @@ describe("ClassSpells (sprint 53, H77)", () => {
     expect(classSpellsOf(LANG, 3, "dca://assets/")).toEqual([]);
   });
 
-  it("shows the compact level 1 sheet of the chosen spell", () => {
+  it("modern classes take their spells from the Demonis catalog, not from lang.classes", () => {
+    const spells = classSpellsOf(MODERN_LANG, 21, "dca://assets/");
+    expect(spells).toHaveLength(22);
+    expect(spells[0]).toEqual({
+      id: 21001,
+      name: "Bomba 0",
+      file: "dca://assets/demonis/modern/icons/roublard/b0.webp",
+      atlasIconId: null,
+    });
+    // Una clase moderna que el catálogo no trae sigue sin hechizos.
+    expect(classSpellsOf(MODERN_LANG, 22, "")).toEqual([]);
+  });
+
+  it("shows the compact level 1 sheet of a spell as a floating tip, not in the page", async () => {
     render(<ClassSpells lang={LANG} classId={8} assetsBaseUrl="" />);
     expect(screen.getByText("Hechizos de la clase (2)")).toBeTruthy();
-    // El primero está elegido de entrada; sin selector de nivel.
-    expect(
-      screen
-        .getByRole("button", { name: "Presión" })
-        .getAttribute("aria-pressed"),
-    ).toBe("true");
+    // Sin pasar el ratón no hay ficha en la página.
+    expect(screen.queryByText("Daños de tierra.")).toBeNull();
+    await hover("Presión");
     expect(screen.getByText("Daños de tierra.")).toBeTruthy();
+    // Sale en el aviso flotante (un portal), no dentro de la rejilla.
+    expect(screen.getByTestId("create-spells").textContent).not.toContain(
+      "Daños de tierra.",
+    );
     // Coste y alcance del nivel 1; sin efectos ni selector de nivel en el resumen.
     expect(screen.getByText(/4 PA/)).toBeTruthy();
     expect(screen.queryByText("Daños: 9 a 11 (fuego)")).toBeNull();
     expect(screen.queryByRole("group", { name: /nivel/i })).toBeNull();
+    // Pulsar el icono lo deja elegido.
     fireEvent.click(screen.getByRole("button", { name: "Salto" }));
-    expect(screen.getByText("Un salto.")).toBeTruthy();
-    expect(screen.queryByText("Daños de tierra.")).toBeNull();
     expect(
       screen
         .getByRole("button", { name: "Salto" })
@@ -117,6 +181,10 @@ describe("ClassSpells (sprint 53, H77)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Salto" }));
     rerender(<ClassSpells lang={LANG} classId={9} assetsBaseUrl="" />);
     expect(screen.getByText("Hechizos de la clase (1)")).toBeTruthy();
-    expect(screen.getByText("Un salto.")).toBeTruthy();
+    expect(
+      screen
+        .getByRole("button", { name: "Salto" })
+        .getAttribute("aria-pressed"),
+    ).toBe("true");
   });
 });

@@ -50,6 +50,25 @@ describe("ServerSelectScreen", () => {
     expect(source.intents).toEqual([]);
   });
 
+  it("ServerSelectScreen: a double click on an online card enters it, once", async () => {
+    const source = fakeSource(servers);
+    await renderShell(source);
+    const pippop = screen.getByRole("radio", { name: /Pippop/ });
+    // El navegador manda click (detail 1), click (detail 2) y dblclick; el segundo clic puede perder
+    // el dblclick si la tarjeta se mueve bajo el puntero: se entra con el segundo clic.
+    fireEvent.click(pippop, { detail: 1 });
+    expect(source.intents).toEqual([]);
+    fireEvent.click(pippop, { detail: 2 });
+    expect(source.intents).toEqual([{ type: "selectServer", serverId: 2 }]);
+  });
+
+  it("ServerSelectScreen: no empty portraits and no double click hint", async () => {
+    await renderShell(fakeSource(servers));
+    expect(screen.queryByText(/Doble clic/)).toBeNull();
+    expect(document.querySelector("[data-part=portraits]")).toBeNull();
+    expect(screen.getByText(/Tienes 3 personajes en Pippop/)).toBeTruthy();
+  });
+
   it("ServerSelectScreen: Apoyar opens the Ko-fi page only when it is configured", async () => {
     await renderShell(fakeSource(servers));
     expect(
