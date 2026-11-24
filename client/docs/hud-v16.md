@@ -76,6 +76,12 @@ Se reutilizan `--c-ap` (PA), `--c-ok` (PM), `--c-hp-ring` y `--c-hp-ring-light` 
 
 Detalles:
 
+- **Teclas de atajo (sprint 63, T4).** Las teclas de las esquinas (columna, casillas 1 a 0 de la barra
+  y `N` del nombre del mapa) ya no se ven siempre: el aviso del botón o de la casilla dice la tecla
+  («Tecla I»), y las esquinas solo se pintan mientras se mantiene `Alt` (no es ningún atajo: el
+  registro no admite un modificador suelto) o con el ajuste `display.keyLabels` (Opciones, Pantalla,
+  apagado por defecto). Nunca en táctil. `useKeyHints` en `packages/ui/src/shortcuts/keyHints.ts`.
+
 - **Retrato (T2).** (12-nov, usuario: el aro es la experiencia, de lila a naranja y a dorado; sin medalla de experiencia ni PV debajo.) Cara `artworks/faces/<gfx>.webp` (como `CharacterPanels.tsx`) dentro de un anillo de
   vida naranja de 6 sobre fondo `--c-wood-900`, con borde blanco fino. Medallas: corazón rojo con la
   vida en % (arriba a la izquierda), experiencia en % (morada, arriba a la derecha), PA (azul) y PM

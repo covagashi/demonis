@@ -2,6 +2,7 @@ import { type MapInfo as MapInfoData, mapZoneTitle } from "@dc/game-core";
 import type { ReactElement } from "react";
 
 import { t } from "../../i18n";
+import { useKeyHints } from "../../shortcuts/keyHints";
 import styles from "./MapTitle.module.css";
 
 export interface MapTitleProps {
@@ -37,6 +38,8 @@ export function MapTitle({
   className,
 }: MapTitleProps): ReactElement {
   const showName = info !== null && showCoords;
+  // Sprint 63 (T4): la tecla, solo con `Alt` mantenida o el ajuste fijo; siempre en el `title`.
+  const showKeys = useKeyHints();
   return (
     <div
       className={[styles.root, className].filter(Boolean).join(" ")}
@@ -54,7 +57,7 @@ export function MapTitle({
         >
           <span className={styles.nameRow}>
             <b className={styles.name}>{mapZoneTitle(info)}</b>
-            <kbd className={styles.key}>{keyLabel}</kbd>
+            {showKeys && <kbd className={styles.key}>{keyLabel}</kbd>}
           </span>
           <span
             className={styles.coords}

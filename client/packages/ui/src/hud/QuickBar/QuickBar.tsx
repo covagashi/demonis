@@ -20,6 +20,7 @@ import { Tooltip } from "../../components/Tooltip";
 import { isTouchDevice, useDeviceMode } from "../../device";
 import { formatNumber } from "../../format";
 import { t } from "../../i18n";
+import { useKeyHints } from "../../shortcuts/keyHints";
 import { HudTip } from "../HudTip";
 import styles from "./QuickBar.module.css";
 
@@ -328,6 +329,9 @@ export function QuickBar({
   // Sprint 55 (T1): en el móvil, la barra compacta; sin ratón, sin teclas ni nombres al pasar por encima.
   const device = useDeviceMode();
   const touch = isTouchDevice(device);
+  // Sprint 63 (T4): la tecla de la casilla, solo con `Alt` mantenida o el ajuste fijo; el aviso de
+  // la casilla la dice siempre.
+  const showKeys = useKeyHints();
   const compact = banner && device === "phone";
   const fight = mode === "fight";
   const tab: QuickBarTab = fight ? "spells" : tabProp;
@@ -481,8 +485,9 @@ export function QuickBar({
   const renderSlot = (slot: QuickBarSlot, index: number): ReactElement => {
     const { position, content } = slot;
     const hotkey = banner && !touch ? (slotKeys?.[index] ?? null) : null;
+    const keyLine = hotkey === null ? null : t("hud.menu.key", { key: hotkey });
     const hotkeyBadge =
-      hotkey === null ? null : (
+      hotkey === null || !showKeys ? null : (
         <span className={styles.hotkey} data-part="hotkey" aria-hidden="true">
           {hotkey}
         </span>
@@ -559,15 +564,21 @@ export function QuickBar({
             <HudTip
               title={name}
               detail={
-                reason === null ? (
-                  t("hud.quickBar.spell", { name, level: content.level })
-                ) : (
-                  <>
-                    {t("hud.quickBar.spell", { name, level: content.level })}
-                    <br />
-                    {reason}
-                  </>
-                )
+                <>
+                  {t("hud.quickBar.spell", { name, level: content.level })}
+                  {reason !== null && (
+                    <>
+                      <br />
+                      {reason}
+                    </>
+                  )}
+                  {keyLine !== null && (
+                    <>
+                      <br />
+                      {keyLine}
+                    </>
+                  )}
+                </>
               }
             />
           }
@@ -638,6 +649,18 @@ export function QuickBar({
       blocked && quickSetBlock !== null
         ? t(`inventory.quickSets.blocked.${quickSetBlock}`)
         : null;
+    const itemDetail =
+      blockedReason === null ? (
+        keyLine
+      ) : keyLine === null ? (
+        blockedReason
+      ) : (
+        <>
+          {blockedReason}
+          <br />
+          {keyLine}
+        </>
+      );
     return (
       <Tooltip
         key={position}
@@ -645,7 +668,7 @@ export function QuickBar({
         content={
           <HudTip
             title={name}
-            {...(blockedReason === null ? {} : { detail: blockedReason })}
+            {...(itemDetail === null ? {} : { detail: itemDetail })}
           />
         }
       >
