@@ -1237,6 +1237,12 @@ export {
   reduceAchievements,
   togglePinned,
 } from "./state/achievements";
+export {
+  type AchievementLocalizer,
+  type AchievementTexts,
+  createAchievementLocalizer,
+  parseAchievementTexts,
+} from "./state/achievementTexts";
 export { BANK_CRAFT_MAX_COUNT } from "./state/bankCraft";
 export type {
   CraftResult,

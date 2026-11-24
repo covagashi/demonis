@@ -3,6 +3,7 @@ import { pathToFileURL } from "node:url";
 
 import { stageCensus } from "./census/census";
 import { type PipelinePaths, resolvePaths } from "./config";
+import { stageDemonisAchievementTexts } from "./data/achievements-i18n";
 import { stageDemonisBestiary } from "./data/demonis-bestiary";
 import { stageDemonisGladiatrool } from "./data/demonis-gladiatrool";
 import { stageDemonisModernSpells } from "./data/demonis-modern-spells";
@@ -86,11 +87,14 @@ async function stageData(
   const maps = await stageDataMaps(paths, opts);
   // después de data-lang: lee `lang/es/items.json` para repartir los objetos por pestaña
   const bestiary = await stageDemonisBestiary(paths);
+  // Sprint 63 (T8): textos de los logros en español; lee `lang/` para los nombres.
+  const achievements = await stageDemonisAchievementTexts(paths);
   const errores =
     lang.errors.length +
     demonis.errors.length +
     maps.errors.length +
-    bestiary.errors.length;
+    bestiary.errors.length +
+    achievements.errors.length;
   const langs = Object.entries(lang.counts)
     .map(([l, n]) => `${l}=${n}`)
     .join(" ");
@@ -175,6 +179,8 @@ const STAGES: Record<string, Stage> = {
   "data-demonis": async (paths, opts) =>
     (await stageDataDemonis(paths, opts)).code,
   "demonis-bestiary": async (paths) => (await stageDemonisBestiary(paths)).code,
+  "demonis-achievements-texts": async (paths) =>
+    (await stageDemonisAchievementTexts(paths)).code,
   "demonis-achievements": async (paths) =>
     (await stageDemonisAchievements(paths)).code,
   "demonis-gladiatrool": async (paths) =>

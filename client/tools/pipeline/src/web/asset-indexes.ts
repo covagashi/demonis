@@ -50,13 +50,16 @@ export function buildTilesIndex(
   };
 }
 
-/** Iconos de `demonis/achievements/` (rutas relativas a `demonis/`, ordenadas). */
+/**
+ * Iconos de `demonis/achievements/` (rutas relativas a `demonis/`, ordenadas). Sin los JSON de la
+ * carpeta: el propio índice y los textos de la etapa `demonis-achievements-texts` (sprint 63).
+ */
 export function achievementIcons(root: string): string[] {
   const dir = path.join(root, "demonis", "achievements");
   if (!fs.existsSync(dir)) return [];
   return [...walk(dir)]
     .map((file) => `achievements/${toRel(file, dir)}`)
-    .filter((rel) => rel !== "achievements/index.json")
+    .filter((rel) => !rel.endsWith(".json"))
     .sort();
 }
 
