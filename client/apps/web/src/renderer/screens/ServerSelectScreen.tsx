@@ -191,8 +191,12 @@ export function ServerSelectScreen(): ReactElement {
               data-server-id={card.id}
               data-lock={card.lock ?? undefined}
               className={styles.card}
-              onClick={() => setSelected(card.id)}
-              onDoubleClick={() => enter(card)}
+              onClick={(event) => {
+                setSelected(card.id);
+                // Segundo clic seguido (`detail` 2): no se espera al `dblclick`, que el navegador no
+                // manda si la tarjeta se mueve bajo el puntero entre los dos clics.
+                if (event.detail === 2) enter(card);
+              }}
             >
               <div className={styles.art}>
                 <ServerArt
@@ -280,15 +284,6 @@ export function ServerSelectScreen(): ReactElement {
           {current !== null &&
             (current.characters > 0 ? (
               <div className={styles.mine}>
-                <div className={styles.portraits} aria-hidden="true">
-                  {Array.from(
-                    { length: Math.min(5, current.characters) },
-                    (_, i) => (
-                      // biome-ignore lint/suspicious/noArrayIndexKey: huecos sin identidad
-                      <i key={i} />
-                    ),
-                  )}
-                </div>
                 <p className={styles.none}>
                   {t("servers.mineCount", {
                     count: current.characters,
@@ -324,7 +319,6 @@ export function ServerSelectScreen(): ReactElement {
           </Button>
         )}
         <div className={shared.hint}>
-          {t("servers.hint")}
           {services.web.support !== null && (
             <small className={styles.supportNote} data-part="support-note">
               {t("servers.supportHint")}

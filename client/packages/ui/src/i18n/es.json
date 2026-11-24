@@ -118,7 +118,6 @@
   "servers.why.starting": "El servidor está arrancando: espera un momento.",
   "servers.why.full": "Servidor completo: prueba más tarde.",
   "servers.disconnect": "Desconectar",
-  "servers.hint": "Doble clic o Intro sobre un servidor para entrar",
   "servers.play": "Jugar",
   "servers.loading": "Cargando la lista de servidores…",
   "servers.error.r": "Ese servidor no existe.",

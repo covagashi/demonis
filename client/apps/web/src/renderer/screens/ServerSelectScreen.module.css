@@ -299,19 +299,6 @@
   gap: var(--space-2);
 }
 
-.portraits {
-  display: flex;
-  gap: calc(6 * var(--u));
-}
-
-.portraits i {
-  width: calc(30 * var(--u));
-  height: calc(30 * var(--u));
-  border: var(--bw-2) solid var(--c-wood-500);
-  border-radius: 50%;
-  background: var(--c-parch-300);
-}
-
 .none {
   font-size: var(--fs-s);
   line-height: 1.5;
