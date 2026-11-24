@@ -392,3 +392,25 @@
     animation: none;
   }
 }
+
+/*
+ * Sprint 63 (T5): la barra del PC no tapa el mapa. Como la capa del HUD flotante, el fondo de la
+ * barra, la fila de casillas, el hueco del medio y las casillas vacías dejan pasar el clic al mundo
+ * (la última fila de celdas y el sol del borde de abajo); las casillas llenas, el arma, las pestañas
+ * y las páginas lo reciben. Mientras se arrastra algo (`data-dragging`), las casillas vacías vuelven
+ * a ser destino.
+ */
+.bar[data-passthrough],
+.bar[data-passthrough] .slots,
+.bar[data-passthrough] .spacer,
+.bar[data-passthrough] .hidden,
+.bar[data-passthrough] .controlled,
+.bar[data-passthrough]:not([data-dragging]) .slot[data-empty] {
+  pointer-events: none;
+}
+
+.bar[data-passthrough] > *:not(.slots, .spacer, .controlled),
+.bar[data-passthrough] .slot:not([data-empty]),
+.bar[data-passthrough][data-dragging] .slot[data-empty] {
+  pointer-events: auto;
+}

@@ -192,6 +192,8 @@ describe("OptionsWindow", () => {
       "spellWheel",
       // Sprint 54 (T5): avisos contextuales.
       "contextHints",
+      // Sprint 63 (T4): teclas de atajo siempre a la vista.
+      "keyLabels",
       "movableBarSize",
     ]);
     fireEvent.click(screen.getByRole("tab", { name: "Combate" }));

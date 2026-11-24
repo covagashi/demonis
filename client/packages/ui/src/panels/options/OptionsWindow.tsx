@@ -302,6 +302,7 @@ function graphicsRows(fullscreen: OptionsFullscreen | undefined): RowDef[] {
         ["movableBar", "options.row.display.movableBar"],
         ["spellWheel", "options.row.display.spellWheel"],
         ["contextHints", "options.row.display.contextHints"],
+        ["keyLabels", "options.row.display.keyLabels"],
       ] as const
     ).map(
       ([key, label]): RowDef => ({

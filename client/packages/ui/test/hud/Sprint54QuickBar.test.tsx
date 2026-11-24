@@ -10,8 +10,12 @@ import {
   type SpellWheelEntry,
   spellWheelEntries,
 } from "../../src/hud/SpellWheel";
+import { setSetting } from "../../src/settings/useSettings";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  setSetting("display.keyLabels", false);
+});
 
 const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"];
 
@@ -58,6 +62,8 @@ describe("QuickBar de una fila (sprint 54, T3)", () => {
   });
 
   it("QuickBar row: access keys only on the first 10 slots", () => {
+    // Sprint 63 (T4): las teclas se pintan con el ajuste fijo (o con `Alt` mantenida).
+    setSetting("display.keyLabels", true);
     const { container } = bar();
     const keys = Array.from(
       container.querySelectorAll<HTMLElement>('[data-part="hotkey"]'),

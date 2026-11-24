@@ -51,6 +51,11 @@ export interface DisplaySettings {
   /** Aviso con el nombre y las acciones sobre lo que señala el ratón (sprint 54, T5). */
   contextHints: boolean;
   /**
+   * Teclas de atajo siempre a la vista en la columna, la barra y el nombre del mapa (sprint 63, T4).
+   * Apagado: solo en el aviso al pasar el ratón o mientras se mantiene `Alt`; nunca en táctil.
+   */
+  keyLabels: boolean;
+  /**
    * Disposición (sprint 55, T1): `"auto"` la detecta por el puntero y el tamaño de la pantalla; el
    * resto la fuerza. Sin control en Opciones por ahora (lo lleva la T6); también `?device=`.
    */
@@ -139,6 +144,7 @@ export const DEFAULT_SETTINGS: SettingsV1 = Object.freeze({
     chatFolded: true,
     minimapOpen: false,
     contextHints: true,
+    keyLabels: false,
     device: "auto",
   }),
   combat: Object.freeze({
@@ -236,6 +242,7 @@ export const SCALAR_CHECKS: Readonly<
     chatFolded: bool,
     minimapOpen: bool,
     contextHints: bool,
+    keyLabels: bool,
     device: oneOf("auto", "desktop", "tablet", "phone"),
   },
   combat: {

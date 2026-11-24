@@ -2290,6 +2290,7 @@
   "options.row.display.spellWheel": "Roue des sorts (avec son raccourci)",
   "options.row.display.contextHints": "Infobulles sur ce que pointe la souris",
   "options.row.display.fullscreen": "Plein écran",
+  "options.row.display.keyLabels": "Raccourcis clavier toujours visibles (sinon, maintenir Alt)",
   "options.row.combat.fightAnimations": "Animations de combat",
   "options.row.combat.creaturesMode": "Passer en mode créatures à partir de N combattants (0 = jamais)",
   "options.row.combat.hideFightResult": "Masquer la fenêtre de fin de combat",

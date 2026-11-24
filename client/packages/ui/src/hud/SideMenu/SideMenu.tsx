@@ -3,6 +3,7 @@ import type { ReactElement } from "react";
 import { Tooltip } from "../../components/Tooltip";
 import { isTouchDevice, useDeviceMode } from "../../device";
 import { t } from "../../i18n";
+import { useKeyHints } from "../../shortcuts/keyHints";
 import { HudTip } from "../HudTip";
 import { PlusMenu, type PlusMenuProps, type PlusQuickEntry } from "../PlusMenu";
 import { HudIcon, type HudIconName, RoundButton } from "../RoundButton";
@@ -110,6 +111,9 @@ export function SideMenu({
 }: SideMenuProps): ReactElement {
   // Sprint 55 (T1): sin ratón no hay «pasar por encima»; los nombres no salen al tocar.
   const touch = isTouchDevice(useDeviceMode());
+  // Sprint 63 (T4): la tecla de la esquina, solo con `Alt` mantenida o el ajuste fijo; el aviso del
+  // botón la dice siempre.
+  const showKeys = useKeyHints();
   const quick: PlusQuickEntry[] = [];
   for (const id of QUICK) {
     if (id === "mount") {
@@ -176,7 +180,7 @@ export function SideMenu({
               aria-label={name}
               aria-keyshortcuts={panel.key}
               aria-disabled={!available || undefined}
-              keyLabel={panel.key}
+              {...(showKeys ? { keyLabel: panel.key } : {})}
               data-panel={id}
               onClick={() => {
                 if (available) onOpenPanel(id);
@@ -201,7 +205,7 @@ export function SideMenu({
           <RoundButton
             aria-label={t("hud.menu.chat")}
             aria-keyshortcuts="Enter"
-            keyLabel={CHAT_KEY}
+            {...(showKeys ? { keyLabel: CHAT_KEY } : {})}
             count={chat.unread > 0 ? chat.unread : null}
             data-panel="chat"
             onClick={chat.onOpen}

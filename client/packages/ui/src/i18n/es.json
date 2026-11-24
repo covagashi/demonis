@@ -2382,6 +2382,7 @@
   "options.row.display.spellWheel": "Rueda de hechizos (con su tecla de atajo)",
   "options.row.display.contextHints": "Avisos sobre lo que señala el ratón",
   "options.row.display.fullscreen": "Pantalla completa",
+  "options.row.display.keyLabels": "Teclas de atajo siempre a la vista (si no, mantén Alt)",
   "options.row.combat.fightAnimations": "Animaciones de combate",
   "options.row.combat.creaturesMode": "Pasar a modo criaturas a partir de N luchadores (0 = nunca)",
   "options.row.combat.hideFightResult": "Ocultar la ventana de fin de combate",

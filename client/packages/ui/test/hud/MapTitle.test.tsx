@@ -2,8 +2,12 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { MapTitle } from "../../src/hud/MapTitle";
+import { setSetting } from "../../src/settings/useSettings";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  setSetting("display.keyLabels", false);
+});
 
 const info = { areaName: "Astrub", subareaName: "Ciudad", x: 4, y: -19 };
 
@@ -15,7 +19,11 @@ describe("MapTitle", () => {
     expect(screen.getByText("4, -19").getAttribute("title")).toBe(
       "Coordenadas: 4, -19",
     );
-    expect(screen.getByText("N")).toBeTruthy();
+    // Sprint 63 (T4): la tecla no se pinta sin `Alt` ni el ajuste; el `title` la dice.
+    expect(screen.queryByText("N")).toBeNull();
+    expect(screen.getByRole("button").getAttribute("title")).toBe(
+      "Minimapa (N)",
+    );
     expect(screen.queryByRole("status")).toBeNull();
   });
 
@@ -40,6 +48,7 @@ describe("MapTitle", () => {
   });
 
   it("MapTitle: the key label follows the shortcut", () => {
+    setSetting("display.keyLabels", true);
     render(<MapTitle sessionId="s1" info={info} keyLabel="Mayús+N" />);
     expect(screen.getByText("Mayús+N")).toBeTruthy();
   });

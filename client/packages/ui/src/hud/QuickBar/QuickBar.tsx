@@ -20,6 +20,7 @@ import { Tooltip } from "../../components/Tooltip";
 import { isTouchDevice, useDeviceMode } from "../../device";
 import { formatNumber } from "../../format";
 import { t } from "../../i18n";
+import { useKeyHints } from "../../shortcuts/keyHints";
 import { HudTip } from "../HudTip";
 import styles from "./QuickBar.module.css";
 
@@ -328,6 +329,9 @@ export function QuickBar({
   // Sprint 55 (T1): en el móvil, la barra compacta; sin ratón, sin teclas ni nombres al pasar por encima.
   const device = useDeviceMode();
   const touch = isTouchDevice(device);
+  // Sprint 63 (T4): la tecla de la casilla, solo con `Alt` mantenida o el ajuste fijo; el aviso de
+  // la casilla la dice siempre.
+  const showKeys = useKeyHints();
   const compact = banner && device === "phone";
   const fight = mode === "fight";
   const tab: QuickBarTab = fight ? "spells" : tabProp;
@@ -343,6 +347,28 @@ export function QuickBar({
       onTabChange("spells");
     }
   }, [touch, fight, pick]);
+  // Sprint 63 (T5): la barra de abajo deja pasar los clics al mundo por su franja vacía y por las
+  // casillas vacías (`data-passthrough`, como el resto del HUD flotante), salvo mientras se arrastra
+  // algo, que las casillas vacías son destino. Solo en el PC: en táctil se elige y se suelta
+  // tocando la casilla y la fila del móvil se desliza.
+  const passthrough = banner && !touch;
+  const [dragging, setDragging] = useState(false);
+  useEffect(() => {
+    if (!passthrough) return;
+    const start = (): void => setDragging(true);
+    const stop = (): void => setDragging(false);
+    document.addEventListener("dragstart", start, true);
+    document.addEventListener("dragend", stop, true);
+    document.addEventListener("drop", stop, true);
+    window.addEventListener("blur", stop);
+    return () => {
+      document.removeEventListener("dragstart", start, true);
+      document.removeEventListener("dragend", stop, true);
+      document.removeEventListener("drop", stop, true);
+      window.removeEventListener("blur", stop);
+      setDragging(false);
+    };
+  }, [passthrough]);
   const barRef = useRef<HTMLDivElement>(null);
   // Huecos a la espera de confirmación: clave `<pestaña>:<posición>` y firma del contenido al soltar.
   const [pending, setPending] = useState<ReadonlyMap<string, string>>(
@@ -481,8 +507,9 @@ export function QuickBar({
   const renderSlot = (slot: QuickBarSlot, index: number): ReactElement => {
     const { position, content } = slot;
     const hotkey = banner && !touch ? (slotKeys?.[index] ?? null) : null;
+    const keyLine = hotkey === null ? null : t("hud.menu.key", { key: hotkey });
     const hotkeyBadge =
-      hotkey === null ? null : (
+      hotkey === null || !showKeys ? null : (
         <span className={styles.hotkey} data-part="hotkey" aria-hidden="true">
           {hotkey}
         </span>
@@ -559,15 +586,21 @@ export function QuickBar({
             <HudTip
               title={name}
               detail={
-                reason === null ? (
-                  t("hud.quickBar.spell", { name, level: content.level })
-                ) : (
-                  <>
-                    {t("hud.quickBar.spell", { name, level: content.level })}
-                    <br />
-                    {reason}
-                  </>
-                )
+                <>
+                  {t("hud.quickBar.spell", { name, level: content.level })}
+                  {reason !== null && (
+                    <>
+                      <br />
+                      {reason}
+                    </>
+                  )}
+                  {keyLine !== null && (
+                    <>
+                      <br />
+                      {keyLine}
+                    </>
+                  )}
+                </>
               }
             />
           }
@@ -638,6 +671,18 @@ export function QuickBar({
       blocked && quickSetBlock !== null
         ? t(`inventory.quickSets.blocked.${quickSetBlock}`)
         : null;
+    const itemDetail =
+      blockedReason === null ? (
+        keyLine
+      ) : keyLine === null ? (
+        blockedReason
+      ) : (
+        <>
+          {blockedReason}
+          <br />
+          {keyLine}
+        </>
+      );
     return (
       <Tooltip
         key={position}
@@ -645,7 +690,7 @@ export function QuickBar({
         content={
           <HudTip
             title={name}
-            {...(blockedReason === null ? {} : { detail: blockedReason })}
+            {...(itemDetail === null ? {} : { detail: itemDetail })}
           />
         }
       >
@@ -749,6 +794,8 @@ export function QuickBar({
       data-mode={mode}
       data-layout={layout}
       data-compact={compact || undefined}
+      data-passthrough={passthrough || undefined}
+      data-dragging={(passthrough && dragging) || undefined}
       aria-label={t(banner ? "hud.quickBar" : "hud.movableBar")}
       style={
         banner
