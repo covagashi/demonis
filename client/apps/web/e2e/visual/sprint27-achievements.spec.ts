@@ -256,3 +256,46 @@ test("sprint63: achievements without French", async () => {
     await closeApp(launched);
   }
 });
+
+test("sprint63: achievement unlock notice and Spanish search", async () => {
+  test.setTimeout(120_000);
+  let launched: Launched | undefined;
+  try {
+    const unlock =
+      "cs<font color='#009900'><b>Logro desbloqueado :</b> Chasseur de Bouftou Royal \u2014 10 puntos. Abre .succes para la recompensa.</font>";
+    launched = await open(derive(4339, { extra: [unlock] }));
+    const { page } = launched;
+    const feed = page.locator('[data-hud="chat-feed"]');
+    await expect(feed).toContainText(
+      "Logro desbloqueado: Cazador de Jalató Real (10 puntos).",
+    );
+    expect(await feed.innerText()).not.toMatch(/Chasseur|Bouftou|\.succes/u);
+
+    await page.evaluate(() => {
+      const w = window as unknown as { __sent: string[] };
+      w.__sent = [];
+      const net = window.dc.net;
+      const orig = net.send.bind(net);
+      net.send = (sessionId: string, line: string) => {
+        w.__sent.push(line);
+        return orig(sessionId, line);
+      };
+    });
+    const win = await openWindow(page);
+    await expect(win.getByTestId("ach-row")).toHaveCount(7);
+    const search = win.locator("[data-ach-search]");
+    await search.fill("Jalató");
+    await win.getByRole("button", { name: "OK" }).click();
+    await expect
+      .poll(async () =>
+        page.evaluate(() => (window as unknown as { __sent: string[] }).__sent),
+      )
+      .toEqual(
+        expect.arrayContaining([
+          expect.stringMatching(/^BM\*|\.succes 0 1 0 bouf\|/u),
+        ]),
+      );
+  } finally {
+    await closeApp(launched);
+  }
+});

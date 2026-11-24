@@ -124,6 +124,13 @@ describe("demonis-achievements-texts (sprint 63, T8)", () => {
       "Découverte : La Bourgade": "Descubrimiento: La Aldea",
       "Visiter La Bourgade": "Visitar La Aldea",
     });
+    expect(out.terms).toMatchObject({
+      "Jalató Real": "Bouftou Royal",
+      Leñador: "Bûcheron",
+      "La Aldea": "La Bourgade",
+      "Patio del Jalató Real": "Cour du Bouftou Royal",
+      Oficios: "Métiers",
+    });
   });
 
   it("reports what it cannot translate instead of guessing", () => {
