@@ -124,7 +124,12 @@ test("sprint52: world map places and GM tools", async () => {
     const canvas = page.getByTestId("worldmap-canvas");
     await expect(canvas).toBeVisible({ timeout: 20000 });
     await expect(page.getByTestId("worldmap-places")).toContainText("Talleres");
-    // Zaap de Astrub (4, -19): el nombre sale al pasar el ratón.
+    // Zaap de Astrub (4, -19): el nombre sale al pasar el ratón. Sprint 63 (T7): a zoom 50 con
+    // casillas de 40 × 23 queda fuera de la vista desde Incarnam; se centra antes con «Ver».
+    await page.getByLabel("Coordenada x", { exact: true }).fill("4");
+    await page.getByLabel("Coordenada y", { exact: true }).fill("-19");
+    await page.getByRole("button", { name: "Ver", exact: true }).click();
+    await expect(canvas).toHaveAttribute("data-center", "4,-19");
     const box = await canvas.boundingBox();
     const [cx, cy] = ((await canvas.getAttribute("data-center")) ?? "0,0")
       .split(",")
@@ -132,10 +137,13 @@ test("sprint52: world map places and GM tools", async () => {
     const zoom = Number(await canvas.getAttribute("data-zoom"));
     if (box === null || cx === undefined || cy === undefined)
       throw new Error("sin lienzo");
-    const z = 14 * zoom * (box.width / 776);
+    // Sprint 63 (T7): casillas de 40 × 23 a zoom 100, como el Flash.
+    const k = zoom * (box.width / 776);
+    const w = Number(await canvas.getAttribute("data-cell-w")) * k;
+    const h = Number(await canvas.getAttribute("data-cell-h")) * k;
     await page.mouse.move(
-      box.x + box.width / 2 + (4 - cx) * z,
-      box.y + box.height / 2 + (-19 - cy) * z,
+      box.x + box.width / 2 + (4 - cx) * w,
+      box.y + box.height / 2 + (-19 - cy) * h,
     );
     await expect(page.getByTestId("worldmap-hint").first()).toBeVisible();
     await still(page);

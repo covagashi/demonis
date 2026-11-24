@@ -9,6 +9,10 @@
  * Sprint 52 (H63): capa de lugares del lang `hints` con una casilla por categoría
  * (`MapExplorer.as:165-230,330-394`), sus nombres al pasar el ratón, y dentro de una mazmorra el
  * botón «Plano de la mazmorra» (`_btnDungeon`, `MapExplorer.as:395-492,576-590`).
+ * Sprint 63 (T7): el continente se pinta con la imagen pequeña de cada mapa (40 × 23 a zoom 100,
+ * `clips/maps/0.swf`, etapa `worldmap-tiles`) en vez del esquema por zonas, y al pasar el ratón
+ * sale encima de la casilla el aviso «x, y» del Flash (`MapNavigator.refreshMapTooltip`,
+ * `MapNavigator.as:610-641`), con el nombre del lugar si lo hay. El zoom va de 10 a 100 %.
  */
 
 import {
@@ -33,10 +37,10 @@ import { t } from "../../i18n";
 import { useUiScale } from "../../scale";
 import {
   type Camera,
-  CELL,
   cellFromPoint,
   centerOn,
   clampZoom,
+  DEFAULT_ZOOM,
   drawDungeonPlan,
   drawWorldMap,
   dungeonRoomAt,
@@ -44,11 +48,17 @@ import {
   HINT_COLORS,
   hintsAt,
   type Layers,
+  MAP_H,
+  MAP_W,
+  showsOverview,
   VIEW_HEIGHT,
   VIEW_WIDTH,
+  visibleTiles,
+  type WorldMapTiles,
   ZOOM_STEP,
   zoomAt,
 } from "./draw";
+import { TileCache, type WorldMapTileIndex } from "./tiles";
 import styles from "./WorldMapWindow.module.css";
 
 export interface WorldMapWindowProps {
@@ -65,6 +75,11 @@ export interface WorldMapWindowProps {
   /** URL del icono de un lugar (`icons/hints/<gfx>.svg`); sin ella los lugares van como puntos. */
   hintIconUrl?: (gfx: number) => string;
   /**
+   * Carpeta de las imágenes del continente (`<assets>/worldmap/0/`, con `index.json`). Sin ella, o
+   * mientras no llegan, se pinta el esquema por zonas.
+   */
+  tilesBaseUrl?: string;
+  /**
    * Teletransporte de MJ (`BaM`, sprint 52): solo para una cuenta de MJ. Con ella, Ctrl + doble clic
    * en una casilla la llama en vez de marcarla (`MapExplorer.as:736-745`).
    */
@@ -78,7 +93,11 @@ export interface WorldMapWindowProps {
  */
 const hiddenHintCategories = new Set<number>();
 
-const DEFAULT_ZOOM = 0.75;
+/**
+ * Imágenes de mapa guardadas a la vez: las que caben en el lienzo a zoom 30 (6 × 6) y algo más.
+ * Cada una son 600 × 345 px (unos 0,8 MB descodificada); las 135 serían unos 110 MB (sprint 61).
+ */
+const MAX_TILES = 40;
 
 /** Resultado mínimo de `autopilotTo` que entiende la ventana (`reason`: `current`, `fight`...). */
 export type AutopilotResult = { ok: true } | { ok: false; reason: string };
@@ -97,6 +116,7 @@ export function WorldMapWindow({
   onAutopilotTo,
   initialPin = null,
   hintIconUrl,
+  tilesBaseUrl,
   onGmMove,
   onClose,
 }: WorldMapWindowProps): ReactElement {
@@ -108,6 +128,7 @@ export function WorldMapWindow({
   );
   const scale = useUiScale();
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
   const home: Point = initialPin ??
     me ?? {
       x: Math.round((model.minX + model.maxX) / 2),
@@ -147,6 +168,63 @@ export function WorldMapWindow({
     },
     [hintIconUrl],
   );
+  const [tilesLoaded, setTilesLoaded] = useState(0);
+  const [tileIndex, setTileIndex] = useState<WorldMapTileIndex | null>(null);
+  useEffect(() => {
+    if (tilesBaseUrl === undefined || typeof fetch !== "function") return;
+    let live = true;
+    fetch(`${tilesBaseUrl}index.json`)
+      .then((r) => (r.ok ? (r.json() as Promise<WorldMapTileIndex>) : null))
+      .then((index) => {
+        if (live && index?.v === 1) setTileIndex(index);
+      })
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [tilesBaseUrl]);
+  const tiles = useMemo((): {
+    source: WorldMapTiles;
+    release: () => void;
+  } | null => {
+    if (
+      tileIndex === null ||
+      tilesBaseUrl === undefined ||
+      typeof Image === "undefined"
+    )
+      return null;
+    const load = (file: string): HTMLImageElement => {
+      const img = new Image();
+      img.decoding = "async";
+      img.onload = () => setTilesLoaded((n) => n + 1);
+      img.src = `${tilesBaseUrl}${file}.webp`;
+      return img;
+    };
+    // Soltar la imagen: sin `src` el navegador puede liberar el bitmap descodificado.
+    const drop = (img: HTMLImageElement): void => {
+      img.onload = null;
+      img.removeAttribute("src");
+    };
+    const cache = new TileCache(MAX_TILES, load, drop);
+    let overview: HTMLImageElement | null = null;
+    const ready = (img: HTMLImageElement): HTMLImageElement | null =>
+      img.complete && img.naturalWidth > 0 ? img : null;
+    return {
+      source: {
+        index: tileIndex,
+        tile: (name) => ready(cache.get(name)),
+        overview: () => {
+          overview ??= load("overview");
+          return ready(overview);
+        },
+      },
+      release: () => {
+        cache.clear();
+        if (overview !== null) drop(overview);
+      },
+    };
+  }, [tileIndex, tilesBaseUrl]);
+  useEffect(() => () => tiles?.release(), [tiles]);
   const [hover, setHover] = useState<Point | null>(null);
   const [pin, setPin] = useState<Point | null>(initialPin);
   const [goX, setGoX] = useState(String(home.x));
@@ -170,8 +248,8 @@ export function WorldMapWindow({
     return () => clearInterval(timer);
   }, [layers.me, me]);
 
-  // `iconsLoaded` entra en la escena para repintar cuando llega un icono.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: iconsLoaded repinta al cargar un icono
+  // `iconsLoaded` y `tilesLoaded` entran en la escena para repintar cuando llega una imagen.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: iconsLoaded y tilesLoaded repintan al cargar una imagen
   const scene = useMemo(
     () => ({
       model,
@@ -185,6 +263,7 @@ export function WorldMapWindow({
       pin,
       hover,
       pulse,
+      tiles: tiles?.source ?? null,
     }),
     [
       model,
@@ -199,6 +278,8 @@ export function WorldMapWindow({
       hover,
       pulse,
       iconsLoaded,
+      tiles,
+      tilesLoaded,
     ],
   );
 
@@ -384,6 +465,37 @@ export function WorldMapWindow({
       : hintsAt(hints, layers.hints, hover.x, hover.y);
   const hoverFlags =
     hover === null || showDungeon ? [] : flagLabelsAt(flags, hover.x, hover.y);
+  // Aviso «x, y» del Flash en la esquina superior izquierda de la casilla, 20 px más arriba
+  // (`getRealFromCoordinates` y `showTooltip(..., y - 20)`); con un lugar, «x, y (nombre)».
+  const tooltip = ((): { text: string; left: number; top: number } | null => {
+    if (hover === null || showDungeon) return null;
+    const rect = canvasRef.current?.getBoundingClientRect();
+    const root = rootRef.current?.getBoundingClientRect();
+    const k =
+      rect === undefined || rect.width === 0 ? 1 : rect.width / VIEW_WIDTH;
+    const lx = camera.ox + (hover.x - model.minX) * MAP_W * camera.zoom;
+    const ly = camera.oy + (hover.y - model.minY) * MAP_H * camera.zoom;
+    const first = hoverHints[0];
+    return {
+      text:
+        first === undefined
+          ? `${hover.x}, ${hover.y}`
+          : `${hover.x}, ${hover.y} (${first.name})`,
+      left: (rect?.left ?? 0) - (root?.left ?? 0) + lx * k,
+      top: (rect?.top ?? 0) - (root?.top ?? 0) + (ly - 20) * k,
+    };
+  })();
+  // Imágenes de mapa ya pintadas en la vista (para las pruebas: `data-tiles`).
+  const tilesShown =
+    tiles === null || showDungeon
+      ? 0
+      : showsOverview(camera.zoom)
+        ? tiles.source.overview() === null
+          ? 0
+          : 1
+        : visibleTiles(model, camera, tiles.source.index).filter(
+            (t) => tiles.source.tile(t.name) !== null,
+          ).length;
   const hoverRoom =
     hover === null || !showDungeon
       ? undefined
@@ -400,7 +512,7 @@ export function WorldMapWindow({
       onClose={onClose}
       initialFocus='input[inputmode="numeric"]'
     >
-      <div className={styles.root}>
+      <div className={styles.root} ref={rootRef}>
         <canvas
           ref={canvasRef}
           className={styles.canvas}
@@ -410,7 +522,9 @@ export function WorldMapWindow({
           data-testid="worldmap-canvas"
           data-center={`${center.x},${center.y}`}
           data-zoom={camera.zoom}
-          data-cell={CELL}
+          data-cell-w={MAP_W}
+          data-cell-h={MAP_H}
+          data-tiles={tilesShown}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={endDrag}
@@ -421,6 +535,15 @@ export function WorldMapWindow({
           }}
           onDoubleClick={onDoubleClick}
         />
+        {tooltip !== null && (
+          <div
+            className={styles.tooltip}
+            style={{ left: tooltip.left, top: tooltip.top }}
+            data-testid="worldmap-tooltip"
+          >
+            {tooltip.text}
+          </div>
+        )}
         <div className={styles.side}>
           <div className={styles.here} data-testid="worldmap-here">
             <small>{t("panels.worldMap.here")}</small>

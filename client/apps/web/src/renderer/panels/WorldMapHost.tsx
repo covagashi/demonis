@@ -71,6 +71,7 @@ function WorldMapHostBody({
       view={view}
       initialPin={pin === null ? null : { x: pin.x, y: pin.y }}
       hintIconUrl={hintIconUrl}
+      tilesBaseUrl={`${assetsBaseUrl}worldmap/0/`}
       {...(state?.account?.isGm === true
         ? {
             onGmMove: (x: number, y: number) =>

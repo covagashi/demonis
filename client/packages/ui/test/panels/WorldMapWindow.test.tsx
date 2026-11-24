@@ -61,10 +61,12 @@ function mount(
  */
 function pointOf(canvas: HTMLElement, x: number, y: number) {
   const [cx, cy] = (canvas.dataset.center ?? "0,0").split(",").map(Number);
-  const z = 14 * Number(canvas.dataset.zoom);
+  const zoom = Number(canvas.dataset.zoom);
+  const w = Number(canvas.dataset.cellW) * zoom;
+  const h = Number(canvas.dataset.cellH) * zoom;
   return {
-    clientX: 776 / 2 + (x - (cx ?? 0)) * z,
-    clientY: 474 / 2 + (y - (cy ?? 0)) * z,
+    clientX: 776 / 2 + (x - (cx ?? 0)) * w,
+    clientY: 474 / 2 + (y - (cy ?? 0)) * h,
   };
 }
 
@@ -105,6 +107,8 @@ describe("WorldMapWindow", () => {
     expect(hover()).toContain("Pradera");
     expect(hover()).toContain("Amakna");
     expect(hover()).toContain("4, -19");
+    // Aviso «x, y» del Flash encima de la casilla (`MapNavigator.refreshMapTooltip`).
+    expect(screen.getByTestId("worldmap-tooltip").textContent).toBe("4, -19");
     fireEvent.pointerMove(canvas, pointOf(canvas, 12, -19));
     expect(hover()).toContain("Ciudad de Astrub");
     // Fuera del continente es mar.
@@ -112,6 +116,7 @@ describe("WorldMapWindow", () => {
     expect(hover()).toContain("Mar o zona sin explorar");
     fireEvent.pointerLeave(canvas);
     expect(hover()).toContain("Pasa el ratón por el mapa");
+    expect(screen.queryByTestId("worldmap-tooltip")).toBeNull();
     // El doble clic marca la casilla.
     fireEvent.doubleClick(canvas, pointOf(canvas, 5, -19));
     expect(onMark).toHaveBeenCalledWith(5, -19);
@@ -120,18 +125,19 @@ describe("WorldMapWindow", () => {
   it("WorldMapWindow zooms within limits", () => {
     const canvas = mount();
     const zoom = screen.getByRole("status", { name: "Zoom" });
-    expect(zoom.textContent).toBe("75 %");
+    // Sprint 63 (T7): de 10 a 100 % y abre a 50, como el Flash.
+    expect(zoom.textContent).toBe("50 %");
     for (let i = 0; i < 12; i++) fireEvent.wheel(canvas, { deltaY: -100 });
-    expect(zoom.textContent).toBe("250 %");
+    expect(zoom.textContent).toBe("100 %");
     expect(
       screen
         .getByRole("button", { name: "Acercar" })
         .getAttribute("aria-disabled"),
     ).toBe("true");
     for (let i = 0; i < 12; i++) fireEvent.wheel(canvas, { deltaY: 100 });
-    expect(zoom.textContent).toBe("50 %");
+    expect(zoom.textContent).toBe("10 %");
     fireEvent.click(screen.getByRole("button", { name: "Acercar" }));
-    expect(zoom.textContent).toBe("75 %");
+    expect(zoom.textContent).toBe("20 %");
   });
 
   it("WorldMapWindow Ir a calls the autopilot and shows refusals", () => {

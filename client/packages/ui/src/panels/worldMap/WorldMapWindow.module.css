@@ -1,5 +1,6 @@
 /* Maqueta v13 (.wm del mapa del mundo): lienzo a la izquierda y panel lateral a la derecha. */
 .root {
+  position: relative;
   display: flex;
   gap: var(--space-3);
   height: 100%;
@@ -17,6 +18,25 @@
   box-shadow: inset 0 0 0 var(--bw-2) var(--c-parch-200);
   cursor: grab;
   touch-action: none;
+}
+
+/*
+ * Sprint 63 (T7): aviso «x, y» encima de la casilla, como el `showTooltip` del Flash
+ * (`MapNavigator.refreshMapTooltip`); con el aspecto del `Tooltip` del sistema de diseño.
+ */
+.tooltip {
+  position: absolute;
+  z-index: 1;
+  padding: calc(2 * var(--u)) var(--space-2);
+  background: var(--c-wood-800);
+  border: var(--bw-1) solid var(--c-wood-600);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-popover);
+  font-size: var(--fs-s);
+  line-height: 1.4;
+  color: var(--c-text-inverse);
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 .canvas:active {
