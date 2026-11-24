@@ -155,9 +155,24 @@ test("sprint53 H77: class spells on the character creation", async () => {
     expect(await buttons.count()).toBeGreaterThan(3);
     await buttons.nth(1).click();
     await expect(buttons.nth(1)).toHaveAttribute("aria-pressed", "true");
+    // Sprint 63 (T2): la ficha sale como aviso flotante al pasar el ratón, sin mover la tarjeta.
+    await page.mouse.move(0, 0);
+    await buttons.nth(1).hover();
     await expect(page.getByTestId("spell-sheet")).toBeVisible();
-    await still(page);
+    await page.waitForTimeout(500);
     await expect(page).toHaveScreenshot("sprint53-create-spells.png", shot);
+    // Una clase moderna de Demonis (Pícaro, 21) trae sus hechizos del catálogo moderno.
+    await page.mouse.move(0, 0);
+    await page.locator('[data-class-id="21"]').click();
+    await expect(buttons.first()).toBeVisible();
+    await expect.poll(() => buttons.count()).toBeGreaterThanOrEqual(21);
+    await buttons.nth(2).hover();
+    await expect(page.getByTestId("spell-sheet")).toBeVisible();
+    await page.waitForTimeout(500);
+    await expect(page).toHaveScreenshot(
+      "sprint63-create-modern-spells.png",
+      shot,
+    );
   } finally {
     await closeApp(launched);
   }

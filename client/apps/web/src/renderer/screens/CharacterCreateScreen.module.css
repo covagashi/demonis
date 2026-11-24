@@ -52,30 +52,6 @@
     0 0 0 calc(6 * var(--u)) var(--c-accent);
 }
 
-.groups {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.group {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--c-text-muted);
-}
-
-.group::after {
-  flex: 1;
-  height: var(--bw-1);
-  background: var(--c-line);
-  content: "";
-}
-
 .grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -161,13 +137,16 @@ img.face {
   transform: translateX(-50%);
 }
 
-/* El muñeco: 400 de alto sobre el pedestal (mountActorPreview lo escala al 80 % del hueco). */
+/*
+ * El muñeco: el hueco mide 380 de alto y el actor llena el 80 % (unos 300), entero sobre el pedestal y
+ * sin pasar de los giros laterales, para que no lo tape la tarjeta de la derecha (sprint 63, T2).
+ */
 .preview {
   position: absolute;
-  right: 0;
-  bottom: calc(62 * var(--u));
-  left: 0;
-  height: calc(470 * var(--u));
+  right: calc(70 * var(--u));
+  bottom: calc(66 * var(--u));
+  left: calc(70 * var(--u));
+  height: calc(380 * var(--u));
 }
 
 .turnLeft,
@@ -265,17 +244,6 @@ img.face {
   font-weight: var(--fw-bold);
   color: var(--c-accent-gold);
   text-shadow: 0 var(--bw-1) 0 var(--c-light-55);
-}
-
-.origin {
-  padding: var(--bw-2) var(--space-2);
-  border: var(--bw-1) solid var(--c-line);
-  border-radius: var(--radius-pill);
-  background: var(--c-parch-100);
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-bold);
-  white-space: nowrap;
-  color: var(--c-wood-600);
 }
 
 .role {
@@ -413,11 +381,4 @@ img.face {
 
 .dice circle {
   fill: var(--c-wood-600);
-}
-
-/* Sprint 53 (H77): ficha compacta del hechizo elegido; sin el relleno ni el borde de la ficha. */
-.spellSheet {
-  margin-top: var(--space-2);
-  /* Ocupa también el hueco del busto: la ficha tapa esa parte de la ilustración. */
-  margin-right: calc(-152 * var(--u));
 }

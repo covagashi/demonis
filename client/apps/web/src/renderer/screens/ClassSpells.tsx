@@ -1,13 +1,17 @@
 /**
  * Hechizos de la clase en la creación (sprint 53, H77; `SpellViewerOnCreate.as:295-315`, abierto
  * desde `CreateCharacter.as:596`): una rejilla de iconos (`ClassSpellsGrid`, en la columna de las
- * clases) y, para el elegido, la ficha compacta del nivel 1 con nombre, coste, alcance y efectos
- * (`ClassSpellSheet`, en la tarjeta de la clase). Sale del lang (`classes.G[id].s`), sin paquete.
- * `useClassSpells` guarda la elección de los dos.
+ * clases) y, al pasar el ratón, enfocar o pulsar un icono, la ficha compacta del nivel 1 con nombre,
+ * coste, alcance y efectos como aviso flotante (sprint 63, T2: ya no va dentro de la tarjeta de la
+ * clase, donde empujaba el resto). Los hechizos de las clases 1 a 12 salen del lang
+ * (`classes.G[id].s`); los de las clases modernas, del catálogo de Demonis colgado del lang
+ * (`demonis/modern/spells.json`, `modernClassSpells`), sin paquete. `useClassSpells` guarda la elección.
  */
 
 import {
   type LangData,
+  modernCatalogOf,
+  modernClassSpells,
   type SpellDetail,
   selectSpellDetail,
 } from "@dc/game-core";
@@ -31,8 +35,10 @@ interface ClassSpell {
   atlasIconId: number | null;
 }
 
-/** Ids de los hechizos de la clase (`lang.classes.G[id].s`). */
+/** Ids de los hechizos de la clase: `lang.classes.G[id].s` o, si es moderna, el catálogo de Demonis. */
 function classSpellIds(lang: LangData, classId: number): number[] {
+  const modern = modernClassSpells(classId, modernCatalogOf(lang));
+  if (modern.length > 0) return [...modern];
   const g = (lang as { classes?: { G?: Record<string, { s?: unknown }> } })
     .classes?.G?.[String(classId)];
   return Array.isArray(g?.s)
@@ -123,7 +129,11 @@ export function ClassSpellsGrid({
       </h3>
       <div className={styles.grid}>
         {spells.map((spell) => (
-          <Tooltip key={spell.id} side="top" content={spell.name}>
+          <Tooltip
+            key={spell.id}
+            side="bottom"
+            content={<ClassSpellSheet state={state} spell={spell} />}
+          >
             <button
               type="button"
               className={styles.spell}
@@ -143,28 +153,29 @@ export function ClassSpellsGrid({
   );
 }
 
-/** Ficha compacta (nivel 1) del hechizo elegido. */
-export function ClassSpellSheet({
+/** Ficha compacta (nivel 1) de un hechizo, para el aviso flotante de la rejilla. */
+function ClassSpellSheet({
   state,
+  spell,
 }: {
   state: ClassSpellsState;
-}): ReactElement | null {
-  const { chosen, lang, atlas } = state;
+  spell: ClassSpell;
+}): ReactElement {
+  const { lang, atlas } = state;
   const detailOf = useCallback(
     (spellId: number, level: number): SpellDetail | null =>
       selectSpellDetail(lang, spellId, level),
     [lang],
   );
-  if (chosen === null) return null;
   return (
     <SpellSheetBody
-      key={chosen.id}
-      spellId={chosen.id}
-      name={chosen.name}
+      key={spell.id}
+      spellId={spell.id}
+      name={spell.name}
       level={1}
       maxLevel={1}
       detailOf={detailOf}
-      icon={iconOf(chosen, atlas, 48)}
+      icon={iconOf(spell, atlas, 48)}
       compact
     />
   );

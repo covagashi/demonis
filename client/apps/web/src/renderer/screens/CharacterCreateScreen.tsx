@@ -25,11 +25,7 @@ import {
 import { useShell } from "../shell/ShellContext";
 import { ActorPreviewCanvas } from "./ActorPreviewCanvas";
 import styles from "./CharacterCreateScreen.module.css";
-import {
-  ClassSpellSheet,
-  ClassSpellsGrid,
-  useClassSpells,
-} from "./ClassSpells";
+import { ClassSpellsGrid, useClassSpells } from "./ClassSpells";
 import {
   classInfo,
   className,
@@ -269,24 +265,15 @@ export function CharacterCreateScreen({
             </button>
           ))}
         </div>
-        {/* biome-ignore lint/a11y/noStaticElementInteractions: flechas entre los medallones de los dos grupos de radios */}
-        <div ref={gridRefs} className={styles.groups} onKeyDown={onGridKey}>
-          <div className={styles.group}>{t("create.classesDofus")}</div>
-          <div
-            className={styles.grid}
-            role="radiogroup"
-            aria-label={t("create.classesDofus")}
-          >
-            {CLASS_IDS.filter((id) => !isModernClass(id)).map(medallion)}
-          </div>
-          <div className={styles.group}>{t("create.classesDemonis")}</div>
-          <div
-            className={styles.grid}
-            role="radiogroup"
-            aria-label={t("create.classesDemonis")}
-          >
-            {CLASS_IDS.filter(isModernClass).map(medallion)}
-          </div>
+        {/* Una sola lista: las clases de Dofus y las de Demonis no se separan (sprint 63, T2). */}
+        <div
+          ref={gridRefs}
+          className={styles.grid}
+          role="radiogroup"
+          aria-label={t("create.classes")}
+          onKeyDown={onGridKey}
+        >
+          {CLASS_IDS.map(medallion)}
         </div>
         <ClassSpellsGrid state={classSpells} />
       </section>
@@ -332,20 +319,9 @@ export function CharacterCreateScreen({
           />
           <div className={styles.classHead}>
             <div className={styles.classTitle}>{label}</div>
-            <span className={styles.origin}>
-              {t(
-                isModernClass(classId)
-                  ? "create.origin.demonis"
-                  : "create.origin.dofus",
-              )}
-            </span>
           </div>
           <div className={styles.role}>{info?.role}</div>
           <p className={styles.desc}>{info?.description}</p>
-          {/* H44 y H77: ficha compacta del hechizo elegido (la rejilla va a la izquierda). */}
-          <div className={styles.spellSheet}>
-            <ClassSpellSheet state={classSpells} />
-          </div>
           <div className={styles.difficulty}>
             {t("create.difficulty")}
             {[1, 2, 3].map((n) => (

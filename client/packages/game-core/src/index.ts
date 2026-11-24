@@ -1210,6 +1210,7 @@ export {
   gladiatroolSpellsOf,
   type ModernSpellCatalog,
   modernCatalogOf,
+  modernClassSpells,
   parseGladiatroolSpells,
   parseModernSpellCatalog,
   type SpellIcon,
