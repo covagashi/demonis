@@ -7,11 +7,19 @@
  * Los ids seguidos se refrescan (`achievementPinnedRefresh`) al cargarlos, al abrir la ventana y
  * cuando cambia el número de logros por reclamar (un `ZHA|N` con otro valor: logro desbloqueado o
  * reclamado). Todas las peticiones salen por `session.do`, que las pasa por la cola de comandos.
+ *
+ * Sprint 63 (T8): los textos del servidor (catálogo en francés) se cambian por los de
+ * `demonis/achievements/texts.es.json` (etapa `demonis-achievements-texts`) antes de pintarlos. La
+ * ventana espera a tenerlos (o a saber que no hay) para no enseñar el francés un instante.
  */
 
 import {
+  type AchievementLocalizer,
   type AchievementsStoreBackend,
+  type AchievementTexts,
   achievementIconFiles,
+  createAchievementLocalizer,
+  parseAchievementTexts,
   pinnedStore,
   type SessionState,
   selectAchievementCategories,
@@ -81,6 +89,42 @@ function useIconFiles(assetsBaseUrl: string): ReadonlySet<string> | undefined {
   return files;
 }
 
+const textsCache = new Map<string, Promise<AchievementTexts | null>>();
+
+/** `demonis/achievements/texts.es.json`; `null` si no se puede leer (textos del servidor tal cual). */
+function loadTexts(assetsBaseUrl: string): Promise<AchievementTexts | null> {
+  let promise = textsCache.get(assetsBaseUrl);
+  if (promise === undefined) {
+    promise = fetch(`${assetsBaseUrl}demonis/achievements/texts.es.json`)
+      .then(async (r) => (r.ok ? parseAchievementTexts(await r.json()) : null))
+      .catch(() => null);
+    textsCache.set(assetsBaseUrl, promise);
+  }
+  return promise;
+}
+
+/** Localizador de los textos; `undefined` mientras se cargan, `null` si no hay. */
+function useLocalizer(
+  assetsBaseUrl: string,
+): AchievementLocalizer | null | undefined {
+  const [localizer, setLocalizer] = useState<
+    AchievementLocalizer | null | undefined
+  >();
+  useEffect(() => {
+    let alive = true;
+    void loadTexts(assetsBaseUrl).then((texts) => {
+      if (alive)
+        setLocalizer(() =>
+          texts === null ? null : createAchievementLocalizer(texts),
+        );
+    });
+    return () => {
+      alive = false;
+    };
+  }, [assetsBaseUrl]);
+  return localizer;
+}
+
 /** `window.dc.store` con el tipo que pide `pinnedStore`. */
 function backend(): AchievementsStoreBackend | null {
   const store = window.dc?.store;
@@ -101,6 +145,7 @@ function AchievementsHostBody({
   const send = useActiveSessionDo();
   const open = useWindowOpen("achievements");
   const iconFiles = useIconFiles(assetsBaseUrl);
+  const localizer = useLocalizer(assetsBaseUrl);
   const store = useMemo(() => {
     const b = backend();
     return b === null ? null : pinnedStore(b);
@@ -154,8 +199,16 @@ function AchievementsHostBody({
     [ids, key, charId, serverId, store],
   );
 
-  if (state === null || !world || ids === null) return null;
-  const achievements = state.demonis.achievements;
+  if (state === null || !world || ids === null || localizer === undefined)
+    return null;
+  const achievements =
+    localizer === null
+      ? state.demonis.achievements
+      : localizer(state.demonis.achievements);
+  const view: SessionState = {
+    ...state,
+    demonis: { ...state.demonis, achievements },
+  };
   const fighting = state.fight !== null || state.exchange !== null;
   return (
     <>
@@ -164,9 +217,9 @@ function AchievementsHostBody({
           key={state.sessionId}
           characterName={state.character?.name ?? ""}
           achievements={achievements}
-          categories={selectAchievementCategories(state)}
-          page={selectAchievementPage(state)}
-          claimable={selectClaimableBadge(state)}
+          categories={selectAchievementCategories(view)}
+          page={selectAchievementPage(view)}
+          claimable={selectClaimableBadge(view)}
           fighting={fighting}
           pinnedIds={ids}
           pinnedVisible={pinnedVisible}

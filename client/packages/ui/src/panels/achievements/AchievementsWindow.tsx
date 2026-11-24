@@ -1,5 +1,5 @@
 /**
- * Ventana Logros de Demonis (sprint 27, T6; referencia `Demonis/docs/screenshots/succes.png`,
+ * Ventana Logros de Demonis (sprint 27, T6; estilo W12 desde el sprint 63; referencia `Demonis/docs/screenshots/succes.png`,
  * comportamiento en `AchievementRuntime.java:177-242`).
  *
  * Columna izquierda: insignia de puntos y categorías con su porcentaje. Columna derecha: búsqueda,
@@ -151,7 +151,6 @@ function FilterMenu({
   return (
     <div className={styles.filterRoot} ref={rootRef}>
       <Button
-        variant="primary"
         size="s"
         className={styles.filterButton}
         disabled={disabled}
@@ -468,7 +467,7 @@ export function AchievementsWindow({
                       >
                         <Button
                           size="s"
-                          variant="confirm"
+                          variant="primary"
                           className={styles.claim}
                           disabled={fighting}
                           onClick={() => claim(entry.id)}
@@ -521,7 +520,6 @@ export function AchievementsWindow({
         >
           <Button
             size="s"
-            variant="primary"
             aria-label={t("panels.achievements.prev")}
             disabled={view.page <= 0 || loading}
             onClick={() => requestList({ page: view.page - 1 })}
@@ -533,7 +531,6 @@ export function AchievementsWindow({
           </span>
           <Button
             size="s"
-            variant="primary"
             aria-label={t("panels.achievements.next")}
             disabled={view.page + 1 >= pages || loading}
             onClick={() => requestList({ page: view.page + 1 })}
@@ -568,8 +565,13 @@ export function AchievementsWindow({
                 draggable={false}
               />
             )}
-            <span className={styles.badgeValue} data-testid="ach-points">
-              {points}
+            <span className={styles.badgeText}>
+              <span className={styles.badgeValue} data-testid="ach-points">
+                {points}
+              </span>
+              <span className={styles.badgeLabel}>
+                {t("panels.achievements.points")}
+              </span>
             </span>
           </div>
           <h3 className={styles.categoriesTitle}>
@@ -637,7 +639,6 @@ export function AchievementsWindow({
             />
             <Button
               type="submit"
-              variant="primary"
               size="s"
               className={styles.ok}
               disabled={!interactive}
@@ -694,7 +695,12 @@ export function AchievementsWindow({
               rewardsRequest.start(achievements.rewards);
           }}
           onClaim={(id) => {
-            if (onIntent({ type: "achievementClaim", id }).ok)
+            // `.succes recuperer` contesta con la lista (`ZHA|L2`), no con el cofre: detrás se
+            // pide `.succes recompenses` para quitar la fila recuperada (sprint 63, T9).
+            if (
+              onIntent({ type: "achievementClaim", id }).ok &&
+              onIntent({ type: "achievementRewards" }).ok
+            )
               rewardsRequest.start(achievements.rewards);
           }}
           onClaimAll={(ids) => {

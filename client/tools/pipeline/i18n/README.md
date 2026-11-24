@@ -10,6 +10,7 @@ trae y `../lang-es-fixes.json` para las que trae en francés.
 | `demonis-modern.es.json` | `demonis-modern-spells` | Clases, especialidades, nombres y descripciones de hechizo, plantillas de efecto y texto de efecto (`row[n][m][7]`) |
 | `demonis-bestiary.es.json` | `demonis-bestiary` | Lo que el lang no resuelve: familias, zonas, nombres de monstruos y objetos que no están en el lang |
 | `demonis-gladiatrool.es.json` | `demonis-gladiatrool` | Nombres y descripciones de hechizos, enemigos, recompensas, tónicos y armas que no están en el lang |
+| `demonis-achievements.es.json` | `demonis-achievements-texts` (sprint 63, en `data`) | Categorías (`categories`), nombres propios sin lang (`names`) y plantillas (`templates`) de los logros de `02-game/achievements/catalog.json`; salida en `demonis/achievements/texts.es.json`, que el cliente aplica a lo que manda el servidor |
 | `french-exceptions.json` | todas y la guardia | Nombres propios con letras del francés (`names`) y textos que no ve el jugador (`texts`) |
 
 ## Formato
@@ -27,6 +28,8 @@ trae y `../lang-es-fixes.json` para las que trae en francés.
   `assets-out/_build/i18n-missing/<tabla>.json` (mismo formato, con el español a `null`) y la etapa
   termina con error. Se traduce, se pega en la tabla y se vuelve a lanzar la etapa.
 - Inventario de todo lo que queda en francés: `pnpm pipeline textos-frances` (`docs/textos-frances.md`).
+
+En `demonis-achievements.es.json` las plantillas llevan además huecos de nombre (`{n}`, `{m}`): «Vaincre le {n} dans son donjon.». El hueco se rellena con el nombre español del lang (monstruo, oficio o subárea del objetivo, o por texto), con `names` o con el nombre ya traducido de otro logro; lo que no se resuelve no se adivina y la etapa falla.
 
 ## Glosario (español del lang de Ankama)
 

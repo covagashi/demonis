@@ -226,7 +226,12 @@ export function achievementClaimIntent(
   );
 }
 
-/** `.succes lot <ids>` partido en comandos de 200 caracteres como máximo (sin `key`). */
+/**
+ * `.succes lot <ids>` partido en comandos de 200 caracteres como máximo (sin `key`) y, detrás, la
+ * vista actual (`requested`): el servidor solo contesta al lote con `ZHA|N` y `ZHA|R`
+ * (`AchievementRuntime.java:181-193`), y sin relista la ventana seguía ofreciendo «Reclamar» en lo
+ * ya recuperado (sprint 63, T9).
+ */
 export function achievementClaimAllIntent(
   state: SessionState,
   intent: AchievementClaimAllIntent,
@@ -243,10 +248,14 @@ export function achievementClaimAllIntent(
     kind: "claimBatch",
     ids: [],
   });
+  const requested = state.demonis.achievements.requested;
   return commands(
     state,
     state,
-    splitIdList(prefix.trimEnd(), ids).map((text) => ({ text })),
+    [
+      ...splitIdList(prefix.trimEnd(), ids).map((text) => ({ text })),
+      ...(requested === null ? [] : [listCommand(requested)]),
+    ],
     now,
   );
 }

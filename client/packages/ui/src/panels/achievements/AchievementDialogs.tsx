@@ -1,7 +1,7 @@
 /**
  * Diálogos de la ventana Logros (sprint 27, T6): detalle de un logro (520×480) y cofre de
- * recompensas (480×440). Los textos del servidor (nombres, objetivos, recompensas) se muestran tal
- * cual, en español o francés.
+ * recompensas (480×440). Los textos del servidor (nombres, objetivos, recompensas) llegan
+ * ya traducidos por `AchievementsHost` (sprint 63, `demonis/achievements/texts.es.json`).
  */
 
 import type { AchievementDetail, AchievementRewards } from "@dc/game-core";

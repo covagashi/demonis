@@ -1,17 +1,20 @@
-/* Diálogos de detalle y cofre de la ventana Logros (sprint 27, T6). */
+/*
+ * Diálogos de detalle y cofre de la ventana Logros (sprint 27, T6). Sprint 63 (T8): estilo W12, barras
+ * finas, títulos en versalitas apagadas, estado en chip y filas del cofre en pergamino de radio 10.
+ */
 
 .bar {
   display: block;
-  height: calc(10 * var(--u));
+  height: calc(6 * var(--u));
   overflow: hidden;
-  background: var(--c-wood-800);
-  border-radius: var(--radius-pill);
+  background: var(--c-parch-400);
+  border-radius: calc(3 * var(--u));
 }
 
 .fill {
   display: block;
   height: 100%;
-  background: var(--c-accent-soft);
+  background: var(--c-accent);
 }
 
 .detail {
@@ -20,7 +23,7 @@
   gap: var(--space-2);
   min-height: 0;
   overflow: auto;
-  font-size: var(--fs-m);
+  font-size: var(--fs-s);
   color: var(--c-text);
 }
 
@@ -30,35 +33,40 @@
 
 .state {
   align-self: flex-start;
-  padding: var(--bw-2) var(--space-3);
-  font-size: var(--fs-s);
-  font-weight: var(--fw-bold);
-  color: var(--c-text-inverse);
-  background: var(--c-wood-500);
+  padding: calc(1 * var(--u)) var(--space-2);
+  font-size: calc(10 * var(--u));
+  color: var(--c-text-muted);
+  border: var(--bw-1) solid var(--c-line);
   border-radius: var(--radius-pill);
 }
 
 .state[data-state="1"] {
-  background: var(--c-info);
+  color: var(--c-wood-600);
+  background: var(--c-parch-100);
 }
 
 .state[data-state="2"] {
-  background: var(--c-ok);
+  font-weight: var(--fw-bold);
+  color: var(--c-ok-strong);
+  background: var(--c-ok-bg);
+  border-color: var(--c-ok);
 }
 
 .state[data-state="3"] {
-  background: var(--c-wood-500);
+  color: var(--c-text-muted);
 }
 
 .description {
-  line-height: 1.4;
+  line-height: 1.5;
 }
 
 .heading {
   margin: var(--space-2) 0 0;
-  font-size: var(--fs-m);
-  font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  font-size: var(--fs-xs);
+  font-weight: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-text-muted);
 }
 
 .objectives,
@@ -76,6 +84,9 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
+  padding: calc(5 * var(--u)) var(--space-2);
+  background: var(--c-parch-100);
+  border-radius: calc(8 * var(--u));
 }
 
 .objectiveText {
@@ -140,9 +151,8 @@
   justify-content: space-between;
   gap: var(--space-2);
   padding: var(--space-1) var(--space-2);
-  background: var(--c-parch-100);
-  border: var(--bw-1) solid var(--c-line);
-  border-radius: var(--radius-m);
+  background: var(--c-parch-200);
+  border-radius: calc(10 * var(--u));
 }
 
 .rewardText {
