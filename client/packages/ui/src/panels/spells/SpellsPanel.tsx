@@ -235,6 +235,20 @@ function Detail({
           </div>
         </>
       )}
+      {!automatic && have > 0 && have < SPELL_MAX_LEVEL && (
+        <p className={styles.upgradeInfo} data-testid="upgrade-info">
+          {t("panels.spells.upgradeInfo", {
+            points: book.spellPoints,
+            level: have + 1,
+            cost: have,
+          })}
+        </p>
+      )}
+      {automatic && (
+        <p className={styles.upgradeInfo} data-testid="upgrade-auto">
+          {t("panels.spells.autoNote")}
+        </p>
+      )}
       <div className={styles.actions}>
         {!automatic && (
           <Button

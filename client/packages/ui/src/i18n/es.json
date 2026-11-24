@@ -1342,6 +1342,8 @@
   "panels.spells.forget.level": "Nivel {level}",
   "panels.spells.refusedDown": "No se pudo bajar el hechizo",
   "panels.spells.barFull": "La barra de hechizos está llena",
+  "panels.spells.upgradeInfo": "Puntos de hechizo: {points} · Subir a nivel {level} cuesta {cost}",
+  "panels.spells.autoNote": "Los hechizos de tu clase suben solos con tu nivel: no gastan puntos.",
   "panels.dialog.endTalk": "Terminar la conversación",
   "panels.dialog.skip": "Clic o Espacio para ver todo el texto",
   "panels.dialog.answers": "Respuestas",

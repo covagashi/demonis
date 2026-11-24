@@ -71,6 +71,62 @@ describe("SpellsPanel", () => {
     expect(h.onDowngrade).toHaveBeenCalledWith(7);
   });
 
+  it("SpellsPanel (sprint 63, T6): shows the points and the cost next to the upgrade button", () => {
+    mount(
+      makeBook(
+        [
+          spellRow({
+            id: 7,
+            name: "Salto",
+            level: 3,
+            upgrade: { ok: true, cost: 3, nextLevel: 4 },
+          }),
+        ],
+        { spellPoints: 9 },
+      ),
+    );
+    expect(screen.getByTestId("upgrade-info").textContent).toBe(
+      "Puntos de hechizo: 9 · Subir a nivel 4 cuesta 3",
+    );
+  });
+
+  it("SpellsPanel (sprint 63, T6): a blocked upgrade keeps the cost and says why", () => {
+    mount(
+      makeBook(
+        [
+          spellRow({
+            id: 7,
+            name: "Salto",
+            level: 5,
+            upgrade: { ok: false, reason: "points" },
+          }),
+        ],
+        { spellPoints: 4 },
+      ),
+    );
+    expect(screen.getByTestId("upgrade-info").textContent).toBe(
+      "Puntos de hechizo: 4 · Subir a nivel 6 cuesta 5",
+    );
+    expect(screen.getByText("Necesitas 5 puntos")).toBeTruthy();
+  });
+
+  it("SpellsPanel (sprint 63, T6): an automatic spell explains it instead of hiding the upgrade", () => {
+    mount(
+      makeBook([
+        spellRow({
+          id: 1,
+          name: "Zobal",
+          level: 2,
+          upgrade: { ok: false, reason: "automatic" },
+        }),
+      ]),
+    );
+    expect(screen.queryByTestId("upgrade-info")).toBeNull();
+    expect(screen.getByTestId("upgrade-auto").textContent).toBe(
+      "Los hechizos de tu clase suben solos con tu nivel: no gastan puntos.",
+    );
+  });
+
   it("SpellsPanel: hides upgrade for automatic spells and locks unlearned ones", () => {
     mount(
       makeBook([
