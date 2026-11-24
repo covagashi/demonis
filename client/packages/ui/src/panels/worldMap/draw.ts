@@ -14,13 +14,24 @@ import type {
 } from "@dc/game-core";
 import { worldMapKey } from "@dc/game-core";
 
-/** Lado de una casilla a 100 % y tamaño lógico del lienzo (maqueta: 776 × 474). */
-export const CELL = 14;
+import { tilesInView, type WorldMapTileIndex } from "./tiles";
+
+/**
+ * Sprint 63 (T7): un mapa mide 40 × 23 px a zoom 100, como el Flash (`wPage`/`hPage` del clip
+ * `UI_MapExplorer`), para que encajen las imágenes de los mapas de `clips/maps/0.swf`. El zoom va
+ * de 10 a 100 y la ventana abre a 50 (`MapNavigator.zoom`, `Basics.mapExplorer_zoom`).
+ */
+export const MAP_W = 40;
+export const MAP_H = 23;
+/** Tamaño lógico del lienzo (maqueta: 776 × 474). */
 export const VIEW_WIDTH = 776;
 export const VIEW_HEIGHT = 474;
-const ZOOM_MIN = 0.5;
-const ZOOM_MAX = 2.5;
-export const ZOOM_STEP = 0.25;
+const ZOOM_MIN = 0.1;
+const ZOOM_MAX = 1;
+export const ZOOM_STEP = 0.1;
+export const DEFAULT_ZOOM = 0.5;
+/** Escala de `overview.webp` (etapa `worldmap-tiles`): hasta este zoom basta la vista de conjunto. */
+export const OVERVIEW_SCALE = 0.25;
 
 const SEA = "#4F7C93";
 const INK = "#47382D";
@@ -95,6 +106,99 @@ export interface Scene {
   hover: { x: number; y: number } | null;
   /** Fase del latido de la posición (0 si no se anima). */
   pulse: number;
+  /** Imágenes de los mapas (sprint 63, T7); sin ellas se pinta el esquema por zonas. */
+  tiles?: WorldMapTiles | null;
+}
+
+/** Imágenes del continente que ya están cargadas (`null` mientras llega cada una). */
+export interface WorldMapTiles {
+  index: WorldMapTileIndex;
+  tile: (name: string) => CanvasImageSource | null;
+  overview: () => CanvasImageSource | null;
+}
+
+export interface Rect {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/** Rectángulo en el lienzo de la pieza `tx_ty` (`MapNavigator.as:186`). */
+export function tileRect(
+  model: WorldMapData,
+  camera: Camera,
+  tx: number,
+  ty: number,
+  tileMaps = 15,
+): Rect {
+  const w = MAP_W * camera.zoom;
+  const h = MAP_H * camera.zoom;
+  return {
+    x: camera.ox + (tx * tileMaps - model.minX) * w,
+    y: camera.oy + (ty * tileMaps - model.minY) * h,
+    w: tileMaps * w,
+    h: tileMaps * h,
+  };
+}
+
+/** Piezas presentes que se ven con la cámara. */
+export function visibleTiles(
+  model: WorldMapData,
+  camera: Camera,
+  index: WorldMapTileIndex,
+): { name: string; tx: number; ty: number }[] {
+  const w = MAP_W * camera.zoom;
+  const h = MAP_H * camera.zoom;
+  return tilesInView(
+    index,
+    model.minX - camera.ox / w,
+    model.minY - camera.oy / h,
+    model.minX + (VIEW_WIDTH - camera.ox) / w,
+    model.minY + (VIEW_HEIGHT - camera.oy) / h,
+  );
+}
+
+/** Hasta zoom 25 la vista de conjunto tiene ya toda la resolución que cabe. */
+export const showsOverview = (zoom: number): boolean => zoom <= OVERVIEW_SCALE;
+
+/** Rectángulo en el lienzo de la vista de conjunto. */
+export function overviewRect(
+  model: WorldMapData,
+  camera: Camera,
+  index: WorldMapTileIndex,
+): Rect {
+  const o = index.overview;
+  const first = tileRect(model, camera, o.x0, o.y0, index.tileMaps);
+  return { x: first.x, y: first.y, w: o.cols * first.w, h: o.rows * first.h };
+}
+
+/**
+ * Pinta las imágenes de los mapas; devuelve `false` si no hay ninguna lista todavía. La vista de
+ * conjunto solo se pide (y se descodifica) a zoom 25 o menos; por encima, solo las piezas visibles.
+ */
+function drawTiles(
+  ctx: CanvasRenderingContext2D,
+  model: WorldMapData,
+  camera: Camera,
+  tiles: WorldMapTiles,
+): boolean {
+  if (showsOverview(camera.zoom)) {
+    const overview = tiles.overview();
+    if (overview === null) return false;
+    const r = overviewRect(model, camera, tiles.index);
+    ctx.drawImage(overview, r.x, r.y, r.w, r.h);
+    return true;
+  }
+  let any = false;
+  for (const t of visibleTiles(model, camera, tiles.index)) {
+    const img = tiles.tile(t.name);
+    if (img === null) continue;
+    const r = tileRect(model, camera, t.tx, t.ty, tiles.index.tileMaps);
+    ctx.drawImage(img, r.x, r.y, r.w, r.h);
+    any = true;
+  }
+  return any;
 }
 
 /** Tinta de cada zona, repartida una vez por modelo. */
@@ -126,11 +230,10 @@ export function centerOn(
   y: number,
   zoom: number,
 ): Camera {
-  const z = CELL * zoom;
   return {
     zoom,
-    ox: VIEW_WIDTH / 2 - (x - model.minX + 0.5) * z,
-    oy: VIEW_HEIGHT / 2 - (y - model.minY + 0.5) * z,
+    ox: VIEW_WIDTH / 2 - (x - model.minX + 0.5) * MAP_W * zoom,
+    oy: VIEW_HEIGHT / 2 - (y - model.minY + 0.5) * MAP_H * zoom,
   };
 }
 
@@ -141,10 +244,9 @@ export function cellFromPoint(
   px: number,
   py: number,
 ): { x: number; y: number } {
-  const z = CELL * camera.zoom;
   return {
-    x: Math.floor((px - camera.ox) / z) + model.minX,
-    y: Math.floor((py - camera.oy) / z) + model.minY,
+    x: Math.floor((px - camera.ox) / (MAP_W * camera.zoom)) + model.minX,
+    y: Math.floor((py - camera.oy) / (MAP_H * camera.zoom)) + model.minY,
   };
 }
 
@@ -186,89 +288,53 @@ function marker(
   ctx.fillText(glyph, x, y + 4);
 }
 
-/** Pinta la escena en el contexto, ya escalado al espacio lógico de `VIEW_WIDTH × VIEW_HEIGHT`. */
+/**
+ * Pinta la escena en el contexto, ya escalado al espacio lógico de `VIEW_WIDTH × VIEW_HEIGHT`.
+ * Con `scene.tiles` el continente son las imágenes de los mapas, como el Flash (sin rejilla:
+ * `mapExplorer_grid` es `false` por defecto); sin ellas, el esquema por zonas del sprint 24.
+ */
 export function drawWorldMap(
   ctx: CanvasRenderingContext2D,
   scene: Scene,
 ): void {
   const { model, camera, layers } = scene;
-  const z = CELL * camera.zoom;
-  const sx = (x: number): number => camera.ox + (x - model.minX) * z;
-  const sy = (y: number): number => camera.oy + (y - model.minY) * z;
+  const zw = MAP_W * camera.zoom;
+  const zh = MAP_H * camera.zoom;
+  const sx = (x: number): number => camera.ox + (x - model.minX) * zw;
+  const sy = (y: number): number => camera.oy + (y - model.minY) * zh;
 
   ctx.fillStyle = SEA;
   ctx.fillRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
-  // Rayas de olas, muy suaves.
-  ctx.fillStyle = "#ffffff14";
-  for (let i = 0; i < VIEW_HEIGHT; i += 9) {
-    ctx.fillRect((i * 7) % 40, i, VIEW_WIDTH, 1);
-  }
+  const pictures =
+    scene.tiles != null && drawTiles(ctx, model, camera, scene.tiles);
 
   const visible = model.cells.filter((c) => {
     const x = sx(c.x);
     const y = sy(c.y);
-    return x > -z && y > -z && x < VIEW_WIDTH && y < VIEW_HEIGHT;
+    return x > -zw && y > -zh && x < VIEW_WIDTH && y < VIEW_HEIGHT;
   });
 
-  for (const cell of visible) {
-    ctx.fillStyle = zoneColor(model, cell.area);
-    ctx.fillRect(sx(cell.x), sy(cell.y), z + 0.5, z + 0.5);
-  }
-
-  if (camera.zoom >= 1) {
-    ctx.strokeStyle = "#47382D22";
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    for (const cell of visible) {
-      ctx.rect(sx(cell.x) + 0.5, sy(cell.y) + 0.5, z - 1, z - 1);
-    }
-    ctx.stroke();
-  }
-
-  // Bordes entre zonas y con el mar: un solo trazo.
-  ctx.strokeStyle = INK;
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  const areaAt = (x: number, y: number): number | undefined => {
-    const i = model.index.get(worldMapKey(x, y));
-    return i === undefined ? undefined : model.cells[i]?.area;
-  };
-  for (const cell of visible) {
-    const x = sx(cell.x);
-    const y = sy(cell.y);
-    if (areaAt(cell.x + 1, cell.y) !== cell.area) {
-      ctx.moveTo(x + z, y);
-      ctx.lineTo(x + z, y + z);
-    }
-    if (areaAt(cell.x - 1, cell.y) !== cell.area) {
-      ctx.moveTo(x, y);
-      ctx.lineTo(x, y + z);
-    }
-    if (areaAt(cell.x, cell.y + 1) !== cell.area) {
-      ctx.moveTo(x, y + z);
-      ctx.lineTo(x + z, y + z);
-    }
-    if (areaAt(cell.x, cell.y - 1) !== cell.area) {
-      ctx.moveTo(x, y);
-      ctx.lineTo(x + z, y);
-    }
-  }
-  ctx.stroke();
+  if (!pictures) drawSchematic(ctx, scene, visible, sx, sy, zw, zh);
 
   if (scene.hover !== null) {
     ctx.strokeStyle = "#EF6B27";
     ctx.lineWidth = 2;
-    ctx.strokeRect(sx(scene.hover.x) + 1, sy(scene.hover.y) + 1, z - 2, z - 2);
+    ctx.strokeRect(
+      sx(scene.hover.x) + 1,
+      sy(scene.hover.y) + 1,
+      zw - 2,
+      zh - 2,
+    );
   }
 
   if (layers.names) {
-    ctx.font = `bold ${camera.zoom >= 1.4 ? 13 : 11}px Georgia, "DejaVu Serif", serif`;
+    ctx.font = `bold ${camera.zoom >= 0.7 ? 13 : 11}px Georgia, "DejaVu Serif", serif`;
     ctx.textAlign = "center";
     ctx.lineJoin = "round";
     for (const zone of model.zones.values()) {
       if (zone.count < NAME_MIN_CELLS) continue;
-      const x = sx(zone.cx) + z / 2;
-      const y = sy(zone.cy) + z / 2;
+      const x = sx(zone.cx) + zw / 2;
+      const y = sy(zone.cy) + zh / 2;
       if (x < -80 || y < -20 || x > VIEW_WIDTH + 80 || y > VIEW_HEIGHT + 20)
         continue;
       ctx.lineWidth = 3;
@@ -281,11 +347,11 @@ export function drawWorldMap(
 
   if (layers.hints.size > 0) {
     // Tamaño del icono: el de una casilla, entre 14 y 28 px lógicos.
-    const size = Math.max(14, Math.min(28, z * 1.3));
+    const size = Math.max(14, Math.min(28, zw * 0.9));
     for (const hint of scene.hints) {
       if (!layers.hints.has(hint.category)) continue;
-      const x = sx(hint.x) + z / 2;
-      const y = sy(hint.y) + z / 2;
+      const x = sx(hint.x) + zw / 2;
+      const y = sy(hint.y) + zh / 2;
       if (
         x < -size ||
         y < -size ||
@@ -309,8 +375,8 @@ export function drawWorldMap(
     for (const quest of scene.quests) {
       marker(
         ctx,
-        sx(quest.x) + z / 2,
-        sy(quest.y) + z / 2 - 10,
+        sx(quest.x) + zw / 2,
+        sy(quest.y) + zh / 2 - 10,
         "#2F6DB0",
         "!",
       );
@@ -320,8 +386,8 @@ export function drawWorldMap(
     // `dofus.Constants.FLAG_MAP_PHOENIX` 0xFF0000 y `FLAG_MAP_GROUP` 0x006699.
     marker(
       ctx,
-      sx(flag.x) + z / 2,
-      sy(flag.y) + z / 2 - 10,
+      sx(flag.x) + zw / 2,
+      sy(flag.y) + zh / 2 - 10,
       flag.kind === "phoenix" ? "#FF0000" : "#006699",
       "⚑",
     );
@@ -329,15 +395,15 @@ export function drawWorldMap(
   if (scene.pin !== null) {
     marker(
       ctx,
-      sx(scene.pin.x) + z / 2,
-      sy(scene.pin.y) + z / 2 - 10,
+      sx(scene.pin.x) + zw / 2,
+      sy(scene.pin.y) + zh / 2 - 10,
       "#9B2A1F",
       "✕",
     );
   }
   if (layers.me && scene.me !== null) {
-    const x = sx(scene.me.x) + z / 2;
-    const y = sy(scene.me.y) + z / 2;
+    const x = sx(scene.me.x) + zw / 2;
+    const y = sy(scene.me.y) + zh / 2;
     ctx.fillStyle = "#EF6B27";
     ctx.strokeStyle = "#fff";
     ctx.lineWidth = 3;
@@ -351,6 +417,66 @@ export function drawWorldMap(
     ctx.arc(x, y, 13 + 3 * Math.sin(scene.pulse), 0, Math.PI * 2);
     ctx.stroke();
   }
+}
+
+/** Esquema por zonas (sprint 24): relleno, rejilla suave y un solo trazo de bordes. */
+function drawSchematic(
+  ctx: CanvasRenderingContext2D,
+  scene: Scene,
+  visible: readonly WorldMapData["cells"][number][],
+  sx: (x: number) => number,
+  sy: (y: number) => number,
+  zw: number,
+  zh: number,
+): void {
+  const { model, camera } = scene;
+  // Rayas de olas, muy suaves.
+  ctx.fillStyle = "#ffffff14";
+  for (let i = 0; i < VIEW_HEIGHT; i += 9) {
+    ctx.fillRect((i * 7) % 40, i, VIEW_WIDTH, 1);
+  }
+  for (const cell of visible) {
+    ctx.fillStyle = zoneColor(model, cell.area);
+    ctx.fillRect(sx(cell.x), sy(cell.y), zw + 0.5, zh + 0.5);
+  }
+  if (camera.zoom >= 0.5) {
+    ctx.strokeStyle = "#47382D22";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (const cell of visible) {
+      ctx.rect(sx(cell.x) + 0.5, sy(cell.y) + 0.5, zw - 1, zh - 1);
+    }
+    ctx.stroke();
+  }
+  // Bordes entre zonas y con el mar: un solo trazo.
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  const areaAt = (x: number, y: number): number | undefined => {
+    const i = model.index.get(worldMapKey(x, y));
+    return i === undefined ? undefined : model.cells[i]?.area;
+  };
+  for (const cell of visible) {
+    const x = sx(cell.x);
+    const y = sy(cell.y);
+    if (areaAt(cell.x + 1, cell.y) !== cell.area) {
+      ctx.moveTo(x + zw, y);
+      ctx.lineTo(x + zw, y + zh);
+    }
+    if (areaAt(cell.x - 1, cell.y) !== cell.area) {
+      ctx.moveTo(x, y);
+      ctx.lineTo(x, y + zh);
+    }
+    if (areaAt(cell.x, cell.y + 1) !== cell.area) {
+      ctx.moveTo(x, y + zh);
+      ctx.lineTo(x + zw, y + zh);
+    }
+    if (areaAt(cell.x, cell.y - 1) !== cell.area) {
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + zw, y);
+    }
+  }
+  ctx.stroke();
 }
 
 /** Etiquetas de las banderas del servidor en la casilla `(x, y)` (solo el grupo lleva texto). */
