@@ -14,7 +14,14 @@
  *   el cofre abierto sobre la lista.
  * - `pinned`: la categoría 1 más un `ZHA|P` del logro 3 (añadido): se sigue con la estrella y se
  *   ve el panel flotante de seguidos.
+ * - Sprint 63 (T8): `without French`, la categoría 1 con el `ZHA|D` del logro 3 y el `ZHA|R` traídos
+ *   detrás: ni la lista, ni el detalle, ni el cofre enseñan texto francés del catálogo (los textos
+ *   salen de `demonis/achievements/texts.es.json`, etapa `demonis-achievements-texts`).
  */
+
+/** Palabras del catálogo francés que no pueden quedar en la ventana. */
+const FRENCH =
+  /\b(Atteindre|niveau|Vaincre|Donjons|Monstres|Métiers|Méta-succès|Progression|Exploration|Débutant|Novice|Initié|Poussin|Succès|Validé)\b/u;
 
 import {
   mkdirSync,
@@ -194,7 +201,7 @@ test("sprint27: achievements pinned panel", async () => {
     const { page } = launched;
     const win = await openWindow(page);
     await expect(win.getByTestId("ach-row")).toHaveCount(7);
-    await win.getByRole("button", { name: "Seguir: Débutant" }).click();
+    await win.getByRole("button", { name: "Seguir: Principiante" }).click();
     await expect(page.getByTestId("ach-pinned-entry")).toHaveCount(1);
     // Con la ventana cerrada el panel flotante queda a la vista sobre el mundo.
     await win.getByRole("button", { name: "Cerrar" }).click();
@@ -205,6 +212,46 @@ test("sprint27: achievements pinned panel", async () => {
       "sprint27-achievements-pinned.png",
       shot,
     );
+  } finally {
+    await closeApp(launched);
+  }
+});
+
+test("sprint63: achievements without French", async () => {
+  test.setTimeout(120_000);
+  let launched: Launched | undefined;
+  try {
+    launched = await open(derive(4339, { move: ["ZHA|D|", "ZHA|R|"] }));
+    const { page } = launched;
+    const win = await openWindow(page);
+    await expect(win.getByTestId("ach-row")).toHaveCount(7);
+    await expect(win.getByTestId("ach-category").nth(1)).toContainText(
+      "Progresión",
+    );
+    await expect(win.getByTestId("ach-row").first()).toContainText(
+      "Principiante",
+    );
+    expect(await win.innerText()).not.toMatch(FRENCH);
+
+    await win
+      .getByRole("button", { name: "Ver el detalle de Principiante" })
+      .click();
+    const detail = page.getByTestId("ach-detail");
+    await expect(detail).toContainText("Alcanzar el nivel 10.");
+    expect(await detail.innerText()).not.toMatch(FRENCH);
+    await still(page);
+    await expect(page).toHaveScreenshot(
+      "sprint63-achievements-detail.png",
+      shot,
+    );
+    await detail.getByRole("button", { name: "Cerrar" }).click();
+
+    await win
+      .getByRole("button", { name: "Recompensas por recuperar" })
+      .click();
+    const rewards = page.getByTestId("ach-rewards");
+    await expect(rewards.getByTestId("ach-reward-row")).toHaveCount(11);
+    expect(await rewards.innerText()).not.toMatch(FRENCH);
   } finally {
     await closeApp(launched);
   }
