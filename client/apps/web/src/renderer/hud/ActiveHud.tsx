@@ -10,6 +10,7 @@ import {
   COMPANION_MAX_LEVEL,
   COMPANION_MIN_LEVEL,
   companionSigns,
+  createAchievementChatLocalizer,
   formatBinding,
   type LangData,
   type MinimapMarker,
@@ -81,6 +82,7 @@ import { fightCommands, useFightUi } from "../fight/fightUi";
 import { openFightResult } from "../fight/resultStore";
 import { toggleTacticMode, useTacticMode } from "../fight/tacticStore";
 import { useHeroesPanel } from "../heroes/HeroesHost";
+import { useAchievementTexts } from "../panels/achievementTexts";
 import { toggleGmConsole } from "../panels/GmToolsHost";
 import { useItemIconResolver } from "../panels/itemIcons";
 import { toggleMountWindow, useMountWindowOpen } from "../panels/MountHost";
@@ -288,12 +290,29 @@ function ActiveHudLeftBody({
   const fightLines = useFightLog(state?.sessionId ?? null, chatFightInfo);
   // `selectChatLines` memoiza cada línea resuelta: solo se rehace la lista.
   // Sprint 51 (H46): filtro de palabras (`chat.censorship`).
+  // Sprint 63 (T8): traduce el aviso de logro desbloqueado del servidor.
+  const achievementTexts = useAchievementTexts(assetsBaseUrl);
+  const localizeAchievementChat = useMemo(
+    () =>
+      achievementTexts == null
+        ? null
+        : createAchievementChatLocalizer(achievementTexts),
+    [achievementTexts],
+  );
   const censor = useCensor(lang);
   const lines =
     state === null
       ? []
       : censorLines(
-          mergeChatLines(selectChatLines(state, lang), fightLines),
+          (() => {
+            const merged = mergeChatLines(
+              selectChatLines(state, lang),
+              fightLines,
+            );
+            return localizeAchievementChat === null
+              ? merged
+              : merged.map(localizeAchievementChat);
+          })(),
           censor,
         );
   const itemType = useCallback(

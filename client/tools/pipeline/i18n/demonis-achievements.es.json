@@ -210,5 +210,33 @@
     "Adaptation Demonis : voir les conditions natives ci-dessus ; scripts 3.x non exécutés.": "Adaptación de Demonis: ver las condiciones originales de arriba; los scripts 3.x no se ejecutan.",
     "Vaincre l'{n} dans son donjon.": "Derrotar a {n} en su mazmorra.",
     "Vaincre les monstres suivants en réussissant un challenge": "Derrotar a los siguientes monstruos superando un desafío"
+  },
+  "search": {
+    "niveau": "nivel",
+    "atteindre": "alcanzar",
+    "donjon": "mazmorra",
+    "salle finale": "sala final",
+    "challenge": "desafío",
+    "vaincre": "derrotar",
+    "visiter": "visitar",
+    "carte": "mapa",
+    "victoire": "victoria",
+    "victoires": "victorias",
+    "combat": "combate",
+    "combats": "combates",
+    "titre": "título",
+    "prestige": "prestigio",
+    "étage": "piso",
+    "tour": "torre",
+    "palier": "rellano",
+    "terminer": "terminar",
+    "métier": "oficio",
+    "primordial": "primordial",
+    "découverte": "descubrimiento",
+    "pourfendeur": "azote",
+    "chasseur": "cazador",
+    "succès": "logros",
+    "monstres": "monstruos",
+    "fois": "veces"
   }
 }

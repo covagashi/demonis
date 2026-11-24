@@ -1239,10 +1239,13 @@ export {
   togglePinned,
 } from "./state/achievements";
 export {
+  type AchievementChatLocalizer,
   type AchievementLocalizer,
   type AchievementTexts,
+  createAchievementChatLocalizer,
   createAchievementLocalizer,
   parseAchievementTexts,
+  translateAchievementQuery,
 } from "./state/achievementTexts";
 export { BANK_CRAFT_MAX_COUNT } from "./state/bankCraft";
 export type {

@@ -14,18 +14,18 @@
  */
 
 import {
-  type AchievementLocalizer,
   type AchievementsStoreBackend,
-  type AchievementTexts,
   achievementIconFiles,
   createAchievementLocalizer,
-  parseAchievementTexts,
+  type Intent,
+  type IntentResult,
   pinnedStore,
   type SessionState,
   selectAchievementCategories,
   selectAchievementPage,
   selectClaimableBadge,
   togglePinned,
+  translateAchievementQuery,
 } from "@dc/game-core";
 import {
   AchievementsWindow,
@@ -37,9 +37,11 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import { withDeferredSession } from "../hud/deferredSession";
+import { useAchievementTexts } from "./achievementTexts";
 
 import { setWindowOpen, useWindowOpen } from "./windowStore";
 
@@ -89,42 +91,6 @@ function useIconFiles(assetsBaseUrl: string): ReadonlySet<string> | undefined {
   return files;
 }
 
-const textsCache = new Map<string, Promise<AchievementTexts | null>>();
-
-/** `demonis/achievements/texts.es.json`; `null` si no se puede leer (textos del servidor tal cual). */
-function loadTexts(assetsBaseUrl: string): Promise<AchievementTexts | null> {
-  let promise = textsCache.get(assetsBaseUrl);
-  if (promise === undefined) {
-    promise = fetch(`${assetsBaseUrl}demonis/achievements/texts.es.json`)
-      .then(async (r) => (r.ok ? parseAchievementTexts(await r.json()) : null))
-      .catch(() => null);
-    textsCache.set(assetsBaseUrl, promise);
-  }
-  return promise;
-}
-
-/** Localizador de los textos; `undefined` mientras se cargan, `null` si no hay. */
-function useLocalizer(
-  assetsBaseUrl: string,
-): AchievementLocalizer | null | undefined {
-  const [localizer, setLocalizer] = useState<
-    AchievementLocalizer | null | undefined
-  >();
-  useEffect(() => {
-    let alive = true;
-    void loadTexts(assetsBaseUrl).then((texts) => {
-      if (alive)
-        setLocalizer(() =>
-          texts === null ? null : createAchievementLocalizer(texts),
-        );
-    });
-    return () => {
-      alive = false;
-    };
-  }, [assetsBaseUrl]);
-  return localizer;
-}
-
 /** `window.dc.store` con el tipo que pide `pinnedStore`. */
 function backend(): AchievementsStoreBackend | null {
   const store = window.dc?.store;
@@ -145,7 +111,37 @@ function AchievementsHostBody({
   const send = useActiveSessionDo();
   const open = useWindowOpen("achievements");
   const iconFiles = useIconFiles(assetsBaseUrl);
-  const localizer = useLocalizer(assetsBaseUrl);
+  const texts = useAchievementTexts(assetsBaseUrl);
+  const localizer = useMemo(
+    () =>
+      texts === undefined
+        ? undefined
+        : texts === null
+          ? null
+          : createAchievementLocalizer(texts),
+    [texts],
+  );
+  const lastQueryRef = useRef<{ sent: string; display: string } | null>(null);
+  const handleIntent = useCallback(
+    (intent: Intent): IntentResult => {
+      if (intent.type === "achievementsOpen") {
+        lastQueryRef.current = null;
+        return send(intent);
+      }
+      if (intent.type === "achievementsList") {
+        const trimmed = (intent.query ?? "").trim();
+        if (trimmed === "" || texts == null) {
+          lastQueryRef.current = null;
+          return send(intent);
+        }
+        const sent = translateAchievementQuery(trimmed, texts);
+        lastQueryRef.current = { sent, display: trimmed };
+        return send({ ...intent, query: sent });
+      }
+      return send(intent);
+    },
+    [send, texts],
+  );
   const store = useMemo(() => {
     const b = backend();
     return b === null ? null : pinnedStore(b);
@@ -201,10 +197,21 @@ function AchievementsHostBody({
 
   if (state === null || !world || ids === null || localizer === undefined)
     return null;
-  const achievements =
+  const localized =
     localizer === null
       ? state.demonis.achievements
       : localizer(state.demonis.achievements);
+  const lastQuery = lastQueryRef.current;
+  const achievements =
+    localized.list !== null &&
+    lastQuery !== null &&
+    localized.list.query === lastQuery.sent &&
+    localized.list.query !== lastQuery.display
+      ? {
+          ...localized,
+          list: { ...localized.list, query: lastQuery.display },
+        }
+      : localized;
   const view: SessionState = {
     ...state,
     demonis: { ...state.demonis, achievements },
@@ -225,7 +232,7 @@ function AchievementsHostBody({
           pinnedVisible={pinnedVisible}
           onTogglePin={toggle}
           onTogglePinnedVisible={() => setPinnedVisible((v) => !v)}
-          onIntent={send}
+          onIntent={handleIntent}
           onClose={() => setWindowOpen("achievements", false)}
           assetsBaseUrl={assetsBaseUrl}
           iconFiles={iconFiles}
