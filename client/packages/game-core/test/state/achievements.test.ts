@@ -181,6 +181,23 @@ describe("achievement intents", () => {
     ).toEqual([{ text: ".succes recuperer 3", key: undefined }]);
   });
 
+  it("claim all requeues current list", () => {
+    // Sprint 63, T9: `.succes lot` solo contesta con `ZHA|N` y `ZHA|R`; sin relista la ventana
+    // seguía ofreciendo «Reclamar» en lo ya recuperado.
+    const viewing = run(general(), {
+      type: "achievementsList",
+      page: 0,
+      category: 0,
+      filter: 3,
+    }).state;
+    const o = run(viewing, { type: "achievementClaimAll", ids: [3, 4] });
+    expect(o.result).toEqual({ ok: true });
+    expect(commandsOf(o)).toEqual([
+      { text: ".succes lot 3,4", key: undefined },
+      { text: ".succes 0 0 3", key: "ach.list" },
+    ]);
+  });
+
   it("refuses to claim while busy", () => {
     const fighting = { ...general(), fight: {} } as unknown as SessionState;
     expect(run(fighting, { type: "achievementClaim", id: 3 }).result).toEqual({

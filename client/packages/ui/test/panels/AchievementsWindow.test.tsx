@@ -278,7 +278,11 @@ describe("AchievementsWindow", () => {
     fireEvent.click(
       within(rewards).getByRole("button", { name: "Recuperar Novice" }),
     );
-    expect(intents().at(-1)).toEqual({ type: "achievementClaim", id: 4 });
+    // Sprint 63, T9: tras reclamar desde el cofre se vuelve a pedir el cofre.
+    expect(intents().slice(-2)).toEqual([
+      { type: "achievementClaim", id: 4 },
+      { type: "achievementRewards" },
+    ]);
     fireEvent.click(within(rewards).getByRole("checkbox", { name: /Novice/ }));
     fireEvent.click(
       within(rewards).getByRole("button", { name: "Recuperar todo" }),

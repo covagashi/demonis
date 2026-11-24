@@ -694,7 +694,12 @@ export function AchievementsWindow({
               rewardsRequest.start(achievements.rewards);
           }}
           onClaim={(id) => {
-            if (onIntent({ type: "achievementClaim", id }).ok)
+            // `.succes recuperer` contesta con la lista (`ZHA|L2`), no con el cofre: detrás se
+            // pide `.succes recompenses` para quitar la fila recuperada (sprint 63, T9).
+            if (
+              onIntent({ type: "achievementClaim", id }).ok &&
+              onIntent({ type: "achievementRewards" }).ok
+            )
               rewardsRequest.start(achievements.rewards);
           }}
           onClaimAll={(ids) => {
