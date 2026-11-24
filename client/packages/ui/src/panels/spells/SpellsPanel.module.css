@@ -314,3 +314,11 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
 }
+
+/* Puntos y coste de subir el hechizo, siempre a la vista junto al botón (sprint 63, T6). */
+.upgradeInfo {
+  margin: 0;
+  font-size: var(--fs-s);
+  font-weight: var(--fw-bold);
+  color: var(--c-text);
+}

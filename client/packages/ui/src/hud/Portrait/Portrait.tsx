@@ -33,7 +33,10 @@ export interface PortraitProps {
   fighting: boolean;
   /** PM que costaría el camino bajo el ratón en pelea (sprint 18, T5); `null` = nada. */
   mpCost?: number | null;
-  /** Cara del personaje (`artworks/faces/<gfx>.webp`); `null` sin assets. */
+  /**
+   * Cara del personaje (`artworks/faces/<gfx>.webp`); `null` sin assets. Una ruta con `/portraits/`
+   * es el retrato completo de una clase moderna y se recorta por la cabeza (sprint 63, T3).
+   */
   faceUrl?: string | null;
   /** Insignia del compañero de Frigost (sprint 29, T7); sin signos no se pinta. */
   companion?: CompanionBadgeProps;
@@ -186,6 +189,11 @@ export function Portrait({
           </svg>
           <span
             className={styles.face}
+            data-art={
+              faceUrl !== null && faceUrl.includes("/portraits/")
+                ? "portrait"
+                : undefined
+            }
             style={
               faceUrl === null
                 ? undefined

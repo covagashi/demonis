@@ -1246,6 +1246,8 @@
   "panels.spells.forget.level": "Niveau {level}",
   "panels.spells.refusedDown": "Le sort n'a pas pu être baissé",
   "panels.spells.barFull": "La barre de sorts est pleine",
+  "panels.spells.upgradeInfo": "Points de sort : {points} · Passer au niveau {level} coûte {cost}",
+  "panels.spells.autoNote": "Les sorts de ta classe montent tout seuls avec ton niveau : ils ne coûtent pas de points.",
   "panels.dialog.endTalk": "Terminer la conversation",
   "panels.dialog.skip": "Clic ou Espace pour voir tout le texte",
   "panels.dialog.answers": "Réponses",
