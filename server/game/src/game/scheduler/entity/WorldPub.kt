@@ -12,7 +12,7 @@ class WorldPub(wait: Int) : Updatable(wait) {
         if (this.verify()) {
             if (pubs.isNotEmpty()) {
                 val pub = pubs[Formulas.getRandomValue(0, pubs.size - 1)]
-                SocketManager.GAME_SEND_MESSAGE_TO_ALL("(Message Auto) : $pub", "046380")
+                SocketManager.GAME_SEND_MESSAGE_TO_ALL("(Mensaje automático) : $pub", "046380")
             }
             //TimerWaiter.purge();
         }

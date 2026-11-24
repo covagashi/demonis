@@ -160,3 +160,18 @@ CREATE TABLE IF NOT EXISTS demonis_game.pippop_ghost_snapshots (
   `created_at` datetime NOT NULL,
   PRIMARY KEY (`player_id`, `version`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+-- Mensajes automáticos de Pippop (sprint 63, T10). Los tres de los volcados eran de Demonis, en francés
+-- (wiki y Discord que no son los nuestros); el game los lee de aquí (PubData.kt) y los manda cada
+-- 20 minutos con el prefijo «(Mensaje automático)» (WorldPub.kt). Idempotente: borra los franceses y
+-- añade los nuestros si faltan.
+SET NAMES utf8mb4;
+DELETE FROM demonis_login.pubs WHERE `data` LIKE 'Si vous %';
+INSERT INTO demonis_login.pubs (`data`, `server`)
+  SELECT 'Si te quedas bloqueado en un combate, escribe .fightdeblo para pasar el turno.', 2 FROM DUAL
+  WHERE NOT EXISTS (SELECT 1 FROM demonis_login.pubs WHERE `data` LIKE 'Si te quedas bloqueado%');
+INSERT INTO demonis_login.pubs (`data`, `server`)
+  SELECT '¿Dudas o sugerencias sobre Pippop? Únete a nuestro Discord: https://discord.gg/3XDhuAxR9V', 2 FROM DUAL
+  WHERE NOT EXISTS (SELECT 1 FROM demonis_login.pubs WHERE `data` LIKE '%sugerencias sobre Pippop%');
+INSERT INTO demonis_login.pubs (`data`, `server`)
+  SELECT '¿Has encontrado un fallo? Cuéntalo en el Discord de Pippop: https://discord.gg/3XDhuAxR9V', 2 FROM DUAL
+  WHERE NOT EXISTS (SELECT 1 FROM demonis_login.pubs WHERE `data` LIKE '¿Has encontrado un fallo?%');
