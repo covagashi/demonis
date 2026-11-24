@@ -27,6 +27,7 @@ import { stageShapesItems } from "./shapes/items";
 import { stageShapesReview } from "./shapes/review";
 import { stageShapesTiles } from "./shapes/tiles";
 import { stageTilesComposed } from "./shapes/tiles-composed";
+import { stageWorldMapTiles } from "./shapes/worldmap-tiles";
 import { stageObjectPrograms } from "./spells/object-programs";
 import { stageSpellsReview } from "./spells/review";
 import { stageSpells } from "./spells/stage";
@@ -115,6 +116,8 @@ async function stageShapes(
   const demonis = await stageShapesDemonis(paths, o);
   // Después de shapes-artworks: recorta el arte de los servidores que acaba de exportar.
   const banners = await stageUiArt(paths);
+  // Sprint 63 (T7): imagen del continente del mapa del mundo.
+  const worldmap = await stageWorldMapTiles(paths);
   const errores =
     tiles.errors.length +
     tiles.unknownWarnings.length +
@@ -124,7 +127,8 @@ async function stageShapes(
     icons.errors.length +
     audio.errors.length +
     demonis.errors.length +
-    banners.errors.length;
+    banners.errors.length +
+    worldmap.errors.length;
   console.log(
     `shapes: tiles g=${tiles.ground} o=${tiles.object}, backgrounds=${tiles.backgrounds + bgs.files}, items=${items.itemIcons ?? items.icons}, audio=${audio.effects + audio.musics}, ${errores} errores`,
   );
@@ -137,6 +141,7 @@ async function stageShapes(
     audio.code,
     demonis.code,
     banners.code,
+    worldmap.code,
   ];
   return codes.some((x) => x !== 0) ? 1 : 0;
 }
@@ -205,6 +210,8 @@ const STAGES: Record<string, Stage> = {
     (await stageShapesIcons(paths, shapesOpts(opts))).code,
   "shapes-review": async (paths) => (await stageShapesReview(paths)).code,
   "ui-art": async (paths) => (await stageUiArt(paths)).code,
+  // Sprint 63 (T7): piezas del continente del mapa del mundo (`clips/maps/0.swf`).
+  "worldmap-tiles": async (paths) => (await stageWorldMapTiles(paths)).code,
   "ui-inventory": async (paths) => (await stageUiInventory(paths)).code,
   "panels-map": async (paths) => (await stagePanelsMap(paths)).code,
   "shapes-audio": async (paths) => (await stageShapesAudio(paths)).code,
