@@ -95,10 +95,12 @@ import {
 } from "../shell/fullscreen";
 import { censorLines, useCensor } from "./censor";
 import { withDeferredSession } from "./deferredSession";
+import { faceCandidates } from "./faceUrl";
 import { mergeChatLines, recordFightLog, useFightLog } from "./fightLog";
 import { setMapFlag, useMapFlag } from "./flagStore";
 import { itemName, itemTypeName, spellBarInfo } from "./langLookup";
 import { lastWhisperFrom } from "./lastWhisper";
+import { useFaceUrl } from "./useFaceUrl";
 
 // Sprint 29 (T7): insignia del compañero de Frigost.
 function companionBlockedKey(state: SessionState): string | null {
@@ -642,6 +644,14 @@ function ActiveBannerBody({
     { context: "world" },
   );
 
+  // Sprint 63 (T3): la cara se prueba (cara del gfx, retrato moderno, cara de la clase).
+  const character = state?.character ?? null;
+  const faceUrl = useFaceUrl(
+    assetsBaseUrl === undefined || character === null
+      ? null
+      : faceCandidates(assetsBaseUrl, character),
+  );
+
   if (state === null) return null;
   const fighting = state.fight != null;
   const companion = {
@@ -672,7 +682,6 @@ function ActiveBannerBody({
         onLeave: () => void send({ type: "leaveFight" }),
       })
     : undefined;
-  const gfx = state.character?.gfx ?? null;
   let unread = 0;
   for (const count of state.chat.unread.values()) unread += count;
   return (
@@ -691,11 +700,7 @@ function ActiveBannerBody({
             }
       }
       fighting={fighting}
-      faceUrl={
-        assetsBaseUrl === undefined || gfx === null
-          ? null
-          : `${assetsBaseUrl}artworks/faces/${gfx}.webp`
-      }
+      faceUrl={faceUrl}
       mpCost={
         fighting && fightUi.sessionId === state.sessionId
           ? fightUi.pathCost

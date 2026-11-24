@@ -63,6 +63,13 @@
   box-shadow: inset 0 0 0 var(--bw-2) var(--c-shade-30);
 }
 
+/* Retrato completo de una clase moderna (sprint 63, T3): recortado por la cabeza. */
+.face[data-art="portrait"] {
+  background-color: var(--c-white);
+  background-position: 35% 12%;
+  background-size: 190%;
+}
+
 /* Medallas del borde (`.md`). */
 .medal {
   position: absolute;
