@@ -347,6 +347,28 @@ export function QuickBar({
       onTabChange("spells");
     }
   }, [touch, fight, pick]);
+  // Sprint 63 (T5): la barra de abajo deja pasar los clics al mundo por su franja vacía y por las
+  // casillas vacías (`data-passthrough`, como el resto del HUD flotante), salvo mientras se arrastra
+  // algo, que las casillas vacías son destino. Solo en el PC: en táctil se elige y se suelta
+  // tocando la casilla y la fila del móvil se desliza.
+  const passthrough = banner && !touch;
+  const [dragging, setDragging] = useState(false);
+  useEffect(() => {
+    if (!passthrough) return;
+    const start = (): void => setDragging(true);
+    const stop = (): void => setDragging(false);
+    document.addEventListener("dragstart", start, true);
+    document.addEventListener("dragend", stop, true);
+    document.addEventListener("drop", stop, true);
+    window.addEventListener("blur", stop);
+    return () => {
+      document.removeEventListener("dragstart", start, true);
+      document.removeEventListener("dragend", stop, true);
+      document.removeEventListener("drop", stop, true);
+      window.removeEventListener("blur", stop);
+      setDragging(false);
+    };
+  }, [passthrough]);
   const barRef = useRef<HTMLDivElement>(null);
   // Huecos a la espera de confirmación: clave `<pestaña>:<posición>` y firma del contenido al soltar.
   const [pending, setPending] = useState<ReadonlyMap<string, string>>(
@@ -772,6 +794,8 @@ export function QuickBar({
       data-mode={mode}
       data-layout={layout}
       data-compact={compact || undefined}
+      data-passthrough={passthrough || undefined}
+      data-dragging={(passthrough && dragging) || undefined}
       aria-label={t(banner ? "hud.quickBar" : "hud.movableBar")}
       style={
         banner
