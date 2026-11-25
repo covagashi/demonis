@@ -17,12 +17,13 @@
   width: calc(420 * var(--u));
   max-width: calc(100vw - 2 * var(--space-5));
   padding: var(--space-5);
-  background: var(--c-parch-50);
-  border: var(--bw-3) solid var(--c-wood-600);
-  border-radius: calc(14 * var(--u));
-  box-shadow:
-    var(--shadow-panel),
-    inset 0 0 0 var(--bw-3) var(--c-parch-200);
+  background: var(--mod-window-shine), var(--c-mod-popover);
+  -webkit-backdrop-filter: var(--mod-blur);
+  backdrop-filter: var(--mod-blur);
+  border: var(--bw-1) solid var(--c-mod-border-strong);
+  border-radius: calc(18 * var(--u));
+  box-shadow: var(--shadow-panel);
+  color: var(--c-text);
   transform: translate(-50%, -50%);
   transition:
     opacity var(--t-med),
@@ -39,13 +40,13 @@
 .title {
   font-size: var(--fs-xl);
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .description {
   font-size: var(--fs-m);
-  line-height: 1.45;
-  color: var(--c-text);
+  line-height: 1.5;
+  color: var(--c-text-muted);
 }
 
 .extra {

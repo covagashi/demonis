@@ -140,7 +140,7 @@
 .kamas {
   flex: 1;
   font-size: var(--fs-s);
-  color: var(--c-parch-100);
+  color: var(--c-ink-light);
 }
 
 .kamas b {

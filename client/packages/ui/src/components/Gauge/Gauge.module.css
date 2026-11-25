@@ -44,9 +44,9 @@
   position: relative;
   flex: 1;
   height: calc(18 * var(--u));
-  background: var(--c-track);
-  border: var(--bw-1) solid var(--c-wood-500);
-  border-radius: var(--radius-s);
+  background: var(--c-mod-well);
+  border: var(--bw-1) solid var(--c-mod-border);
+  border-radius: var(--radius-pill);
   overflow: hidden;
 }
 
@@ -54,7 +54,8 @@
   position: absolute;
   inset: 0 auto 0 0;
   background: var(--gauge-color);
-  box-shadow: inset 0 var(--bw-2) 0 var(--c-light-35);
+  box-shadow: inset 0 var(--bw-1) 0 var(--c-light-20);
+  border-radius: var(--radius-pill);
   transition: width var(--t-med);
 }
 

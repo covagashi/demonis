@@ -64,7 +64,7 @@
 .name b {
   display: block;
   font-size: calc(13 * var(--u));
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .name small {
@@ -129,7 +129,7 @@
 .initial {
   font-size: var(--fs-l);
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .points {
@@ -141,7 +141,7 @@
   border-radius: calc(10 * var(--u));
   background: var(--c-wood-800);
   font-size: var(--fs-s);
-  color: var(--c-parch-100);
+  color: var(--c-ink-light);
 }
 
 .points b {
@@ -156,7 +156,7 @@
   min-height: 0;
   padding: calc(14 * var(--u));
   overflow-y: auto;
-  border: var(--bw-2) solid var(--c-line);
+  border: var(--bw-1) solid var(--c-mod-border);
   border-radius: var(--radius-l);
   background: var(--c-parch-200);
   scrollbar-width: thin;
@@ -171,7 +171,7 @@
 .top h3 {
   margin: 0;
   font-size: calc(18 * var(--u));
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .top small {
@@ -202,21 +202,21 @@
   background: var(--c-parch-50);
   font-size: var(--fs-s);
   font-weight: var(--fw-bold);
-  color: var(--c-parch-400);
+  color: var(--c-ink-light-muted);
   cursor: pointer;
 }
 
 .levelButton[data-have] {
   border-style: solid;
-  border-color: var(--c-wood-600);
+  border-color: var(--c-mod-border-strong);
   background: var(--c-parch-100);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .levelButton[aria-pressed="true"] {
   border-style: solid;
-  border-color: var(--c-wood-600);
-  background: var(--c-wood-600);
+  border-color: var(--c-accent);
+  background: var(--c-accent);
   color: var(--c-white);
 }
 
@@ -238,7 +238,7 @@
 .kv b {
   display: block;
   font-size: var(--fs-m);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .effects h4 {

@@ -39,7 +39,7 @@
   background: var(--c-parch-100);
   border: var(--bw-2) solid var(--c-wood-600);
   border-radius: calc(7 * var(--u));
-  color: var(--c-wood-600);
+  color: var(--c-heading);
   font-size: var(--fs-xs);
   font-weight: var(--fw-bold);
 }

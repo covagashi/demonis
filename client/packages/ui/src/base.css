@@ -42,23 +42,23 @@ textarea {
   outline-offset: var(--bw-2);
 }
 
-/* Scrollbars finas del tema */
+/* Scrollbars finas del tema moderno */
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--c-parch-400) var(--c-parch-200);
+  scrollbar-color: var(--c-parch-450) transparent;
 }
 
 ::-webkit-scrollbar {
-  width: calc(8 * var(--u));
-  height: calc(8 * var(--u));
+  width: calc(6 * var(--u));
+  height: calc(6 * var(--u));
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--c-parch-200);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--c-parch-400);
+  background: var(--c-parch-450);
   border-radius: var(--radius-pill);
 }
 

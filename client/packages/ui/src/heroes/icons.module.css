@@ -16,7 +16,7 @@
 
 .energy {
   fill: var(--c-energy);
-  stroke: var(--c-wood-600);
+  stroke: var(--c-wood-950);
   stroke-width: 1;
 }
 
@@ -26,21 +26,21 @@
 }
 
 .pods {
-  fill: var(--c-wood-500);
-  stroke: var(--c-wood-600);
+  fill: var(--c-ink-light-muted);
+  stroke: var(--c-wood-950);
   stroke-width: 1;
   stroke-linejoin: round;
 }
 
 .kamas {
   fill: var(--c-accent-gold);
-  stroke: var(--c-wood-600);
+  stroke: var(--c-wood-950);
   stroke-width: 1;
 }
 
 .k {
   fill: none;
-  stroke: var(--c-white);
+  stroke: var(--c-wood-950);
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -48,11 +48,11 @@
 
 .pin {
   fill: var(--c-accent-soft);
-  stroke: var(--c-wood-600);
+  stroke: var(--c-wood-950);
   stroke-width: 1;
 }
 
 .pinHole {
-  fill: var(--c-parch-50);
+  fill: var(--c-ink-light);
   stroke: none;
 }

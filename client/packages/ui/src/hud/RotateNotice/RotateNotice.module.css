@@ -65,5 +65,5 @@
 .text {
   max-width: calc(300 * var(--u));
   font-size: calc(13 * var(--u));
-  color: var(--c-parch-200);
+  color: var(--c-ink-light-muted);
 }

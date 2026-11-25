@@ -1,10 +1,7 @@
 /*
- * Tokens del sistema de diseño (sprint 15, C8). Único fichero, junto con base.css, donde se
- * escriben colores literales y px. Los módulos CSS solo usan var(--...) y calc(N * var(--u))
- * (lo comprueba packages/ui/scripts/check-tokens.ts en `pnpm check`).
- *
- * Paleta: muestreada de las capturas de Demonis y completada con la maqueta aprobada
- * (docs/maquetas/README.md). Tabla y orígenes en docs/design-system.md.
+ * Tokens del sistema de diseño (sprint 15, C8; modernizado en el sprint 64). Único fichero, junto
+ * con base.css, donde se escriben colores literales y px. Los módulos CSS solo usan var(--...) y
+ * calc(N * var(--u)) (lo comprueba packages/ui/scripts/check-tokens.ts en `pnpm check`).
  */
 :root {
   /* Escala: lienzo lógico de 1280x800; scale.ts reescribe --ui-scale en documentElement. */
@@ -13,19 +10,11 @@
   /* Lienzo lógico (sprint 55, T1): 1280x800 en el PC; scale.ts lo cambia en tableta y móvil. */
   --stage-w: 1280;
   --stage-h: 800;
-  /*
-   * Márgenes seguros del móvil (isla, esquinas redondeadas, barra de inicio) en px CSS; necesitan
-   * `viewport-fit=cover` en index.html. Las pruebas los simulan reescribiendo estas variables.
-   */
+  /* Márgenes seguros del móvil en px CSS. */
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-right: env(safe-area-inset-right, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-left: env(safe-area-inset-left, 0px);
-  /*
-   * Bordes del HUD del móvil (maqueta v17 `.safe`): 3 dentro de la zona segura (59 + 3 = 62 en un
-   * iPhone en horizontal; abajo, justo encima de la barra de inicio), y nunca menos de 12 (8 arriba
-   * y abajo) sin isla ni esquinas.
-   */
   --phone-left: max(calc(12 * var(--u)), calc(var(--safe-left) + 3 * var(--u)));
   --phone-right: max(
     calc(12 * var(--u)),
@@ -34,170 +23,198 @@
   --phone-top: max(calc(8 * var(--u)), var(--safe-top));
   --phone-bottom: max(calc(8 * var(--u)), var(--safe-bottom));
 
-  /* Madera */
-  --c-wood-950: #282620;
-  --c-wood-900: #3a352b;
-  --c-wood-800: #4f4a3d;
-  --c-wood-750: #4d4a3e;
-  --c-wood-600: #47382d;
-  --c-wood-500: #90866f;
-  --c-wood-400: #89836b;
+  /* Escala estructural oscura (pizarra/obsidiana cálida moderna) */
+  --c-wood-950: #0d0f14;
+  --c-wood-900: #151821;
+  --c-wood-800: #1f2431;
+  --c-wood-750: #252b3b;
+  --c-wood-600: #2e3547;
+  --c-wood-500: rgba(255, 255, 255, 0.16);
+  --c-wood-400: rgba(255, 255, 255, 0.24);
 
-  /* Pergamino */
-  --c-parch-50: #e7e2cd;
-  --c-parch-100: #e1d6a7;
-  --c-parch-200: #d2ceae;
-  --c-parch-250: #d2cdb0;
-  --c-parch-300: #c5bea0;
-  --c-parch-400: #b1ab90;
-  --c-parch-450: #b3ae94;
-  --c-line: #c3bca3;
-  --c-track: #a7a088;
+  /* Superficies modernas en capas (sustituyen a las capas opacas de pergamino) */
+  --c-parch-50: #171a23;
+  --c-parch-100: rgba(255, 255, 255, 0.055);
+  --c-parch-200: rgba(255, 255, 255, 0.04);
+  --c-parch-250: rgba(255, 255, 255, 0.05);
+  --c-parch-300: rgba(255, 255, 255, 0.085);
+  --c-parch-400: rgba(255, 255, 255, 0.11);
+  --c-parch-450: rgba(255, 255, 255, 0.15);
+  --c-line: rgba(255, 255, 255, 0.1);
+  --c-track: rgba(255, 255, 255, 0.13);
 
-  /* Acentos */
-  --c-accent: #ef6b27;
-  --c-accent-soft: #f29d38;
-  --c-accent-gold: #e09230;
+  /* Superficies de cristal moderno (sprint 64) */
+  --c-mod-window: rgba(20, 23, 31, 0.88);
+  --c-mod-window-solid: #161922;
+  --c-mod-popover: rgba(18, 21, 29, 0.94);
+  --c-mod-popover-solid: #141720;
+  --c-mod-header: rgba(255, 255, 255, 0.035);
+  --c-mod-well: rgba(8, 10, 15, 0.44);
+  --c-mod-slot: rgba(255, 255, 255, 0.05);
+  --c-mod-slot-empty: rgba(9, 11, 16, 0.42);
+  --c-mod-border: rgba(255, 255, 255, 0.11);
+  --c-mod-border-strong: rgba(255, 255, 255, 0.18);
+  --c-mod-label-pill: #1c202b;
+  --mod-stage-bg:
+    radial-gradient(
+      56% 48% at 50% 22%,
+      rgba(244, 109, 37, 0.14) 0%,
+      transparent 72%
+    ),
+    radial-gradient(75% 65% at 50% 50%, #191d28 0%, #0f1117 65%, #090a0e 100%);
+  --mod-window-shine: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.07) 0%,
+    rgba(255, 255, 255, 0) 28%
+  );
+  --mod-blur: blur(calc(18 * var(--u))) saturate(1.35);
 
-  /* Barras */
-  --c-hp: #b1664b;
-  --c-energy: #e19a48;
-  --c-pods: #e19a48;
-  --c-xp: #5f8fbf;
-  --c-hp-ring: #c8372b;
-  --c-hp-ring-light: #f0533f;
-  --c-hp-ring-dark: #a32418;
+  /* Acentos de marca Pippop */
+  --c-accent: #f46d25;
+  --c-accent-soft: #ff8e47;
+  --c-accent-gold: #f6ad35;
+  --c-accent-strong: #ff7c35;
+  --c-danger-soft: #f25c61;
 
-  /* HUD flotante (sprint 54, contrato docs/hud-v16.md §2) */
-  --c-hud-glass: rgba(40, 38, 32, 0.84);
-  --c-hud-glass-soft: rgba(0, 0, 0, 0.45);
-  --c-hud-line: rgba(225, 214, 167, 0.22);
-  --c-hud-slot: #4f4a3d;
-  --c-hud-slot-filled: #5d5646;
-  --c-hud-slot-line: rgba(225, 214, 167, 0.28);
-  --c-hud-pop: #fbf7ea;
-  --c-accent-strong: #c4511a;
-  --c-xp-medal: #7a4fc7;
-  --c-hud-text-shadow: rgba(0, 0, 0, 0.8);
+  /* Barras de estado */
+  --c-hp: #e54d42;
+  --c-energy: #f59e38;
+  --c-pods: #f59e38;
+  --c-xp: #4b96f3;
+  --c-hp-ring: #dc3a30;
+  --c-hp-ring-light: #ff5d50;
+  --c-hp-ring-dark: #9e2219;
 
-  /* Cristal de los botones redondos (sprint 55, usuario 13-nov-2026; maqueta v17) */
-  --c-crystal-tint: rgba(30, 28, 24, 0.32);
-  --c-crystal-tint-hover: rgba(30, 28, 24, 0.12);
-  --c-crystal-tint-strong: rgba(30, 28, 24, 0.55);
-  --c-crystal-accent: rgba(239, 107, 39, 0.6);
-  --c-crystal-ok: rgba(62, 155, 58, 0.65);
-  --c-crystal-line: rgba(255, 255, 255, 0.55);
+  /* HUD flotante (sprint 54/64) */
+  --c-hud-glass: rgba(18, 21, 29, 0.84);
+  --c-hud-glass-soft: rgba(0, 0, 0, 0.5);
+  --c-hud-line: rgba(255, 255, 255, 0.14);
+  --c-hud-slot: rgba(28, 32, 43, 0.88);
+  --c-hud-slot-filled: rgba(42, 48, 63, 0.94);
+  --c-hud-slot-line: rgba(255, 255, 255, 0.16);
+  --c-hud-slot-filled-line: rgba(255, 255, 255, 0.34);
+  --c-hud-pop: rgba(20, 23, 31, 0.94);
+  --c-xp-medal: #8b5cf6;
+  --c-hud-text-shadow: rgba(0, 0, 0, 0.85);
+
+  /* Cristal de los botones redondos y hojas táctiles (sprint 55) */
+  --c-crystal-tint: rgba(22, 25, 34, 0.42);
+  --c-crystal-tint-hover: rgba(36, 41, 56, 0.52);
+  --c-crystal-tint-strong: rgba(18, 20, 28, 0.68);
+  --c-crystal-accent: rgba(244, 109, 37, 0.65);
+  --c-crystal-ok: rgba(48, 181, 102, 0.68);
+  --c-crystal-line: rgba(255, 255, 255, 0.42);
   --crystal-shine: linear-gradient(
     165deg,
-    rgba(255, 255, 255, 0.38),
-    rgba(255, 255, 255, 0.08) 52%,
-    rgba(255, 255, 255, 0.16)
+    rgba(255, 255, 255, 0.3),
+    rgba(255, 255, 255, 0.06) 52%,
+    rgba(255, 255, 255, 0.12)
   );
   --crystal-filter: blur(calc(12 * var(--u))) saturate(1.5);
   --shadow-crystal:
-    inset 0 var(--bw-1) 0 rgba(255, 255, 255, 0.65),
-    inset 0 calc(-1 * var(--bw-1)) calc(2 * var(--u)) rgba(0, 0, 0, 0.18),
-    0 calc(4 * var(--u)) calc(12 * var(--u)) rgba(0, 0, 0, 0.28);
+    inset 0 var(--bw-1) 0 rgba(255, 255, 255, 0.45),
+    inset 0 calc(-1 * var(--bw-1)) calc(2 * var(--u)) rgba(0, 0, 0, 0.22),
+    0 calc(4 * var(--u)) calc(14 * var(--u)) rgba(0, 0, 0, 0.34);
   --shadow-crystal-icon: drop-shadow(
-    0 var(--bw-1) var(--bw-1) rgba(0, 0, 0, 0.55)
+    0 var(--bw-1) calc(2 * var(--u)) rgba(0, 0, 0, 0.6)
   );
-  /* Paneles de cristal en táctil (sprint 55, usuario 13-nov-2026) */
-  --c-crystal-panel: rgba(30, 28, 24, 0.62);
-  --c-crystal-panel-line: rgba(255, 255, 255, 0.35);
-  --c-crystal-panel-item: rgba(255, 255, 255, 0.1);
-  --c-crystal-panel-item-line: rgba(255, 255, 255, 0.22);
+  --c-crystal-panel: rgba(18, 21, 29, 0.78);
+  --c-crystal-panel-line: rgba(255, 255, 255, 0.24);
+  --c-crystal-panel-item: rgba(255, 255, 255, 0.08);
+  --c-crystal-panel-item-line: rgba(255, 255, 255, 0.16);
   --crystal-panel-filter: blur(calc(18 * var(--u))) saturate(1.4);
-  --c-crystal-ap: rgba(0, 102, 255, 0.6);
-  /* Sin backdrop-filter o en el modo bajo, el mismo tinte más opaco (sprint 55, C2; v17b) */
-  --c-crystal-panel-solid: rgba(30, 28, 24, 0.9);
+  --c-crystal-ap: rgba(59, 130, 246, 0.68);
+  --c-crystal-panel-solid: rgba(20, 23, 31, 0.95);
   --crystal-panel-shine: linear-gradient(
     165deg,
-    rgba(255, 255, 255, 0.26),
-    rgba(255, 255, 255, 0.05) 50%,
-    rgba(255, 255, 255, 0.1)
+    rgba(255, 255, 255, 0.16),
+    rgba(255, 255, 255, 0.03) 50%,
+    rgba(255, 255, 255, 0.06)
   );
   --shadow-crystal-panel:
-    inset 0 var(--bw-1) 0 rgba(255, 255, 255, 0.5),
-    0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(0, 0, 0, 0.35);
+    inset 0 var(--bw-1) 0 rgba(255, 255, 255, 0.28),
+    0 calc(10 * var(--u)) calc(28 * var(--u)) rgba(0, 0, 0, 0.45);
 
-  /* Texto */
-  --c-text: #2e2a22;
-  --c-text-muted: #6b6352;
-  --c-text-inverse: #fcfeff;
+  /* Tinta y tipografía semántica */
+  --c-heading: #f8f6f1;
+  --c-text: #ebe8e0;
+  --c-text-muted: #9e9b93;
+  --c-text-inverse: #ffffff;
+  --c-ink-light: #f4f1ea;
+  --c-ink-light-muted: #c2bdb2;
 
-  /* Estados */
-  --c-danger: #9b2a1f;
-  --c-danger-bg: #f6dfd6;
-  --c-ok: #3e9b3a;
-  --c-ok-strong: #2c6b28;
-  --c-ok-bg: #e6f0d8;
-  --c-field: #fffdf3;
-  --c-selected: #fff6e0;
-  --c-selected-glass: rgba(239, 107, 39, 0.28);
-  --c-accent-pulse: rgba(239, 107, 39, 0.12);
-  --c-glass-muted: #d2ceae;
+  /* Estados (calibrados para contraste alto sobre superficie oscura) */
+  --c-danger: #ef5350;
+  --c-danger-bg: rgba(239, 83, 80, 0.16);
+  --c-ok: #30b566;
+  --c-ok-strong: #4ce38a;
+  --c-ok-bg: rgba(48, 181, 102, 0.16);
+  --c-field: rgba(8, 10, 15, 0.56);
+  --c-selected: rgba(244, 109, 37, 0.18);
+  --c-selected-glass: rgba(244, 109, 37, 0.28);
+  --c-accent-pulse: rgba(244, 109, 37, 0.24);
+  --c-glass-muted: #bdb8ad;
   --c-glass-06: rgba(255, 255, 255, 0.06);
   --c-glass-08: rgba(255, 255, 255, 0.08);
   --c-glass-12: rgba(255, 255, 255, 0.12);
-  --c-info: #2f6db0;
-  --c-female: #9a3f8f;
+  --c-info: #5eb0ff;
+  --c-female: #d957b8;
 
-  /* Rareza de objetos (D §3.15, feature/rarity/ItemRarity.java) */
+  /* Rareza de objetos */
   --c-rarity-common: #ffffff;
-  --c-rarity-rare: #0070dd;
-  --c-rarity-epic: #a335ee;
-  --c-rarity-legendary: #ff8000;
+  --c-rarity-rare: #3898ff;
+  --c-rarity-epic: #b85cff;
+  --c-rarity-legendary: #ff8c1a;
 
-  /* Luces y sombras translúcidas para relieves (los biseles de la maqueta) */
+  /* Luces y sombras translúcidas */
   --c-white: #ffffff;
-  --c-light-15: #ffffff26;
-  --c-light-35: #ffffff59;
-  --c-light-55: #ffffff8c;
-  --c-shade-15: #00000026;
-  --c-shade-20: #00000033;
-  --c-shade-30: #0000004d;
-  --c-shade-45: #00000073;
-  --c-shade-65: #000000a6;
-  --c-veil: #28262099;
+  --c-light-15: rgba(255, 255, 255, 0.12);
+  --c-light-20: rgba(255, 255, 255, 0.18);
+  --c-light-35: rgba(255, 255, 255, 0.28);
+  --c-light-55: rgba(255, 255, 255, 0.48);
+  --c-light-80: rgba(255, 255, 255, 0.8);
+  --c-shade-15: rgba(0, 0, 0, 0.2);
+  --c-shade-20: rgba(0, 0, 0, 0.28);
+  --c-shade-30: rgba(0, 0, 0, 0.42);
+  --c-shade-45: rgba(0, 0, 0, 0.58);
+  --c-shade-65: rgba(0, 0, 0, 0.75);
+  --c-veil: rgba(6, 8, 12, 0.72);
 
-  /* HUD (sprint 16, maqueta v8) */
+  /* HUD legado y medallas */
   --c-black: #000000;
   --c-hp-ring-stroke: #5c140c;
   --c-hp-ring-shadow: #6b1a12;
   --c-badge-ap-stroke: #0a2f6e;
   --c-badge-mp-stroke: #1b4d18;
-  --c-accent-glow: #ffe08a;
-  --c-line-soft: #47382d22;
-  --c-wood-600-20: #47382d33;
-  --c-wood-950-80: #282620cc;
-  --c-parch-50-55: #e7e2cd88;
-  --c-parch-50-92: #e7e2cdeb;
-  --c-parch-50-62: #e7e2cd9e;
-  --c-wood-600-33: #47382d55;
-  --c-light-80: #ffffffcc;
+  --c-accent-glow: #ffd584;
+  --c-line-soft: rgba(255, 255, 255, 0.08);
+  --c-wood-600-20: rgba(255, 255, 255, 0.08);
+  --c-wood-950-80: rgba(13, 15, 20, 0.84);
+  --c-parch-50-55: rgba(255, 255, 255, 0.12);
+  --c-parch-50-92: rgba(24, 27, 36, 0.94);
+  --c-parch-50-62: rgba(24, 27, 36, 0.72);
+  --c-wood-600-33: rgba(255, 255, 255, 0.14);
+  --c-wood-950-70: rgba(13, 15, 20, 0.76);
 
-  /* Pelea (sprint 18, T5; maqueta v10 y TEAMS_COLOR_LIFE_BAR de dofus/Constants.as) */
-  --c-team-0: #e82c0c;
-  --c-team-1: #0c46e8;
-  /* Por relación con el equipo propio (maqueta v10, revisión final del sprint 18) */
-  --c-team-own: #0c46e8;
-  --c-team-rival: #e82c0c;
-  --c-elem-neutral: #8a8478;
-  --c-elem-earth: #8b5a2b;
-  --c-light-20: #ffffff33;
-  --c-wood-950-70: #282620b3;
+  /* Pelea */
+  --c-team-0: #f04438;
+  --c-team-1: #3b82f6;
+  --c-team-own: #3b82f6;
+  --c-team-rival: #f04438;
+  --c-elem-neutral: #a6a29a;
+  --c-elem-earth: #d4915a;
 
-  /* Características y elementos (sprint 21, T7; maqueta v9 `STATS`) */
-  --c-stat-str: #8b5a2b;
-  --c-stat-vit: #c8372b;
-  --c-stat-wis: #7a4fa0;
-  --c-stat-cha: #2f6db0;
-  --c-stat-agi: #3e9b3a;
-  --c-stat-int: #e0662a;
-  --c-ok-text: #3e7b27;
-  --c-ap: #0066ff;
+  /* Características y elementos */
+  --c-stat-str: #d4915a;
+  --c-stat-vit: #ff6359;
+  --c-stat-wis: #b685ff;
+  --c-stat-cha: #52b4ff;
+  --c-stat-agi: #4ce38a;
+  --c-stat-int: #ff8547;
+  --c-ok-text: #4ce38a;
+  --c-ap: #2575fc;
 
-  /* Canales del chat (VERIFICADO-CLIENTE, dofus.Constants; sprint 16) */
+  /* Canales del chat (se conservan para el aclarado con color-mix del ChatLog) */
   --c-chat-info: #009900;
   --c-chat-message: #111111;
   --c-chat-emote: #222222;
@@ -224,10 +241,10 @@
   --space-7: calc(48 * var(--u));
   --space-8: calc(64 * var(--u));
 
-  /* Radios */
-  --radius-s: calc(3 * var(--u));
-  --radius-m: calc(6 * var(--u));
-  --radius-l: calc(12 * var(--u));
+  /* Radios modernos */
+  --radius-s: calc(6 * var(--u));
+  --radius-m: calc(10 * var(--u));
+  --radius-l: calc(14 * var(--u));
   --radius-pill: calc(999 * var(--u));
 
   /* Bordes */
@@ -235,49 +252,54 @@
   --bw-2: calc(2 * var(--u));
   --bw-3: calc(3 * var(--u));
 
-  /* Tipografía: pila del sistema (A §8.1, sin fuentes de los SWF ni remotas) */
-  --font-ui: Verdana, Tahoma, "DejaVu Sans", sans-serif;
+  /* Tipografía limpia del sistema */
+  --font-ui:
+    system-ui, -apple-system, "Segoe UI", Roboto, "DejaVu Sans", sans-serif;
   --fs-xs: calc(11 * var(--u));
   --fs-s: calc(12 * var(--u));
   --fs-m: calc(14 * var(--u));
   --fs-l: calc(16 * var(--u));
   --fs-xl: calc(20 * var(--u));
   --fs-xxl: calc(28 * var(--u));
-  --fw-bold: 700;
+  --fw-bold: 650;
 
   /* Alturas de control */
   --h-control-s: calc(24 * var(--u));
   --h-control-m: calc(32 * var(--u));
   --h-control-l: calc(44 * var(--u));
 
-  /* Sombras */
+  /* Sombras modernas y relieves sutiles */
   --shadow-window:
-    0 0 0 calc(6 * var(--u)) var(--c-shade-20),
-    0 calc(20 * var(--u)) calc(50 * var(--u)) var(--c-shade-65);
-  /* Marco fino de ventana (sprint 54 T8). */
-  --c-window-line: rgb(79 74 61 / 60%);
+    inset 0 var(--bw-1) 0 rgba(255, 255, 255, 0.14),
+    0 calc(24 * var(--u)) calc(56 * var(--u)) rgba(0, 0, 0, 0.65);
+  --c-window-line: rgba(255, 255, 255, 0.16);
   --shadow-window-soft:
-    0 calc(2 * var(--u)) calc(6 * var(--u)) var(--c-shade-30),
-    0 calc(10 * var(--u)) calc(28 * var(--u)) var(--c-shade-45);
+    inset 0 var(--bw-1) 0 rgba(255, 255, 255, 0.12),
+    0 calc(14 * var(--u)) calc(38 * var(--u)) rgba(0, 0, 0, 0.55);
   --shadow-panel:
-    0 0 0 calc(4 * var(--u)) var(--c-shade-15),
-    0 calc(16 * var(--u)) calc(40 * var(--u)) var(--c-shade-65);
-  /* Menú provisional del mundo (sprint 14 T5; maqueta del sprint). Se retira con ContextMenu.openAt. */
-  --c-wpm-bg: rgb(43 33 24 / 95%);
-  --c-wpm-border: #8a6d3b;
-  --c-wpm-title: #f0d9a8;
-  --c-wpm-text: #f5ecd9;
-  --c-wpm-hover: #5a4630;
-  --shadow-wpm: 0 calc(2 * var(--u)) calc(8 * var(--u)) rgb(0 0 0 / 53%);
-  --shadow-popover: 0 calc(6 * var(--u)) calc(18 * var(--u)) var(--c-shade-45);
-  --shadow-raised: 0 calc(3 * var(--u)) 0 var(--c-shade-20);
-  --bevel:
-    inset 0 calc(-3 * var(--u)) 0 var(--c-shade-20),
-    inset 0 calc(2 * var(--u)) 0 var(--c-light-35);
-  /* Aro de la pulsación larga (sprint 55, T2; maqueta v17 `.p-hold`) */
+    inset 0 var(--bw-1) 0 rgba(255, 255, 255, 0.14),
+    0 calc(20 * var(--u)) calc(48 * var(--u)) rgba(0, 0, 0, 0.62);
+  --shadow-mod-card:
+    inset 0 var(--bw-1) 0 rgba(255, 255, 255, 0.08),
+    0 calc(6 * var(--u)) calc(18 * var(--u)) rgba(0, 0, 0, 0.32);
+  --shadow-mod-accent: 0 calc(4 * var(--u)) calc(16 * var(--u))
+    rgba(244, 109, 37, 0.36);
+  --shadow-mod-tab: 0 calc(2 * var(--u)) calc(8 * var(--u))
+    rgba(244, 109, 37, 0.32);
+  --c-wpm-bg: rgba(18, 21, 29, 0.95);
+  --c-wpm-border: rgba(255, 255, 255, 0.18);
+  --c-wpm-title: #ffb267;
+  --c-wpm-text: #f3f1eb;
+  --c-wpm-hover: rgba(244, 109, 37, 0.22);
+  --shadow-wpm: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(0, 0, 0, 0.55);
+  --shadow-popover:
+    inset 0 var(--bw-1) 0 rgba(255, 255, 255, 0.12),
+    0 calc(10 * var(--u)) calc(28 * var(--u)) rgba(0, 0, 0, 0.52);
+  --shadow-raised: 0 calc(2 * var(--u)) calc(6 * var(--u)) rgba(0, 0, 0, 0.32);
+  --bevel: inset 0 var(--bw-1) 0 rgba(255, 255, 255, 0.18);
   --c-touch-hold-ring: rgba(255, 255, 255, 0.9);
   --shadow-touch-hold:
-    0 0 0 calc(3 * var(--u)) rgba(239, 107, 39, 0.7),
+    0 0 0 calc(3 * var(--u)) rgba(244, 109, 37, 0.7),
     0 0 calc(16 * var(--u)) rgba(255, 255, 255, 0.6);
 
   /* Capas */
@@ -292,21 +314,21 @@
   --t-med: 200ms;
 }
 
-/*
- * Paneles de cristal en táctil (sprint 55, C2; maqueta v17b): sin backdrop-filter o con la calidad
- * gráfica baja (`data-quality`, de `display.quality`), el mismo tinte más opaco y sin desenfoque.
- * Estos tokens solo los usan reglas de tableta y móvil: el PC no cambia.
- */
 @supports not (
     (backdrop-filter: blur(0)) or
     (-webkit-backdrop-filter: blur(0))
   ) {
   :root {
     --c-crystal-panel: var(--c-crystal-panel-solid);
+    --c-mod-window: var(--c-mod-window-solid);
+    --c-mod-popover: var(--c-mod-popover-solid);
   }
 }
 
 :root[data-quality="low"] {
   --c-crystal-panel: var(--c-crystal-panel-solid);
   --crystal-panel-filter: none;
+  --c-mod-window: var(--c-mod-window-solid);
+  --c-mod-popover: var(--c-mod-popover-solid);
+  --mod-blur: none;
 }

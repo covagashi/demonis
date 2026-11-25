@@ -36,7 +36,7 @@
 
 .who b {
   font-size: calc(19 * var(--u));
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .who > span {
@@ -111,7 +111,7 @@
 .cell b {
   margin-left: auto;
   font-size: var(--fs-m);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .stats {
@@ -140,14 +140,14 @@
   width: calc(12 * var(--u));
   height: calc(12 * var(--u));
   border-radius: 50%;
-  box-shadow: 0 0 0 var(--bw-2) var(--c-light-55);
+  box-shadow: 0 0 0 var(--bw-1) var(--c-light-20);
 }
 
 .total {
   font-style: normal;
   font-weight: var(--fw-bold);
   text-align: right;
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .bonus {
@@ -164,10 +164,10 @@
   width: calc(26 * var(--u));
   height: calc(26 * var(--u));
   padding: 0;
-  border: var(--bw-2) solid var(--c-wood-600);
+  border: var(--bw-1) solid var(--c-light-35);
   border-radius: 50%;
-  background: linear-gradient(var(--c-accent-soft), var(--c-accent-gold));
-  box-shadow: inset 0 calc(-2 * var(--u)) 0 var(--c-shade-20);
+  background: linear-gradient(var(--c-accent-soft), var(--c-accent));
+  box-shadow: var(--bevel);
   font-size: var(--fs-l);
   font-weight: var(--fw-bold);
   line-height: 1;
@@ -179,7 +179,7 @@
   border-color: var(--c-parch-400);
   background: var(--c-parch-300);
   box-shadow: none;
-  color: var(--c-parch-400);
+  color: var(--c-ink-light-muted);
   cursor: not-allowed;
 }
 
@@ -200,7 +200,7 @@
   order: 3;
   font-size: var(--fs-s);
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .multiActions {
@@ -213,7 +213,7 @@
 .cancel {
   height: var(--h-control-m);
   padding: 0 var(--space-3);
-  border: var(--bw-2) solid var(--c-wood-600);
+  border: var(--bw-1) solid var(--c-mod-border-strong);
   border-radius: var(--radius-pill);
   font-size: var(--fs-s);
   font-weight: var(--fw-bold);
@@ -245,7 +245,7 @@
   border-radius: calc(10 * var(--u));
   background: var(--c-wood-800);
   font-size: var(--fs-s);
-  color: var(--c-parch-100);
+  color: var(--c-ink-light);
 }
 
 .capital b {
@@ -289,7 +289,7 @@
   background: var(--c-parch-200);
   font-weight: var(--fw-bold);
   text-align: right;
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .table td:first-child {
@@ -347,5 +347,5 @@
 }
 
 .other b {
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }

@@ -11,7 +11,7 @@
 .bird {
   width: 70%;
   height: 70%;
-  fill: var(--c-parch-100);
+  fill: var(--c-ink-light);
   stroke: var(--c-wood-900);
   stroke-width: 2;
   opacity: 0.85;

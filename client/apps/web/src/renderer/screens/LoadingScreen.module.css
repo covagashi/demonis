@@ -11,7 +11,7 @@
 
 .center b {
   font-size: var(--fs-xl);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .center span {

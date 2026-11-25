@@ -11,8 +11,11 @@
   font-family: var(--font-ui);
   font-size: var(--fs-s);
   color: var(--c-text);
-  background: var(--c-hud-pop);
-  border-radius: calc(10 * var(--u));
+  background: var(--mod-window-shine), var(--c-hud-pop);
+  -webkit-backdrop-filter: var(--mod-blur);
+  backdrop-filter: var(--mod-blur);
+  border: var(--bw-1) solid var(--c-mod-border-strong);
+  border-radius: var(--radius-l);
   box-shadow: var(--shadow-popover);
   pointer-events: none;
   --team: var(--c-wood-600);
@@ -174,7 +177,7 @@
 :global(:root:is([data-device="tablet"], [data-device="phone"])) .states,
 :global(:root:is([data-device="tablet"], [data-device="phone"]))
   .resist::after {
-  color: var(--c-parch-200);
+  color: var(--c-ink-light-muted);
 }
 
 :global(:root:is([data-device="tablet"], [data-device="phone"])) .dodge {

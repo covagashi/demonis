@@ -73,7 +73,7 @@
 
 .empty b {
   font-size: var(--fs-m);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .list {
@@ -124,7 +124,7 @@
 .initial {
   font-size: var(--fs-l);
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .name {
@@ -138,7 +138,7 @@
   font-size: var(--fs-s);
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .name small {
@@ -185,7 +185,7 @@
   font: inherit;
   font-size: var(--fs-s);
   line-height: 1;
-  color: var(--c-wood-600);
+  color: var(--c-heading);
   cursor: pointer;
 }
 

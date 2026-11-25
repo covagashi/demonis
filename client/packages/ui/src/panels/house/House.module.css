@@ -56,10 +56,12 @@
   gap: calc(2 * var(--u));
   padding: calc(4 * var(--u)) var(--space-2);
   font-size: var(--fs-s);
-  color: var(--c-text-inverse);
+  color: var(--c-text);
   pointer-events: none;
-  background: var(--c-wood-800);
-  border: var(--bw-2) solid var(--c-wood-600);
+  background: var(--mod-window-shine), var(--c-mod-popover);
+  -webkit-backdrop-filter: var(--mod-blur);
+  backdrop-filter: var(--mod-blur);
+  border: var(--bw-1) solid var(--c-mod-border-strong);
   border-radius: var(--radius-m);
   box-shadow: var(--shadow-popover);
   transform: translate(-50%, -100%);
@@ -67,7 +69,7 @@
 
 .tag span {
   font-size: var(--fs-xs);
-  color: var(--c-parch-300);
+  color: var(--c-ink-light-muted);
 }
 
 .tag[data-for-sale] b {
@@ -216,7 +218,7 @@
   padding: 0 var(--space-1);
   font-size: var(--fs-s);
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .guildButtons {
@@ -232,12 +234,13 @@
   width: calc(40 * var(--u));
   height: calc(40 * var(--u));
   padding: 0;
-  border: var(--bw-1) solid var(--c-wood-600);
+  border: var(--bw-1) solid var(--c-hud-line);
   border-radius: var(--radius-m);
-  background: var(--c-parch-100);
+  background: var(--c-hud-glass);
+  box-shadow: var(--shadow-raised);
   font-size: var(--fs-xl);
   line-height: 1;
-  color: var(--c-wood-600);
+  color: var(--c-heading);
   cursor: pointer;
   pointer-events: auto;
 }

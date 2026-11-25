@@ -120,7 +120,7 @@
 .table th {
   padding: var(--space-1);
   text-align: left;
-  color: var(--c-parch-50);
+  color: var(--c-ink-light);
   background: var(--c-wood-800);
 }
 

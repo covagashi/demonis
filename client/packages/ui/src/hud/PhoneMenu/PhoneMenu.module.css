@@ -70,7 +70,7 @@
   margin: 0 calc(4 * var(--u));
   font-size: calc(11 * var(--u));
   font-weight: var(--fw-bold);
-  color: var(--c-parch-100);
+  color: var(--c-ink-light);
   text-shadow: 0 var(--bw-1) calc(2 * var(--u)) var(--c-black);
 }
 

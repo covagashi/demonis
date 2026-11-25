@@ -41,7 +41,7 @@
   gap: var(--space-1);
   font-size: var(--fs-s);
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .select {
@@ -63,7 +63,7 @@
 .price > label {
   font-size: var(--fs-s);
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 /* Sin los botones − y +: de uno en uno no sirven para un precio. */
@@ -88,7 +88,7 @@
 }
 
 .tax b {
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .mineHead {
@@ -96,7 +96,7 @@
   margin: var(--space-3) 0 0;
   font-size: var(--fs-s);
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
   text-transform: uppercase;
   letter-spacing: calc(0.5 * var(--u));
 }
@@ -158,7 +158,7 @@
 
 .minePrice {
   font-size: var(--fs-m);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .mineEmpty {

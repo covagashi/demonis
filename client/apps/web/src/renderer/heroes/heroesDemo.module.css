@@ -25,7 +25,7 @@
   gap: var(--space-3);
   padding: var(--space-3);
   overflow: hidden;
-  background: var(--c-parch-200);
+  background: var(--c-wood-950);
 }
 
 /* Sprint 29, T9: rejilla de huecos por rareza (cuatro columnas, una fila por tamaño). */
@@ -38,7 +38,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-3);
-  background: var(--c-parch-200);
+  background: var(--c-wood-950);
 }
 
 /* Área del mundo (1280×800 desde el sprint 54) para la cola de turnos del equipo (sprint 20, T11). */

@@ -93,7 +93,7 @@
   font-size: var(--fs-xxl);
   font-weight: var(--fw-bold);
   line-height: 1;
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .badgeText {
@@ -145,7 +145,7 @@
   font-family: inherit;
   font-size: var(--fs-s);
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
   text-align: left;
   cursor: pointer;
   background: var(--c-parch-200);
@@ -285,7 +285,7 @@
 }
 
 .filterButton[data-active] {
-  color: var(--c-wood-600);
+  color: var(--c-heading);
   background: var(--c-selected);
   border-color: var(--c-accent);
 }
@@ -328,7 +328,7 @@
 
 .filterItem[aria-checked="true"] {
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
   background: var(--c-selected);
 }
 
@@ -491,7 +491,7 @@
   font-size: var(--fs-xs);
   font-weight: var(--fw-bold);
   line-height: calc(16 * var(--u));
-  color: var(--c-wood-600);
+  color: var(--c-heading);
   text-shadow: none;
   background: var(--c-parch-100);
   border-radius: var(--radius-pill);
@@ -572,7 +572,7 @@
   gap: calc(2 * var(--u));
   min-width: 0;
   font-size: var(--fs-s);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .rowText b,
@@ -605,7 +605,7 @@
 .rowPoints {
   font-size: var(--fs-xs);
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
   text-align: right;
 }
 
@@ -627,7 +627,7 @@
 }
 
 .status[data-state="1"] {
-  color: var(--c-wood-600);
+  color: var(--c-heading);
   background: var(--c-parch-100);
 }
 
@@ -667,7 +667,7 @@
 
 .star[aria-pressed="true"] svg {
   fill: var(--c-accent-gold);
-  stroke: var(--c-wood-600);
+  stroke: var(--c-accent-soft);
 }
 
 .star[aria-disabled="true"] {

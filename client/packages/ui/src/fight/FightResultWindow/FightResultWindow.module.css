@@ -18,7 +18,7 @@
 
 .heading {
   margin: 0 0 var(--space-1);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
   font-size: var(--fs-m);
   font-weight: var(--fw-bold);
 }

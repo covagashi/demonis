@@ -51,7 +51,7 @@
 .initials {
   font-size: var(--fs-l);
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .headText {
@@ -63,7 +63,7 @@
 
 .name {
   font-size: var(--fs-m);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .level {
@@ -89,7 +89,7 @@
   display: flex;
   gap: calc(10 * var(--u));
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .switch {
@@ -105,17 +105,22 @@
   flex: 1;
   padding: var(--space-1) var(--space-2);
   font: inherit;
-  color: var(--c-wood-600);
+  color: var(--c-text-muted);
   background: var(--c-parch-200);
-  border: var(--bw-2) solid var(--c-wood-500);
+  border: var(--bw-1) solid var(--c-mod-border);
   border-radius: var(--radius-m);
   cursor: pointer;
+  transition:
+    background-color var(--t-fast),
+    border-color var(--t-fast),
+    color var(--t-fast);
 }
 
 .switch button[aria-pressed="true"] {
   font-weight: var(--fw-bold);
   color: var(--c-white);
-  background: var(--c-wood-600);
+  background: var(--c-accent);
+  border-color: var(--c-accent);
 }
 
 .resists {
@@ -192,7 +197,7 @@
 .section {
   margin: var(--space-2) 0 0;
   font-size: var(--fs-s);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .effects {

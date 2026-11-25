@@ -15,7 +15,7 @@
   overflow-y: auto;
   font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace;
   font-size: calc(12 * var(--u));
-  color: var(--c-parch-100);
+  color: var(--c-ink-light);
   list-style: none;
   background: var(--c-wood-800);
   border-radius: calc(6 * var(--u));

@@ -57,7 +57,7 @@
 
 .time {
   margin-right: var(--space-1);
-  color: var(--c-parch-300);
+  color: var(--c-ink-light-muted);
 }
 
 .pos {
@@ -76,7 +76,7 @@
 .empty {
   margin-top: calc(30 * var(--u));
   font-style: italic;
-  color: var(--c-parch-300);
+  color: var(--c-ink-light-muted);
   text-align: center;
   text-shadow: none;
 }

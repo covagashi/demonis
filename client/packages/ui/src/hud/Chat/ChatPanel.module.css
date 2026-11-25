@@ -9,7 +9,7 @@
   max-height: calc(330 * var(--u));
   overflow: hidden;
   font-family: var(--font-ui);
-  color: var(--c-parch-50);
+  color: var(--c-ink-light);
   /* `chat.opacity` (sprint 30, T6a): la fija el contenedor del chat; 70 es el valor por defecto y
      deja el cristal de la maqueta v16b tal cual. */
   background: color-mix(

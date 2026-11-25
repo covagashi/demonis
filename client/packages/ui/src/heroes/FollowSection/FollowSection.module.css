@@ -68,20 +68,20 @@
 }
 
 .cell {
-  fill: var(--c-parch-50);
-  stroke: var(--c-line);
+  fill: var(--c-parch-300);
+  stroke: var(--c-mod-border-strong);
   stroke-width: 0.4;
 }
 
 .master {
-  fill: var(--c-wood-600);
-  stroke: var(--c-wood-600);
+  fill: var(--c-ink-light);
+  stroke: var(--c-wood-950);
   stroke-width: 0.4;
 }
 
 .dot {
   fill: var(--c-accent);
-  stroke: var(--c-wood-600);
+  stroke: var(--c-wood-950);
   stroke-width: 0.4;
 }
 

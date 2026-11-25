@@ -10,8 +10,10 @@
   box-sizing: border-box;
   width: calc(420 * var(--u));
   padding: var(--space-3) var(--space-4);
-  background: var(--c-parch-50);
-  border: var(--bw-3) solid var(--c-wood-600);
+  background: var(--mod-window-shine), var(--c-mod-popover);
+  -webkit-backdrop-filter: var(--mod-blur);
+  backdrop-filter: var(--mod-blur);
+  border: var(--bw-1) solid var(--c-mod-border-strong);
   border-radius: var(--radius-l);
   box-shadow: var(--shadow-popover);
   transform: translateX(-50%);
@@ -21,7 +23,7 @@
   margin: 0;
   font-size: var(--fs-l);
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .note {

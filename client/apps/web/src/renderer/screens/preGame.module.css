@@ -1,85 +1,90 @@
 /*
- * Piezas comunes de las pantallas previas al juego (maqueta: .btn, .card, .lg-band, .turn).
+ * Piezas comunes de las pantallas previas al juego (modernizadas en el sprint 64).
  * Los selectores dobles (.x.x) ganan a los estilos base de Button de @dc/ui sin !important.
  */
 
-/* Botón secundario en pastilla del pie: 50 de alto, borde de 3 en madera. */
+/* Botón secundario en píldora limpia de cristal. */
 .secondary.secondary {
-  height: calc(50 * var(--u));
-  padding: 0 calc(30 * var(--u));
-  border: var(--bw-3) solid var(--c-wood-600);
+  height: calc(48 * var(--u));
+  padding: 0 calc(28 * var(--u));
+  border: var(--bw-1) solid var(--c-mod-border-strong);
   border-radius: var(--radius-pill);
-  background: var(--c-parch-400);
-  box-shadow:
-    inset 0 calc(-4 * var(--u)) 0 var(--c-shade-15),
-    inset 0 calc(3 * var(--u)) 0 var(--c-light-35),
-    0 calc(3 * var(--u)) 0 var(--c-shade-20);
-  font-size: calc(17 * var(--u));
+  background: var(--c-parch-300);
+  box-shadow: var(--bevel);
+  font-size: calc(15 * var(--u));
   color: var(--c-text);
 }
 
-/* Botón principal grande: degradado naranja, texto blanco de 21, 58 de alto. */
+.secondary.secondary:hover:not([aria-disabled="true"]) {
+  background: var(--c-parch-450);
+  border-color: var(--c-light-35);
+}
+
+/* Botón principal grande: degradado naranja luminoso en píldora. */
 .primary.primary {
-  height: calc(58 * var(--u));
-  padding: 0 calc(54 * var(--u));
-  border: var(--bw-3) solid var(--c-wood-600);
+  height: calc(54 * var(--u));
+  padding: 0 calc(50 * var(--u));
+  border: var(--bw-1) solid var(--c-light-35);
   border-radius: var(--radius-pill);
-  background: linear-gradient(var(--c-accent-soft), var(--c-accent-gold));
-  box-shadow:
-    inset 0 calc(-4 * var(--u)) 0 var(--c-shade-15),
-    inset 0 calc(3 * var(--u)) 0 var(--c-light-35),
-    0 calc(3 * var(--u)) 0 var(--c-shade-20);
-  font-size: calc(21 * var(--u));
+  background: linear-gradient(
+    180deg,
+    var(--c-accent-soft) 0%,
+    var(--c-accent) 100%
+  );
+  box-shadow: var(--bevel), var(--shadow-mod-accent);
+  font-size: calc(18 * var(--u));
+  letter-spacing: 0.015em;
   color: var(--c-white);
-  text-shadow: 0 var(--bw-1) 0 var(--c-shade-30);
 }
 
 .primary.primary[aria-disabled="true"]:not([aria-busy="true"]) {
   opacity: 1;
-  background: var(--c-parch-400);
-  box-shadow: inset 0 calc(-4 * var(--u)) 0 var(--c-shade-15);
+  background: var(--c-parch-300);
+  border-color: var(--c-line);
+  box-shadow: none;
   color: var(--c-text-muted);
-  text-shadow: none;
 }
 
-/* Botón de borrar del pie (T7). */
+/* Botón de borrar del pie. */
 .danger.danger {
-  height: calc(50 * var(--u));
-  padding: 0 calc(30 * var(--u));
-  border: var(--bw-3) solid var(--c-wood-600);
+  height: calc(48 * var(--u));
+  padding: 0 calc(28 * var(--u));
+  border: var(--bw-1) solid var(--c-light-20);
   border-radius: var(--radius-pill);
-  font-size: calc(17 * var(--u));
+  font-size: calc(15 * var(--u));
 }
 
 .card {
   position: relative;
   padding: calc(14 * var(--u)) var(--space-4);
-  background: var(--c-parch-200);
-  border: var(--bw-2) solid var(--c-line);
-  border-radius: var(--radius-l);
+  background: var(--c-parch-100);
+  border: var(--bw-1) solid var(--c-mod-border);
+  border-radius: calc(16 * var(--u));
+  box-shadow: var(--shadow-mod-card);
 }
 
 .cardTitle {
-  font-size: var(--fs-s);
+  margin: 0;
+  font-size: var(--fs-xs);
   font-weight: var(--fw-bold);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--c-text-muted);
 }
 
-/* Banda de error dentro de una tarjeta (maqueta .lg-band). */
+/* Banda de error moderna: fondo coral translúcido y borde nítido. */
 .band {
   display: flex;
   align-items: flex-start;
   gap: calc(10 * var(--u));
   padding: calc(10 * var(--u)) var(--space-3);
-  border-radius: calc(10 * var(--u));
-  background: var(--c-danger);
-  box-shadow: inset 0 calc(-3 * var(--u)) 0 var(--c-shade-20);
+  border: var(--bw-1) solid var(--c-danger);
+  border-radius: var(--radius-m);
+  background: var(--c-danger-bg);
   font-size: calc(13 * var(--u));
   font-weight: var(--fw-bold);
   line-height: 1.4;
-  color: var(--c-text-inverse);
+  color: var(--c-ink-light);
 }
 
 .band svg {
@@ -90,7 +95,7 @@
 }
 
 .band circle {
-  fill: var(--c-light-15);
+  fill: var(--c-danger);
 }
 
 .band path {
@@ -99,36 +104,41 @@
   stroke-width: 2.6;
 }
 
-/* Flecha redonda (carrusel del login, giro del muñeco en la creación). */
+/* Flecha redonda de cristal (carrusel del login y giro del muñeco en la creación). */
 .turn {
   position: absolute;
   display: grid;
   place-items: center;
-  width: calc(46 * var(--u));
-  height: calc(46 * var(--u));
+  width: calc(42 * var(--u));
+  height: calc(42 * var(--u));
   padding: 0;
-  border: var(--bw-3) solid var(--c-wood-500);
+  border: var(--bw-1) solid var(--c-mod-border-strong);
   border-radius: 50%;
-  background: var(--c-parch-100);
-  box-shadow:
-    inset 0 calc(-3 * var(--u)) 0 var(--c-shade-15),
-    0 var(--bw-2) 0 var(--c-shade-20);
-  font-size: calc(26 * var(--u));
+  background: var(--c-hud-glass);
+  -webkit-backdrop-filter: var(--crystal-filter);
+  backdrop-filter: var(--crystal-filter);
+  box-shadow: var(--shadow-raised);
+  font-size: calc(22 * var(--u));
   font-weight: var(--fw-bold);
   line-height: 1;
-  color: var(--c-wood-600);
+  color: var(--c-ink-light);
   cursor: pointer;
+  transition:
+    background-color var(--t-fast),
+    border-color var(--t-fast),
+    transform var(--t-fast);
 }
 
 .turn:hover {
-  border-color: var(--c-wood-600);
+  background: var(--c-parch-450);
+  border-color: var(--c-accent-soft);
 }
 
 .turn:active {
-  transform: translateY(var(--bw-2));
+  transform: translateY(var(--bw-1));
 }
 
-/* Pie de las pantallas (maqueta .sv-foot). */
+/* Pie de las pantallas. */
 .foot {
   position: absolute;
   right: calc(22 * var(--u));
@@ -137,7 +147,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-4);
-  height: calc(62 * var(--u));
+  height: calc(60 * var(--u));
 }
 
 .hint {
@@ -147,25 +157,28 @@
   color: var(--c-text-muted);
 }
 
-/* Aviso central pasajero (maqueta .toast). */
+/* Aviso central pasajero en cristal oscuro. */
 .toast {
   position: absolute;
   top: 50%;
   left: 50%;
   z-index: var(--z-toast);
   padding: calc(18 * var(--u)) calc(28 * var(--u));
-  background: var(--c-parch-50);
-  border: var(--bw-3) solid var(--c-wood-600);
-  border-radius: calc(14 * var(--u));
-  box-shadow: var(--shadow-window);
+  background: var(--mod-window-shine), var(--c-mod-popover);
+  -webkit-backdrop-filter: var(--mod-blur);
+  backdrop-filter: var(--mod-blur);
+  border: var(--bw-1) solid var(--c-mod-border-strong);
+  border-radius: calc(16 * var(--u));
+  box-shadow: var(--shadow-panel);
   text-align: center;
   transform: translate(-50%, -50%);
 }
 
 .toast b {
   display: block;
-  font-size: var(--fs-xl);
-  color: var(--c-wood-600);
+  margin-bottom: var(--space-1);
+  font-size: var(--fs-l);
+  color: var(--c-heading);
 }
 
 .toast span {
@@ -176,7 +189,7 @@
 .spinner {
   width: calc(20 * var(--u));
   height: calc(20 * var(--u));
-  border: var(--bw-3) solid var(--c-light-55);
+  border: var(--bw-2) solid var(--c-light-35);
   border-top-color: var(--c-white);
   border-radius: 50%;
   animation: spin 800ms linear infinite;

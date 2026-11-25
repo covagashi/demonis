@@ -46,7 +46,7 @@
   display: grid;
   place-items: center;
   background: var(--c-hud-slot-filled);
-  border: calc(1.5 * var(--u)) solid var(--c-parch-100);
+  border: calc(1.5 * var(--u)) solid var(--c-hud-slot-filled-line);
   border-radius: calc(10 * var(--u));
   cursor: pointer;
 }
@@ -88,7 +88,7 @@
   width: calc(30 * var(--u));
   height: calc(30 * var(--u));
   fill: none;
-  stroke: var(--c-parch-50);
+  stroke: var(--c-ink-light);
   stroke-width: 2;
   stroke-linecap: round;
 }
@@ -128,10 +128,10 @@
   line-height: calc(16 * var(--u));
   font-size: var(--fs-xs);
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-white);
   white-space: nowrap;
-  background: var(--c-accent-soft);
-  border: var(--bw-1) solid var(--c-wood-600);
+  background: var(--c-accent);
+  border: var(--bw-1) solid var(--c-light-35);
   border-radius: var(--radius-pill);
 }
 
@@ -151,7 +151,7 @@
   place-items: center;
   font-size: var(--fs-m);
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
   background: var(--c-parch-100);
   border-radius: calc(7 * var(--u));
 }
@@ -163,7 +163,7 @@
   top: var(--bw-1);
   font-size: calc(9 * var(--u));
   line-height: 1.2;
-  color: var(--c-parch-300);
+  color: var(--c-ink-light-muted);
   text-shadow: 0 var(--bw-1) var(--bw-1) var(--c-black);
 }
 
@@ -207,7 +207,7 @@
   font: inherit;
   font-size: calc(11 * var(--u));
   font-weight: var(--fw-bold);
-  color: var(--c-parch-200);
+  color: var(--c-ink-light-muted);
   background: transparent;
   border: 0;
   border-radius: calc(8 * var(--u));
@@ -215,8 +215,8 @@
 }
 
 .tab[aria-pressed="true"] {
-  color: var(--c-text);
-  background: var(--c-parch-50);
+  color: var(--c-white);
+  background: var(--c-accent);
 }
 
 .tab[aria-disabled="true"] {
@@ -231,7 +231,7 @@
   align-items: center;
   font-size: calc(10 * var(--u));
   line-height: calc(14 * var(--u));
-  color: var(--c-parch-300);
+  color: var(--c-ink-light-muted);
 }
 
 .pageButton {
@@ -363,7 +363,7 @@
   font: inherit;
   font-size: calc(13 * var(--u));
   font-weight: var(--fw-bold);
-  color: var(--c-parch-200);
+  color: var(--c-ink-light-muted);
   background: transparent;
   border: var(--bw-1) solid var(--c-hud-line);
   border-radius: calc(10 * var(--u));

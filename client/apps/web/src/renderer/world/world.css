@@ -134,10 +134,10 @@
   line-height: 1;
   color: var(--c-white);
   cursor: pointer;
-  background: var(--c-wood-600);
-  border: 2px solid var(--c-parch-200);
+  background: var(--c-hud-glass);
+  border: 1px solid var(--c-mod-border-strong);
   border-radius: 50%;
-  box-shadow: 0 2px 6px var(--c-shade-45);
+  box-shadow: 0 2px 8px var(--c-shade-45);
   transform: translate(-50%, -50%);
 }
 

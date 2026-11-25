@@ -6,14 +6,15 @@
   flex: none;
   place-items: center;
   padding: 0;
-  background: var(--c-parch-300);
-  border: var(--bw-2) solid var(--c-wood-500);
+  background: var(--c-mod-slot);
+  border: var(--bw-1) solid var(--c-mod-border-strong);
   border-radius: var(--radius-m);
   box-shadow:
-    inset 0 0 0 var(--bw-1) var(--c-line),
+    inset 0 var(--bw-1) 0 var(--c-light-15),
     inset 0 0 0 var(--bw-2) var(--slot-rarity);
   cursor: pointer;
   transition:
+    background-color var(--t-fast),
     border-color var(--t-fast),
     transform var(--t-fast);
 }
@@ -35,12 +36,15 @@
 }
 
 .slot[data-empty] {
-  background: var(--c-parch-250);
+  background: var(--c-mod-slot-empty);
+  border-color: var(--c-line);
+  box-shadow: none;
   cursor: default;
 }
 
 .slot:hover:not([aria-disabled="true"]):not([data-empty]),
 .slot[data-over] {
+  background: var(--c-parch-300);
   border-color: var(--c-accent-soft);
 }
 
@@ -143,5 +147,5 @@
 }
 
 :global(:root[data-device="phone"]) .marker {
-  color: var(--c-parch-200);
+  color: var(--c-ink-light-muted);
 }

@@ -46,7 +46,7 @@
   width: calc(28 * var(--u));
   height: calc(28 * var(--u));
   padding: 0;
-  color: var(--c-parch-50);
+  color: var(--c-ink-light);
   background: var(--c-hud-line);
   border: var(--bw-1) solid transparent;
   border-radius: calc(7 * var(--u));

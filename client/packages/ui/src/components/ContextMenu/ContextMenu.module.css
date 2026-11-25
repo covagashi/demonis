@@ -10,9 +10,11 @@
 .popup {
   min-width: calc(190 * var(--u));
   padding: var(--space-1);
-  background: var(--c-parch-50);
-  border: var(--bw-2) solid var(--c-wood-600);
-  border-radius: calc(10 * var(--u));
+  background: var(--mod-window-shine), var(--c-mod-popover);
+  -webkit-backdrop-filter: var(--mod-blur);
+  backdrop-filter: var(--mod-blur);
+  border: var(--bw-1) solid var(--c-mod-border-strong);
+  border-radius: var(--radius-l);
   box-shadow: var(--shadow-popover);
   outline: none;
   /* Sprint 53 (E9): el menú propio (unas 25 entradas) no sale de la ventana; se desplaza. */
@@ -26,7 +28,7 @@
   border-bottom: var(--bw-1) solid var(--c-line);
   font-size: var(--fs-s);
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .item {
@@ -49,7 +51,7 @@
 }
 
 .item[data-disabled] {
-  color: var(--c-parch-400);
+  color: var(--c-ink-light-muted);
   cursor: not-allowed;
 }
 
@@ -143,12 +145,12 @@
 
 :global(:root:is([data-device="tablet"], [data-device="phone"]))
   .item[data-disabled] {
-  color: var(--c-parch-200);
+  color: var(--c-ink-light-muted);
   opacity: 0.6;
 }
 
 :global(:root:is([data-device="tablet"], [data-device="phone"])) .reason {
-  color: var(--c-parch-200);
+  color: var(--c-ink-light-muted);
 }
 
 :global(:root:is([data-device="tablet"], [data-device="phone"])) .separator {

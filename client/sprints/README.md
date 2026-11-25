@@ -38,6 +38,7 @@ citan `sprints/...` se refieren a esas versiones.
 | [61](sprint-61-memoria-workers.md) Memoria de los workers de páginas | W12 | HECHO (15-nov; grupo cerrado sin trabajo, unos 80 MB menos) |
 | [62](sprint-62-cierre-w12.md) Cierre de la fase W12 | W12 | HECHO (20-nov; limpieza, documentos, verificación completa y los 26 e2e del bot en verde seguidos) |
 | [63](sprint-63-fallos-prueba-usuario.md) Fallos de la primera prueba del usuario | W13 | HECHO (24-nov; los 15 fallos de interfaz y el de los avisos automáticos del servidor resueltos) |
+| [64](sprint-64-ui-moderna.md) Rediseño moderno integral de pantallas, ventanas y componentes | W13 | HECHO (25-nov; paleta oscura en cristal translúcido, pantallas previas, ventanas y componentes base en verde) |
 
 Orden: 35 y 36; después 37 a 42 en cualquier orden (el 40 no depende de nada y el 41 solo del
 35); el 46 (añadido el 5-nov) conviene antes de abrir; el 43 publica; el 44 y el 45 llegan tras abrir. Desde el 10-nov-2026 el

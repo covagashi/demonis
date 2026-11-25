@@ -1,5 +1,5 @@
 .secret {
-  --field-notch-bg: var(--c-parch-50);
+  --field-notch-bg: var(--c-mod-label-pill);
 
   display: flex;
   flex-direction: column;
@@ -9,7 +9,7 @@
 .question {
   font-size: var(--fs-m);
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .field {

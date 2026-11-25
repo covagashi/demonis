@@ -49,7 +49,7 @@
   top: calc(3 * var(--u));
   width: calc(3 * var(--u));
   height: calc(16 * var(--u));
-  background: var(--c-parch-100);
+  background: var(--c-ink-light);
 }
 
 .cell[data-marker="flag"]::before {
@@ -70,7 +70,7 @@
   top: calc(3 * var(--u));
   width: calc(3 * var(--u));
   height: calc(16 * var(--u));
-  background: var(--c-parch-100);
+  background: var(--c-ink-light);
 }
 
 .cell[data-marker="group"]::before {

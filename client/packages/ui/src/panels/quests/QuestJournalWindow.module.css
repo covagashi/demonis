@@ -130,7 +130,7 @@
 
 .rowName {
   font-size: var(--fs-s);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .rowStep {
@@ -180,7 +180,7 @@
   margin: 0 0 calc(6 * var(--u));
   font-size: var(--fs-xl);
   font-weight: normal;
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .progress {
@@ -231,7 +231,7 @@
 
 .step[data-tone="now"] {
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
   background: var(--c-selected);
   border-color: var(--c-accent);
 }
@@ -341,7 +341,7 @@
 }
 
 .reward b {
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .rewardIcon {

@@ -36,7 +36,7 @@ function KamasIcon(): ReactElement {
       <path
         d="M7.4 5.6v8.8M12.8 5.6 8 10l5 4.4"
         fill="none"
-        stroke="var(--c-parch-100)"
+        stroke="var(--c-wood-950)"
         strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"

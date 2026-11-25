@@ -7,7 +7,7 @@
     calc(10 * var(--u));
   font-family: var(--font-ui);
   font-size: var(--fs-s);
-  color: var(--c-parch-50);
+  color: var(--c-ink-light);
   text-align: left;
   white-space: nowrap;
   background: var(--c-hud-glass);

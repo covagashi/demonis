@@ -111,7 +111,7 @@
   font-size: calc(9 * var(--u));
   font-weight: var(--fw-bold);
   line-height: normal;
-  color: var(--c-parch-50);
+  color: var(--c-ink-light);
   background: var(--c-wood-900);
   border: var(--bw-1) solid var(--c-light-35);
   border-radius: calc(6 * var(--u));

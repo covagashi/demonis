@@ -16,12 +16,12 @@
   position: relative;
   grid-column: 1;
   grid-row: 1;
-  border: var(--bw-2) solid var(--c-line);
+  border: var(--bw-1) solid var(--c-mod-border);
   border-radius: var(--radius-l);
   background: radial-gradient(
     70% 55% at 50% 45%,
-    var(--c-parch-100),
-    var(--c-parch-200)
+    var(--c-parch-300),
+    var(--c-mod-well)
   );
 }
 
@@ -137,21 +137,20 @@
 
 .tab {
   height: calc(28 * var(--u));
-  padding: 0 calc(9 * var(--u));
-  border: var(--bw-1) solid var(--c-line);
-  border-radius: calc(8 * var(--u)) calc(8 * var(--u)) var(--radius-s)
-    var(--radius-s);
-  background: var(--c-parch-300);
+  padding: 0 calc(10 * var(--u));
+  border: var(--bw-1) solid var(--c-mod-border);
+  border-radius: var(--radius-s);
+  background: var(--c-parch-200);
   font-size: var(--fs-s);
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-text-muted);
   cursor: pointer;
 }
 
 .tab[aria-selected="true"] {
-  border-color: var(--c-wood-600);
-  background: var(--c-wood-600);
-  color: var(--c-text-inverse);
+  border-color: var(--c-accent);
+  background: var(--c-accent);
+  color: var(--c-white);
 }
 
 .search {
@@ -183,7 +182,7 @@
 
 .band[data-tone="info"] {
   background: var(--c-parch-300);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .grid {
@@ -196,9 +195,9 @@
   gap: var(--space-1);
   padding: var(--space-1);
   overflow-y: auto;
-  border: var(--bw-2) solid var(--c-wood-500);
+  border: var(--bw-1) solid var(--c-mod-border);
   border-radius: calc(10 * var(--u));
-  background: var(--c-parch-300);
+  background: var(--c-mod-well);
   scrollbar-width: thin;
 }
 
@@ -291,7 +290,7 @@
   gap: calc(6 * var(--u));
   padding: var(--space-3);
   overflow-y: auto;
-  border: var(--bw-2) solid var(--c-line);
+  border: var(--bw-1) solid var(--c-mod-border);
   border-radius: var(--radius-l);
   background: var(--c-parch-200);
   scrollbar-width: thin;
@@ -321,7 +320,7 @@
   margin: 0;
   font-size: var(--fs-m);
   line-height: 1.25;
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .top small,

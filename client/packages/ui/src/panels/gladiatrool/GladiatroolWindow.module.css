@@ -59,7 +59,7 @@
   align-items: baseline;
   gap: var(--space-1);
   font-size: var(--fs-l);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .pending {
@@ -79,7 +79,7 @@
 
 .walletSide span:first-child {
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .walletSide span:last-child {
@@ -106,7 +106,7 @@
 .infoBand {
   border: var(--bw-1) solid var(--c-accent);
   background: var(--c-parch-300);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .unavailable {
@@ -173,7 +173,7 @@
   margin: 0;
   font-size: var(--fs-s);
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 /* ---------------------------------------------------------- mi partida */
@@ -193,7 +193,7 @@
 
 .runHead b {
   font-size: var(--fs-l);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .phase {
@@ -203,7 +203,7 @@
   background: var(--c-parch-100);
   font-size: var(--fs-xs);
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .phase[data-phase="SHOP"],
@@ -292,7 +292,7 @@
 .resale {
   margin-top: auto;
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .spells {
@@ -437,7 +437,7 @@
 
 .price {
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .offerStatus {
@@ -569,7 +569,7 @@
 .questHead h3 {
   margin: 0;
   font-size: var(--fs-m);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .objectives {

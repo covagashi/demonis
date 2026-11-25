@@ -30,7 +30,7 @@
 .detail,
 .reason {
   margin: calc(3 * var(--u)) 0 0;
-  color: var(--c-parch-200);
+  color: var(--c-ink-light-muted);
 }
 
 .reason {

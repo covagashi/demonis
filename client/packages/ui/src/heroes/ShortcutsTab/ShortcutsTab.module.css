@@ -41,7 +41,7 @@
   background: var(--c-parch-400);
   font-size: var(--fs-xs);
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .action {

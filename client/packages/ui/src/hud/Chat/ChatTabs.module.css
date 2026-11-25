@@ -34,7 +34,7 @@
   font: inherit;
   font-size: calc(11 * var(--u));
   font-weight: var(--fw-bold);
-  color: var(--c-parch-200);
+  color: var(--c-ink-light-muted);
   white-space: nowrap;
   cursor: pointer;
   background: transparent;
@@ -85,7 +85,7 @@
   width: calc(16 * var(--u));
   height: calc(20 * var(--u));
   padding: 0;
-  color: var(--c-parch-200);
+  color: var(--c-ink-light-muted);
   cursor: pointer;
   background: transparent;
   border: 0;
@@ -127,7 +127,7 @@
   width: calc(22 * var(--u));
   height: calc(22 * var(--u));
   padding: 0;
-  color: var(--c-parch-50);
+  color: var(--c-ink-light);
   cursor: pointer;
   background: var(--c-hud-line);
   border: 0;

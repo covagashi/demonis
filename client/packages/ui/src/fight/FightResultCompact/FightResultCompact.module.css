@@ -3,12 +3,12 @@
   position: absolute;
   z-index: var(--z-window);
   box-sizing: border-box;
-  background: var(--c-parch-50);
-  border: var(--bw-3) solid var(--c-wood-600);
-  border-radius: calc(10 * var(--u));
-  box-shadow:
-    var(--shadow-panel),
-    inset 0 0 0 var(--bw-3) var(--c-parch-200);
+  background: var(--mod-window-shine), var(--c-mod-window);
+  -webkit-backdrop-filter: var(--mod-blur);
+  backdrop-filter: var(--mod-blur);
+  border: var(--bw-1) solid var(--c-mod-border-strong);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-window-soft);
 }
 
 .title {
@@ -20,9 +20,9 @@
   height: calc(26 * var(--u));
   margin: 0;
   padding: 0 var(--space-2) 0 calc(10 * var(--u));
-  background: var(--c-wood-600);
-  border-radius: calc(7 * var(--u)) 0 0 0;
-  color: var(--c-text-inverse);
+  background: transparent;
+  border-radius: calc(13 * var(--u)) 0 0 0;
+  color: var(--c-heading);
   font-size: var(--fs-m);
   font-weight: var(--fw-bold);
   line-height: calc(26 * var(--u));
@@ -38,7 +38,7 @@
   width: calc(20 * var(--u));
   height: calc(20 * var(--u));
   padding: 0;
-  border: var(--bw-2) solid var(--c-wood-950);
+  border: var(--bw-1) solid var(--c-mod-border-strong);
   border-radius: 50%;
   color: var(--c-white);
   cursor: pointer;
@@ -59,33 +59,31 @@
 
 .expand {
   right: calc(34 * var(--u));
-  background: var(--c-wood-500);
+  background: var(--c-parch-300);
 }
 
 .close {
   right: calc(10 * var(--u));
   background: var(--c-accent);
+  border-color: var(--c-light-20);
 }
 
-/* Las barras de título del Flash cubren todo el ancho; aquí la madera acaba en los botones. */
+/* Cabecera translúcida integrada de lado a lado. */
 .panel::before {
   position: absolute;
   top: 0;
   right: 0;
   left: 0;
   height: calc(26 * var(--u));
-  background: var(--c-wood-600);
-  border-radius: calc(7 * var(--u)) calc(7 * var(--u)) 0 0;
+  background: var(--c-mod-header);
+  border-bottom: var(--bw-1) solid var(--c-line);
+  border-radius: calc(13 * var(--u)) calc(13 * var(--u)) 0 0;
   content: "";
 }
 
 .title,
 .button {
   z-index: 1;
-}
-
-.title {
-  background: transparent;
 }
 
 .content {
@@ -107,7 +105,7 @@
   padding: 0 calc(8 * var(--u));
   background: var(--c-parch-400);
   border-radius: var(--radius-m);
-  color: var(--c-wood-800);
+  color: var(--c-heading);
 }
 
 .xp {

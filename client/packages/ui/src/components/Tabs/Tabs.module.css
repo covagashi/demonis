@@ -6,34 +6,46 @@
 
 .list {
   display: flex;
-  gap: var(--space-1);
-  border-bottom: var(--bw-2) solid var(--c-wood-800);
+  gap: calc(4 * var(--u));
+  padding: calc(3 * var(--u));
+  background: var(--c-mod-well);
+  border: var(--bw-1) solid var(--c-line);
+  border-radius: var(--radius-m);
 }
 
 .tab {
-  height: var(--h-control-m);
-  padding: 0 var(--space-4);
+  height: calc(28 * var(--u));
+  padding: 0 var(--space-3);
   border: 0;
-  border-radius: var(--radius-m) var(--radius-m) 0 0;
-  background: var(--c-parch-400);
+  border-radius: calc(7 * var(--u));
+  background: transparent;
   font-size: var(--fs-s);
   font-weight: var(--fw-bold);
-  color: var(--c-text);
+  color: var(--c-text-muted);
   cursor: pointer;
-  transition: background-color var(--t-fast);
+  transition:
+    background-color var(--t-fast),
+    color var(--t-fast),
+    box-shadow var(--t-fast);
 }
 
 .tab:hover:not([data-active]):not([data-disabled]) {
   background: var(--c-parch-300);
+  color: var(--c-text);
 }
 
 .tab[data-active] {
-  background: var(--c-wood-800);
+  background: linear-gradient(
+    180deg,
+    var(--c-accent-soft) 0%,
+    var(--c-accent) 100%
+  );
   color: var(--c-text-inverse);
+  box-shadow: var(--shadow-mod-tab);
 }
 
 .tab[data-disabled] {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: default;
 }
 
@@ -41,7 +53,7 @@
   padding: var(--space-3) 0;
 }
 
-/* Navegación vertical (maqueta de Opciones): pestañas a la izquierda, panel a la derecha. */
+/* Navegación vertical (Opciones): barra lateral limpia con píldora activa. */
 .vertical {
   flex-direction: row;
   gap: var(--space-4);
@@ -50,14 +62,17 @@
 .vertical .list {
   flex: none;
   flex-direction: column;
-  width: calc(160 * var(--u));
-  border-bottom: 0;
+  width: calc(168 * var(--u));
+  padding: var(--space-1);
+  background: var(--c-mod-well);
+  border-radius: var(--radius-l);
 }
 
 .vertical .tab {
   height: calc(36 * var(--u));
-  border-radius: var(--radius-l);
-  background: var(--c-parch-100);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-m);
+  background: transparent;
   font-size: var(--fs-m);
   text-align: left;
 }
@@ -67,7 +82,9 @@
 }
 
 .vertical .tab[data-active] {
-  background: var(--c-wood-800);
+  background: var(--c-selected);
+  box-shadow: inset calc(3 * var(--u)) 0 0 var(--c-accent);
+  color: var(--c-heading);
 }
 
 .vertical .panel {

@@ -37,7 +37,7 @@
   height: 100%;
   font-size: var(--fs-xl);
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
   background: var(--c-parch-100);
   border: var(--bw-2) solid var(--c-wood-500);
   border-radius: 50%;
@@ -49,7 +49,7 @@
   min-width: calc(200 * var(--u));
   margin-bottom: calc(24 * var(--u));
   padding: var(--space-2) var(--space-4) var(--space-2) calc(52 * var(--u));
-  color: var(--c-parch-50);
+  color: var(--c-ink-light);
   background: var(--c-wood-800);
   border: var(--bw-2) solid var(--c-accent);
   border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
@@ -71,7 +71,7 @@
 
 .level {
   font-size: var(--fs-s);
-  color: var(--c-parch-300);
+  color: var(--c-ink-light-muted);
 }
 
 @keyframes slide {

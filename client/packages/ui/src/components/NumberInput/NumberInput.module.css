@@ -19,13 +19,17 @@
   align-items: stretch;
   height: var(--h-control-m);
   background: var(--c-field);
-  border: var(--bw-2) solid var(--c-line);
+  border: var(--bw-1) solid var(--c-mod-border-strong);
   border-radius: var(--radius-m);
   overflow: hidden;
+  transition:
+    border-color var(--t-fast),
+    box-shadow var(--t-fast);
 }
 
 .group:focus-within {
   border-color: var(--c-accent);
+  box-shadow: 0 0 0 calc(3 * var(--u)) var(--c-accent-pulse);
 }
 
 .input {
@@ -45,15 +49,19 @@
   flex: none;
   width: var(--h-control-m);
   border: 0;
-  background: var(--c-parch-400);
+  background: var(--c-parch-300);
   font-size: var(--fs-l);
   font-weight: var(--fw-bold);
   color: var(--c-text);
   cursor: pointer;
+  transition:
+    background-color var(--t-fast),
+    color var(--t-fast);
 }
 
 .step:hover:not([data-disabled]) {
-  background: var(--c-accent-soft);
+  background: var(--c-accent);
+  color: var(--c-white);
 }
 
 .step[data-disabled] {

@@ -17,12 +17,12 @@ export interface PreGameFrameProps {
   footer?: ReactNode;
 }
 
-/** 12 dientes, como la rueda de la maqueta. */
-const TEETH = Array.from({ length: 12 }, (_, k) => k * 30);
+/** Anillos concéntricos sutiles del fondo atmosférico moderno (sprint 64). */
+const RINGS = [18, 30, 42] as const;
 
 /**
- * Marco común de las pantallas previas al juego (maqueta v4 a v6): fondo de madera con una rueda
- * dentada que gira despacio, ventana de pergamino con pestaña de título y la versión debajo.
+ * Marco común de las pantallas previas al juego (modernizado en el sprint 64): fondo atmosférico
+ * oscuro, cristal esmerilado con cabecera flotante limpia y versión al pie.
  */
 export function PreGameFrame({
   title,
@@ -39,26 +39,19 @@ export function PreGameFrame({
     <div className={styles.screen} data-state={state}>
       <svg className={styles.gear} viewBox="-50 -50 100 100" aria-hidden="true">
         <g>
-          <circle r="34" />
-          <circle r="22" />
-          <circle r="8" />
-          {TEETH.map((deg) => (
-            <rect
-              key={deg}
-              x="-4"
-              y="-46"
-              width="8"
-              height="12"
-              rx="1.5"
-              transform={`rotate(${deg})`}
-            />
+          {RINGS.map((r) => (
+            <circle key={r} r={r} />
           ))}
         </g>
       </svg>
       <section className={styles.window} aria-label={title}>
         <h1 className={styles.tab}>{title}</h1>
         {nickname !== null && nickname !== "" && (
-          <p className={styles.nickname} data-testid="account-nickname">
+          <p
+            className={styles.nickname}
+            data-has-close={onClose !== undefined || undefined}
+            data-testid="account-nickname"
+          >
             {t("shell.nickname", { nickname })}
           </p>
         )}

@@ -21,7 +21,7 @@
 }
 
 .empty b {
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .top {
@@ -59,7 +59,7 @@
 .who h4 {
   margin: 0;
   font-size: var(--fs-xl);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .who h4 span {
@@ -125,7 +125,7 @@
 
 .motd b {
   flex: none;
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .motd > span {
@@ -241,7 +241,7 @@
 }
 
 .sort[data-sort] {
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .list {
@@ -296,7 +296,7 @@
 .initial {
   font-size: var(--fs-l);
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .name {
@@ -310,7 +310,7 @@
   font-size: var(--fs-s);
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .name small {
@@ -320,7 +320,7 @@
 
 .rank {
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .status {
@@ -352,7 +352,7 @@
   background: var(--c-parch-50);
   font: inherit;
   line-height: 1;
-  color: var(--c-wood-600);
+  color: var(--c-heading);
   cursor: pointer;
 }
 
@@ -462,7 +462,7 @@
 .rg h5 {
   margin: 0;
   font-size: var(--fs-m);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .pick {
@@ -498,7 +498,7 @@
   align-items: baseline;
   gap: var(--space-3);
   font-size: var(--fs-m);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .bcol {
@@ -512,7 +512,7 @@
 .bcol h5 {
   margin: 0;
   font-size: var(--fs-m);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .brow {
@@ -563,7 +563,7 @@
   font: inherit;
   font-weight: var(--fw-bold);
   line-height: 1;
-  color: var(--c-wood-600);
+  color: var(--c-heading);
   cursor: pointer;
 }
 

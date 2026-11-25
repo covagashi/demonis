@@ -81,7 +81,7 @@
 
 /* Gris de «Esperando» (`.turn.off`). */
 .turn[data-tone="off"] .inner {
-  color: var(--c-parch-200);
+  color: var(--c-ink-light-muted);
   background-color: var(--c-crystal-tint-strong);
 }
 

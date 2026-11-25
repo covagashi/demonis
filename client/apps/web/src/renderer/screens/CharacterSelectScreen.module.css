@@ -1,7 +1,7 @@
-/* Maqueta v6 (#scr-pj, .pj-*, .slot). */
+/* Selección de personaje moderna (sprint 64). */
 .top {
   position: absolute;
-  top: calc(22 * var(--u));
+  top: calc(20 * var(--u));
   right: calc(22 * var(--u));
   left: calc(22 * var(--u));
   display: flex;
@@ -14,39 +14,39 @@
   display: flex;
   align-items: center;
   gap: calc(10 * var(--u));
-  height: calc(44 * var(--u));
-  padding: 0 var(--space-4) 0 var(--space-1);
+  height: calc(42 * var(--u));
+  padding: 0 var(--space-4) 0 calc(5 * var(--u));
   background: var(--c-parch-200);
-  border: var(--bw-2) solid var(--c-line);
+  border: var(--bw-1) solid var(--c-mod-border);
   border-radius: var(--radius-pill);
 }
 
 .server img {
-  width: calc(36 * var(--u));
-  height: calc(36 * var(--u));
+  width: calc(32 * var(--u));
+  height: calc(32 * var(--u));
   object-fit: cover;
   object-position: 50% 10%;
-  background: var(--c-wood-600);
-  border: var(--bw-2) solid var(--c-wood-600);
+  background: var(--c-wood-800);
+  border: var(--bw-1) solid var(--c-mod-border-strong);
   border-radius: 50%;
 }
 
 .serverInitial {
   display: grid;
   place-items: center;
-  width: calc(36 * var(--u));
-  height: calc(36 * var(--u));
+  width: calc(32 * var(--u));
+  height: calc(32 * var(--u));
   border-radius: 50%;
-  background: var(--c-wood-600);
-  font-size: var(--fs-l);
+  background: var(--c-wood-750);
+  font-size: var(--fs-m);
   font-style: normal;
   font-weight: var(--fw-bold);
-  color: var(--c-parch-100);
+  color: var(--c-ink-light);
 }
 
 .server b {
-  font-size: var(--fs-l);
-  color: var(--c-wood-600);
+  font-size: var(--fs-m);
+  color: var(--c-heading);
 }
 
 .server span {
@@ -63,7 +63,7 @@
 
 .row {
   position: absolute;
-  top: calc(88 * var(--u));
+  top: calc(84 * var(--u));
   right: calc(22 * var(--u));
   left: calc(22 * var(--u));
   display: flex;
@@ -79,11 +79,11 @@
   flex-direction: column;
   align-items: center;
   width: calc(204 * var(--u));
-  padding: 0 calc(10 * var(--u)) calc(14 * var(--u));
-  background: var(--c-parch-200);
-  border: var(--bw-3) solid var(--c-wood-500);
-  border-radius: var(--space-4);
-  box-shadow: 0 var(--bw-3) 0 var(--c-shade-20);
+  padding: 0 calc(12 * var(--u)) calc(14 * var(--u));
+  background: var(--c-parch-100);
+  border: var(--bw-1) solid var(--c-mod-border-strong);
+  border-radius: calc(18 * var(--u));
+  box-shadow: var(--shadow-mod-card);
   font: inherit;
   color: var(--c-text);
   cursor: pointer;
@@ -95,16 +95,17 @@
 }
 
 .slot:hover {
+  background: var(--c-parch-300);
+  border-color: var(--c-light-35);
   transform: translateY(calc(-4 * var(--u)));
 }
 
 .slot[aria-checked="true"] {
-  background: var(--c-parch-100);
+  background: var(--c-parch-300);
   border-color: var(--c-accent);
   box-shadow:
-    0 0 0 var(--bw-3) var(--c-accent-soft),
-    0 0 calc(22 * var(--u)) var(--c-accent-soft),
-    0 calc(6 * var(--u)) 0 var(--c-shade-20);
+    0 0 0 var(--bw-1) var(--c-accent),
+    var(--shadow-mod-accent);
   transform: translateY(calc(-6 * var(--u)));
 }
 
@@ -118,17 +119,25 @@
   position: absolute;
   bottom: var(--space-2);
   left: 50%;
-  width: calc(150 * var(--u));
-  height: calc(34 * var(--u));
+  width: calc(144 * var(--u));
+  height: calc(28 * var(--u));
   border-radius: 50%;
   background: radial-gradient(
     closest-side,
-    var(--c-shade-30),
-    var(--c-shade-15) 60%,
+    var(--c-parch-450),
+    var(--c-parch-200) 60%,
     transparent
   );
   content: "";
   transform: translateX(-50%);
+}
+
+.slot[aria-checked="true"] .stand::before {
+  background: radial-gradient(
+    closest-side,
+    var(--c-accent-pulse),
+    transparent 75%
+  );
 }
 
 .preview {
@@ -155,24 +164,28 @@
   width: 100%;
   margin-top: var(--space-1);
   padding: calc(6 * var(--u)) var(--space-2);
-  border-radius: calc(9 * var(--u));
-  background: var(--c-wood-600);
-  box-shadow: inset 0 var(--bw-2) 0 var(--c-light-15);
-  font-size: calc(17 * var(--u));
+  border: var(--bw-1) solid var(--c-line);
+  border-radius: var(--radius-m);
+  background: var(--c-mod-well);
+  font-size: calc(16 * var(--u));
   font-weight: var(--fw-bold);
   text-align: center;
-  color: var(--c-text-inverse);
+  color: var(--c-heading);
+}
+
+.slot[aria-checked="true"] .name {
+  border-color: var(--c-accent-soft);
 }
 
 .slot[data-dead] .name {
-  background: var(--c-wood-800);
+  opacity: 0.7;
 }
 
 .level {
   margin-top: calc(10 * var(--u));
   font-size: var(--fs-m);
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-accent-soft);
 }
 
 .class {
@@ -195,7 +208,7 @@
 .badge {
   padding: var(--bw-2) var(--space-2);
   border-radius: var(--radius-pill);
-  background: var(--c-accent-gold);
+  background: var(--c-accent);
   font-size: var(--fs-xs);
   font-weight: var(--fw-bold);
   color: var(--c-white);
@@ -203,44 +216,50 @@
 
 .badgeDead {
   background: var(--c-wood-950);
+  border: var(--bw-1) solid var(--c-mod-border);
 }
 
 .free {
   justify-content: center;
   gap: calc(14 * var(--u));
-  background: transparent;
-  border-style: dashed;
+  background: var(--c-mod-slot-empty);
+  border: var(--bw-1) dashed var(--c-mod-border-strong);
   box-shadow: none;
-  color: var(--c-wood-600);
+  color: var(--c-text-muted);
 }
 
 .free:hover {
   background: var(--c-parch-200);
+  border-color: var(--c-accent-soft);
+  color: var(--c-heading);
 }
 
 .free[data-highlight] {
   background: var(--c-parch-100);
+  border-style: solid;
   border-color: var(--c-accent);
-  box-shadow: 0 0 0 var(--bw-3) var(--c-accent-soft);
+  box-shadow: var(--shadow-mod-accent);
+  color: var(--c-heading);
 }
 
 .free b {
-  font-size: calc(15 * var(--u));
+  font-size: calc(14 * var(--u));
 }
 
 .plus {
   display: grid;
   place-items: center;
-  width: calc(72 * var(--u));
-  height: calc(72 * var(--u));
-  border: var(--bw-3) solid var(--c-wood-600);
+  width: calc(64 * var(--u));
+  height: calc(64 * var(--u));
+  border: var(--bw-1) solid var(--c-light-35);
   border-radius: 50%;
-  background: linear-gradient(var(--c-accent-soft), var(--c-accent-gold));
-  box-shadow:
-    inset 0 calc(-4 * var(--u)) 0 var(--c-shade-15),
-    inset 0 var(--bw-3) 0 var(--c-light-35),
-    0 var(--bw-3) 0 var(--c-shade-20);
-  font-size: calc(44 * var(--u));
+  background: linear-gradient(
+    180deg,
+    var(--c-accent-soft) 0%,
+    var(--c-accent) 100%
+  );
+  box-shadow: var(--bevel), var(--shadow-mod-accent);
+  font-size: calc(36 * var(--u));
   font-weight: var(--fw-bold);
   line-height: 1;
   color: var(--c-white);
@@ -299,11 +318,12 @@
   top: calc(560 * var(--u));
   left: 50%;
   padding: var(--space-2) var(--space-4);
-  border-radius: calc(10 * var(--u));
-  background: var(--c-danger);
+  border: var(--bw-1) solid var(--c-danger);
+  border-radius: var(--radius-pill);
+  background: var(--c-danger-bg);
   font-size: calc(13 * var(--u));
   font-weight: var(--fw-bold);
-  color: var(--c-white);
+  color: var(--c-ink-light);
   transform: translateX(-50%);
 }
 

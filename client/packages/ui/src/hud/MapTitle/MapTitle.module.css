@@ -42,7 +42,7 @@
   padding: 0 calc(4 * var(--u));
   font-family: inherit;
   font-size: calc(10 * var(--u));
-  border: var(--bw-1) solid var(--c-parch-50);
+  border: var(--bw-1) solid var(--c-light-55);
   border-radius: calc(4 * var(--u));
 }
 

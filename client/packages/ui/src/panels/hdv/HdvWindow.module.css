@@ -50,7 +50,7 @@
   padding: calc(6 * var(--u)) var(--space-3);
   border-radius: calc(10 * var(--u));
   background: var(--c-wood-600);
-  color: var(--c-parch-50);
+  color: var(--c-ink-light);
 }
 
 .head b {
@@ -96,7 +96,7 @@
   flex: none;
   font-size: var(--fs-s);
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .category > button {
@@ -304,7 +304,7 @@
   padding: 0 calc(10 * var(--u));
   border-radius: var(--radius-m);
   background: var(--c-wood-800);
-  color: var(--c-parch-50);
+  color: var(--c-ink-light);
 }
 
 .section[data-open] > button {
@@ -334,7 +334,7 @@
   background: var(--c-parch-100);
   font: inherit;
   font-size: var(--fs-xs);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .add:disabled {
@@ -359,7 +359,7 @@
   min-width: 0;
   overflow: hidden;
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -386,7 +386,7 @@
   border: 0;
   border-radius: var(--radius-m);
   background: var(--c-parch-300);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
   cursor: pointer;
 }
 
@@ -415,7 +415,7 @@
 }
 
 .purse b {
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 /* ---- Columna derecha ---- */
@@ -478,7 +478,7 @@
 .sheetTitle span {
   font-size: var(--fs-m);
   font-weight: var(--fw-bold);
-  color: var(--c-parch-50);
+  color: var(--c-ink-light);
 }
 
 .card {
@@ -540,7 +540,7 @@
   padding: 0 var(--space-1);
   border-radius: var(--radius-m) var(--radius-m) 0 0;
   background: var(--c-wood-800);
-  color: var(--c-parch-100);
+  color: var(--c-ink-light);
 }
 
 .tabs [role="tab"]:hover:not([data-active]):not([data-disabled]) {
@@ -549,7 +549,7 @@
 
 .tabs [role="tab"][data-active] {
   background: var(--c-parch-300);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .tabs [role="tabpanel"] {
@@ -616,7 +616,7 @@
 }
 
 .setHead b {
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .setHead span {
@@ -630,7 +630,7 @@
   border-radius: var(--radius-pill);
   background: var(--c-parch-50);
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .setPieces,
@@ -662,7 +662,7 @@
 
 .tiers b {
   flex: none;
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 /* Tabla de verdad (accesible) con filas en rejilla, como `.hv-oh` y `.hv-or` de la maqueta. */
@@ -706,7 +706,7 @@
   background: var(--c-wood-800);
   font-size: var(--fs-s);
   font-weight: var(--fw-bold);
-  color: var(--c-parch-50);
+  color: var(--c-ink-light);
   text-align: center;
 }
 
@@ -752,7 +752,7 @@
 
 .dash {
   font-size: var(--fs-s);
-  color: var(--c-parch-400);
+  color: var(--c-ink-light-muted);
   text-align: center;
 }
 
@@ -783,7 +783,7 @@
 }
 
 .average b {
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 /* ---- Pie ---- */

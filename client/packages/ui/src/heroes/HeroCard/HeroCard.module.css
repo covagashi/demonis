@@ -10,16 +10,17 @@
   width: 100%;
   max-width: calc(408 * var(--u));
   padding: calc(12 * var(--u));
-  background: var(--c-parch-250);
-  border: var(--bw-1) solid var(--c-line);
-  border-radius: var(--radius-m);
+  background: var(--c-parch-200);
+  border: var(--bw-1) solid var(--c-mod-border);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-mod-card);
   color: var(--c-text);
   font-size: var(--fs-xs);
 }
 
 .card[data-active] {
   padding: calc(11 * var(--u));
-  background: var(--c-parch-100);
+  background: var(--c-parch-300);
   border: var(--bw-2) solid var(--c-accent-soft);
 }
 
@@ -58,7 +59,7 @@
 .initial {
   font-size: var(--fs-xl);
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .identity {

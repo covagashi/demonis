@@ -7,7 +7,10 @@
   height: calc(240 * var(--u));
   z-index: var(--z-hud);
   font-family: var(--font-ui);
-  background: var(--c-hud-pop);
+  background: var(--mod-window-shine), var(--c-hud-pop);
+  -webkit-backdrop-filter: var(--mod-blur);
+  backdrop-filter: var(--mod-blur);
+  border: var(--bw-1) solid var(--c-mod-border-strong);
   border-radius: 50%;
   box-shadow: var(--shadow-popover);
   pointer-events: auto;

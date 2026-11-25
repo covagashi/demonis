@@ -180,8 +180,11 @@
   padding: calc(9 * var(--u)) var(--space-3);
   font-size: var(--fs-s);
   color: var(--c-text);
-  background: var(--c-hud-pop);
-  border-radius: calc(10 * var(--u));
+  background: var(--mod-window-shine), var(--c-hud-pop);
+  -webkit-backdrop-filter: var(--mod-blur);
+  backdrop-filter: var(--mod-blur);
+  border: var(--bw-1) solid var(--c-mod-border-strong);
+  border-radius: var(--radius-l);
   box-shadow: var(--shadow-popover);
   pointer-events: none;
 }
@@ -218,8 +221,8 @@
   display: block;
   height: calc(7 * var(--u));
   overflow: hidden;
-  background: var(--c-shade-15);
-  border-radius: var(--radius-s);
+  background: var(--c-track);
+  border-radius: var(--radius-pill);
 }
 
 .barFill {
@@ -293,7 +296,7 @@
 
 :global(:root:is([data-device="tablet"], [data-device="phone"])) .tipMuted,
 :global(:root:is([data-device="tablet"], [data-device="phone"])) .tipFigure {
-  color: var(--c-parch-200);
+  color: var(--c-ink-light-muted);
 }
 
 :global(:root:is([data-device="tablet"], [data-device="phone"])) .tipKamas {

@@ -21,7 +21,7 @@
   margin: 0;
   font-size: var(--fs-m);
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .actions {

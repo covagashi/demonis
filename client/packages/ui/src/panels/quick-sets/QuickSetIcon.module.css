@@ -13,7 +13,7 @@
   place-items: center;
   font-size: var(--fs-m);
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
   background: var(--c-parch-300);
   border-radius: var(--radius-m);
 }

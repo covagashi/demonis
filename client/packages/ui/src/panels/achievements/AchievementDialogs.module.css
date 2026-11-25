@@ -41,7 +41,7 @@
 }
 
 .state[data-state="1"] {
-  color: var(--c-wood-600);
+  color: var(--c-heading);
   background: var(--c-parch-100);
 }
 

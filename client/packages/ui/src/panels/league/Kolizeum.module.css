@@ -46,7 +46,7 @@
 
 .division b {
   font-size: var(--fs-xl);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .division span {
@@ -136,7 +136,7 @@
   padding: 0 var(--space-2);
   font-size: var(--fs-m);
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .option {

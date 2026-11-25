@@ -65,7 +65,7 @@
 
 .legal a {
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
   text-underline-offset: calc(3 * var(--u));
 }
 

@@ -69,7 +69,7 @@ export function KamasIcon(): ReactElement {
       <path
         d="M7.5 6v8M12.5 6l-4 4 4 4"
         fill="none"
-        stroke="var(--c-parch-100)"
+        stroke="var(--c-wood-950)"
         strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"

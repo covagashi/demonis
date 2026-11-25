@@ -43,7 +43,7 @@
 .head h2 {
   margin: 0;
   font-size: var(--fs-xl);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .head span {
@@ -75,7 +75,7 @@
 
 .figures b {
   font-size: var(--fs-m);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .bar {
@@ -124,8 +124,8 @@
 
 .medal[data-tone="done"] {
   background: var(--c-accent-gold);
-  border-color: var(--c-wood-600);
-  color: var(--c-text-inverse);
+  border-color: var(--c-accent-soft);
+  color: var(--c-wood-950);
 }
 
 .medal[data-tone="next"] {
@@ -135,8 +135,8 @@
 
 .medal[aria-pressed="true"] {
   box-shadow:
-    0 0 0 var(--bw-2) var(--c-parch-50),
-    0 0 0 calc(4 * var(--u)) var(--c-wood-600);
+    0 0 0 var(--bw-2) var(--c-wood-950),
+    0 0 0 calc(4 * var(--u)) var(--c-accent);
 }
 
 .medal:focus-visible {
@@ -162,7 +162,7 @@
 .card h3 {
   margin: 0 0 var(--space-2);
   font-size: var(--fs-m);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .card ul {
@@ -182,7 +182,7 @@
 }
 
 .card b {
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 .card b[data-zero] {

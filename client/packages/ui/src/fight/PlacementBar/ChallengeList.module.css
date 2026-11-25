@@ -19,8 +19,8 @@
   width: calc(40 * var(--u));
   height: calc(40 * var(--u));
   overflow: hidden;
-  background: var(--c-parch-100);
-  border: var(--bw-2) solid var(--c-wood-600);
+  background: var(--c-hud-slot);
+  border: var(--bw-1) solid var(--c-mod-border-strong);
   border-radius: calc(9 * var(--u));
   box-shadow: var(--shadow-raised);
 }
@@ -55,8 +55,10 @@
   width: calc(230 * var(--u));
   padding: var(--space-3);
   color: var(--c-text);
-  background: var(--c-parch-50);
-  border: var(--bw-3) solid var(--c-wood-600);
+  background: var(--mod-window-shine), var(--c-mod-popover);
+  -webkit-backdrop-filter: var(--mod-blur);
+  backdrop-filter: var(--mod-blur);
+  border: var(--bw-1) solid var(--c-mod-border-strong);
   border-radius: var(--radius-l);
   box-shadow: var(--shadow-popover);
 }
@@ -131,7 +133,7 @@
 .challengeInitials {
   font-size: var(--fs-s);
   font-weight: var(--fw-bold);
-  color: var(--c-wood-600);
+  color: var(--c-heading);
 }
 
 /* Sprint 54 (maqueta v16b, `.cards .chip`): el reto como chip de la columna de estado. */
@@ -148,7 +150,7 @@
     calc(10 * var(--u));
   font-family: var(--font-ui);
   font-size: var(--fs-s);
-  color: var(--c-parch-50);
+  color: var(--c-ink-light);
   white-space: nowrap;
   cursor: pointer;
   background: var(--c-hud-glass);
