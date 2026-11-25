@@ -20,13 +20,13 @@ const TEXTS = {
     "Chasseur de Bouftou Royal": "Cazador de Jalató Real",
   },
   terms: {
-    Leñador: "Bûcheron",
-    "Jalató Real": "Bouftou Royal",
-    "Cazador de Jalató Real": "Chasseur de Bouftou Royal",
-    Jalacools: "Boufcools",
-    nivel: "niveau",
-    "La Aldea": "La Bourgade",
-    "Bichejos de la Aldea": "Bestioles de la Bourgade",
+    Bûcheron: "Leñador",
+    "Bouftou Royal": "Jalató Real",
+    "Chasseur de Bouftou Royal": "Cazador de Jalató Real",
+    Boufcools: "Jalacools",
+    niveau: "nivel",
+    "La Bourgade": "La Aldea",
+    "Bestioles de la Bourgade": "Bichejos de la Aldea",
   },
 };
 

@@ -25,7 +25,7 @@ export interface AchievementTexts {
   categories: Readonly<Record<string, string>>;
   /** Nombre, descripción o etiqueta francesa -> española. */
   texts: Readonly<Record<string, string>>;
-  /** Términos de búsqueda español -> francés (`translateAchievementQuery`). */
+  /** Términos de búsqueda francés -> español (`translateAchievementQuery`). */
   terms: Readonly<Record<string, string>>;
 }
 
@@ -162,11 +162,17 @@ export function translateAchievementQuery(
 ): string {
   const q = foldAchievementText(query.trim());
   if (q === "") return query;
+  const exact: string[] = [];
   const matches: { es: string; fr: string }[] = [];
-  for (const [es, fr] of Object.entries(texts.terms)) {
+  for (const [fr, es] of Object.entries(texts.terms)) {
     const e = foldAchievementText(es);
-    if (e === q) return foldAchievementText(fr);
-    if (e.includes(q)) matches.push({ es: e, fr: foldAchievementText(fr) });
+    const f = foldAchievementText(fr);
+    if (e === q) exact.push(f);
+    else if (e.includes(q)) matches.push({ es: e, fr: f });
+  }
+  if (exact.length > 0) {
+    exact.sort((a, b) => a.length - b.length);
+    return exact[0] ?? query;
   }
   if (matches.length === 0) return query;
   matches.sort((a, b) => a.es.length - b.es.length);

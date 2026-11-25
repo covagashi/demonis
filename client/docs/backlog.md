@@ -813,6 +813,8 @@ RESUELTO (sprint 62, 17-nov-2026): las pestañas de Héroes y «Ir al taller» s
 
 ## Informes del usuario (21-nov-2026)
 
+RESUELTO (sprint 63, 24-nov-2026; ver [informe](../sprints/reports/sprint-63.md)).
+
 Errores que el usuario va encontrando al probar el cliente web (primera tanda en el servidor de pruebas
 de oracle-1, ya retirado; se sigue probando en local). Pantalla de servidores
 (`apps/web/src/renderer/screens/ServerSelectScreen.tsx`):

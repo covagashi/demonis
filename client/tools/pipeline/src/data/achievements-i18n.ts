@@ -47,9 +47,9 @@ export interface AchievementTexts {
   /** Nombre, descripción o etiqueta francesa -> española. */
   texts: Record<string, string>;
   /**
-   * Términos para la búsqueda (español -> francés): nombres resueltos en los huecos, nombres de
-   * logro, categorías y la sección `search` de la tabla. El servidor busca sobre el francés; el
-   * cliente traduce la consulta con esto.
+   * Términos para la búsqueda (francés -> español, como `categories` y `texts`): nombres resueltos
+   * en los huecos, nombres de logro, categorías y la sección `search` de la tabla. El servidor
+   * busca sobre el francés; el cliente traduce la consulta buscando en los valores españoles.
    */
   terms: Record<string, string>;
 }
@@ -171,7 +171,7 @@ export class AchievementLocalizer {
   private readonly achievementByName = new Map<string, CatalogEntry>();
   private readonly nameCache = new Map<number, string | null>();
   readonly missing = new Map<string, Set<string>>();
-  /** Español -> francés de lo resuelto (`terms` de la salida). */
+  /** Francés -> español de lo resuelto (`terms` de la salida). */
   private readonly terms = new Map<string, string>();
   private readonly search: Record<string, string>;
   readonly used = new Map<string, Set<string>>();
@@ -238,7 +238,8 @@ export class AchievementLocalizer {
     objectives: readonly CatalogObjective[],
   ): string | null {
     const es = this.nameOf(text, objectives);
-    if (es !== null && !this.terms.has(es)) this.terms.set(es, text.trim());
+    const fr = text.trim();
+    if (es !== null && !this.terms.has(fr)) this.terms.set(fr, es);
     return es;
   }
 
@@ -384,10 +385,11 @@ export class AchievementLocalizer {
       if (c !== null) categories[e.category.trim()] = c;
       const name = this.translate("names", e.name, e.objectives);
       put(e.name, name);
-      if (c !== null && !this.terms.has(c))
-        this.terms.set(c, e.category.trim());
-      if (name !== null && !this.terms.has(name)) {
-        this.terms.set(name, e.name.trim());
+      const frCat = e.category.trim();
+      if (c !== null && !this.terms.has(frCat)) this.terms.set(frCat, c);
+      const frName = e.name.trim();
+      if (name !== null && !this.terms.has(frName)) {
+        this.terms.set(frName, name);
       }
       put(
         e.description,
@@ -397,9 +399,9 @@ export class AchievementLocalizer {
         put(o.label, this.translate("objectives", o.label, [o]));
       }
     }
-    for (const [fr, es] of Object.entries(this.search)) this.terms.set(es, fr);
+    for (const [fr, es] of Object.entries(this.search)) this.terms.set(fr, es);
     const terms = Object.fromEntries(
-      [...this.terms].filter(([es, fr]) => es !== fr),
+      [...this.terms].filter(([fr, es]) => fr !== es),
     );
     return { categories, texts, terms };
   }

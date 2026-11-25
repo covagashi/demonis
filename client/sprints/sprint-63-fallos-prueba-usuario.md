@@ -1,6 +1,6 @@
 # Sprint 63: fallos de la primera prueba del usuario
 
-**Estado:** PENDIENTE (escrito el 21-nov-2026). **Depende de:** nada. **Ejecutor:** orquestador con
+**Estado:** HECHO (24-nov-2026; informe en `reports/sprint-63.md`). **Depende de:** nada. **Ejecutor:** orquestador con
 SONNET por tarea (pantallas React con referencia clara y checks por comando) y OPUS en la T5 y la T8
 (tocan el render del mundo y las capturas del oráculo).
 

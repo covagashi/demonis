@@ -125,11 +125,11 @@ describe("demonis-achievements-texts (sprint 63, T8)", () => {
       "Visiter La Bourgade": "Visitar La Aldea",
     });
     expect(out.terms).toMatchObject({
-      "Jalató Real": "Bouftou Royal",
-      Leñador: "Bûcheron",
-      "La Aldea": "La Bourgade",
-      "Patio del Jalató Real": "Cour du Bouftou Royal",
-      Oficios: "Métiers",
+      "Bouftou Royal": "Jalató Real",
+      Bûcheron: "Leñador",
+      "La Bourgade": "La Aldea",
+      "Cour du Bouftou Royal": "Patio del Jalató Real",
+      Métiers: "Oficios",
     });
   });
 

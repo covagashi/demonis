@@ -34,7 +34,7 @@ sigue en el historial de git (commit `dc819261`). Ferinia sigue en paralelo y no
 | W10 | 44-45 | Kolizeum con fantasmas y liga mensual (las alas salen de la división). HECHO (6-nov-2026), diseño en `docs/pvp-fantasma.md` | W6 |
 | W11 | 47-53 | Paridad completa con el Flash: toda la interfaz antes de publicar. El 47 está HECHO; 48 a 52 por temas y el 53 audita y firma | Nada |
 | W12 | 54-62 | Interfaz limpia y moderna (HUD flotante sobre el mundo a pantalla completa) y después interfaz para móvil, añadidos el 11-nov-2026; del 56 al 61, fps, carga, texturas y memoria del cliente web; el 62 cierra la fase | W11 |
-| W13 | 63 | Fallos que encontró el usuario en su primera partida en el navegador (21-nov-2026) | W12 |
+| W13 | 63 | Fallos que encontró el usuario en su primera partida en el navegador (21-nov-2026). HECHO (24-nov-2026) | W12 |
 
 El sprint S08 del servidor (`server/sprints/`) trae arreglos y datos de Demonis 1.14.8 y no
 depende de estas fases. El S09 tradujo al español el panel de administración (HECHO, 5-nov-2026).
