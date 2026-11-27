@@ -591,6 +591,12 @@ function ActiveBannerBody({
   const minimapOpen = useSetting("display.minimapOpen");
   const chatFolded = useSetting("display.chatFolded");
   const [wheelOpen, setWheelOpen] = useState(false);
+  const [quickItemsOpen, setQuickItemsOpen] = useState(false);
+  const mapId = state?.map?.id ?? null;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: el cambio de mapa o inicio de pelea pliega los objetos rápidos
+  useEffect(() => {
+    setQuickItemsOpen(false);
+  }, [mapId, state?.fight != null]);
   // Sprint 55 (T1): fila «Combate» y pantalla completa del menú del móvil.
   const showGrid = useSetting("display.showGrid");
   const tactic = useTacticMode(sessionId);
@@ -651,6 +657,14 @@ function ActiveBannerBody({
     () => {
       if (!wheelEnabled || state === null) return false;
       setWheelOpen((open) => !open);
+    },
+    { context: "world" },
+  );
+  useShortcut(
+    "toggleQuickItems",
+    () => {
+      if (state === null || state.fight != null) return false;
+      setQuickItemsOpen((open) => !open);
     },
     { context: "world" },
   );
@@ -828,6 +842,13 @@ function ActiveBannerBody({
           onToggle: () => heroesPanel?.setOpen(!heroesPanel.open),
         },
         mount: { open: mountOpen, onToggle: toggleMountWindow },
+      }}
+      quickItems={{
+        open: quickItemsOpen,
+        onToggle: () => setQuickItemsOpen((open) => !open),
+        onClose: () => setQuickItemsOpen(false),
+        shortcutLabel: "Alt+O",
+        slots: selectQuickBar(state, "items", page),
       }}
       quickBar={{
         ...base.props,

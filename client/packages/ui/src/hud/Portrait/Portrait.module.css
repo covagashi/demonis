@@ -1,17 +1,17 @@
-/* Retrato del HUD flotante (maqueta v16b, `.me`): arriba a la izquierda, 112 de lado. */
+/* Retrato compacto del HUD B (sprint 65 T3): arriba a la izquierda, 72 de lado. */
 .root {
   position: absolute;
-  left: calc(18 * var(--u));
+  left: calc(16 * var(--u));
   top: calc(14 * var(--u));
-  width: calc(112 * var(--u));
+  width: var(--portrait-s);
   font-family: var(--font-ui);
-  color: var(--c-white);
+  color: var(--c-label-primary);
 }
 
 .me {
   position: relative;
-  width: calc(112 * var(--u));
-  height: calc(112 * var(--u));
+  width: var(--portrait-s);
+  height: var(--portrait-s);
 }
 
 .faceButton {

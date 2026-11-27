@@ -1,5 +1,16 @@
-import type { BannerSheet, MapInfo, SettingPath } from "@dc/game-core";
-import { type ReactElement, type ReactNode, useState } from "react";
+import type {
+  BannerSheet,
+  MapInfo,
+  QuickBarSlot,
+  SettingPath,
+} from "@dc/game-core";
+import {
+  type ReactElement,
+  type ReactNode,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
 import { useDeviceMode } from "../../device";
 import { t } from "../../i18n";
@@ -20,11 +31,12 @@ import {
 import { PLUS_ENTRIES, type PlusMenuProps } from "../PlusMenu";
 import { Portrait, type PortraitXp } from "../Portrait";
 import { QuickBar, type QuickBarProps } from "../QuickBar";
+import { QuickItemsButton } from "../QuickItemsButton";
 import { HudIcon, type HudIconName, RoundButton } from "../RoundButton";
-import { SideMenu, type SideMenuProps } from "../SideMenu";
+import type { SideMenuProps } from "../SideMenu";
 import { SpellWheel, spellWheelEntries } from "../SpellWheel";
 import { StatusColumn } from "../StatusColumn";
-import { SystemButtons, type SystemButtonsProps } from "../SystemButtons";
+import type { SystemButtonsProps } from "../SystemButtons";
 import { TopRail } from "../TopRail";
 import styles from "./FloatingHud.module.css";
 
@@ -78,8 +90,19 @@ export interface FloatingHudProps {
   mapFights?: MapFightsButtonProps;
   /** Objetos de bonificación (sprint 53, H76), primera fila de la columna de estado. */
   buffs?: Omit<BuffBarProps, "sessionId">;
-  /** Barra de hechizos y objetos de una fila (T3). */
+  /** Barra de hechizos y objetos (en combate se parte en dos islas). */
   quickBar: Omit<QuickBarProps, "sessionId">;
+  /**
+   * Sprint 65 (T3): botón de objetos rápidos e isla desplegable fuera de combate (dirección B).
+   * Cuando se pasa, sustituye a la barra fija inferior fuera de combate en PC y tableta.
+   */
+  quickItems?: {
+    open: boolean;
+    onToggle: () => void;
+    onClose: () => void;
+    shortcutLabel?: string;
+    slots?: readonly QuickBarSlot[];
+  };
   /**
    * Rueda de hechizos (T3, ajuste `display.spellWheel`): `open` la enseña con los 8 primeros
    * hechizos de la página de `quickBar`; `onClose` la cierra (Escape, clic fuera o tras lanzar).
@@ -374,6 +397,7 @@ export function FloatingHud({
   mapFights,
   buffs,
   quickBar,
+  quickItems,
   spellWheel,
   fightStatus,
   phoneMenu,
@@ -384,6 +408,29 @@ export function FloatingHud({
   const [menuOpen, setMenuOpen] = useState(false);
   const claimable = plusMenu?.claimable ?? null;
   const view = useViewEntries(fighting);
+  const [quickHover, setQuickHover] = useState(false);
+  const quickCloseRef = useRef(quickItems?.onClose);
+  quickCloseRef.current = quickItems?.onClose;
+  const quickOpen = !phone && !fighting && quickItems?.open === true;
+
+  // Sprint 65 (T3): la isla de objetos rápidos se pliega a los 6 s (en pausa con el puntero encima) o con Esc.
+  useEffect(() => {
+    if (!quickOpen) return;
+    const onKey = (event: KeyboardEvent): void => {
+      if (event.key === "Escape") quickCloseRef.current?.();
+    };
+    window.addEventListener("keydown", onKey);
+    if (quickHover) {
+      return () => window.removeEventListener("keydown", onKey);
+    }
+    const timer = window.setTimeout(() => quickCloseRef.current?.(), 6000);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.clearTimeout(timer);
+    };
+  }, [quickOpen, quickHover]);
+
+  const showQuickItems = !phone && !fighting && quickItems !== undefined;
   return (
     <section
       className={styles.root}
@@ -482,7 +529,33 @@ export function FloatingHud({
           <Minimap sessionId={sessionId} {...minimapProps} />
         </div>
       )}
-      <QuickBar sessionId={sessionId} {...quickBar} />
+      {showQuickItems ? (
+        <>
+          <QuickItemsButton
+            open={quickItems.open}
+            onToggle={quickItems.onToggle}
+            {...(quickItems.shortcutLabel === undefined
+              ? {}
+              : { shortcutLabel: quickItems.shortcutLabel })}
+          />
+          {quickItems.open && (
+            <div
+              onPointerEnter={() => setQuickHover(true)}
+              onPointerLeave={() => setQuickHover(false)}
+            >
+              <QuickBar
+                sessionId={sessionId}
+                {...quickBar}
+                tab="items"
+                slots={(quickItems.slots ?? quickBar.slots).slice(0, 10)}
+                layout="island"
+              />
+            </div>
+          )}
+        </>
+      ) : (
+        <QuickBar sessionId={sessionId} {...quickBar} />
+      )}
       {phone && menuOpen && (
         <PhoneMenu
           groups={phoneGroups({

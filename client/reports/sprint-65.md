@@ -16,10 +16,13 @@
   - Actualización de `Button` (`filled`, `tinted`, `plain`, con `primary`/`secondary`/`ghost` como alias), `Tabs` (horizontal envuelve `SegmentedControl`), `Checkbox` (`appearance="switch"`), `TextField`, `Select`, `Slider`, `Tooltip`, `ContextMenu` y `Dialog`.
 - **T2. Pantallas previas (HECHO):**
   - Actualización de `PreGameFrame`, `preGame.module.css` y `LoginScreen` a materiales `--mat-regular`/`--mat-thick`, botones de 44, radios continuos e indicadores de carrusel tipo iOS.
-- **T3–T5. HUD B y combate (base aplicada):**
+- **T3–T5. HUD B y combate (islas y retrato compacto aplicados):**
   - `TopRail` (`data-hud="top-rail"`) montando `SideMenu` y `SystemButtons` en una sola fila superior derecha; `PlusMenu` colgando hacia abajo desde el raíl.
-  - `QuickItemsButton` (`data-hud="quick-items-button"`) con atajo `toggleQuickItems` (`Alt+O`) en `packages/game-core/src/shortcuts/registry.ts`, sustituto táctil en `touch.ts` y test en `packages/ui/test/hud/TopRail.test.tsx`.
-  - Ajuste de `StatusColumn`, `ChatFeed`, `ChatPanel`, `QuickBar`, `TurnTimeline`, `TurnButton` y `FighterTooltip` a materiales Cupertino y coordenadas del HUD B.
+  - `Portrait` reducido a `72` (`--portrait-s`) con `StatusColumn` debajo (`top 104`).
+  - `QuickItemsButton` (`data-hud="quick-items-button"`) + isla desplegable `QuickBar` (`layout="island"`, `data-hud="quick-items"`) con atajo `toggleQuickItems` (`Alt+O`) en `ActiveHud.tsx`, plegado automático a los 6 s (en pausa con el puntero encima), cierre con `Escape`, cambio de mapa o inicio de pelea, sustituto táctil en `touch.ts` y tests en `packages/ui/test/hud/QuickItems.test.tsx` y `TopRail.test.tsx`.
+  - `QuickBar` en combate desdoblado en dos islas (`data-island="left"` y `data-island="right"`) con hueco central clicable (`data-part="island-gap"`, mínimo 140) verificado en `packages/ui/test/fight/QuickBarFight.test.tsx`.
+  - `Checkbox` con `size="switch"` actualizado a medidas y muelle iOS Cupertino para todas las filas de Opciones (`OptionsWindow.test.tsx` en verde).
+  - Ajuste de `ChatFeed`, `ChatPanel`, `TurnTimeline`, `TurnButton` y `FighterTooltip` a materiales Cupertino y coordenadas del HUD B.
 - **T6, T8 y T9. Marco de ventanas, diálogos y hojas móviles (aplicado):**
   - `Window` con cabecera integrada de 40, botón circular de cierre a la izquierda (estilo macOS), título centrado, `--mat-regular`, `--radius-xl` y zona segura actualizada (`HUD_SAFE_RIGHT = 0`, `HUD_SAFE_BOTTOM = 12` en `geometry.ts`).
   - Hoja móvil `.sheet` con asa de arrastre superior (`36×5`), radio superior `--radius-sheet` (28) y material `thick`.
@@ -39,7 +42,6 @@ Comandos ejecutados en local (`cd client`):
 
 ## Pendiente
 
-- Desdoblar `QuickBar` en dos islas con hueco central en combate y modo isla desplegable de 10 objetos fuera de combate (`ActiveHud.tsx`), más la retirada definitiva de `ChatPanel` en favor de `ChatInputBar` + `ChatMenu`.
-- Migrar los módulos CSS internos de los paneles de T6/T7 para retirar los alias `--c-mod-*`, `--c-crystal-*` y `--c-hud-*` (T11).
+- Sustituir `ChatPanel` por `ChatInputBar` + `ChatMenu` (retirando el contenedor del panel) y migrar los módulos CSS internos restantes de T6/T7 para eliminar los alias `--c-mod-*`, `--c-crystal-*` y `--c-hud-*`.
 - Regenerar y revisar las capturas visuales de Playwright (`pnpm test:ui -u`) y Ladle, medir fps en modo bajo/alto (`perf.mjs`, `first-load.mjs`) y pasar los 26 e2e del bot con Docker.
 - Pasada manual en Safari/macOS y móvil real (deuda arrastrada de los sprints 54 y 55).

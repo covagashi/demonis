@@ -153,9 +153,10 @@ export interface QuickBarProps {
   forcePending?: readonly number[];
   /**
    * Sprint 51 (H31): `"row"` o `"column"` pintan solo los huecos (los de la barra móvil, sin
-   * páginas ni pestañas). Por defecto `"banner"`: una fila de 20 con pestañas y páginas.
+   * páginas ni pestañas). Sprint 65 (T3): `"island"` pinta la isla plegable de 10 objetos rápidos.
+   * Por defecto `"banner"`: barra principal (en combate se parte en dos islas con hueco central).
    */
-  layout?: "banner" | "row" | "column";
+  layout?: "banner" | "row" | "column" | "island";
   className?: string;
 }
 
@@ -781,6 +782,9 @@ export function QuickBar({
         </button>
       </Tooltip>
     ) : null;
+  const island = layout === "island";
+  const splitFight = banner && fight && !compact;
+  const leftCount = weaponButton !== null ? 9 : 10;
   const slotRow = <div className={styles.slots}>{shown.map(renderSlot)}</div>;
 
   return (
@@ -789,16 +793,22 @@ export function QuickBar({
       ref={barRef}
       className={[styles.bar, className].filter(Boolean).join(" ")}
       role="group"
-      data-hud={banner ? "spell-bar" : undefined}
+      data-hud={island ? "quick-items" : banner ? "spell-bar" : undefined}
       data-session={sessionId}
       data-mode={mode}
       data-layout={layout}
       data-compact={compact || undefined}
       data-passthrough={passthrough || undefined}
       data-dragging={(passthrough && dragging) || undefined}
-      aria-label={t(banner ? "hud.quickBar" : "hud.movableBar")}
+      aria-label={t(
+        island
+          ? "hud.quickItems.button"
+          : banner
+            ? "hud.quickBar"
+            : "hud.movableBar",
+      )}
       style={
-        banner
+        banner || island
           ? undefined
           : ({ "--slots": Math.max(1, slots.length) } as CSSProperties)
       }
@@ -808,7 +818,82 @@ export function QuickBar({
           {t("hud.quickBar.controlled", { name: controlledName })}
         </span>
       )}
-      {compact ? (
+      {splitFight ? (
+        <>
+          <div className={styles.island} data-island="left">
+            {weaponButton}
+            <div className={styles.slots}>
+              {shown.slice(0, leftCount).map(renderSlot)}
+            </div>
+          </div>
+          <span
+            className={styles.islandGap}
+            data-part="island-gap"
+            aria-hidden="true"
+          />
+          <div className={styles.island} data-island="right">
+            <div className={styles.slots}>
+              {shown.slice(leftCount).map(renderSlot)}
+            </div>
+            {/* biome-ignore lint/a11y/useSemanticElements: un fieldset arrastraría estilos de formulario */}
+            <div
+              className={styles.tabs}
+              role="group"
+              aria-label={t("hud.quickBar.tabs")}
+            >
+              <button
+                type="button"
+                className={styles.tab}
+                aria-pressed={tab === "spells"}
+                onClick={() => onTabChange("spells")}
+              >
+                {t("hud.quickBar.tabSpells")}
+              </button>
+              <button
+                type="button"
+                className={styles.tab}
+                aria-pressed={tab === "items"}
+                aria-disabled={fight || undefined}
+                onClick={() => {
+                  if (!fight) onTabChange("items");
+                }}
+              >
+                {t("hud.quickBar.tabItems")}
+              </button>
+            </div>
+            <div className={styles.pages}>
+              <button
+                type="button"
+                className={styles.pageButton}
+                aria-label={t("hud.quickBar.pagePrev")}
+                aria-disabled={page === 1 || undefined}
+                onClick={() => {
+                  if (page === 2) onPageChange(1);
+                }}
+              >
+                ▲
+              </button>
+              <span
+                className={styles.pageNumber}
+                title={t("hud.quickBar.page", { page })}
+              >
+                {page}
+              </span>
+              <button
+                type="button"
+                className={styles.pageButton}
+                aria-label={t("hud.quickBar.pageNext")}
+                aria-disabled={page === 2 || undefined}
+                onClick={() => {
+                  if (page === 1) onPageChange(2);
+                }}
+              >
+                ▼
+              </button>
+            </div>
+          </div>
+        </>
+      ) : compact ? (
         // Móvil (sprint 55, maqueta v17 `.p-qb`): el primer botón cambia Hechizos / Objetos y las
         // casillas van en una fila que se desliza de lado, con la página al final.
         <>
@@ -858,8 +943,8 @@ export function QuickBar({
           {slotRow}
         </>
       )}
-      {banner && !compact && <span className={styles.spacer} />}
-      {banner && !compact && (
+      {banner && !compact && !splitFight && <span className={styles.spacer} />}
+      {banner && !compact && !splitFight && (
         // biome-ignore lint/a11y/useSemanticElements: un fieldset arrastraría estilos de formulario
         <div
           className={styles.tabs}
@@ -887,7 +972,7 @@ export function QuickBar({
           </button>
         </div>
       )}
-      {banner && !compact && (
+      {banner && !compact && !splitFight && (
         <div className={styles.pages}>
           <button
             type="button"

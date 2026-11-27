@@ -94,6 +94,13 @@ describe("QuickBar fight", () => {
     ).toBe("Juegas: Arakne");
   });
 
+  it("QuickBar fight: splits into two islands with a central gap (sprint 65, T5)", () => {
+    const { container } = renderFightBar();
+    expect(container.querySelector('[data-island="left"]')).not.toBeNull();
+    expect(container.querySelector('[data-island="right"]')).not.toBeNull();
+    expect(container.querySelector('[data-part="island-gap"]')).not.toBeNull();
+  });
+
   it("QuickBar fight: self cast key casts on own cell", () => {
     const { spells, slotOf, onSpellActivate, onSpellSelfCast } = renderFightBar(
       { selfCastKey: "Alt" },

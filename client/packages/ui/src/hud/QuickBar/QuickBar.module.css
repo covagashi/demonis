@@ -22,9 +22,54 @@
   box-shadow: var(--edge-light), var(--shadow-2);
 }
 
-/* En pelea la derecha queda libre para el botón redondo de «Pasar turno». */
-.bar[data-mode="fight"] {
-  right: calc(136 * var(--u));
+/* En combate (sprint 65 T5): dos islas con hueco central que deja pasar los clics al mapa. */
+.bar[data-mode="fight"]:not([data-compact]) {
+  right: calc(124 * var(--u));
+  padding: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.island {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(6 * var(--u));
+  height: var(--island-h);
+  padding: 0 calc(5 * var(--u));
+  background: var(--mat-shine), var(--mat-thin);
+  -webkit-backdrop-filter: var(--mat-blur-thin);
+  backdrop-filter: var(--mat-blur-thin);
+  border: var(--bw-hair) solid var(--c-separator);
+  border-radius: var(--radius-m);
+  box-shadow: var(--edge-light), var(--shadow-2);
+  pointer-events: auto;
+}
+
+.islandGap {
+  flex: 1;
+  min-width: calc(140 * var(--u));
+  pointer-events: none;
+}
+
+/* Isla de objetos rápidos fuera de combate (sprint 65 T3): 10 casillas a la izquierda del botón. */
+.bar[data-layout="island"] {
+  left: auto;
+  right: calc(60 * var(--u));
+  bottom: calc(10 * var(--u));
+  height: var(--island-h);
+  padding: 0 calc(5 * var(--u));
+  animation: island-in var(--t-spring) var(--ease-spring);
+}
+
+@keyframes island-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(12 * var(--u)));
+  }
 }
 
 .slots {
