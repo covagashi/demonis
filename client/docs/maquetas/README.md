@@ -57,6 +57,7 @@ Cada sprint afectado enlaza sus capturas en la sección «Maqueta aprobada».
 | Monturas, establo y cercado | v15, 20-oct | 24 | `24-montura`, `24-establo-cercado` | `ride/monturas.js` |
 | Modo mercante | v15, 20-oct | 22 (hoy en el backlog) | `22-modo-mercante`, `22-tienda-mercante` | `ride/monturas.js` |
 | HUD flotante, mundo y combate (sustituye a la v8 y a la v10) | v16b, 12-nov | 54 | `54-mundo`, `54-mundo-chat`, `54-mundo-ficha-menu`, `54-mundo-rueda-objetos`, `54-combate-{colocacion,mi-turno,turno-ajeno,ficha-rueda}` | `hud-v16.html` (los `%%...%%` son imágenes que monta `~/pippop-maquetas/hud16/build.mjs`) |
+| Interfaz Cupertino y HUD B (sustituye a la v16b; aprobada el 27-nov) | v18, 27-nov | 65 | `65-conexion`, `65-mundo`, `65-mundo-escribiendo`, `65-mundo-objetos-ventana`, `65-combate`, `65-hechizos`, `65-hechizos-movil`, `65-componentes`, `65-tipografia` | `hud-v18.html` (tabla «antes y después» incluida en el propio documento) |
 
 ## Assets que piden las maquetas
 

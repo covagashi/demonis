@@ -10,6 +10,9 @@ import { t } from "../../i18n";
 import styles from "./Button.module.css";
 
 export type ButtonVariant =
+  | "filled"
+  | "tinted"
+  | "plain"
   | "primary"
   | "confirm"
   | "secondary"

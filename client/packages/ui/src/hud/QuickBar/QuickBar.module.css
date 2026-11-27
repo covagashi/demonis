@@ -7,17 +7,19 @@
   left: calc(12 * var(--u));
   right: calc(12 * var(--u));
   bottom: calc(10 * var(--u));
-  height: calc(66 * var(--u));
+  height: var(--island-h);
   box-sizing: border-box;
   display: flex;
   align-items: center;
   gap: calc(6 * var(--u));
-  padding: 0 calc(10 * var(--u));
+  padding: 0 calc(6 * var(--u));
   font-family: var(--font-ui);
-  background: var(--c-hud-glass);
-  border: var(--bw-1) solid var(--c-hud-line);
-  border-radius: calc(14 * var(--u));
-  box-shadow: 0 calc(3 * var(--u)) calc(12 * var(--u)) var(--c-shade-45);
+  background: var(--mat-shine), var(--mat-thin);
+  -webkit-backdrop-filter: var(--mat-blur-thin);
+  backdrop-filter: var(--mat-blur-thin);
+  border: var(--bw-hair) solid var(--c-separator);
+  border-radius: var(--radius-m);
+  box-shadow: var(--edge-light), var(--shadow-2);
 }
 
 /* En pelea la derecha queda libre para el botón redondo de «Pasar turno». */

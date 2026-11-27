@@ -1,15 +1,15 @@
-/* Registro suelto del chat plegado (maqueta v16b `.log`): abajo a la izquierda, sin capturar clics. */
+/* Registro suelto del chat tranquilo (sprint 65 T4): abajo a la izquierda, sin caja ni barra debajo. */
 .feed {
   position: absolute;
-  bottom: calc(86 * var(--u));
+  bottom: calc(14 * var(--u));
   left: calc(12 * var(--u));
   z-index: var(--z-hud);
-  width: calc(440 * var(--u));
+  width: calc(460 * var(--u));
   padding: calc(6 * var(--u)) calc(10 * var(--u));
   font-family: var(--font-ui);
-  font-size: var(--fs-s);
-  line-height: 1.5;
-  color: var(--c-white);
+  font-size: var(--fs-footnote);
+  line-height: 1.45;
+  color: var(--c-label-primary);
   text-shadow:
     0 var(--bw-1) calc(2 * var(--u)) var(--c-black),
     0 0 calc(3 * var(--u)) var(--c-hud-text-shadow);

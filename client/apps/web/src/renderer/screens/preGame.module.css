@@ -3,73 +3,71 @@
  * Los selectores dobles (.x.x) ganan a los estilos base de Button de @dc/ui sin !important.
  */
 
-/* Botón secundario en píldora limpia de cristal. */
+/* Botón secundario tinted Cupertino. */
 .secondary.secondary {
-  height: calc(48 * var(--u));
-  padding: 0 calc(28 * var(--u));
-  border: var(--bw-1) solid var(--c-mod-border-strong);
-  border-radius: var(--radius-pill);
-  background: var(--c-parch-300);
-  box-shadow: var(--bevel);
-  font-size: calc(15 * var(--u));
-  color: var(--c-text);
+  height: var(--h-row);
+  padding: 0 calc(24 * var(--u));
+  border: var(--bw-hair) solid transparent;
+  border-radius: calc(10 * var(--u));
+  background: var(--c-tint-fill);
+  box-shadow: none;
+  font-size: var(--fs-subhead);
+  font-weight: var(--fw-semibold);
+  color: var(--c-accent-soft);
 }
 
 .secondary.secondary:hover:not([aria-disabled="true"]) {
-  background: var(--c-parch-450);
-  border-color: var(--c-light-35);
+  background: var(--c-selected-glass);
+  border-color: transparent;
 }
 
-/* Botón principal grande: degradado naranja luminoso en píldora. */
+/* Botón principal filled Cupertino de 44. */
 .primary.primary {
-  height: calc(54 * var(--u));
-  padding: 0 calc(50 * var(--u));
-  border: var(--bw-1) solid var(--c-light-35);
-  border-radius: var(--radius-pill);
-  background: linear-gradient(
-    180deg,
-    var(--c-accent-soft) 0%,
-    var(--c-accent) 100%
-  );
-  box-shadow: var(--bevel), var(--shadow-mod-accent);
-  font-size: calc(18 * var(--u));
-  letter-spacing: 0.015em;
-  color: var(--c-white);
+  height: var(--h-row);
+  padding: 0 calc(36 * var(--u));
+  border: 0;
+  border-radius: calc(10 * var(--u));
+  background: var(--c-tint);
+  box-shadow: var(--edge-light), var(--shadow-1);
+  font-size: var(--fs-subhead);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0;
+  color: var(--c-on-tint);
 }
 
 .primary.primary[aria-disabled="true"]:not([aria-busy="true"]) {
-  opacity: 1;
-  background: var(--c-parch-300);
-  border-color: var(--c-line);
+  opacity: 0.42;
+  background: var(--c-fill-tertiary);
+  border-color: transparent;
   box-shadow: none;
-  color: var(--c-text-muted);
+  color: var(--c-label-secondary);
 }
 
 /* Botón de borrar del pie. */
 .danger.danger {
-  height: calc(48 * var(--u));
-  padding: 0 calc(28 * var(--u));
-  border: var(--bw-1) solid var(--c-light-20);
-  border-radius: var(--radius-pill);
-  font-size: calc(15 * var(--u));
+  height: var(--h-row);
+  padding: 0 calc(24 * var(--u));
+  border: 0;
+  border-radius: calc(10 * var(--u));
+  font-size: var(--fs-subhead);
 }
 
 .card {
   position: relative;
-  padding: calc(14 * var(--u)) var(--space-4);
-  background: var(--c-parch-100);
-  border: var(--bw-1) solid var(--c-mod-border);
-  border-radius: calc(16 * var(--u));
-  box-shadow: var(--shadow-mod-card);
+  padding: calc(16 * var(--u)) var(--space-4);
+  background: var(--c-fill-quaternary);
+  border: var(--bw-hair) solid var(--c-separator);
+  border-radius: var(--radius-l);
+  box-shadow: var(--edge-light), var(--shadow-2);
 }
 
 .cardTitle {
   margin: 0;
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.12em;
+  font-size: var(--fs-caption2);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-caps);
   text-transform: uppercase;
-  color: var(--c-text-muted);
+  color: var(--c-label-secondary);
 }
 
 /* Banda de error moderna: fondo coral translúcido y borde nítido. */

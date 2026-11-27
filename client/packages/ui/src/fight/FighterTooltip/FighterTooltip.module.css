@@ -1,22 +1,22 @@
-/* Ficha del luchador de la maqueta v16b (`.fcard`): a la izquierda de la columna de botones. */
+/* Ficha del luchador bajo el raíl superior (sprint 65 T5): `right 12, top 60`, material regular. */
 .card {
   position: absolute;
-  top: calc(76 * var(--u));
-  right: calc(76 * var(--u));
+  top: calc(60 * var(--u));
+  right: calc(12 * var(--u));
   z-index: 1;
   display: flex;
   flex-direction: column;
-  width: calc(230 * var(--u));
-  padding: calc(9 * var(--u)) calc(12 * var(--u));
+  width: calc(236 * var(--u));
+  padding: calc(10 * var(--u)) calc(12 * var(--u));
   font-family: var(--font-ui);
-  font-size: var(--fs-s);
-  color: var(--c-text);
-  background: var(--mod-window-shine), var(--c-hud-pop);
-  -webkit-backdrop-filter: var(--mod-blur);
-  backdrop-filter: var(--mod-blur);
-  border: var(--bw-1) solid var(--c-mod-border-strong);
+  font-size: var(--fs-caption);
+  color: var(--c-label-primary);
+  background: var(--mat-shine), var(--mat-regular);
+  -webkit-backdrop-filter: var(--mat-blur-regular);
+  backdrop-filter: var(--mat-blur-regular);
+  border: var(--bw-hair) solid var(--c-separator);
   border-radius: var(--radius-l);
-  box-shadow: var(--shadow-popover);
+  box-shadow: var(--edge-light), var(--shadow-3);
   pointer-events: none;
   --team: var(--c-wood-600);
 }

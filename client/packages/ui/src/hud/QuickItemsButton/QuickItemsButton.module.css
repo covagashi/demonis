@@ -1,0 +1,64 @@
+/* Botón redondo de objetos rápidos en la esquina inferior derecha (sprint 65 T3). */
+.wrap {
+  position: absolute;
+  right: calc(16 * var(--u));
+  bottom: calc(14 * var(--u));
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+}
+
+.label {
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  color: var(--c-label-primary);
+  text-shadow: 0 var(--bw-1) calc(3 * var(--u)) var(--c-hud-text-shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t-fast) var(--ease-out);
+}
+
+.wrap:hover .label,
+.wrap:focus-within .label {
+  opacity: 1;
+}
+
+.button {
+  display: grid;
+  place-items: center;
+  width: calc(36 * var(--u));
+  height: calc(36 * var(--u));
+  padding: 0;
+  color: var(--c-label-primary);
+  background: var(--mat-shine), var(--mat-thin);
+  -webkit-backdrop-filter: var(--mat-blur-thin);
+  backdrop-filter: var(--mat-blur-thin);
+  border: var(--bw-hair) solid var(--c-separator);
+  border-radius: 50%;
+  box-shadow: var(--edge-light), var(--shadow-2);
+  cursor: pointer;
+  transition:
+    background-color var(--t-fast) var(--ease-out),
+    transform var(--t-fast) var(--ease-out);
+}
+
+.button:hover {
+  background: var(--c-fill-secondary);
+}
+
+.button[data-state="open"] {
+  background: var(--c-tint);
+  color: var(--c-on-tint);
+  border-color: var(--c-separator);
+}
+
+.button svg {
+  width: calc(18 * var(--u));
+  height: calc(18 * var(--u));
+}
+
+:global(:root:is([data-device="tablet"], [data-device="phone"])) .button {
+  width: calc(44 * var(--u));
+  height: calc(44 * var(--u));
+}

@@ -1,0 +1,1761 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pippop · Maqueta v18 Cupertino (Sprint 65 · T0)</title>
+<style>
+:root {
+  /* Materiales */
+  --mat-thin: rgba(18, 21, 29, 0.56);
+  --mat-regular: rgba(18, 21, 29, 0.74);
+  --mat-thick: rgba(16, 19, 26, 0.88);
+  --mat-chrome: #151821;
+  --mat-thin-solid: #1c2029;
+  --mat-regular-solid: #171a23;
+  --mat-thick-solid: #13161e;
+  --mat-blur-thin: blur(10px) saturate(1.6);
+  --mat-blur-regular: blur(20px) saturate(1.8);
+  --mat-blur-thick: blur(30px) saturate(1.8);
+  --mat-shine: linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 40%);
+
+  /* Etiquetas */
+  --c-label-primary: rgba(255, 255, 255, 0.96);
+  --c-label-secondary: rgba(255, 255, 255, 0.64);
+  --c-label-tertiary: rgba(255, 255, 255, 0.36);
+  --c-label-quaternary: rgba(255, 255, 255, 0.18);
+
+  /* Rellenos y separadores */
+  --c-fill-primary: rgba(255, 255, 255, 0.20);
+  --c-fill-secondary: rgba(255, 255, 255, 0.16);
+  --c-fill-tertiary: rgba(255, 255, 255, 0.12);
+  --c-fill-quaternary: rgba(255, 255, 255, 0.08);
+  --c-separator: rgba(255, 255, 255, 0.15);
+  --c-separator-opaque: #2c3140;
+
+  /* Tinte y colores de dato */
+  --c-accent: #f46d25;
+  --c-tint: var(--c-accent);
+  --c-tint-hover: #ff7e3a;
+  --c-tint-fill: rgba(244, 109, 37, 0.20);
+  --c-on-tint: #ffffff;
+  --c-accent-gold: #f6ad35;
+  --c-hp: #e54d42;
+  --c-hp-light: #ff6a5e;
+  --c-ap: #3b82f6;
+  --c-ok: #30b566;
+  --c-ok-bg: rgba(48, 181, 102, 0.18);
+  --c-danger: #ef5350;
+  --c-danger-bg: rgba(239, 83, 80, 0.18);
+  --c-info: #5eb0ff;
+  --c-xp-a: #8b5cf6;
+  --c-xp-b: #f46d25;
+  --c-xp-c: #f6ad35;
+  --c-team-own: #3b82f6;
+  --c-team-rival: #f04438;
+
+  /* Chat (aclarados sobre fondo oscuro) */
+  --c-chat-info: #7ed08a;
+  --c-chat-sys: rgba(255, 255, 255, 0.88);
+  --c-chat-whisper: #7fb3ff;
+  --c-chat-guild: #c79bff;
+  --c-chat-emote: rgba(255, 255, 255, 0.78);
+  --c-chat-fight: #ffb267;
+
+  /* Bordes y radios */
+  --bw-hair: 0.5px;
+  --radius-xs: 6px;
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 16px;
+  --radius-xl: 20px;
+  --radius-sheet: 28px;
+  --radius-pill: 999px;
+
+  /* Tipografía */
+  --font-system: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Noto Sans", Cantarell, "DejaVu Sans", sans-serif;
+  --font-inter: "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-ui: var(--font-system);
+  --fs-caption2: 11px;
+  --fs-caption: 12px;
+  --fs-footnote: 13px;
+  --fs-body: 14px;
+  --fs-subhead: 15px;
+  --fs-headline: 16px;
+  --fs-title3: 20px;
+  --fs-title1: 28px;
+  --fs-large: 34px;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --ls-title: -0.02em;
+  --ls-caps: 0.06em;
+
+  /* Sombras y filo */
+  --edge-light: inset 0 0.5px 0 rgba(255, 255, 255, 0.16);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.30);
+  --shadow-2: 0 4px 12px rgba(0, 0, 0, 0.36);
+  --shadow-3: 0 12px 32px rgba(0, 0, 0, 0.44);
+  --shadow-4: 0 24px 64px rgba(0, 0, 0, 0.56);
+  --shadow-text: 0 1px 2px rgba(0, 0, 0, 0.88), 0 0 8px rgba(0, 0, 0, 0.55);
+
+  /* Movimiento */
+  --ease-spring: linear(0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%, 0.937 38.1%, 0.968 41.8%, 0.991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t-fast: 140ms;
+  --t-med: 220ms;
+  --t-spring: 320ms;
+  --t-sheet: 420ms;
+
+  /* Controles */
+  --h-row: 44px;
+  --h-seg: 32px;
+  --seg-inset: 2px;
+  --switch-w: 44px;
+  --switch-h: 26px;
+  --switch-knob: 22px;
+  --rail-h: 44px;
+  --rail-btn: 36px;
+  --portrait-s: 72px;
+  --island-slot: 40px;
+  --island-h: 50px;
+}
+
+body[data-font="inter"] {
+  --font-ui: var(--font-inter);
+}
+
+@supports (corner-shape: superellipse(1)) {
+  .squircle { corner-shape: superellipse(1.4); }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #0b0d12;
+  color: var(--c-label-primary);
+  font-family: var(--font-ui);
+  font-size: var(--fs-body);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+svg.sym { position: absolute; width: 0; height: 0; overflow: hidden; }
+.ico {
+  width: 20px; height: 20px;
+  fill: none; stroke: currentColor;
+  stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
+  flex: none;
+}
+.num { font-variant-numeric: tabular-nums; }
+.tshadow { text-shadow: var(--shadow-text); }
+
+/* Materiales reutilizables */
+.mat-thin {
+  background: var(--mat-thin);
+  background-image: var(--mat-shine);
+  backdrop-filter: var(--mat-blur-thin);
+  -webkit-backdrop-filter: var(--mat-blur-thin);
+  border: var(--bw-hair) solid var(--c-separator);
+  box-shadow: var(--edge-light), var(--shadow-2);
+}
+.mat-regular {
+  background: var(--mat-regular);
+  background-image: var(--mat-shine);
+  backdrop-filter: var(--mat-blur-regular);
+  -webkit-backdrop-filter: var(--mat-blur-regular);
+  border: var(--bw-hair) solid var(--c-separator);
+  box-shadow: var(--edge-light), var(--shadow-3);
+}
+.mat-thick {
+  background: var(--mat-thick);
+  background-image: var(--mat-shine);
+  backdrop-filter: var(--mat-blur-thick);
+  -webkit-backdrop-filter: var(--mat-blur-thick);
+  border: var(--bw-hair) solid var(--c-separator);
+  box-shadow: var(--edge-light), var(--shadow-4);
+}
+.mat-chrome {
+  background: var(--mat-chrome);
+  border: var(--bw-hair) solid var(--c-separator-opaque);
+}
+
+/* Barra superior de la maqueta (fuera del lienzo capturado) */
+.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
+  padding: 10px 16px;
+  background: var(--mat-chrome);
+  border-bottom: 1px solid var(--c-separator-opaque);
+  font-size: var(--fs-caption);
+  color: var(--c-label-secondary);
+}
+.topbar .brand {
+  color: var(--c-tint);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  font-size: var(--fs-caption2);
+}
+.topbar .grp { display: inline-flex; align-items: center; gap: 8px; }
+
+/* Control segmentado Cupertino */
+.seg {
+  display: inline-flex; align-items: center;
+  height: var(--h-seg);
+  padding: var(--seg-inset);
+  border-radius: 10px;
+  background: var(--c-fill-quaternary);
+  border: var(--bw-hair) solid var(--c-separator);
+  gap: 2px;
+}
+.seg button, .seg .seg-it {
+  appearance: none; border: 0; background: transparent;
+  color: var(--c-label-secondary);
+  font-family: inherit; font-size: var(--fs-caption); font-weight: var(--fw-medium);
+  height: calc(var(--h-seg) - 4px);
+  padding: 0 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  transition: background var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+  white-space: nowrap;
+}
+.seg button[aria-pressed="true"], .seg .seg-it.on {
+  background: var(--c-fill-primary);
+  color: var(--c-label-primary);
+  font-weight: var(--fw-semibold);
+  box-shadow: var(--edge-light), var(--shadow-1);
+}
+.seg.tinted .seg-it.on, .seg.tinted button[aria-pressed="true"] {
+  background: var(--c-tint);
+  color: var(--c-on-tint);
+}
+
+/* Botones Cupertino */
+.btn {
+  appearance: none; border: 0;
+  font-family: inherit; font-size: var(--fs-body); font-weight: var(--fw-semibold);
+  height: 36px; padding: 0 16px;
+  border-radius: var(--radius-s);
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  cursor: pointer;
+  transition: transform var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out);
+}
+.btn.lg { height: var(--h-row); padding: 0 20px; border-radius: 10px; font-size: var(--fs-subhead); }
+.btn.sm { height: 28px; padding: 0 11px; font-size: var(--fs-caption); border-radius: 7px; }
+.btn.filled { background: var(--c-tint); color: var(--c-on-tint); box-shadow: var(--edge-light), var(--shadow-1); }
+.btn.tinted { background: var(--c-tint-fill); color: #ff9257; }
+.btn.plain { background: transparent; color: #ff9257; padding: 0 8px; }
+.btn.plain:hover { background: var(--c-fill-quaternary); }
+.btn.danger { background: var(--c-danger-bg); color: #ff7b78; }
+.btn.danger-solid { background: var(--c-danger); color: #fff; }
+.btn.neutral { background: var(--c-fill-tertiary); color: var(--c-label-primary); }
+.btn[disabled] { opacity: 0.42; cursor: default; }
+
+/* Interruptor iOS */
+.switch {
+  position: relative; display: inline-block;
+  width: var(--switch-w); height: var(--switch-h);
+  border-radius: var(--radius-pill);
+  background: var(--c-fill-secondary);
+  transition: background var(--t-med) var(--ease-out);
+  flex: none;
+}
+.switch::after {
+  content: ""; position: absolute; left: 2px; top: 2px;
+  width: var(--switch-knob); height: var(--switch-knob);
+  border-radius: 50%; background: #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+  transition: transform var(--t-spring) var(--ease-spring);
+}
+.switch.on { background: var(--c-tint); }
+.switch.on::after { transform: translateX(18px); }
+.switch.sm { width: 34px; height: 20px; }
+.switch.sm::after { width: 16px; height: 16px; }
+.switch.sm.on::after { transform: translateX(14px); }
+
+/* Campos Cupertino */
+.field-wrap { display: flex; flex-direction: column; gap: 6px; }
+.field-lbl { font-size: var(--fs-caption); font-weight: var(--fw-medium); color: var(--c-label-secondary); padding-left: 2px; }
+.field {
+  height: var(--h-row); padding: 0 14px;
+  border-radius: 10px;
+  background: var(--c-fill-tertiary);
+  border: var(--bw-hair) solid transparent;
+  color: var(--c-label-primary);
+  font-family: inherit; font-size: var(--fs-subhead);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.field.sm { height: 34px; font-size: var(--fs-body); border-radius: var(--radius-s); padding: 0 11px; }
+.field.focus {
+  background: var(--c-fill-secondary);
+  outline: 2px solid var(--c-tint);
+  outline-offset: 2px;
+}
+.field .ph { color: var(--c-label-tertiary); }
+
+/* Lista agrupada con inserción */
+.glist-title {
+  font-size: var(--fs-caption2); font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-caps); text-transform: uppercase;
+  color: var(--c-label-secondary);
+  padding: 0 12px 6px;
+}
+.glist {
+  background: var(--c-fill-quaternary);
+  border-radius: var(--radius-m);
+  border: var(--bw-hair) solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.grow {
+  position: relative;
+  min-height: var(--h-row);
+  padding: 0 14px;
+  display: flex; align-items: center; gap: 10px;
+  font-size: var(--fs-body); color: var(--c-label-primary);
+}
+.grow.compact { min-height: 36px; padding: 0 12px; font-size: var(--fs-footnote); }
+.grow + .grow::before {
+  content: ""; position: absolute; left: 14px; right: 0; top: 0;
+  height: 0.5px; background: var(--c-separator);
+}
+.grow.icon-inset + .grow.icon-inset::before { left: 48px; }
+.grow.selected { background: var(--c-tint-fill); }
+.grow .sub { font-size: var(--fs-caption); color: var(--c-label-secondary); }
+.grow .right { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; color: var(--c-label-secondary); font-size: var(--fs-footnote); }
+.grow .chev { width: 15px; height: 15px; color: var(--c-label-tertiary); }
+
+/* Tecla */
+.keycap {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 20px; height: 18px; padding: 0 5px;
+  border-radius: 5px;
+  background: var(--c-fill-quaternary);
+  border: var(--bw-hair) solid var(--c-separator);
+  font-size: var(--fs-caption2); font-weight: var(--fw-medium);
+  color: var(--c-label-tertiary);
+}
+
+/* Contenedor de escenario */
+.stage-wrap {
+  width: 100%;
+  display: flex; justify-content: center;
+  padding: 16px;
+}
+.stage {
+  position: relative;
+  width: 1280px; height: 800px;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+  background: #10131a;
+  user-select: none;
+  flex: none;
+}
+.stage.world-bg {
+  background: #1a241c url("{{world}}") center / cover no-repeat;
+}
+.stage.mobile-stage {
+  width: 844px; height: 390px;
+  border-radius: 36px;
+  border: 6px solid #242834;
+  background: #1a241c url("{{world}}") center / cover no-repeat;
+}
+.stage.sheet-bg {
+  background:
+    radial-gradient(55% 45% at 20% 10%, rgba(244, 109, 37, 0.14), transparent 70%),
+    radial-gradient(60% 55% at 85% 85%, rgba(59, 130, 246, 0.12), transparent 70%),
+    #0e1118;
+}
+.screen { display: none; width: 100%; height: 100%; position: relative; }
+.stage[data-screen="login"] .scr-login,
+.stage[data-screen="world"] .scr-world,
+.stage[data-screen="spells"] .scr-spells,
+.stage[data-screen="mobile"] .scr-mobile,
+.stage[data-screen="components"] .scr-components,
+.stage[data-screen="typography"] .scr-typography { display: block; }
+
+/* ==================== 1. CONEXIÓN ==================== */
+.login-art {
+  position: absolute; inset: 0;
+  background: #12151e url("{{banner}}") center left / cover no-repeat;
+}
+.login-art::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(10, 12, 18, 0.18) 0%, rgba(10, 12, 18, 0.32) 52%, rgba(10, 12, 18, 0.78) 100%),
+    linear-gradient(180deg, rgba(10, 12, 18, 0.35) 0%, transparent 25%, transparent 72%, rgba(10, 12, 18, 0.72) 100%);
+}
+.login-brand-float {
+  position: absolute; left: 48px; bottom: 54px; z-index: 2;
+  max-width: 480px;
+}
+.login-brand-float .pill-ver {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 24px; padding: 0 10px; border-radius: var(--radius-pill);
+  font-size: var(--fs-caption2); font-weight: var(--fw-semibold);
+  color: var(--c-label-primary); letter-spacing: var(--ls-caps); text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.login-brand-float .dot-ok { width: 7px; height: 7px; border-radius: 50%; background: var(--c-ok); box-shadow: 0 0 8px var(--c-ok); }
+.login-brand-float h1 {
+  margin: 0; font-size: 46px; font-weight: var(--fw-bold);
+  letter-spacing: -0.03em; line-height: 1.04; color: #fff;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+}
+.login-brand-float p {
+  margin: 8px 0 0; font-size: var(--fs-subhead); color: rgba(255, 255, 255, 0.82);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+.page-dots {
+  position: absolute; left: 48px; bottom: 24px; z-index: 2;
+  display: flex; align-items: center; gap: 6px;
+}
+.page-dots span {
+  width: 6px; height: 6px; border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.38);
+}
+.page-dots span.on { width: 22px; background: #ffffff; }
+
+.login-card {
+  position: absolute; right: 56px; top: 50%; transform: translateY(-50%); z-index: 3;
+  width: 404px; padding: 30px 28px 24px;
+  border-radius: var(--radius-xl);
+  display: flex; flex-direction: column; gap: 18px;
+}
+.login-card .head h2 {
+  margin: 0; font-size: var(--fs-title1); font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-title); color: var(--c-label-primary);
+}
+.login-card .head p {
+  margin: 4px 0 0; font-size: var(--fs-footnote); color: var(--c-label-secondary);
+}
+.login-err {
+  display: none; align-items: flex-start; gap: 10px;
+  padding: 11px 13px; border-radius: var(--radius-m);
+  background: var(--c-danger-bg);
+  border: var(--bw-hair) solid rgba(239, 83, 80, 0.42);
+  color: #ffc8c6; font-size: var(--fs-footnote); line-height: 1.38;
+}
+.login-err .ico { width: 18px; height: 18px; color: var(--c-danger); margin-top: 1px; }
+.login-queue {
+  display: none; flex-direction: column; gap: 14px;
+  padding: 18px; border-radius: var(--radius-m);
+  background: var(--c-fill-quaternary);
+  border: var(--bw-hair) solid var(--c-separator);
+}
+.login-queue .q-top { display: flex; justify-content: space-between; align-items: baseline; }
+.login-queue .q-pos { font-size: var(--fs-title3); font-weight: var(--fw-semibold); letter-spacing: var(--ls-title); }
+.login-queue .q-est { font-size: var(--fs-caption); color: var(--c-label-secondary); }
+.q-bar { height: 5px; border-radius: var(--radius-pill); background: var(--c-fill-secondary); overflow: hidden; }
+.q-bar i { display: block; width: 68%; height: 100%; border-radius: var(--radius-pill); background: var(--c-tint); }
+.login-row-sw {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: var(--fs-body); color: var(--c-label-primary);
+}
+.login-links {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 4px;
+}
+.login-legal {
+  position: absolute; right: 56px; bottom: 20px; z-index: 3;
+  width: 404px; text-align: center;
+  font-size: var(--fs-footnote); color: var(--c-label-tertiary);
+}
+.stage[data-login="error"] .login-err { display: flex; }
+.stage[data-login="queue"] .login-form-fields { display: none; }
+.stage[data-login="queue"] .login-queue { display: flex; }
+
+/* ==================== 2. HUD B DEL MUNDO ==================== */
+.portrait {
+  position: absolute; left: 16px; top: 14px;
+  width: var(--portrait-s); height: var(--portrait-s);
+  border-radius: 50%;
+}
+.portrait .ring {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 180deg, var(--c-xp-a), var(--c-xp-b) 55%, var(--c-xp-c) 88%, rgba(255, 255, 255, 0.14) 88%);
+  box-shadow: var(--shadow-2);
+}
+.portrait .ring::after {
+  content: ""; position: absolute; inset: 3px; border-radius: 50%;
+  background: #10131a; border: 0.5px solid rgba(255, 255, 255, 0.22);
+}
+.portrait .face {
+  position: absolute; inset: 4px; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #2a3040, #141720 72%);
+}
+.portrait .face img { position: absolute; left: 50%; top: 3px; width: 74px; transform: translateX(-50%); }
+.portrait .lvl {
+  position: absolute; right: -4px; bottom: -2px;
+  height: 19px; padding: 0 7px; border-radius: var(--radius-pill);
+  background: var(--mat-thick); border: var(--bw-hair) solid var(--c-separator);
+  color: var(--c-label-primary); font-size: var(--fs-caption2); font-weight: var(--fw-bold);
+  line-height: 18px; box-shadow: var(--shadow-1);
+}
+.portrait .comp {
+  position: absolute; left: -6px; bottom: 2px;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--mat-thick); border: var(--bw-hair) solid var(--c-separator);
+  display: grid; place-items: center; color: var(--c-accent-gold);
+  box-shadow: var(--shadow-1);
+}
+.portrait .comp .ico { width: 12px; height: 12px; }
+
+.vitals { position: absolute; left: 100px; top: 18px; width: 232px; }
+.vitals .nm {
+  font-size: var(--fs-subhead); font-weight: var(--fw-semibold);
+  letter-spacing: -0.01em; color: var(--c-label-primary);
+  display: flex; align-items: baseline; gap: 6px;
+}
+.vitals .nm span { font-size: var(--fs-caption); font-weight: var(--fw-regular); color: rgba(255, 255, 255, 0.78); }
+.vitals .hp {
+  margin-top: 6px; height: 8px; border-radius: var(--radius-pill);
+  background: rgba(10, 12, 18, 0.56); border: var(--bw-hair) solid rgba(255, 255, 255, 0.18);
+  overflow: hidden; box-shadow: var(--shadow-1);
+}
+.vitals .hp i { display: block; width: 98%; height: 100%; border-radius: var(--radius-pill); background: linear-gradient(90deg, var(--c-hp), var(--c-hp-light)); }
+.vitals .row { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+.pt {
+  display: inline-flex; align-items: center; gap: 3px;
+  height: 19px; padding: 0 7px; border-radius: var(--radius-pill);
+  font-size: var(--fs-caption2); font-weight: var(--fw-bold); color: #fff;
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.35), var(--shadow-1);
+}
+.pt.ap { background: var(--c-ap); }
+.pt.mp { background: var(--c-ok); }
+.pt small { font-weight: var(--fw-semibold); opacity: 0.9; font-size: 10px; }
+.pt .f, .pt .cost { display: none; }
+.pt .cost { color: #ffd4b0; margin-left: 2px; }
+.hpv { margin-left: auto; font-size: var(--fs-caption); font-weight: var(--fw-semibold); color: var(--c-label-primary); white-space: nowrap; }
+
+.stage[data-world="fight"] .pt { height: 24px; padding: 0 9px; font-size: var(--fs-subhead); }
+.stage[data-world="fight"] .pt small { font-size: 11px; }
+.stage[data-world="fight"] .pt .w { display: none; }
+.stage[data-world="fight"] .pt .f, .stage[data-world="fight"] .pt .cost { display: inline; }
+
+/* StatusColumn */
+.chips { position: absolute; left: 16px; top: 104px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  height: 26px; padding: 0 10px 0 8px; border-radius: var(--radius-pill);
+  font-size: var(--fs-caption); font-weight: var(--fw-medium); color: var(--c-label-primary);
+}
+.chip .ico { width: 14px; height: 14px; color: var(--c-label-secondary); }
+.chip small { color: var(--c-label-secondary); font-weight: var(--fw-regular); }
+.chip .n {
+  background: var(--c-danger); color: #fff; border-radius: var(--radius-pill);
+  font-size: 10px; font-weight: var(--fw-bold); padding: 0 5px; line-height: 16px;
+}
+.chip.buff { padding-left: 5px; }
+.chip.buff i { width: 16px; height: 16px; border-radius: 50%; background: conic-gradient(var(--c-accent-gold), var(--c-tint)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35); }
+.chip.auto b { color: #ff9257; font-weight: var(--fw-semibold); }
+.chip.fight { display: none; }
+.stage[data-world="fight"] .chip.auto, .stage[data-world="fight"] .chip.fights { display: none; }
+.stage[data-world="fight"] .chip.fight { display: inline-flex; }
+
+/* MapTitle & Minimap */
+.maptitle {
+  position: absolute; left: 50%; top: 10px; transform: translateX(-50%);
+  text-align: center;
+}
+.maptitle .n { font-size: var(--fs-subhead); font-weight: var(--fw-semibold); letter-spacing: -0.01em; color: #fff; }
+.maptitle .n span { color: rgba(255, 255, 255, 0.72); font-weight: var(--fw-regular); }
+.maptitle .c { font-size: var(--fs-caption); color: rgba(255, 255, 255, 0.8); margin-top: 1px; display: inline-flex; align-items: center; gap: 4px; }
+.maptitle .c .ico { width: 13px; height: 13px; }
+.stage[data-world="fight"] .maptitle { display: none; }
+
+.minimap {
+  position: absolute; left: 50%; top: 56px; margin-left: -100px;
+  width: 200px; height: 150px; border-radius: var(--radius-m);
+  overflow: hidden; display: none;
+}
+.minimap .grid {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.06) 0.5px, transparent 0.5px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0.5px, transparent 0.5px) 0 0 / 28px 28px;
+}
+.minimap .me {
+  position: absolute; left: 96px; top: 70px; width: 10px; height: 10px;
+  border-radius: 50%; background: var(--c-tint);
+  box-shadow: 0 0 0 4px var(--c-tint-fill), 0 0 10px var(--c-tint);
+}
+.minimap .poi { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--c-info); }
+.minimap .lbl { position: absolute; left: 10px; bottom: 8px; font-size: var(--fs-caption2); color: var(--c-label-secondary); }
+.minimap .zoom { position: absolute; right: 8px; top: 8px; display: flex; gap: 4px; }
+.minimap .zoom span {
+  width: 22px; height: 22px; border-radius: 6px;
+  background: var(--c-fill-quaternary); color: var(--c-label-primary);
+  display: grid; place-items: center; font-size: 13px; font-weight: var(--fw-semibold);
+}
+.stage[data-world="window"] .minimap { display: block; }
+
+/* Raíl superior derecho (Dirección B) */
+.rail {
+  position: absolute; right: 12px; top: 10px;
+  height: var(--rail-h); padding: 0 5px;
+  border-radius: var(--radius-pill);
+  display: flex; align-items: center; gap: 2px;
+}
+.rbtn {
+  position: relative; width: var(--rail-btn); height: var(--rail-btn);
+  border-radius: 50%; display: grid; place-items: center;
+  color: var(--c-label-primary);
+}
+.rbtn .ico { width: 19px; height: 19px; }
+.rbtn.filled { background: var(--c-tint); color: #fff; box-shadow: var(--edge-light), var(--shadow-1); }
+.rbtn.active { background: var(--c-tint-fill); color: #ff9257; }
+.rbtn .badge {
+  position: absolute; right: -2px; top: -2px;
+  min-width: 16px; height: 16px; padding: 0 4px;
+  border-radius: var(--radius-pill);
+  background: var(--c-danger); color: #fff;
+  font-size: 10px; font-weight: var(--fw-bold); line-height: 16px; text-align: center;
+  box-shadow: var(--shadow-1);
+}
+.rail .sep { width: 0.5px; height: 20px; background: var(--c-separator); margin: 0 5px; }
+
+/* Menú "+" colgando del raíl */
+.plusmenu {
+  position: absolute; right: 12px; top: 60px;
+  width: 224px; padding: 6px;
+  border-radius: var(--radius-l);
+  display: none;
+}
+.stage[data-world="window"] .plusmenu { display: block; }
+.pm-it {
+  display: flex; align-items: center; gap: 10px;
+  height: 31px; padding: 0 10px; border-radius: var(--radius-s);
+  font-size: var(--fs-footnote); color: var(--c-label-primary);
+}
+.pm-it .ico { width: 15px; height: 15px; color: var(--c-label-secondary); }
+.pm-it .keycap { margin-left: auto; }
+.pm-it .cnt {
+  margin-left: auto; background: var(--c-danger); color: #fff;
+  font-size: 10px; font-weight: var(--fw-bold); border-radius: var(--radius-pill);
+  padding: 0 6px; line-height: 16px;
+}
+.pm-it.dis { color: var(--c-label-tertiary); }
+.pm-it.dis .ico { color: var(--c-label-quaternary); }
+.plusmenu hr { border: 0; border-top: 0.5px solid var(--c-separator); margin: 5px 8px; }
+
+/* Aviso contextual */
+.hint {
+  position: absolute; padding: 9px 12px;
+  border-radius: var(--radius-m);
+  font-size: var(--fs-caption); line-height: 1.38; white-space: nowrap;
+  transform: translateX(-50%);
+}
+.hint::after {
+  content: ""; position: absolute; left: 50%; bottom: -5px;
+  width: 9px; height: 9px; background: var(--mat-thick-solid);
+  border-right: var(--bw-hair) solid var(--c-separator);
+  border-bottom: var(--bw-hair) solid var(--c-separator);
+  transform: translateX(-50%) rotate(45deg);
+}
+.hint .t { font-size: var(--fs-footnote); font-weight: var(--fw-semibold); color: var(--c-label-primary); }
+.hint .d { color: var(--c-label-secondary); }
+.hint .a { margin-top: 3px; color: var(--c-label-primary); }
+.hint .a b.c1 { color: #ff9257; font-weight: var(--fw-semibold); }
+.hint .a b.c2 { color: #58d68d; font-weight: var(--fw-semibold); }
+.stage[data-world="window"] .world-hint,
+.stage[data-world="fight"] .world-hint { display: none; }
+
+/* Botón de objetos e islas */
+.objbtn {
+  position: absolute; right: 16px; bottom: 14px;
+  width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center; color: var(--c-label-primary);
+}
+.objbtn .ico { width: 18px; height: 18px; }
+.objbtn .tip {
+  position: absolute; right: 44px; top: 50%; transform: translateY(-50%);
+  font-size: var(--fs-caption); font-weight: var(--fw-medium);
+  color: rgba(255, 255, 255, 0.88); white-space: nowrap; display: none;
+}
+.stage[data-world="calm"] .objbtn .tip { display: block; }
+.stage[data-world="window"] .objbtn { background: var(--c-tint); border-color: rgba(255, 255, 255, 0.25); color: #fff; }
+.stage[data-world="fight"] .objbtn { display: none; }
+
+.slots { display: flex; gap: 3px; }
+.slot {
+  position: relative; width: var(--island-slot); height: var(--island-slot);
+  border-radius: var(--radius-s);
+  background: rgba(10, 12, 18, 0.44);
+  border: var(--bw-hair) solid rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+.slot.f { border-color: rgba(255, 255, 255, 0.26); box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.18); }
+.slot .bg { position: absolute; inset: 0; }
+.slot.f img { position: absolute; left: 5px; top: 5px; width: 30px; height: 30px; }
+.slot .ap, .slot .qty {
+  position: absolute; right: 2px; bottom: 2px;
+  min-width: 15px; height: 15px; padding: 0 3px;
+  border-radius: var(--radius-pill);
+  background: var(--c-ap); color: #fff;
+  font-size: 10px; font-weight: var(--fw-bold); line-height: 15px; text-align: center;
+  box-shadow: var(--shadow-1);
+}
+.slot .qty { background: rgba(14, 16, 22, 0.86); border: var(--bw-hair) solid rgba(255, 255, 255, 0.28); }
+.slot.cd::before {
+  content: "2"; position: absolute; inset: 0; z-index: 2;
+  background: rgba(8, 10, 16, 0.65); color: #fff;
+  font-size: 16px; font-weight: var(--fw-bold); display: grid; place-items: center;
+}
+
+.island {
+  position: absolute; bottom: 10px; height: var(--island-h);
+  padding: 0 5px; border-radius: var(--radius-m);
+  display: none; align-items: center; gap: 6px;
+}
+.island.o { right: 60px; }
+.island.o .lbl {
+  font-size: var(--fs-caption2); font-weight: var(--fw-medium);
+  color: var(--c-label-secondary); padding: 0 4px 0 6px; line-height: 1.2; width: 62px;
+}
+.stage[data-world="window"] .island.o { display: flex; }
+
+.island.l { left: 12px; }
+.island.r { right: 124px; }
+.stage[data-world="fight"] .island.l,
+.stage[data-world="fight"] .island.r { display: flex; }
+.island .pager {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 18px; font-size: var(--fs-caption2); font-weight: var(--fw-semibold);
+  color: var(--c-label-secondary); gap: 1px;
+}
+.island .pager .ico { width: 11px; height: 11px; }
+.island .vseg {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 2px; border-radius: 8px; background: var(--c-fill-quaternary);
+}
+.island .vseg span {
+  font-size: 10px; font-weight: var(--fw-medium); color: var(--c-label-secondary);
+  padding: 2px 7px; border-radius: 6px; text-align: center;
+}
+.island .vseg span.on { background: var(--c-tint); color: #fff; font-weight: var(--fw-semibold); }
+
+/* Chat tranquilo */
+.feed {
+  position: absolute; left: 0; bottom: 14px; width: 490px;
+  padding: 16px 36px 8px 14px;
+  display: flex; flex-direction: column; gap: 3px;
+  font-size: var(--fs-footnote); line-height: 1.35;
+  background: linear-gradient(90deg, rgba(10, 12, 18, 0.56) 0%, rgba(10, 12, 18, 0.42) 58%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent, #000 22px);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 22px);
+}
+.feed div { color: var(--c-chat-sys); text-shadow: var(--shadow-text); }
+.feed div b { font-weight: var(--fw-semibold); color: #fff; }
+.feed .i { color: var(--c-chat-info); }
+.feed .w { color: var(--c-chat-whisper); }
+.feed .e { color: var(--c-chat-emote); font-style: italic; }
+.feed .g { color: var(--c-chat-guild); }
+.feed .fade { opacity: 0.62; }
+.feed .more, .feed .fightline { display: none; }
+.stage[data-world="typing"] .feed { bottom: 78px; }
+.stage[data-world="typing"] .feed .more { display: block; }
+.stage[data-world="fight"] .feed { bottom: 116px; }
+.stage[data-world="fight"] .feed .world { display: none; }
+.stage[data-world="fight"] .feed .fightline { display: block; color: var(--c-chat-fight); }
+
+.typing { display: none; position: absolute; left: 12px; bottom: 12px; width: 440px; }
+.stage[data-world="typing"] .typing { display: block; }
+.chat-tabs {
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 8px 6px; font-size: var(--fs-caption);
+  color: rgba(255, 255, 255, 0.68); text-shadow: var(--shadow-text);
+}
+.chat-tabs span { display: inline-flex; align-items: center; gap: 5px; }
+.chat-tabs i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.chat-tabs .on { color: #fff; font-weight: var(--fw-semibold); }
+.chat-tabs .on i { background: var(--c-tint); }
+.chat-tabs .u {
+  background: var(--c-tint); color: #fff; font-size: 9.5px; font-weight: var(--fw-bold);
+  border-radius: var(--radius-pill); padding: 0 5px; line-height: 14px; text-shadow: none;
+}
+.chat-line {
+  height: 36px; padding: 0 6px; border-radius: var(--radius-pill);
+  display: flex; align-items: center; gap: 8px;
+}
+.chat-line .ch {
+  height: 24px; padding: 0 9px; border-radius: var(--radius-pill);
+  background: var(--c-tint-fill); color: #ff9257;
+  font-size: var(--fs-caption); font-weight: var(--fw-semibold);
+  display: grid; place-items: center;
+}
+.chat-line .in { flex: 1; font-size: var(--fs-footnote); color: var(--c-label-secondary); display: flex; align-items: center; }
+.chat-line .caret { width: 1.5px; height: 15px; background: var(--c-tint); margin-left: 1px; border-radius: 1px; }
+.chat-line .tb { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; color: var(--c-label-secondary); }
+.chat-line .tb.on { background: var(--c-fill-tertiary); color: var(--c-label-primary); }
+.chat-line .tb .ico { width: 15px; height: 15px; }
+
+.cmenu {
+  position: absolute; left: calc(100% + 10px); bottom: 0;
+  width: 236px; padding: 6px; border-radius: var(--radius-l);
+}
+.cmenu .it {
+  display: flex; align-items: center; gap: 10px;
+  height: 36px; padding: 0 10px; border-radius: var(--radius-s);
+  font-size: var(--fs-footnote); color: var(--c-label-primary);
+}
+.cmenu .it .ico { width: 16px; height: 16px; color: var(--c-label-secondary); }
+.cmenu .it .right { margin-left: auto; display: inline-flex; align-items: center; }
+.cmenu hr { border: 0; border-top: 0.5px solid var(--c-separator); margin: 4px 8px; }
+
+/* Combate */
+.fightui { display: none; }
+.stage[data-world="fight"] .fightui { display: block; }
+.turns {
+  position: absolute; left: calc(50% - 60px); top: 14px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 9px;
+}
+.turns .round {
+  height: 26px; padding: 0 11px; border-radius: var(--radius-pill);
+  font-size: var(--fs-caption); font-weight: var(--fw-semibold); color: var(--c-label-primary);
+  display: grid; place-items: center; margin-right: 4px;
+}
+.turns .f {
+  position: relative; width: 44px; height: 44px; border-radius: 50%;
+  border: 3px solid var(--c-team-rival); background: #191d27;
+  box-shadow: var(--shadow-2);
+}
+.turns .f.own { border-color: var(--c-team-own); }
+.turns .f.cur {
+  width: 56px; height: 56px;
+  box-shadow: 0 0 0 3px var(--c-tint), 0 6px 18px rgba(244, 109, 37, 0.45);
+}
+.turns .f .in { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; display: grid; place-items: center; }
+.turns .f img { position: absolute; left: 50%; top: 1px; width: 54px; transform: translateX(-50%); }
+.turns .f i { font-style: normal; font-size: 13px; font-weight: var(--fw-bold); color: var(--c-label-secondary); }
+.turns .nm {
+  position: absolute; left: 50%; top: calc(100% + 4px); transform: translateX(-50%);
+  font-size: var(--fs-caption2); font-weight: var(--fw-medium); color: #fff; white-space: nowrap;
+}
+
+.turn-btn {
+  position: absolute; right: 16px; bottom: 10px;
+  width: 92px; height: 92px; border-radius: 50%;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.22), transparent 55%), rgba(244, 109, 37, 0.86);
+  backdrop-filter: var(--mat-blur-thick); -webkit-backdrop-filter: var(--mat-blur-thick);
+  border: var(--bw-hair) solid rgba(255, 220, 195, 0.55);
+  box-shadow: var(--edge-light), var(--shadow-3);
+  display: grid; place-items: center; color: #fff;
+}
+.turn-btn::before {
+  content: ""; position: absolute; inset: -6px; border-radius: 50%;
+  background: conic-gradient(#ffffff 0 77%, rgba(255, 255, 255, 0.22) 77% 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+}
+.turn-btn .lab {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  font-size: var(--fs-headline); font-weight: var(--fw-semibold); line-height: 1;
+}
+.turn-btn .lab .ico { width: 22px; height: 22px; }
+.turn-btn .pill {
+  position: absolute; bottom: calc(100% + 12px); left: 50%; transform: translateX(-50%);
+  height: 24px; padding: 0 10px; border-radius: var(--radius-pill);
+  font-size: var(--fs-caption); font-weight: var(--fw-semibold); color: var(--c-label-primary);
+  white-space: nowrap; display: grid; place-items: center;
+}
+
+.fightrow {
+  position: absolute; left: 12px; bottom: 68px;
+  display: flex; align-items: center; gap: 6px;
+}
+.fightrow .leave-btn {
+  background: rgba(215, 52, 48, 0.78);
+  backdrop-filter: var(--mat-blur-thin); -webkit-backdrop-filter: var(--mat-blur-thin);
+  border: var(--bw-hair) solid rgba(255, 195, 195, 0.45);
+  box-shadow: var(--edge-light), var(--shadow-2);
+  color: #fff;
+}
+.fightrow .sq {
+  width: 28px; height: 28px; border-radius: var(--radius-s);
+  display: grid; place-items: center; color: var(--c-label-primary);
+}
+.fightrow .sq .ico { width: 15px; height: 15px; }
+.fightrow .sq.on { background: var(--c-tint-fill); border-color: rgba(244, 109, 37, 0.45); color: #ff9257; }
+.cellhint { position: absolute; left: 660px; top: 470px; }
+
+/* ==================== 3. VENTANA CUPERTINO (HECHIZOS) ==================== */
+.cwin {
+  position: absolute;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.cwin .wh {
+  position: relative;
+  height: 40px; padding: 0 14px;
+  display: flex; align-items: center; justify-content: center;
+  border-bottom: 0.5px solid var(--c-separator);
+  flex: none;
+}
+.cwin .wh .close {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--c-fill-secondary);
+  display: grid; place-items: center;
+  color: var(--c-label-secondary);
+}
+.cwin .wh .close .ico { width: 12px; height: 12px; stroke-width: 2.2; }
+.cwin .wh .title {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: var(--fs-headline); font-weight: var(--fw-semibold);
+  letter-spacing: -0.01em; color: var(--c-label-primary);
+}
+.cwin .wbody { padding: 16px; display: grid; gap: 16px; }
+
+.world-win { display: none; left: 268px; top: 214px; width: 700px; }
+.stage[data-world="window"] .world-win { display: flex; }
+
+.spells-hero { left: 50%; top: 50%; transform: translate(-50%, -50%); width: 780px; }
+.spells-grid { grid-template-columns: minmax(0, 1fr) 264px; }
+.spell-icon {
+  width: 30px; height: 30px; border-radius: 8px;
+  display: grid; place-items: center; overflow: hidden; flex: none;
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.25);
+}
+.spell-icon img { width: 24px; height: 24px; }
+.spell-detail {
+  background: var(--c-fill-quaternary);
+  border-radius: var(--radius-m);
+  border: var(--bw-hair) solid rgba(255, 255, 255, 0.08);
+  padding: 18px 16px;
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px;
+}
+.spell-detail .big-ico {
+  width: 68px; height: 68px; border-radius: 16px;
+  background: linear-gradient(160deg, #7f4700, #5b2e12);
+  display: grid; place-items: center;
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.3), var(--shadow-2);
+}
+.spell-detail .big-ico img { width: 52px; height: 52px; }
+.spell-detail h3 { margin: 2px 0 0; font-size: var(--fs-title3); font-weight: var(--fw-semibold); letter-spacing: var(--ls-title); }
+.spell-detail .meta { font-size: var(--fs-footnote); color: var(--c-label-secondary); }
+.spell-detail .desc { font-size: var(--fs-body); color: var(--c-label-primary); line-height: 1.45; margin: 4px 0; }
+.spell-detail .next { font-size: var(--fs-caption); color: var(--c-label-secondary); }
+.spell-detail .next b { color: #ff9257; font-weight: var(--fw-semibold); }
+.spell-detail .acts { display: flex; gap: 8px; width: 100%; margin-top: 6px; }
+.spell-detail .acts .btn { flex: 1; }
+
+/* ==================== 4. HOJA MÓVIL (844x390) ==================== */
+.mob-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(6, 8, 12, 0.38);
+}
+.sheet {
+  position: absolute; left: 16px; right: 16px; bottom: 0; height: 342px;
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  display: flex; flex-direction: column; overflow: hidden;
+  border-bottom: 0;
+}
+.sheet .grab {
+  width: 36px; height: 5px; border-radius: var(--radius-pill);
+  background: var(--c-fill-primary);
+  margin: 8px auto 0; flex: none;
+}
+.sheet .sh-head {
+  position: relative; height: 44px; padding: 0 18px;
+  display: flex; align-items: center; justify-content: center;
+  border-bottom: 0.5px solid var(--c-separator); flex: none;
+}
+.sheet .sh-head .t { font-size: var(--fs-headline); font-weight: var(--fw-semibold); }
+.sheet .sh-head .done {
+  position: absolute; right: 18px; top: 50%; transform: translateY(-50%);
+  font-size: var(--fs-subhead); font-weight: var(--fw-semibold); color: #ff9257;
+}
+.sheet .sh-body {
+  flex: 1; padding: 12px 16px 14px;
+  display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px;
+  min-height: 0;
+}
+
+/* ==================== 5. LÁMINA DE COMPONENTES ==================== */
+.sheet-pad { padding: 28px 34px; height: 100%; display: flex; flex-direction: column; gap: 18px; }
+.sheet-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 0.5px solid var(--c-separator); padding-bottom: 12px; }
+.sheet-head h2 { margin: 0; font-size: var(--fs-title1); font-weight: var(--fw-semibold); letter-spacing: var(--ls-title); }
+.sheet-head span { font-size: var(--fs-footnote); color: var(--c-label-secondary); }
+.comp-grid { display: grid; grid-template-columns: 1.05fr 1fr 1fr; gap: 18px; flex: 1; min-height: 0; }
+.comp-col { display: flex; flex-direction: column; gap: 14px; }
+.comp-box { padding: 14px 16px; border-radius: var(--radius-l); display: flex; flex-direction: column; gap: 10px; }
+.comp-lbl {
+  font-size: var(--fs-caption2); font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--c-label-secondary);
+}
+.slider-track {
+  position: relative; height: 4px; border-radius: var(--radius-pill);
+  background: var(--c-fill-secondary); margin: 10px 0;
+}
+.slider-track i { display: block; width: 64%; height: 100%; border-radius: var(--radius-pill); background: var(--c-tint); }
+.slider-track b {
+  position: absolute; left: 64%; top: 50%; transform: translate(-50%, -50%);
+  width: 22px; height: 22px; border-radius: 50%; background: #fff;
+  box-shadow: var(--shadow-2);
+}
+.toast-pill {
+  height: 44px; padding: 0 14px; border-radius: var(--radius-pill);
+  display: flex; align-items: center; gap: 10px;
+  font-size: var(--fs-subhead);
+}
+.dialog-card {
+  width: 100%; border-radius: var(--radius-xl); overflow: hidden; text-align: center;
+}
+.dialog-card .dc-body { padding: 18px 18px 14px; }
+.dialog-card h4 { margin: 0 0 6px; font-size: var(--fs-headline); font-weight: var(--fw-semibold); }
+.dialog-card p { margin: 0; font-size: var(--fs-footnote); color: var(--c-label-secondary); line-height: 1.4; }
+.dialog-card .dc-acts { display: grid; grid-template-columns: 1fr 1fr; border-top: 0.5px solid var(--c-separator); }
+.dialog-card .dc-acts span {
+  height: 44px; display: grid; place-items: center;
+  font-size: var(--fs-subhead); font-weight: var(--fw-medium);
+}
+.dialog-card .dc-acts span + span { border-left: 0.5px solid var(--c-separator); }
+
+.mat-strip {
+  position: relative; height: 74px; border-radius: var(--radius-m); overflow: hidden;
+  background: url("{{world}}") center / cover no-repeat;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 8px;
+}
+.mat-chip {
+  border-radius: 10px; padding: 8px 10px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  font-size: var(--fs-caption2);
+}
+.mat-chip b { font-size: var(--fs-caption); font-weight: var(--fw-semibold); }
+.mat-chip span { color: var(--c-label-secondary); }
+
+/* ==================== 6. LÁMINA DE TIPOGRAFÍA ==================== */
+.typo-grid { display: grid; grid-template-columns: 1fr 1fr 300px; gap: 18px; flex: 1; min-height: 0; }
+.typo-card { padding: 18px 20px; border-radius: var(--radius-l); display: flex; flex-direction: column; gap: 8px; }
+.typo-row {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  padding: 5px 0; border-bottom: 0.5px solid rgba(255, 255, 255, 0.08);
+}
+.typo-row:last-child { border-bottom: 0; }
+.typo-meta { font-size: var(--fs-caption2); color: var(--c-label-tertiary); white-space: nowrap; }
+.ico-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.ico-cell {
+  height: 42px; border-radius: var(--radius-s);
+  background: var(--c-fill-quaternary);
+  display: grid; place-items: center; color: var(--c-label-primary);
+}
+.ico-cell .ico { width: 19px; height: 19px; }
+
+/* Notas fuera del lienzo */
+.doc-notes {
+  max-width: 1280px; margin: 4px auto 40px; padding: 0 16px;
+  color: var(--c-label-secondary); font-size: var(--fs-footnote); line-height: 1.5;
+}
+.doc-notes h3 { color: var(--c-label-primary); font-size: var(--fs-headline); margin: 18px 0 8px; }
+.doc-notes table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.doc-notes th, .doc-notes td {
+  text-align: left; padding: 7px 10px; border-bottom: 0.5px solid var(--c-separator);
+  font-size: var(--fs-caption);
+}
+.doc-notes th { color: var(--c-label-primary); font-weight: var(--fw-semibold); background: var(--c-fill-quaternary); }
+</style>
+</head>
+<body data-font="system">
+
+<!-- Iconos Lucide (ISC, trazo 1,75 sobre rejilla 24x24) -->
+<svg class="sym" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M14.1 5.9 9.9 4.1a2 2 0 0 0-1.6 0L3.6 6.1A1 1 0 0 0 3 7v12a1 1 0 0 0 1.4.9l4.7-2a2 2 0 0 1 1.6 0l4.2 1.8a2 2 0 0 0 1.6 0l4.7-2a1 1 0 0 0 .6-.9V5a1 1 0 0 0-1.4-.9l-4.7 2a2 2 0 0 1-1.6-.2Z"/><path d="M9 4v14M15 6v14"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-swords" viewBox="0 0 24 24"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" x2="19" y1="19" y2="13"/><line x1="16" x2="20" y1="16" y2="20"/><line x1="19" x2="21" y1="21" y2="19"/><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/><line x1="5" x2="9" y1="14" y2="18"/><line x1="7" x2="4" y1="17" y2="20"/><line x1="3" x2="5" y1="19" y2="21"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></symbol>
+  <symbol id="i-friends" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+  <symbol id="i-hammer" viewBox="0 0 24 24"><path d="m15 12-8.37 8.37a1 1 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.91-1.91A2 2 0 0 1 19 8.17V7l-2.26-2.26a6 6 0 0 0-4.2-1.74H9l.92.92a4 4 0 0 1 .97 4.22l-.17.5 4.4 4.4.5-.17a4 4 0 0 1 4.22.97Z"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M11.56 3.27a.5.5 0 0 1 .88 0L15.1 8.1a1 1 0 0 0 1.49.26l3.47-2.9a.5.5 0 0 1 .82.46l-1.96 10.6a2 2 0 0 1-1.96 1.63H7.04a2 2 0 0 1-1.96-1.63L3.12 5.92a.5.5 0 0 1 .82-.46l3.47 2.9a1 1 0 0 0 1.49-.26Z"/><path d="M5 21h14"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 24 24"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-cmd" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
+  <symbol id="i-hash" viewBox="0 0 24 24"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+</svg>
+
+<div class="topbar">
+  <span class="brand">Pippop · v18 Cupertino (Sprint 65 · T0)</span>
+  <div class="grp">
+    <span>Vista</span>
+    <span class="seg" id="scrSeg">
+      <button data-scr="login" aria-pressed="false">1. Conexión</button>
+      <button data-scr="world" aria-pressed="true">2. HUD B</button>
+      <button data-scr="spells" aria-pressed="false">3. Hechizos</button>
+      <button data-scr="mobile" aria-pressed="false">4. Hoja móvil</button>
+      <button data-scr="components" aria-pressed="false">5. Componentes</button>
+      <button data-scr="typography" aria-pressed="false">6. Tipografía</button>
+    </span>
+  </div>
+  <div class="grp" id="worldGrp">
+    <span>Estado HUD</span>
+    <span class="seg" id="worldSeg">
+      <button data-w="calm" aria-pressed="true">Tranquilo</button>
+      <button data-w="typing" aria-pressed="false">Escribiendo</button>
+      <button data-w="window" aria-pressed="false">Objetos y ventana</button>
+      <button data-w="fight" aria-pressed="false">Combate</button>
+    </span>
+  </div>
+  <div class="grp" id="loginGrp" style="display:none">
+    <span>Estado conexión</span>
+    <span class="seg" id="loginSeg">
+      <button data-l="normal" aria-pressed="true">Normal</button>
+      <button data-l="error" aria-pressed="false">Error en línea</button>
+      <button data-l="queue" aria-pressed="false">En la cola</button>
+    </span>
+  </div>
+  <div class="grp" style="margin-left:auto">
+    <span>Fuente</span>
+    <span class="seg" id="fontSeg">
+      <button data-f="system" aria-pressed="true">Sistema</button>
+      <button data-f="inter" aria-pressed="false">Inter</button>
+    </span>
+  </div>
+</div>
+
+<div class="stage-wrap">
+  <div class="stage world-bg" id="stage" data-screen="world" data-world="calm" data-login="normal">
+
+    <!-- ==================== 1. CONEXIÓN ==================== -->
+    <div class="screen scr-login">
+      <div class="login-art"></div>
+      <div class="login-brand-float">
+        <div class="pill-ver mat-thin"><span class="dot-ok"></span>Servidor en línea · Dofus Retro 1.43.7</div>
+        <h1>Pippop</h1>
+        <p>El Mundo de los Doce en tu navegador, fiel al clásico.</p>
+      </div>
+      <div class="page-dots">
+        <span></span><span class="on"></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="login-card mat-regular squircle">
+        <div class="head">
+          <h2>Iniciar sesión</h2>
+          <p>Entra con tu cuenta de Pippop para continuar.</p>
+        </div>
+
+        <div class="login-err">
+          <svg class="ico"><use href="#i-alert"/></svg>
+          <div>Nombre de cuenta o contraseña incorrectos. Revisa tus datos e inténtalo de nuevo.</div>
+        </div>
+
+        <div class="login-form-fields" style="display:flex;flex-direction:column;gap:14px">
+          <div class="field-wrap">
+            <span class="field-lbl">Cuenta</span>
+            <div class="field focus"><span>aldebrand</span></div>
+          </div>
+          <div class="field-wrap">
+            <span class="field-lbl">Contraseña</span>
+            <div class="field"><span>••••••••••</span><svg class="ico" style="width:17px;height:17px;color:var(--c-label-secondary)"><use href="#i-eye"/></svg></div>
+          </div>
+          <div class="login-row-sw">
+            <span>Recordar la cuenta</span>
+            <span class="switch on"></span>
+          </div>
+          <button class="btn filled lg squircle" type="button">Conectar</button>
+          <div class="login-links">
+            <button class="btn plain sm" type="button">Crear una cuenta</button>
+            <button class="btn plain sm" type="button">¿Has olvidado la contraseña?</button>
+          </div>
+        </div>
+
+        <div class="login-queue">
+          <div class="q-top">
+            <span class="q-pos num">Posición 14 de 42</span>
+            <span class="q-est">~18 s restantes</span>
+          </div>
+          <div class="q-bar"><i></i></div>
+          <div style="font-size:var(--fs-footnote);color:var(--c-label-secondary)">El servidor está recibiendo muchas conexiones. Tu turno llegará enseguida.</div>
+          <button class="btn tinted squircle" type="button">Cancelar espera</button>
+        </div>
+      </div>
+
+      <div class="login-legal">Privacidad · Donaciones · Discord oficial de Pippop</div>
+    </div>
+
+    <!-- ==================== 2. HUD B DEL MUNDO ==================== -->
+    <div class="screen scr-world">
+      <!-- Retrato y vitales -->
+      <div class="portrait">
+        <div class="ring"></div>
+        <div class="face"><img src="{{face}}" alt=""></div>
+        <span class="comp"><svg class="ico"><use href="#i-paw"/></svg></span>
+        <span class="lvl num">Nv 87</span>
+      </div>
+      <div class="vitals">
+        <div class="nm tshadow">Aldebrand <span>Yopuka · 88 %</span></div>
+        <div class="hp"><i></i></div>
+        <div class="row">
+          <span class="pt ap num"><span class="w">9</span><span class="f">6</span> <small>PA</small></span>
+          <span class="pt mp num"><span class="w">4</span><span class="f">3</span> <small>PM</small><span class="cost">−2</span></span>
+          <span class="hpv num tshadow">1 049 / 1 071</span>
+        </div>
+      </div>
+
+      <!-- Chips de estado -->
+      <div class="chips">
+        <span class="chip buff mat-thin"><i></i>Bendición <small>· 12 min</small></span>
+        <span class="chip fights mat-thin"><svg class="ico"><use href="#i-swords"/></svg>Peleas del mapa <span class="n num">2</span></span>
+        <span class="chip auto mat-thin"><svg class="ico"><use href="#i-map"/></svg>Autopilot hacia Bonta <b>Cancelar</b></span>
+        <span class="chip fight mat-thin"><svg class="ico"><use href="#i-trophy"/></svg>Reto: Ahorrador <small>· 2 PM sin usar</small></span>
+      </div>
+
+      <!-- Nombre del mapa y minimapa -->
+      <div class="maptitle tshadow">
+        <div class="n">Astrub <span>· Ciudad de Astrub</span></div>
+        <div class="c num">4, -19 <svg class="ico"><use href="#i-down"/></svg></div>
+      </div>
+      <div class="minimap mat-regular squircle">
+        <div class="grid"></div>
+        <span class="poi" style="left:60px;top:40px"></span>
+        <span class="poi" style="left:140px;top:96px"></span>
+        <span class="poi" style="left:42px;top:112px;background:var(--c-accent-gold)"></span>
+        <span class="me"></span>
+        <span class="lbl">Astrub · 7 × 5 mapas</span>
+        <span class="zoom"><span>−</span><span>+</span></span>
+      </div>
+
+      <!-- Raíl superior derecho (Dirección B) -->
+      <div class="rail mat-thin">
+        <span class="rbtn filled" title="Más"><svg class="ico"><use href="#i-plus"/></svg><span class="badge num">8</span></span>
+        <span class="rbtn" title="Inventario (I)"><svg class="ico"><use href="#i-bag"/></svg></span>
+        <span class="rbtn active" title="Hechizos (S)"><svg class="ico"><use href="#i-sparkles"/></svg></span>
+        <span class="rbtn" title="Ficha (C)"><svg class="ico"><use href="#i-user"/></svg></span>
+        <span class="rbtn" title="Mapa del mundo (M)"><svg class="ico"><use href="#i-map"/></svg></span>
+        <span class="rbtn" title="Misiones (Q)"><svg class="ico"><use href="#i-flag"/></svg></span>
+        <span class="rbtn" title="Chat (Intro)"><svg class="ico"><use href="#i-chat"/></svg><span class="badge num">3</span></span>
+        <span class="sep"></span>
+        <span class="rbtn" title="Opciones (O)"><svg class="ico"><use href="#i-gear"/></svg></span>
+        <span class="rbtn" title="Sonido"><svg class="ico"><use href="#i-sound"/></svg></span>
+        <span class="rbtn" title="Salir"><svg class="ico"><use href="#i-power"/></svg></span>
+      </div>
+
+      <!-- Menú "+" -->
+      <div class="plusmenu mat-regular squircle">
+        <div class="pm-it"><svg class="ico"><use href="#i-friends"/></svg>Amigos<span class="keycap">F</span></div>
+        <div class="pm-it"><svg class="ico"><use href="#i-shield"/></svg>Gremio<span class="keycap">G</span></div>
+        <div class="pm-it"><svg class="ico"><use href="#i-hammer"/></svg>Oficios<span class="keycap">J</span></div>
+        <div class="pm-it"><svg class="ico"><use href="#i-paw"/></svg>Montura<span class="keycap">D</span></div>
+        <div class="pm-it"><svg class="ico"><use href="#i-crown"/></svg>Héroes<span class="keycap">Alt+H</span></div>
+        <hr>
+        <div class="pm-it"><svg class="ico"><use href="#i-trophy"/></svg>Logros<span class="cnt num">8</span></div>
+        <div class="pm-it"><svg class="ico"><use href="#i-book"/></svg>Enciclopedia</div>
+        <div class="pm-it"><svg class="ico"><use href="#i-swords"/></svg>Kolizeum</div>
+        <div class="pm-it"><svg class="ico"><use href="#i-shop"/></svg>Tienda</div>
+        <div class="pm-it"><svg class="ico"><use href="#i-heart"/></svg>Apoyar</div>
+        <div class="pm-it dis"><svg class="ico"><use href="#i-cmd"/></svg>Comandos</div>
+      </div>
+
+      <!-- Aviso contextual en el mundo -->
+      <div class="hint mat-thick squircle world-hint" style="left:505px;top:148px">
+        <div class="t">Dcdos</div>
+        <div class="d">Yopuka · nivel 12 · Los Picapiedra</div>
+        <div class="a"><b class="c1">Clic der.:</b> Intercambiar, desafiar, mensaje privado...</div>
+      </div>
+
+      <!-- Ventana abierta en el estado window -->
+      <div class="cwin mat-regular squircle world-win">
+        <div class="wh">
+          <span class="close"><svg class="ico"><use href="#i-x"/></svg></span>
+          <span class="title">Hechizos <span class="keycap">S</span></span>
+        </div>
+        <div class="wbody spells-grid">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+              <div class="seg"><span class="seg-it on">Clase</span><span class="seg-it">Comunes</span></div>
+              <span style="font-size:var(--fs-caption);color:var(--c-label-secondary)">Puntos de hechizo: <b style="color:#ff9257" class="num">2</b></span>
+            </div>
+            <div class="glist">{{spellRowsCompact}}</div>
+          </div>
+          <div class="spell-detail">
+            <div class="big-ico"><img src="{{s141}}" alt=""></div>
+            <h3>Presión</h3>
+            <div class="meta num">Nivel 5 · 3 PA · alcance 1 a 1</div>
+            <div class="desc">Daños 9 a 15 (neutral). Hace retroceder 2 casillas.</div>
+            <div class="next">Siguiente nivel: <b class="num">6</b> (nivel 100)</div>
+            <div class="acts">
+              <button class="btn filled sm squircle" type="button">Subir</button>
+              <button class="btn tinted sm squircle" type="button">A la barra</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat tranquilo -->
+      <div class="feed">
+        <div class="more">Última conexión el 27/11/2026 a las 16:02.</div>
+        <div class="world fade i">¡Bienvenido a Pippop!</div>
+        <div class="world fade"><b>Dcdos</b>: Buenas, ¿vamos a la mazmorra?</div>
+        <div class="world e"><b>Dcdos</b> saluda con la mano</div>
+        <div class="world w">de <b>Dcdos</b>: psst, te espero en el zaap</div>
+        <div class="world g">[Gremio] <b>Tinstastaand</b>: recaudador puesto en Amakna</div>
+        <div class="world i">Has ganado 1 240 kamas.</div>
+        <div class="fightline fade">Ronda 3: empieza el turno de <b>Aldebrand</b>.</div>
+        <div class="fightline"><b>Jalató</b> lanza Mordisco: <b>Aldebrand</b> pierde 22 PV.</div>
+        <div class="fightline"><b>Aldebrand</b> lanza Presión: <b>Jalató</b> pierde 61 PV y retrocede 2 casillas.</div>
+        <div class="fightline"><b>Aldebrand</b> lanza Corte: <b>Jalató</b> pierde 38 PV.</div>
+      </div>
+
+      <!-- Entrada de chat al escribir -->
+      <div class="typing">
+        <div class="chat-tabs">
+          <span class="on"><i></i>General</span>
+          <span><i></i>Grupo</span>
+          <span><i></i>Gremio <span class="u num">1</span></span>
+          <span><i></i>Comercio</span>
+          <span><i></i>Reclut.</span>
+          <span><i></i>Dcdos ×</span>
+        </div>
+        <div class="chat-line mat-thin">
+          <span class="ch">/s</span>
+          <span class="in">Escribe aquí (Intro para enviar)<span class="caret"></span></span>
+          <span class="tb"><svg class="ico"><use href="#i-smile"/></svg></span>
+          <span class="tb on"><svg class="ico"><use href="#i-gear"/></svg></span>
+        </div>
+        <div class="cmenu mat-thick squircle">
+          <div class="it"><svg class="ico"><use href="#i-filter"/></svg>Canales<span class="right"><span class="keycap num">9 de 12</span></span></div>
+          <div class="it"><svg class="ico"><use href="#i-search"/></svg>Buscar<span class="right"><span class="keycap">Ctrl+F</span></span></div>
+          <div class="it"><svg class="ico"><use href="#i-expand"/></svg>Agrandar</div>
+          <hr>
+          <div class="it"><svg class="ico"><use href="#i-clock"/></svg>Hora en los mensajes<span class="right"><span class="switch sm"></span></span></div>
+          <div class="it"><svg class="ico"><use href="#i-smile"/></svg>Caritas<span class="right"><span class="switch sm on"></span></span></div>
+          <hr>
+          <div class="it" style="color:#ff7b78"><svg class="ico" style="color:#ff7b78"><use href="#i-trash"/></svg>Vaciar la pestaña</div>
+        </div>
+      </div>
+
+      <!-- Objetos a demanda e islas de combate -->
+      <div class="island o mat-thin squircle"><span class="lbl">Objetos rápidos</span><div class="slots">{{slotsO}}</div></div>
+      <span class="objbtn mat-thin" title="Objetos rápidos (Alt+O)"><svg class="ico"><use href="#i-bag"/></svg><span class="tip tshadow">Objetos</span></span>
+
+      <div class="island l mat-thin squircle"><div class="slots">{{slotsL}}</div></div>
+      <div class="island r mat-thin squircle">
+        <div class="slots">{{slotsR}}</div>
+        <div class="pager num"><svg class="ico"><use href="#i-up"/></svg>1<svg class="ico"><use href="#i-down"/></svg></div>
+        <div class="vseg"><span class="on">Hechizos</span><span>Objetos</span></div>
+      </div>
+
+      <!-- Combate -->
+      <div class="fightui">
+        <div class="turns">
+          <span class="round mat-thin num">Ronda 3</span>
+          <span class="f own cur"><span class="in"><img src="{{face}}" alt=""></span><span class="nm tshadow">Aldebrand</span></span>
+          <span class="f"><span class="in"><i>J</i></span><span class="nm tshadow">Jalató</span></span>
+          <span class="f"><span class="in"><i>T</i></span><span class="nm tshadow">Tofu</span></span>
+          <span class="f own"><span class="in"><i>D</i></span><span class="nm tshadow">Dcdos</span></span>
+          <span class="f"><span class="in"><i>P</i></span><span class="nm tshadow">Pío</span></span>
+        </div>
+
+        <span class="turn-btn">
+          <span class="pill mat-thin num">Tu turno · 23 s</span>
+          <span class="lab"><svg class="ico"><use href="#i-next"/></svg>Pasar</span>
+        </span>
+
+        <div class="fightrow">
+          <button class="btn sm squircle leave-btn" type="button">Abandonar</button>
+          <span class="sq mat-thin on" title="Modo táctico"><svg class="ico"><use href="#i-grid"/></svg></span>
+          <span class="sq mat-thin" title="Rejilla"><svg class="ico"><use href="#i-hash"/></svg></span>
+          <span class="sq mat-thin" title="Información de los luchadores"><svg class="ico"><use href="#i-user"/></svg></span>
+          <span class="sq mat-thin" title="Enseñar una celda"><svg class="ico"><use href="#i-pin"/></svg></span>
+          <span class="sq mat-thin" title="Opciones del combate"><svg class="ico"><use href="#i-gear"/></svg></span>
+        </div>
+
+        <div class="hint mat-thick squircle cellhint">
+          <div class="t">Jalató <span style="color:var(--c-label-secondary);font-weight:var(--fw-regular)" class="num">· 96 PV</span></div>
+          <div class="d num">Presión · 3 PA · alcance 1 · daño 9 a 15</div>
+          <div class="a"><b class="c1">Clic:</b> lanzar · <b class="c2">Clic der.:</b> cancelar</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 3. VENTANA HECHIZOS (PC) ==================== -->
+    <div class="screen scr-spells">
+      <div class="cwin mat-regular squircle spells-hero">
+        <div class="wh">
+          <span class="close"><svg class="ico"><use href="#i-x"/></svg></span>
+          <span class="title">Hechizos <span class="keycap">S</span></span>
+        </div>
+        <div class="wbody spells-grid">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+              <div class="seg"><span class="seg-it on">Clase</span><span class="seg-it">Comunes</span><span class="seg-it">Puntos (2)</span></div>
+              <span style="font-size:var(--fs-caption);color:var(--c-label-secondary)">Yopuka · Nivel 87</span>
+            </div>
+            <div>
+              <div class="glist-title">Hechizos de clase</div>
+              <div class="glist">{{spellRowsFull}}</div>
+            </div>
+          </div>
+          <div class="spell-detail">
+            <div class="big-ico"><img src="{{s141}}" alt=""></div>
+            <h3>Presión</h3>
+            <div class="meta num">Nivel 5 · 3 PA · alcance 1 a 1</div>
+            <div class="desc">Inflige de 9 a 15 daños neutrales y hace retroceder al objetivo 2 casillas.</div>
+            <div class="glist" style="width:100%;text-align:left">
+              <div class="grow compact"><span>Golpe crítico</span><span class="right num">1 / 40</span></div>
+              <div class="grow compact"><span>Lanzamientos / turno</span><span class="right num">3</span></div>
+              <div class="grow compact"><span>Siguiente nivel</span><span class="right num" style="color:#ff9257;font-weight:600">Nv 6 (100)</span></div>
+            </div>
+            <div class="acts">
+              <button class="btn filled squircle" type="button">Subir</button>
+              <button class="btn tinted squircle" type="button">A la barra</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 4. HOJA MÓVIL (844x390) ==================== -->
+    <div class="screen scr-mobile">
+      <div class="mob-backdrop"></div>
+      <div class="sheet mat-thick squircle">
+        <div class="grab"></div>
+        <div class="sh-head">
+          <span class="t">Hechizos</span>
+          <span class="done">Cerrar</span>
+        </div>
+        <div class="sh-body">
+          <div style="display:flex;flex-direction:column;gap:8px;min-height:0">
+            <div class="seg" style="align-self:flex-start"><span class="seg-it on">Clase</span><span class="seg-it">Comunes</span><span class="seg-it">Puntos (2)</span></div>
+            <div class="glist" style="overflow:hidden">{{spellRowsMobile}}</div>
+          </div>
+          <div class="spell-detail" style="padding:12px;justify-content:center">
+            <div style="display:flex;align-items:center;gap:12px;width:100%;text-align:left">
+              <div class="big-ico" style="width:48px;height:48px;border-radius:12px;flex:none"><img src="{{s141}}" alt="" style="width:36px;height:36px"></div>
+              <div>
+                <h3 style="margin:0;font-size:var(--fs-headline)">Presión</h3>
+                <div class="meta num" style="font-size:var(--fs-caption)">Nv 5 · 3 PA · Alcance 1</div>
+              </div>
+            </div>
+            <div class="desc" style="font-size:var(--fs-footnote);text-align:left;width:100%">Daños 9 a 15 (neutral). Empuja 2 casillas.</div>
+            <div class="acts" style="margin-top:auto">
+              <button class="btn filled lg squircle" type="button">Subir</button>
+              <button class="btn tinted lg squircle" type="button">Elegir casilla</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 5. LÁMINA DE COMPONENTES ==================== -->
+    <div class="screen scr-components">
+      <div class="sheet-pad">
+        <div class="sheet-head">
+          <h2>Componentes Cupertino · Pippop v18</h2>
+          <span>Acento único: naranja Pippop (#f46d25) · Iconos Lucide 1,75 px</span>
+        </div>
+
+        <div class="comp-grid">
+          <!-- Columna 1: Botones, controles y materiales -->
+          <div class="comp-col">
+            <div class="comp-box mat-regular squircle">
+              <span class="comp-lbl">Botones (filled · tinted · plain · danger)</span>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+                <button class="btn filled squircle" type="button">Conectar</button>
+                <button class="btn tinted squircle" type="button">A la barra</button>
+                <button class="btn plain" type="button">Cancelar</button>
+                <button class="btn danger squircle" type="button">Abandonar</button>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+                <button class="btn filled sm squircle" type="button">Pequeño</button>
+                <button class="btn neutral sm squircle" type="button">Neutro</button>
+                <button class="btn filled sm squircle" disabled type="button">Deshabilitado</button>
+              </div>
+            </div>
+
+            <div class="comp-box mat-regular squircle">
+              <span class="comp-lbl">Control segmentado, interruptor y deslizador</span>
+              <div class="seg"><span class="seg-it on">Características</span><span class="seg-it">Alineación</span><span class="seg-it">Oficios</span></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding-top:4px">
+                <span style="font-size:var(--fs-footnote)">Modo táctico automático</span>
+                <span class="switch on"></span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <span style="font-size:var(--fs-footnote);color:var(--c-label-secondary)">Mostrar teclas siempre</span>
+                <span class="switch"></span>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:var(--fs-caption);color:var(--c-label-secondary)"><span>Volumen general</span><span class="num">64 %</span></div>
+                <div class="slider-track"><i></i><b></b></div>
+              </div>
+            </div>
+
+            <div class="comp-box mat-regular squircle">
+              <span class="comp-lbl">Materiales sobre el mapa (1 capa blur máx.)</span>
+              <div class="mat-strip">
+                <div class="mat-chip mat-thin"><b>thin</b><span>HUD · 10 px</span></div>
+                <div class="mat-chip mat-regular"><b>regular</b><span>Ventanas · 20</span></div>
+                <div class="mat-chip mat-thick"><b>thick</b><span>Modales · 30</span></div>
+                <div class="mat-chip mat-chrome"><b>chrome</b><span>Opaco</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna 2: Campos y Lista agrupada -->
+          <div class="comp-col">
+            <div class="comp-box mat-regular squircle">
+              <span class="comp-lbl">Campos de texto (relleno terciario, foco en tinte)</span>
+              <div class="field-wrap">
+                <span class="field-lbl">Búsqueda en mercadillo</span>
+                <div class="field sm focus"><span>Sombrero Jalató</span><svg class="ico" style="width:15px;height:15px;color:var(--c-label-secondary)"><use href="#i-search"/></svg></div>
+              </div>
+              <div class="field-wrap">
+                <span class="field-lbl">Nombre de personaje</span>
+                <div class="field sm"><span class="ph">Escribe un nombre...</span></div>
+              </div>
+            </div>
+
+            <div class="comp-box mat-regular squircle" style="flex:1">
+              <span class="comp-lbl">Lista agrupada con inserción</span>
+              <div>
+                <div class="glist-title">Pantalla y HUD</div>
+                <div class="glist">
+                  <div class="grow icon-inset">
+                    <svg class="ico" style="color:#ff9257"><use href="#i-sparkles"/></svg>
+                    <span>Calidad gráfica</span>
+                    <span class="right">Alta<svg class="ico chev"><use href="#i-right"/></svg></span>
+                  </div>
+                  <div class="grow icon-inset selected">
+                    <svg class="ico" style="color:#ff9257"><use href="#i-chat"/></svg>
+                    <span>Avisos contextuales</span>
+                    <span class="right"><span class="switch sm on"></span></span>
+                  </div>
+                  <div class="grow icon-inset">
+                    <svg class="ico" style="color:var(--c-label-secondary)"><use href="#i-map"/></svg>
+                    <span>Coordenadas del mapa</span>
+                    <span class="right"><span class="switch sm on"></span></span>
+                  </div>
+                  <div class="grow icon-inset">
+                    <svg class="ico" style="color:var(--c-label-secondary)"><use href="#i-clock"/></svg>
+                    <span>Hora en el chat</span>
+                    <span class="right"><span class="switch sm"></span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna 3: Menú contextual, Aviso (Toast) y Diálogo -->
+          <div class="comp-col">
+            <div class="toast-pill mat-thick">
+              <svg class="ico" style="color:var(--c-ok)"><use href="#i-check"/></svg>
+              <span style="font-size:var(--fs-footnote);flex:1">Has subido al nivel 88.</span>
+              <button class="btn plain sm" type="button">Ver ficha</button>
+            </div>
+
+            <div class="cmenu mat-thick squircle" style="position:static;width:100%">
+              <div class="it"><svg class="ico"><use href="#i-user"/></svg>Inspeccionar<span class="right"><span class="keycap">I</span></span></div>
+              <div class="it" style="background:var(--c-tint-fill)"><svg class="ico" style="color:#ff9257"><use href="#i-swords"/></svg>Desafiar a duelo</div>
+              <div class="it"><svg class="ico"><use href="#i-chat"/></svg>Mensaje privado<span class="right"><svg class="ico" style="width:14px;height:14px"><use href="#i-right"/></svg></span></div>
+              <hr>
+              <div class="it" style="color:#ff7b78"><svg class="ico" style="color:#ff7b78"><use href="#i-trash"/></svg>Ignorar jugador</div>
+            </div>
+
+            <div class="dialog-card mat-thick squircle" style="margin-top:auto">
+              <div class="dc-body">
+                <h4>¿Abandonar el combate?</h4>
+                <p>Perderás la pelea actual y volverás al último punto guardado con pérdida de energía.</p>
+              </div>
+              <div class="dc-acts">
+                <span style="color:var(--c-label-secondary)">Seguir</span>
+                <span style="color:#ff7b78;font-weight:var(--fw-semibold)">Abandonar</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 6. LÁMINA DE TIPOGRAFÍA ==================== -->
+    <div class="screen scr-typography">
+      <div class="sheet-pad">
+        <div class="sheet-head">
+          <h2>Tipografía y comparativa de fuentes · Pregunta abierta 1</h2>
+          <span>Escala HIG (11 a 34 px) · Opacidades de blanco · Cifras tabulares</span>
+        </div>
+
+        <div class="typo-grid">
+          <!-- Pila del sistema -->
+          <div class="typo-card mat-regular squircle" style="font-family:var(--font-system)">
+            <span class="comp-lbl" style="color:#ff9257">Opción A (provisional) · Pila del sistema (0 KB)</span>
+            <div class="typo-row"><span style="font-size:34px;font-weight:700;letter-spacing:-0.02em">Pippop</span><span class="typo-meta">Large 34 · 700</span></div>
+            <div class="typo-row"><span style="font-size:28px;font-weight:600;letter-spacing:-0.02em">Iniciar sesión</span><span class="typo-meta">Title 1 · 28 · 600</span></div>
+            <div class="typo-row"><span style="font-size:20px;font-weight:600;letter-spacing:-0.02em">Presión · Nivel 5</span><span class="typo-meta">Title 3 · 20 · 600</span></div>
+            <div class="typo-row"><span style="font-size:16px;font-weight:600">Hechizos de Yopuka</span><span class="typo-meta">Headline · 16 · 600</span></div>
+            <div class="typo-row"><span style="font-size:15px;font-weight:600">Aldebrand · Ciudad de Astrub</span><span class="typo-meta">Subhead · 15 · 600</span></div>
+            <div class="typo-row"><span style="font-size:14px;font-weight:400">Inflige de 9 a 15 daños neutrales y empuja 2 casillas.</span><span class="typo-meta">Body · 14 · 400</span></div>
+            <div class="typo-row"><span style="font-size:13px;color:var(--c-label-secondary)">Yopuka · nivel 87 · Los Picapiedra</span><span class="typo-meta">Footnote · 13</span></div>
+            <div class="typo-row"><span style="font-size:12px;color:var(--c-label-secondary)">Bendición · 12 min · 4, -19</span><span class="typo-meta">Caption · 12</span></div>
+            <div class="typo-row"><span style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--c-label-secondary)">HECHIZOS DE CLASE</span><span class="typo-meta">Caption 2 · 11</span></div>
+          </div>
+
+          <!-- Inter -->
+          <div class="typo-card mat-regular squircle" style="font-family:var(--font-inter)">
+            <span class="comp-lbl">Opción B · Inter empaquetada (SIL OFL · ~300 KB)</span>
+            <div class="typo-row"><span style="font-size:34px;font-weight:700;letter-spacing:-0.02em">Pippop</span><span class="typo-meta">Large 34 · 700</span></div>
+            <div class="typo-row"><span style="font-size:28px;font-weight:600;letter-spacing:-0.02em">Iniciar sesión</span><span class="typo-meta">Title 1 · 28 · 600</span></div>
+            <div class="typo-row"><span style="font-size:20px;font-weight:600;letter-spacing:-0.02em">Presión · Nivel 5</span><span class="typo-meta">Title 3 · 20 · 600</span></div>
+            <div class="typo-row"><span style="font-size:16px;font-weight:600">Hechizos de Yopuka</span><span class="typo-meta">Headline · 16 · 600</span></div>
+            <div class="typo-row"><span style="font-size:15px;font-weight:600">Aldebrand · Ciudad de Astrub</span><span class="typo-meta">Subhead · 15 · 600</span></div>
+            <div class="typo-row"><span style="font-size:14px;font-weight:400">Inflige de 9 a 15 daños neutrales y empuja 2 casillas.</span><span class="typo-meta">Body · 14 · 400</span></div>
+            <div class="typo-row"><span style="font-size:13px;color:var(--c-label-secondary)">Yopuka · nivel 87 · Los Picapiedra</span><span class="typo-meta">Footnote · 13</span></div>
+            <div class="typo-row"><span style="font-size:12px;color:var(--c-label-secondary)">Bendición · 12 min · 4, -19</span><span class="typo-meta">Caption · 12</span></div>
+            <div class="typo-row"><span style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--c-label-secondary)">HECHIZOS DE CLASE</span><span class="typo-meta">Caption 2 · 11</span></div>
+          </div>
+
+          <!-- Niveles de opacidad, cifras tabulares e iconos -->
+          <div class="comp-col">
+            <div class="comp-box mat-regular squircle">
+              <span class="comp-lbl">Jerarquía por opacidad</span>
+              <div style="color:var(--c-label-primary);font-weight:600">Primary · 96 % (títulos y datos)</div>
+              <div style="color:var(--c-label-secondary)">Secondary · 64 % (subtítulos)</div>
+              <div style="color:var(--c-label-tertiary)">Tertiary · 36 % (teclas, vacío)</div>
+              <div style="color:var(--c-label-quaternary)">Quaternary · 18 % (marcas)</div>
+            </div>
+
+            <div class="comp-box mat-regular squircle">
+              <span class="comp-lbl">Cifras tabulares (tabular-nums)</span>
+              <div class="num" style="display:flex;justify-content:space-between;font-size:var(--fs-headline);font-weight:600">
+                <span>1 049 / 1 071</span><span style="color:var(--c-accent-gold)">84 436 K</span>
+              </div>
+              <div class="num" style="display:flex;justify-content:space-between;font-size:var(--fs-footnote);color:var(--c-label-secondary)">
+                <span>Tu turno · 00:23</span><span>Pos. 14 / 42</span>
+              </div>
+            </div>
+
+            <div class="comp-box mat-regular squircle" style="flex:1">
+              <span class="comp-lbl">Iconos Lucide (ISC · 1,75 px)</span>
+              <div class="ico-grid">
+                <span class="ico-cell"><svg class="ico"><use href="#i-bag"/></svg></span>
+                <span class="ico-cell"><svg class="ico"><use href="#i-sparkles"/></svg></span>
+                <span class="ico-cell"><svg class="ico"><use href="#i-user"/></svg></span>
+                <span class="ico-cell"><svg class="ico"><use href="#i-map"/></svg></span>
+                <span class="ico-cell"><svg class="ico"><use href="#i-flag"/></svg></span>
+                <span class="ico-cell"><svg class="ico"><use href="#i-chat"/></svg></span>
+                <span class="ico-cell"><svg class="ico"><use href="#i-swords"/></svg></span>
+                <span class="ico-cell"><svg class="ico"><use href="#i-shield"/></svg></span>
+                <span class="ico-cell"><svg class="ico"><use href="#i-trophy"/></svg></span>
+                <span class="ico-cell"><svg class="ico"><use href="#i-gear"/></svg></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="doc-notes">
+  <h3>Tabla antes y después: HUD v16b al HUD v18 (Dirección B)</h3>
+  <p>Verificación de paridad funcional: cada dato y acción del HUD v16b conserva su sitio sin pérdidas.</p>
+  <table>
+    <thead>
+      <tr><th>Pieza o acción (v16b)</th><th>Sitio nuevo en v18 (Dirección B)</th><th>Notas</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Retrato, aro de experiencia, nivel y compañero</td><td>Arriba a la izquierda (72 px), con nivel en pastilla y compañero en medalla</td><td>Dorado fijo en Prestigio; clic abre Ficha (C)</td></tr>
+      <tr><td>Pods, energía y kamas</td><td>Ficha rápida al pasar el ratón por el retrato (mantener pulsado en táctil)</td><td>Mismo contenido completo de barras y cifras</td></tr>
+      <tr><td>Vida, PA y PM</td><td>A la derecha del retrato: barra de vida de 8 px + cifras, pastillas PA/PM</td><td>En combate PA y PM crecen a 24 px con coste de camino en naranja</td></tr>
+      <tr><td>Nombre del mapa y minimapa</td><td>Centrados arriba (<code>top 10</code> y <code>top 56</code>)</td><td>Clic en el nombre o tecla <code>N</code> pliega/despliega el minimapa</td></tr>
+      <tr><td>Columna de 7 botones + 3 de sistema</td><td>Raíl superior derecho de 44 px en una sola fila</td><td>Desaparece la columna vertical; menú «+» despliega hacia abajo</td></tr>
+      <tr><td>Los 11 accesos del menú «+»</td><td>Popover <code>PlusMenu</code> colgando del raíl (dos grupos con teclas y contador de logros)</td><td>Amigos, Gremio, Oficios, Montura, Héroes; Logros, Enciclopedia, Doble clase, Kolizeum, Tienda, Apoyar, Comandos</td></tr>
+      <tr><td>Barra de 20 casillas fuera de combate</td><td>Borde inferior libre; botón redondo de objetos (36 px, <code>Alt+O</code>) abajo a la derecha</td><td>Despliega isla de 10 objetos y se pliega sola; teclas 1 a 0 siguen activas con realimentación de 1,2 s</td></tr>
+      <tr><td>Barra en combate, páginas y pestaña Hechizos/Objetos</td><td>Dos islas de 10 casillas abajo con hueco central ≥ 140 px</td><td>La isla derecha lleva paginador y segmentado vertical Hechizos/Objetos; arma en casilla 1</td></tr>
+      <tr><td>Panel de chat, pestañas, filtros, búsqueda, privados, caritas y agrandar</td><td>Chat tranquilo siempre suelto; al escribir: línea de entrada + fila de canales + menú en el engranaje</td><td>Filtros, búsqueda (<code>Ctrl+F</code>), agrandar, hora, caritas y vaciar viven en <code>ChatMenu</code></td></tr>
+      <tr><td>Bonificaciones, Autopilot, Peleas del mapa, Fouiller y retos</td><td><code>StatusColumn</code> bajo el retrato (pastillas <code>--mat-thin</code> de 26 px)</td><td>Mismos chips y acciones (cancelar Autopilot, lista de peleas, <code>.fouiller</code>)</td></tr>
+      <tr><td>Barra móvil (H31) y rueda de hechizos</td><td>Se conservan con materiales y radios Cupertino</td><td><code>toggleMovableBar</code> y <code>toggleSpellWheel</code> sin cambios de comportamiento</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  var worldGrp = document.getElementById('worldGrp');
+  var loginGrp = document.getElementById('loginGrp');
+
+  function setScreen(scr) {
+    stage.dataset.screen = scr;
+    stage.classList.toggle('world-bg', scr === 'world' || scr === 'spells');
+    stage.classList.toggle('mobile-stage', scr === 'mobile');
+    stage.classList.toggle('sheet-bg', scr === 'components' || scr === 'typography');
+    worldGrp.style.display = scr === 'world' ? 'inline-flex' : 'none';
+    loginGrp.style.display = scr === 'login' ? 'inline-flex' : 'none';
+    document.querySelectorAll('#scrSeg button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.scr === scr));
+    });
+  }
+
+  function setWorld(w) {
+    stage.dataset.world = w;
+    document.querySelectorAll('#worldSeg button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.w === w));
+    });
+  }
+
+  function setLogin(l) {
+    stage.dataset.login = l;
+    document.querySelectorAll('#loginSeg button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.l === l));
+    });
+  }
+
+  function setFont(f) {
+    document.body.dataset.font = f;
+    document.querySelectorAll('#fontSeg button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.f === f));
+    });
+  }
+
+  document.getElementById('scrSeg').addEventListener('click', function (e) {
+    if (e.target.dataset && e.target.dataset.scr) setScreen(e.target.dataset.scr);
+  });
+  document.getElementById('worldSeg').addEventListener('click', function (e) {
+    if (e.target.dataset && e.target.dataset.w) setWorld(e.target.dataset.w);
+  });
+  document.getElementById('loginSeg').addEventListener('click', function (e) {
+    if (e.target.dataset && e.target.dataset.l) setLogin(e.target.dataset.l);
+  });
+  document.getElementById('fontSeg').addEventListener('click', function (e) {
+    if (e.target.dataset && e.target.dataset.f) setFont(e.target.dataset.f);
+  });
+
+  var q = new URLSearchParams(location.search);
+  if (q.get('screen')) setScreen(q.get('screen'));
+  if (q.get('world')) setWorld(q.get('world'));
+  if (q.get('login')) setLogin(q.get('login'));
+  if (q.get('font')) setFont(q.get('font'));
+})();
+</script>
+</body>
+</html>

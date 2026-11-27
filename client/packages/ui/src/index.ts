@@ -25,6 +25,11 @@ export { Dialog } from "./components/Dialog";
 export type { GaugeKind, GaugeProps } from "./components/Gauge";
 export { Gauge, gaugeRatio } from "./components/Gauge";
 export type {
+  GroupedListProps,
+  GroupedListRowProps,
+} from "./components/GroupedList";
+export { GroupedList, GroupedListRow } from "./components/GroupedList";
+export type {
   ItemRarity,
   ItemSlotItem,
   ItemSlotProps,
@@ -34,14 +39,23 @@ export type { ListKey, ListProps } from "./components/List";
 export { List } from "./components/List";
 export type { NumberInputProps } from "./components/NumberInput";
 export { NumberInput } from "./components/NumberInput";
+export type {
+  SegmentedControlProps,
+  SegmentedItem,
+} from "./components/SegmentedControl";
+export { SegmentedControl } from "./components/SegmentedControl";
 export type { SelectOption, SelectProps } from "./components/Select";
 export { Select } from "./components/Select";
 export type { SliderProps } from "./components/Slider";
 export { Slider } from "./components/Slider";
+export type { SwitchProps } from "./components/Switch";
+export { Switch } from "./components/Switch";
 export type { TabItem, TabsProps } from "./components/Tabs";
 export { Tabs } from "./components/Tabs";
 export type { TextFieldProps } from "./components/TextField";
 export { TextField } from "./components/TextField";
+export type { ToastProps, ToastTone } from "./components/Toast";
+export { Toast } from "./components/Toast";
 export type { TooltipProps } from "./components/Tooltip";
 export {
   TOOLTIP_CLOSE_DELAY_MS,
@@ -265,6 +279,8 @@ export {
 } from "./i18n";
 export { formatDate, formatNumber } from "./i18n/format";
 export { getLangOverrides } from "./i18n/langOverrides";
+export type { HudIconName, HudIconProps } from "./icons";
+export { HudIcon } from "./icons";
 export type { LongPressHandlers } from "./longPress";
 export { isTouchPointer, useLongPress } from "./longPress";
 export type {

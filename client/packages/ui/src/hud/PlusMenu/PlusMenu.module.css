@@ -1,34 +1,36 @@
-/* Botón «+» de la columna de menú; la tarjeta se abre a su izquierda (maqueta v16b `.plusmenu`). */
+/* Botón «+» del raíl superior derecho; la tarjeta despliega hacia abajo (sprint 65 T3). */
 .root {
   position: relative;
-  width: calc(46 * var(--u));
-  height: calc(46 * var(--u));
+  display: grid;
+  place-items: center;
+  width: var(--rail-btn);
+  height: var(--rail-btn);
 }
 
-/* Tableta (sprint 55): el «+» mide lo mismo que los demás botones de la columna. */
+/* Tableta (sprint 55/65): el «+» mide lo mismo que los demás botones del raíl. */
 :global(:root[data-device="tablet"]) .root {
-  width: calc(52 * var(--u));
-  height: calc(52 * var(--u));
+  width: calc(44 * var(--u));
+  height: calc(44 * var(--u));
 }
 
 .card {
   position: absolute;
-  right: calc(100% + 14 * var(--u));
-  top: 0;
-  z-index: 3;
+  right: 0;
+  top: calc(100% + 10 * var(--u));
+  z-index: 4;
   display: flex;
   flex-direction: column;
-  width: calc(220 * var(--u));
+  width: calc(224 * var(--u));
   padding: calc(6 * var(--u));
   font-family: var(--font-ui);
-  font-size: var(--fs-s);
-  color: var(--c-text);
-  background: var(--mod-window-shine), var(--c-hud-pop);
-  -webkit-backdrop-filter: var(--mod-blur);
-  backdrop-filter: var(--mod-blur);
-  border: var(--bw-1) solid var(--c-mod-border-strong);
+  font-size: var(--fs-footnote);
+  color: var(--c-label-primary);
+  background: var(--mat-shine), var(--mat-regular);
+  -webkit-backdrop-filter: var(--mat-blur-regular);
+  backdrop-filter: var(--mat-blur-regular);
+  border: var(--bw-hair) solid var(--c-separator);
   border-radius: var(--radius-l);
-  box-shadow: var(--shadow-popover);
+  box-shadow: var(--edge-light), var(--shadow-3);
 }
 
 .cell {

@@ -62,68 +62,62 @@
   width: 100%;
 }
 
+.filled,
 .primary {
-  background: linear-gradient(
-    180deg,
-    var(--c-accent-soft) 0%,
-    var(--c-accent) 100%
-  );
-  border-color: var(--c-light-20);
-  color: var(--c-text-inverse);
-  box-shadow: var(--bevel), var(--shadow-mod-accent);
+  background: var(--c-tint);
+  border-color: transparent;
+  color: var(--c-on-tint);
+  box-shadow: var(--edge-light), var(--shadow-1);
 }
 
 .confirm {
-  background: linear-gradient(
-    135deg,
-    var(--c-accent-soft) 0%,
-    var(--c-accent) 100%
-  );
-  border: var(--bw-1) solid var(--c-light-35);
+  background: var(--c-tint);
+  border: var(--bw-hair) solid var(--c-separator);
   border-radius: var(--radius-pill);
-  color: var(--c-white);
-  box-shadow: var(--bevel), var(--shadow-mod-accent);
+  color: var(--c-on-tint);
+  box-shadow: var(--edge-light), var(--shadow-mod-accent);
 }
 
 .confirm.l {
   padding: 0 var(--space-7);
-  font-size: var(--fs-l);
+  font-size: var(--fs-headline);
 }
 
+.tinted,
 .secondary {
-  background: var(--c-parch-400);
-  border-color: var(--c-mod-border-strong);
-  color: var(--c-text);
-  box-shadow: var(--bevel);
+  background: var(--c-tint-fill);
+  border-color: transparent;
+  color: var(--c-accent-soft);
+  box-shadow: none;
 }
 
+.tinted:hover:not([aria-disabled="true"]),
+.tinted[data-hover],
 .secondary:hover:not([aria-disabled="true"]),
 .secondary[data-hover] {
-  background: var(--c-parch-450);
-  border-color: var(--c-light-35);
+  background: var(--c-selected-glass);
   filter: none;
 }
 
+.plain,
 .ghost {
   background: transparent;
-  color: var(--c-text);
+  color: var(--c-accent-soft);
 }
 
+.plain:hover:not([aria-disabled="true"]),
+.plain[data-hover],
 .ghost:hover:not([aria-disabled="true"]),
 .ghost[data-hover] {
-  background: var(--c-parch-300);
+  background: var(--c-fill-quaternary);
   filter: none;
 }
 
 .danger {
-  background: linear-gradient(
-    180deg,
-    var(--c-danger-soft) 0%,
-    var(--c-danger) 100%
-  );
-  border-color: var(--c-light-20);
-  color: var(--c-text-inverse);
-  box-shadow: var(--bevel);
+  background: var(--c-danger-bg);
+  border-color: transparent;
+  color: var(--c-danger-soft);
+  box-shadow: none;
 }
 
 .icon {

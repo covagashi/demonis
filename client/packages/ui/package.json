@@ -20,6 +20,7 @@
     "@base-ui/react": "1.8.0",
     "@dc/game-core": "workspace:*",
     "@tanstack/react-virtual": "3.14.13",
+    "lucide-react": "1.82.0",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },

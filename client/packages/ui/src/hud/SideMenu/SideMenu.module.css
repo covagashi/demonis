@@ -1,14 +1,7 @@
-/* Columna de botones naranjas (maqueta v16b `.col`): `right 16, top 76`, hueco de 12. */
+/* Grupo de menú dentro del raíl superior derecho (Dirección B, sprint 65 T3). */
 .column {
-  position: absolute;
-  right: calc(16 * var(--u));
-  top: calc(76 * var(--u));
   display: flex;
-  flex-direction: column;
-  gap: calc(12 * var(--u));
-}
-
-/* Tableta (sprint 55, maqueta v17 `.touch .col`): botones de 52 bajo el grupo de sistema de 48. */
-:global(:root[data-device="tablet"]) .column {
-  top: calc(84 * var(--u));
+  flex-direction: row;
+  align-items: center;
+  gap: calc(2 * var(--u));
 }

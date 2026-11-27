@@ -1,8 +1,8 @@
-/* Bajo el retrato (maqueta v16b `.under`): `left 18, top 150`, hueco de 6. */
+/* Bajo el retrato compacto de 72 (HUD B, sprint 65 T3): `left 16, top 104`, hueco de 6. */
 .column {
   position: absolute;
-  left: calc(18 * var(--u));
-  top: calc(150 * var(--u));
+  left: calc(16 * var(--u));
+  top: calc(104 * var(--u));
   display: flex;
   flex-direction: column;
   gap: calc(6 * var(--u));

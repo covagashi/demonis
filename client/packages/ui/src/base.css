@@ -1,4 +1,4 @@
-/* Base del sistema de diseño (sprint 15, T1). Se importa después de tokens.css. */
+/* Base del sistema de diseño (sprint 15, T1; actualizado en el sprint 65). Se importa después de tokens.css. */
 *,
 *::before,
 *::after {
@@ -13,8 +13,8 @@ body {
 
 body {
   font-family: var(--font-ui);
-  font-size: var(--fs-m);
-  color: var(--c-text);
+  font-size: var(--fs-body);
+  color: var(--c-label-primary);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -38,14 +38,26 @@ textarea {
 }
 
 :focus-visible {
-  outline: var(--bw-2) solid var(--c-accent);
+  outline: var(--bw-2) solid var(--c-tint);
   outline-offset: var(--bw-2);
+}
+
+/* Cifras tabulares para relojes, PA, PM, kamas y contadores (sprint 65). */
+[data-numeric] {
+  font-variant-numeric: var(--fv-tabular);
+}
+
+/* Esquinas continuas estilo Cupertino cuando el navegador las soporta. */
+@supports (corner-shape: superellipse(1)) {
+  [data-squircle] {
+    corner-shape: var(--corner-continuous);
+  }
 }
 
 /* Scrollbars finas del tema moderno */
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--c-parch-450) transparent;
+  scrollbar-color: var(--c-fill-secondary) transparent;
 }
 
 ::-webkit-scrollbar {
@@ -58,7 +70,7 @@ textarea {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--c-parch-450);
+  background: var(--c-fill-secondary);
   border-radius: var(--radius-pill);
 }
 

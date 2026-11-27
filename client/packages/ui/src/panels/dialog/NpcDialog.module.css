@@ -82,12 +82,12 @@
   margin-top: calc(20 * var(--u));
   padding: calc(18 * var(--u)) calc(22 * var(--u)) calc(14 * var(--u))
     calc(34 * var(--u));
-  background: var(--mod-window-shine), var(--c-mod-window);
-  -webkit-backdrop-filter: var(--mod-blur);
-  backdrop-filter: var(--mod-blur);
-  border: var(--bw-1) solid var(--c-mod-border-strong);
-  border-radius: calc(18 * var(--u));
-  box-shadow: var(--shadow-window-soft);
+  background: var(--mat-shine), var(--mat-thick);
+  -webkit-backdrop-filter: var(--mat-blur-thick);
+  backdrop-filter: var(--mat-blur-thick);
+  border: var(--bw-hair) solid var(--c-separator);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--edge-light), var(--shadow-4);
 }
 
 /* Pico del bocadillo hacia el retrato. */

@@ -14,20 +14,20 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  width: calc(420 * var(--u));
+  width: calc(360 * var(--u));
   max-width: calc(100vw - 2 * var(--space-5));
   padding: var(--space-5);
-  background: var(--mod-window-shine), var(--c-mod-popover);
-  -webkit-backdrop-filter: var(--mod-blur);
-  backdrop-filter: var(--mod-blur);
-  border: var(--bw-1) solid var(--c-mod-border-strong);
-  border-radius: calc(18 * var(--u));
-  box-shadow: var(--shadow-panel);
-  color: var(--c-text);
+  background: var(--mat-shine), var(--mat-thick);
+  -webkit-backdrop-filter: var(--mat-blur-thick);
+  backdrop-filter: var(--mat-blur-thick);
+  border: var(--bw-hair) solid var(--c-separator);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--edge-light), var(--shadow-4);
+  color: var(--c-label-primary);
   transform: translate(-50%, -50%);
   transition:
-    opacity var(--t-med),
-    transform var(--t-med);
+    opacity var(--t-med) var(--ease-out),
+    transform var(--t-spring) var(--ease-spring);
 }
 
 .backdrop[data-starting-style],

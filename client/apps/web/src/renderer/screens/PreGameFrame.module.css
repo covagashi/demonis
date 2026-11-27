@@ -30,12 +30,12 @@
   right: calc(40 * var(--u));
   bottom: calc(34 * var(--u));
   left: calc(40 * var(--u));
-  background: var(--mod-window-shine), var(--c-mod-window);
-  -webkit-backdrop-filter: var(--mod-blur);
-  backdrop-filter: var(--mod-blur);
-  border: var(--bw-1) solid var(--c-mod-border-strong);
-  border-radius: calc(20 * var(--u));
-  box-shadow: var(--shadow-window);
+  background: var(--mat-shine), var(--mat-regular);
+  -webkit-backdrop-filter: var(--mat-blur-regular);
+  backdrop-filter: var(--mat-blur-regular);
+  border: var(--bw-hair) solid var(--c-separator);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--edge-light), var(--shadow-3);
 }
 
 .tab {
@@ -48,16 +48,16 @@
   height: calc(30 * var(--u));
   margin: 0;
   padding: 0 calc(20 * var(--u));
-  border: var(--bw-1) solid var(--c-mod-border-strong);
+  border: var(--bw-hair) solid var(--c-separator);
   border-radius: var(--radius-pill);
-  background: var(--c-mod-popover);
-  box-shadow: var(--shadow-raised);
-  font-size: var(--fs-s);
-  font-weight: var(--fw-bold);
-  letter-spacing: 0.08em;
+  background: var(--mat-thick);
+  box-shadow: var(--edge-light), var(--shadow-1);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-caps);
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--c-heading);
+  color: var(--c-label-primary);
   transform: translateX(-50%);
 }
 
@@ -113,9 +113,9 @@
   bottom: calc(9 * var(--u));
   left: 0;
   margin: 0;
-  font-size: var(--fs-xs);
+  font-size: var(--fs-footnote);
   text-align: center;
-  color: var(--c-text-muted);
+  color: var(--c-label-tertiary);
 }
 
 /* Sprint 43, T6: enlaces legales del pie del login, junto a la versión. */

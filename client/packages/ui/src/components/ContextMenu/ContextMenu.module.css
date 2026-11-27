@@ -8,14 +8,14 @@
 }
 
 .popup {
-  min-width: calc(190 * var(--u));
-  padding: var(--space-1);
-  background: var(--mod-window-shine), var(--c-mod-popover);
-  -webkit-backdrop-filter: var(--mod-blur);
-  backdrop-filter: var(--mod-blur);
-  border: var(--bw-1) solid var(--c-mod-border-strong);
+  min-width: calc(196 * var(--u));
+  padding: calc(6 * var(--u));
+  background: var(--mat-shine), var(--mat-thick);
+  -webkit-backdrop-filter: var(--mat-blur-thick);
+  backdrop-filter: var(--mat-blur-thick);
+  border: var(--bw-hair) solid var(--c-separator);
   border-radius: var(--radius-l);
-  box-shadow: var(--shadow-popover);
+  box-shadow: var(--edge-light), var(--shadow-3);
   outline: none;
   /* Sprint 53 (E9): el menú propio (unas 25 entradas) no sale de la ventana; se desplaza. */
   max-height: var(--available-height);

@@ -83,6 +83,8 @@ export {
   QuickBar,
   SPELL_DRAG_TYPE,
 } from "./QuickBar";
+export type { QuickItemsButtonProps } from "./QuickItemsButton";
+export { QuickItemsButton } from "./QuickItemsButton";
 export { RotateNotice } from "./RotateNotice";
 export type { HudIconName, RoundButtonProps } from "./RoundButton";
 export { HudIcon, RoundButton } from "./RoundButton";
@@ -98,4 +100,6 @@ export type { StatusColumnProps } from "./StatusColumn";
 export { StatusColumn } from "./StatusColumn";
 export type { SystemButtonsProps } from "./SystemButtons";
 export { SystemButtons } from "./SystemButtons";
+export type { TopRailProps } from "./TopRail";
+export { TopRail } from "./TopRail";
 export { TutorialOverlay, type TutorialOverlayProps } from "./TutorialOverlay";

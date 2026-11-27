@@ -85,12 +85,12 @@
   max-height: calc(240 * var(--u));
   overflow-y: auto;
   padding: var(--space-1);
-  background: var(--mod-window-shine), var(--c-mod-popover);
-  -webkit-backdrop-filter: var(--mod-blur);
-  backdrop-filter: var(--mod-blur);
-  border: var(--bw-1) solid var(--c-mod-border-strong);
+  background: var(--mat-shine), var(--mat-thick);
+  -webkit-backdrop-filter: var(--mat-blur-thick);
+  backdrop-filter: var(--mat-blur-thick);
+  border: var(--bw-hair) solid var(--c-separator);
   border-radius: var(--radius-l);
-  box-shadow: var(--shadow-popover);
+  box-shadow: var(--edge-light), var(--shadow-3);
   outline: none;
 }
 

@@ -71,7 +71,7 @@ describe("Window", () => {
       y: 0,
     });
     // Más grande que la zona: arriba a la izquierda.
-    expect(fitWindowPosition({ x: 300, y: 300 }, 1250, 780)).toEqual({
+    expect(fitWindowPosition({ x: 300, y: 300 }, 1300, 820)).toEqual({
       x: 0,
       y: 0,
     });
@@ -109,10 +109,10 @@ describe("Window", () => {
     drag(header, [150, 110], [150 - 2000, 110 - 2000]);
     expect(dialog.style.left).toBe("calc(-260 * var(--u))");
     expect(dialog.style.top).toBe("calc(0 * var(--u))");
-    // Sprint 54: no entra en la columna de la derecha (76) ni en la barra de abajo (86).
+    // Sprint 65: desaparecen la columna derecha (0) y la barra inferior fija (12).
     drag(header, [0, 0], [5000, 5000]);
-    expect(dialog.style.left).toBe("calc(904 * var(--u))");
-    expect(dialog.style.top).toBe("calc(676 * var(--u))");
+    expect(dialog.style.left).toBe("calc(980 * var(--u))");
+    expect(dialog.style.top).toBe("calc(750 * var(--u))");
   });
 
   it("Window: persists position under ui.layout", async () => {

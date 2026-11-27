@@ -46,13 +46,12 @@ export function centeredPosition(
 }
 
 /**
- * Sprint 54 (HUD flotante): franjas que las ventanas no tapan al abrirse ni al arrastrarse, la
- * columna de botones de la derecha y la barra de hechizos de abajo (`docs/hud-v16.md` §5). El
- * retrato de arriba a la izquierda sí puede quedar debajo: las ventanas de ese lado (Ficha) ya
- * muestran sus datos.
+ * Sprint 65 (HUD B): desaparecen la columna derecha y la barra inferior fija fuera de combate.
+ * Queda solo el margen de seguridad inferior mínimo (12) y, cuando el llamador no distingue
+ * pelea, las ventanas no quedan bloqueadas en el borde derecho.
  */
-export const HUD_SAFE_RIGHT = 76;
-export const HUD_SAFE_BOTTOM = 86;
+export const HUD_SAFE_RIGHT = 0;
+export const HUD_SAFE_BOTTOM = 12;
 
 /**
  * Coloca la ventana dentro de la zona segura del lienzo (sin las franjas `HUD_SAFE_*`). Si la

@@ -192,26 +192,9 @@ export function Window({
       }}
       onPointerDownCapture={() => manager.bringToFront(id)}
     >
+      {sheet && <div className={styles.grab} aria-hidden="true" />}
       <header className={styles.header} onPointerDown={startDrag}>
-        <h2 id={titleId} className={styles.title}>
-          {title}
-        </h2>
-        {shortcut !== undefined && !sheet && (
-          <kbd className={styles.shortcut}>{shortcut}</kbd>
-        )}
-        {headerActions !== undefined && (
-          <div className={styles.actions}>{headerActions}</div>
-        )}
-        {sheet ? (
-          <RoundButton
-            size="xs"
-            className={styles.xbig}
-            aria-label={t("ui.window.close")}
-            onClick={() => onCloseRef.current()}
-          >
-            <HudIcon name="close" />
-          </RoundButton>
-        ) : (
+        {!sheet && (
           <button
             type="button"
             className={styles.close}
@@ -222,6 +205,27 @@ export function Window({
               <path d="M2.5 2.5 9.5 9.5M9.5 2.5 2.5 9.5" />
             </svg>
           </button>
+        )}
+        <div className={styles.titleWrap}>
+          <h2 id={titleId} className={styles.title}>
+            {title}
+          </h2>
+          {shortcut !== undefined && !sheet && (
+            <kbd className={styles.shortcut}>{shortcut}</kbd>
+          )}
+        </div>
+        {headerActions !== undefined && (
+          <div className={styles.actions}>{headerActions}</div>
+        )}
+        {sheet && (
+          <RoundButton
+            size="xs"
+            className={styles.xbig}
+            aria-label={t("ui.window.close")}
+            onClick={() => onCloseRef.current()}
+          >
+            <HudIcon name="close" />
+          </RoundButton>
         )}
       </header>
       <div ref={bodyRef} className={styles.body}>

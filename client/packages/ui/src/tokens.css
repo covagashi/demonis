@@ -1,7 +1,8 @@
 /*
- * Tokens del sistema de diseño (sprint 15, C8; modernizado en el sprint 64). Único fichero, junto
- * con base.css, donde se escriben colores literales y px. Los módulos CSS solo usan var(--...) y
- * calc(N * var(--u)) (lo comprueba packages/ui/scripts/check-tokens.ts en `pnpm check`).
+ * Tokens del sistema de diseño (sprint 15, C8; modernizado en el sprint 64; lenguaje Cupertino
+ * en el sprint 65). Único fichero, junto con base.css, donde se escriben colores literales y px.
+ * Los módulos CSS solo usan var(--...) y calc(N * var(--u)) (lo comprueba
+ * packages/ui/scripts/check-tokens.ts en `pnpm check`).
  */
 :root {
   /* Escala: lienzo lógico de 1280x800; scale.ts reescribe --ui-scale en documentElement. */
@@ -23,37 +24,78 @@
   --phone-top: max(calc(8 * var(--u)), var(--safe-top));
   --phone-bottom: max(calc(8 * var(--u)), var(--safe-bottom));
 
-  /* Escala estructural oscura (pizarra/obsidiana cálida moderna) */
+  /* ==================== Materiales Cupertino (sprint 65) ==================== */
+  --mat-thin: rgba(18, 21, 29, 0.56);
+  --mat-regular: rgba(18, 21, 29, 0.72);
+  --mat-thick: rgba(16, 19, 26, 0.88);
+  --mat-chrome: #151821;
+  --mat-thin-solid: #1c2029;
+  --mat-regular-solid: #171a23;
+  --mat-thick-solid: #13161e;
+  --mat-blur-thin: blur(calc(10 * var(--u))) saturate(1.6);
+  --mat-blur-regular: blur(calc(20 * var(--u))) saturate(1.8);
+  --mat-blur-thick: blur(calc(30 * var(--u))) saturate(1.8);
+  --mat-shine: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08),
+    transparent 40%
+  );
+
+  /* Etiquetas (jerarquía por opacidad del blanco) */
+  --c-label-primary: rgba(255, 255, 255, 0.96);
+  --c-label-secondary: rgba(255, 255, 255, 0.62);
+  --c-label-tertiary: rgba(255, 255, 255, 0.34);
+  --c-label-quaternary: rgba(255, 255, 255, 0.18);
+
+  /* Rellenos y separadores */
+  --c-fill-primary: rgba(255, 255, 255, 0.2);
+  --c-fill-secondary: rgba(255, 255, 255, 0.16);
+  --c-fill-tertiary: rgba(255, 255, 255, 0.12);
+  --c-fill-quaternary: rgba(255, 255, 255, 0.08);
+  --c-separator: rgba(255, 255, 255, 0.15);
+  --c-separator-opaque: #2c3140;
+
+  /* Acentos de marca Pippop y tinte Cupertino */
+  --c-accent: #f46d25;
+  --c-accent-soft: #ff8e47;
+  --c-accent-gold: #f6ad35;
+  --c-accent-strong: #ff7c35;
+  --c-danger-soft: #f25c61;
+  --c-tint: var(--c-accent);
+  --c-tint-fill: rgba(244, 109, 37, 0.18);
+  --c-on-tint: #ffffff;
+
+  /* Escala estructural oscura (pizarra/obsidiana cálida) */
   --c-wood-950: #0d0f14;
-  --c-wood-900: #151821;
+  --c-wood-900: var(--mat-chrome);
   --c-wood-800: #1f2431;
   --c-wood-750: #252b3b;
   --c-wood-600: #2e3547;
-  --c-wood-500: rgba(255, 255, 255, 0.16);
+  --c-wood-500: var(--c-fill-secondary);
   --c-wood-400: rgba(255, 255, 255, 0.24);
 
-  /* Superficies modernas en capas (sustituyen a las capas opacas de pergamino) */
-  --c-parch-50: #171a23;
+  /* Superficies en capas */
+  --c-parch-50: var(--mat-regular-solid);
   --c-parch-100: rgba(255, 255, 255, 0.055);
   --c-parch-200: rgba(255, 255, 255, 0.04);
   --c-parch-250: rgba(255, 255, 255, 0.05);
-  --c-parch-300: rgba(255, 255, 255, 0.085);
-  --c-parch-400: rgba(255, 255, 255, 0.11);
-  --c-parch-450: rgba(255, 255, 255, 0.15);
-  --c-line: rgba(255, 255, 255, 0.1);
-  --c-track: rgba(255, 255, 255, 0.13);
+  --c-parch-300: var(--c-fill-quaternary);
+  --c-parch-400: var(--c-fill-tertiary);
+  --c-parch-450: var(--c-separator);
+  --c-line: var(--c-separator);
+  --c-track: var(--c-fill-tertiary);
 
-  /* Superficies de cristal moderno (sprint 64) */
-  --c-mod-window: rgba(20, 23, 31, 0.88);
-  --c-mod-window-solid: #161922;
-  --c-mod-popover: rgba(18, 21, 29, 0.94);
-  --c-mod-popover-solid: #141720;
+  /* Alias del sprint 64 (se retiran en la T11 cuando ningún módulo los importe) */
+  --c-mod-window: var(--mat-regular);
+  --c-mod-window-solid: var(--mat-regular-solid);
+  --c-mod-popover: var(--mat-thick);
+  --c-mod-popover-solid: var(--mat-thick-solid);
   --c-mod-header: rgba(255, 255, 255, 0.035);
   --c-mod-well: rgba(8, 10, 15, 0.44);
   --c-mod-slot: rgba(255, 255, 255, 0.05);
   --c-mod-slot-empty: rgba(9, 11, 16, 0.42);
-  --c-mod-border: rgba(255, 255, 255, 0.11);
-  --c-mod-border-strong: rgba(255, 255, 255, 0.18);
+  --c-mod-border: var(--c-separator);
+  --c-mod-border-strong: var(--c-fill-primary);
   --c-mod-label-pill: #1c202b;
   --mod-stage-bg:
     radial-gradient(
@@ -62,19 +104,8 @@
       transparent 72%
     ),
     radial-gradient(75% 65% at 50% 50%, #191d28 0%, #0f1117 65%, #090a0e 100%);
-  --mod-window-shine: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.07) 0%,
-    rgba(255, 255, 255, 0) 28%
-  );
-  --mod-blur: blur(calc(18 * var(--u))) saturate(1.35);
-
-  /* Acentos de marca Pippop */
-  --c-accent: #f46d25;
-  --c-accent-soft: #ff8e47;
-  --c-accent-gold: #f6ad35;
-  --c-accent-strong: #ff7c35;
-  --c-danger-soft: #f25c61;
+  --mod-window-shine: var(--mat-shine);
+  --mod-blur: var(--mat-blur-regular);
 
   /* Barras de estado */
   --c-hp: #e54d42;
@@ -85,63 +116,49 @@
   --c-hp-ring-light: #ff5d50;
   --c-hp-ring-dark: #9e2219;
 
-  /* HUD flotante (sprint 54/64) */
-  --c-hud-glass: rgba(18, 21, 29, 0.84);
+  /* HUD flotante (alias del 54/64 hacia materiales del 65) */
+  --c-hud-glass: var(--mat-thin);
   --c-hud-glass-soft: rgba(0, 0, 0, 0.5);
-  --c-hud-line: rgba(255, 255, 255, 0.14);
-  --c-hud-slot: rgba(28, 32, 43, 0.88);
+  --c-hud-line: var(--c-separator);
+  --c-hud-slot: rgba(10, 12, 18, 0.44);
   --c-hud-slot-filled: rgba(42, 48, 63, 0.94);
-  --c-hud-slot-line: rgba(255, 255, 255, 0.16);
-  --c-hud-slot-filled-line: rgba(255, 255, 255, 0.34);
-  --c-hud-pop: rgba(20, 23, 31, 0.94);
+  --c-hud-slot-line: rgba(255, 255, 255, 0.14);
+  --c-hud-slot-filled-line: rgba(255, 255, 255, 0.3);
+  --c-hud-pop: var(--mat-thick);
   --c-xp-medal: #8b5cf6;
   --c-hud-text-shadow: rgba(0, 0, 0, 0.85);
 
-  /* Cristal de los botones redondos y hojas táctiles (sprint 55) */
-  --c-crystal-tint: rgba(22, 25, 34, 0.42);
-  --c-crystal-tint-hover: rgba(36, 41, 56, 0.52);
-  --c-crystal-tint-strong: rgba(18, 20, 28, 0.68);
-  --c-crystal-accent: rgba(244, 109, 37, 0.65);
-  --c-crystal-ok: rgba(48, 181, 102, 0.68);
-  --c-crystal-line: rgba(255, 255, 255, 0.42);
-  --crystal-shine: linear-gradient(
-    165deg,
-    rgba(255, 255, 255, 0.3),
-    rgba(255, 255, 255, 0.06) 52%,
-    rgba(255, 255, 255, 0.12)
-  );
-  --crystal-filter: blur(calc(12 * var(--u))) saturate(1.5);
-  --shadow-crystal:
-    inset 0 var(--bw-1) 0 rgba(255, 255, 255, 0.45),
-    inset 0 calc(-1 * var(--bw-1)) calc(2 * var(--u)) rgba(0, 0, 0, 0.22),
-    0 calc(4 * var(--u)) calc(14 * var(--u)) rgba(0, 0, 0, 0.34);
+  /* Cristal de los botones redondos y hojas táctiles (alias hacia materiales del 65) */
+  --c-crystal-tint: var(--mat-thin);
+  --c-crystal-tint-hover: rgba(36, 41, 56, 0.62);
+  --c-crystal-tint-strong: var(--mat-thick);
+  --c-crystal-accent: rgba(244, 109, 37, 0.78);
+  --c-crystal-ok: rgba(48, 181, 102, 0.78);
+  --c-crystal-danger: rgba(215, 52, 48, 0.78);
+  --c-crystal-line: var(--c-separator);
+  --crystal-shine: var(--mat-shine);
+  --crystal-filter: var(--mat-blur-thin);
+  --shadow-crystal: var(--edge-light), var(--shadow-2);
   --shadow-crystal-icon: drop-shadow(
-    0 var(--bw-1) calc(2 * var(--u)) rgba(0, 0, 0, 0.6)
+    0 var(--bw-1) calc(2 * var(--u)) rgba(0, 0, 0, 0.55)
   );
-  --c-crystal-panel: rgba(18, 21, 29, 0.78);
-  --c-crystal-panel-line: rgba(255, 255, 255, 0.24);
-  --c-crystal-panel-item: rgba(255, 255, 255, 0.08);
-  --c-crystal-panel-item-line: rgba(255, 255, 255, 0.16);
-  --crystal-panel-filter: blur(calc(18 * var(--u))) saturate(1.4);
-  --c-crystal-ap: rgba(59, 130, 246, 0.68);
-  --c-crystal-panel-solid: rgba(20, 23, 31, 0.95);
-  --crystal-panel-shine: linear-gradient(
-    165deg,
-    rgba(255, 255, 255, 0.16),
-    rgba(255, 255, 255, 0.03) 50%,
-    rgba(255, 255, 255, 0.06)
-  );
-  --shadow-crystal-panel:
-    inset 0 var(--bw-1) 0 rgba(255, 255, 255, 0.28),
-    0 calc(10 * var(--u)) calc(28 * var(--u)) rgba(0, 0, 0, 0.45);
+  --c-crystal-panel: var(--mat-thick);
+  --c-crystal-panel-line: var(--c-separator);
+  --c-crystal-panel-item: var(--c-fill-quaternary);
+  --c-crystal-panel-item-line: var(--c-separator);
+  --crystal-panel-filter: var(--mat-blur-thick);
+  --c-crystal-ap: rgba(59, 130, 246, 0.72);
+  --c-crystal-panel-solid: var(--mat-thick-solid);
+  --crystal-panel-shine: var(--mat-shine);
+  --shadow-crystal-panel: var(--edge-light), var(--shadow-4);
 
-  /* Tinta y tipografía semántica */
-  --c-heading: #f8f6f1;
-  --c-text: #ebe8e0;
-  --c-text-muted: #9e9b93;
-  --c-text-inverse: #ffffff;
-  --c-ink-light: #f4f1ea;
-  --c-ink-light-muted: #c2bdb2;
+  /* Tinta y tipografía semántica (alias hacia etiquetas Cupertino) */
+  --c-heading: var(--c-label-primary);
+  --c-text: var(--c-label-primary);
+  --c-text-muted: var(--c-label-secondary);
+  --c-text-inverse: var(--c-on-tint);
+  --c-ink-light: var(--c-label-primary);
+  --c-ink-light-muted: var(--c-label-secondary);
 
   /* Estados (calibrados para contraste alto sobre superficie oscura) */
   --c-danger: #ef5350;
@@ -149,14 +166,14 @@
   --c-ok: #30b566;
   --c-ok-strong: #4ce38a;
   --c-ok-bg: rgba(48, 181, 102, 0.16);
-  --c-field: rgba(8, 10, 15, 0.56);
-  --c-selected: rgba(244, 109, 37, 0.18);
+  --c-field: var(--c-fill-tertiary);
+  --c-selected: var(--c-tint-fill);
   --c-selected-glass: rgba(244, 109, 37, 0.28);
   --c-accent-pulse: rgba(244, 109, 37, 0.24);
-  --c-glass-muted: #bdb8ad;
+  --c-glass-muted: var(--c-label-secondary);
   --c-glass-06: rgba(255, 255, 255, 0.06);
-  --c-glass-08: rgba(255, 255, 255, 0.08);
-  --c-glass-12: rgba(255, 255, 255, 0.12);
+  --c-glass-08: var(--c-fill-quaternary);
+  --c-glass-12: var(--c-fill-tertiary);
   --c-info: #5eb0ff;
   --c-female: #d957b8;
 
@@ -168,8 +185,8 @@
 
   /* Luces y sombras translúcidas */
   --c-white: #ffffff;
-  --c-light-15: rgba(255, 255, 255, 0.12);
-  --c-light-20: rgba(255, 255, 255, 0.18);
+  --c-light-15: var(--c-fill-tertiary);
+  --c-light-20: var(--c-fill-primary);
   --c-light-35: rgba(255, 255, 255, 0.28);
   --c-light-55: rgba(255, 255, 255, 0.48);
   --c-light-80: rgba(255, 255, 255, 0.8);
@@ -190,7 +207,7 @@
   --c-line-soft: rgba(255, 255, 255, 0.08);
   --c-wood-600-20: rgba(255, 255, 255, 0.08);
   --c-wood-950-80: rgba(13, 15, 20, 0.84);
-  --c-parch-50-55: rgba(255, 255, 255, 0.12);
+  --c-parch-50-55: var(--c-fill-tertiary);
   --c-parch-50-92: rgba(24, 27, 36, 0.94);
   --c-parch-50-62: rgba(24, 27, 36, 0.72);
   --c-wood-600-33: rgba(255, 255, 255, 0.14);
@@ -241,62 +258,92 @@
   --space-7: calc(48 * var(--u));
   --space-8: calc(64 * var(--u));
 
-  /* Radios modernos */
-  --radius-s: calc(6 * var(--u));
-  --radius-m: calc(10 * var(--u));
-  --radius-l: calc(14 * var(--u));
+  /* Radios continuos Cupertino */
+  --radius-xs: calc(6 * var(--u));
+  --radius-s: calc(8 * var(--u));
+  --radius-m: calc(12 * var(--u));
+  --radius-l: calc(16 * var(--u));
+  --radius-xl: calc(20 * var(--u));
+  --radius-sheet: calc(28 * var(--u));
   --radius-pill: calc(999 * var(--u));
+  --corner-continuous: superellipse(1.4);
 
   /* Bordes */
+  --bw-hair: max(calc(0.5 * var(--u)), 0.5px);
   --bw-1: calc(1 * var(--u));
   --bw-2: calc(2 * var(--u));
   --bw-3: calc(3 * var(--u));
 
-  /* Tipografía limpia del sistema */
+  /* Tipografía del sistema (HIG) */
   --font-ui:
-    system-ui, -apple-system, "Segoe UI", Roboto, "DejaVu Sans", sans-serif;
-  --fs-xs: calc(11 * var(--u));
-  --fs-s: calc(12 * var(--u));
-  --fs-m: calc(14 * var(--u));
-  --fs-l: calc(16 * var(--u));
-  --fs-xl: calc(20 * var(--u));
-  --fs-xxl: calc(28 * var(--u));
-  --fw-bold: 650;
+    -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto,
+    "Noto Sans", Cantarell, "DejaVu Sans", sans-serif;
+  --fs-caption2: calc(11 * var(--u));
+  --fs-caption: calc(12 * var(--u));
+  --fs-footnote: calc(13 * var(--u));
+  --fs-body: calc(14 * var(--u));
+  --fs-subhead: calc(15 * var(--u));
+  --fs-headline: calc(16 * var(--u));
+  --fs-title3: calc(20 * var(--u));
+  --fs-title1: calc(28 * var(--u));
+  --fs-large: calc(34 * var(--u));
+  /* Alias de la escala anterior */
+  --fs-xs: var(--fs-caption2);
+  --fs-s: var(--fs-caption);
+  --fs-m: var(--fs-body);
+  --fs-l: var(--fs-headline);
+  --fs-xl: var(--fs-title3);
+  --fs-xxl: var(--fs-title1);
 
-  /* Alturas de control */
-  --h-control-s: calc(24 * var(--u));
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --ls-title: -0.02em;
+  --ls-caps: 0.06em;
+  --fv-tabular: tabular-nums;
+
+  /* Alturas y medidas de control */
+  --h-control-s: calc(28 * var(--u));
   --h-control-m: calc(32 * var(--u));
   --h-control-l: calc(44 * var(--u));
+  --h-row: calc(44 * var(--u));
+  --h-seg: calc(32 * var(--u));
+  --seg-inset: calc(2 * var(--u));
+  --switch-w: calc(44 * var(--u));
+  --switch-h: calc(26 * var(--u));
+  --switch-knob: calc(22 * var(--u));
+  --rail-h: calc(44 * var(--u));
+  --rail-btn: calc(36 * var(--u));
+  --portrait-s: calc(72 * var(--u));
+  --island-slot: calc(40 * var(--u));
+  --island-h: calc(50 * var(--u));
 
-  /* Sombras modernas y relieves sutiles */
-  --shadow-window:
-    inset 0 var(--bw-1) 0 rgba(255, 255, 255, 0.14),
-    0 calc(24 * var(--u)) calc(56 * var(--u)) rgba(0, 0, 0, 0.65);
-  --c-window-line: rgba(255, 255, 255, 0.16);
-  --shadow-window-soft:
-    inset 0 var(--bw-1) 0 rgba(255, 255, 255, 0.12),
-    0 calc(14 * var(--u)) calc(38 * var(--u)) rgba(0, 0, 0, 0.55);
-  --shadow-panel:
-    inset 0 var(--bw-1) 0 rgba(255, 255, 255, 0.14),
-    0 calc(20 * var(--u)) calc(48 * var(--u)) rgba(0, 0, 0, 0.62);
-  --shadow-mod-card:
-    inset 0 var(--bw-1) 0 rgba(255, 255, 255, 0.08),
-    0 calc(6 * var(--u)) calc(18 * var(--u)) rgba(0, 0, 0, 0.32);
-  --shadow-mod-accent: 0 calc(4 * var(--u)) calc(16 * var(--u))
-    rgba(244, 109, 37, 0.36);
-  --shadow-mod-tab: 0 calc(2 * var(--u)) calc(8 * var(--u))
-    rgba(244, 109, 37, 0.32);
-  --c-wpm-bg: rgba(18, 21, 29, 0.95);
-  --c-wpm-border: rgba(255, 255, 255, 0.18);
+  /* Sombras suaves y difusas Cupertino */
+  --edge-light: inset 0 var(--bw-hair) 0 rgba(255, 255, 255, 0.14);
+  --shadow-1: 0 calc(1 * var(--u)) calc(2 * var(--u)) rgba(0, 0, 0, 0.3);
+  --shadow-2: 0 calc(4 * var(--u)) calc(12 * var(--u)) rgba(0, 0, 0, 0.36);
+  --shadow-3: 0 calc(12 * var(--u)) calc(32 * var(--u)) rgba(0, 0, 0, 0.44);
+  --shadow-4: 0 calc(24 * var(--u)) calc(64 * var(--u)) rgba(0, 0, 0, 0.56);
+
+  /* Alias de sombras anteriores */
+  --shadow-window: var(--edge-light), var(--shadow-3);
+  --c-window-line: var(--c-separator);
+  --shadow-window-soft: var(--edge-light), var(--shadow-3);
+  --shadow-panel: var(--edge-light), var(--shadow-3);
+  --shadow-mod-card: var(--edge-light), var(--shadow-2);
+  --shadow-mod-accent: 0 calc(4 * var(--u)) calc(14 * var(--u))
+    rgba(244, 109, 37, 0.28);
+  --shadow-mod-tab: var(--edge-light), var(--shadow-1);
+  --c-wpm-bg: var(--mat-thick);
+  --c-wpm-border: var(--c-separator);
   --c-wpm-title: #ffb267;
-  --c-wpm-text: #f3f1eb;
-  --c-wpm-hover: rgba(244, 109, 37, 0.22);
-  --shadow-wpm: 0 calc(8 * var(--u)) calc(24 * var(--u)) rgba(0, 0, 0, 0.55);
-  --shadow-popover:
-    inset 0 var(--bw-1) 0 rgba(255, 255, 255, 0.12),
-    0 calc(10 * var(--u)) calc(28 * var(--u)) rgba(0, 0, 0, 0.52);
-  --shadow-raised: 0 calc(2 * var(--u)) calc(6 * var(--u)) rgba(0, 0, 0, 0.32);
-  --bevel: inset 0 var(--bw-1) 0 rgba(255, 255, 255, 0.18);
+  --c-wpm-text: var(--c-label-primary);
+  --c-wpm-hover: var(--c-tint-fill);
+  --shadow-wpm: var(--edge-light), var(--shadow-3);
+  --shadow-popover: var(--edge-light), var(--shadow-3);
+  --shadow-raised: var(--shadow-1);
+  --bevel: var(--edge-light);
   --c-touch-hold-ring: rgba(255, 255, 255, 0.9);
   --shadow-touch-hold:
     0 0 0 calc(3 * var(--u)) rgba(244, 109, 37, 0.7),
@@ -309,9 +356,34 @@
   --z-popover: 1000;
   --z-toast: 2000;
 
-  /* Duraciones */
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.2, 0.9, 0.2, 1);
   --t-fast: 120ms;
   --t-med: 200ms;
+  --t-spring: 320ms;
+  --t-sheet: 420ms;
+}
+
+@supports (animation-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring: linear(
+      0,
+      0.006,
+      0.025 2.8%,
+      0.101 6.1%,
+      0.539 18.9%,
+      0.721 25.3%,
+      0.849 31.5%,
+      0.937 38.1%,
+      0.968 41.8%,
+      0.991 45.7%,
+      1.006 50.1%,
+      1.015 55%,
+      1.017 63.9%,
+      1.001
+    );
+  }
 }
 
 @supports not (
@@ -319,16 +391,28 @@
     (-webkit-backdrop-filter: blur(0))
   ) {
   :root {
-    --c-crystal-panel: var(--c-crystal-panel-solid);
-    --c-mod-window: var(--c-mod-window-solid);
-    --c-mod-popover: var(--c-mod-popover-solid);
+    --mat-thin: var(--mat-thin-solid);
+    --mat-regular: var(--mat-regular-solid);
+    --mat-thick: var(--mat-thick-solid);
+    --mat-blur-thin: none;
+    --mat-blur-regular: none;
+    --mat-blur-thick: none;
+    --c-crystal-panel: var(--mat-thick-solid);
+    --c-mod-window: var(--mat-regular-solid);
+    --c-mod-popover: var(--mat-thick-solid);
   }
 }
 
 :root[data-quality="low"] {
-  --c-crystal-panel: var(--c-crystal-panel-solid);
+  --mat-thin: var(--mat-thin-solid);
+  --mat-regular: var(--mat-regular-solid);
+  --mat-thick: var(--mat-thick-solid);
+  --mat-blur-thin: none;
+  --mat-blur-regular: none;
+  --mat-blur-thick: none;
+  --c-crystal-panel: var(--mat-thick-solid);
   --crystal-panel-filter: none;
-  --c-mod-window: var(--c-mod-window-solid);
-  --c-mod-popover: var(--c-mod-popover-solid);
+  --c-mod-window: var(--mat-regular-solid);
+  --c-mod-popover: var(--mat-thick-solid);
   --mod-blur: none;
 }

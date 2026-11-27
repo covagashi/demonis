@@ -11,16 +11,23 @@
   pointer-events: auto;
 }
 
-/* «Ronda N» / «Colocación» (`.tl .rd`): texto con sombra a la altura de los retratos. */
+/* «Ronda N» / «Colocación» en pastilla `--mat-thin` (sprint 65 T5). */
 .round {
   align-self: center;
   margin-top: calc(-14 * var(--u));
+  padding: calc(3 * var(--u)) calc(10 * var(--u));
   font-family: var(--font-ui);
-  font-size: var(--fs-m);
-  font-weight: var(--fw-bold);
-  color: var(--c-white);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: var(--fv-tabular);
+  color: var(--c-label-primary);
   white-space: nowrap;
-  text-shadow: 0 var(--bw-1) calc(3 * var(--u)) var(--c-hud-text-shadow);
+  background: var(--mat-shine), var(--mat-thin);
+  -webkit-backdrop-filter: var(--mat-blur-thin);
+  backdrop-filter: var(--mat-blur-thin);
+  border: var(--bw-hair) solid var(--c-separator);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--edge-light), var(--shadow-1);
 }
 
 .list {
@@ -77,18 +84,18 @@
 
 .pic {
   position: relative;
-  width: calc(54 * var(--u));
-  height: calc(54 * var(--u));
+  width: calc(44 * var(--u));
+  height: calc(44 * var(--u));
   border-radius: 50%;
   transition:
-    width var(--t-med),
-    height var(--t-med);
+    width var(--t-med) var(--ease-out),
+    height var(--t-med) var(--ease-out);
 }
 
-/* El del turno: 70 y brillo naranja (`.ft.cur .pic:before`). */
+/* El del turno: 56 con anillo de tinte (sprint 65 T5). */
 .card[data-current] .pic {
-  width: calc(70 * var(--u));
-  height: calc(70 * var(--u));
+  width: calc(56 * var(--u));
+  height: calc(56 * var(--u));
 }
 
 .card[data-current] .pic::before {

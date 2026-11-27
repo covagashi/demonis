@@ -72,21 +72,21 @@
 }
 
 .dots button {
-  width: calc(8 * var(--u));
-  height: calc(8 * var(--u));
+  width: calc(6 * var(--u));
+  height: calc(6 * var(--u));
   padding: 0;
   border: 0;
   border-radius: var(--radius-pill);
-  background: var(--c-light-35);
+  background: var(--c-label-tertiary);
   cursor: pointer;
   transition:
-    width var(--t-fast),
-    background-color var(--t-fast);
+    width var(--t-med) var(--ease-spring),
+    background-color var(--t-fast) var(--ease-out);
 }
 
 .dots button[aria-current="true"] {
-  width: calc(24 * var(--u));
-  background: var(--c-accent);
+  width: calc(22 * var(--u));
+  background: var(--c-on-tint);
 }
 
 .side {

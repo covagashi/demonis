@@ -1,6 +1,7 @@
 import { Tabs as BaseTabs } from "@base-ui/react/tabs";
 import type { ReactElement, ReactNode } from "react";
 
+import { SegmentedControl } from "../SegmentedControl";
 import styles from "./Tabs.module.css";
 
 export interface TabItem {
@@ -20,7 +21,10 @@ export interface TabsProps {
   orientation?: "horizontal" | "vertical";
 }
 
-/** Pestañas: activa en madera, inactivas en pergamino; las flechas cambian de pestaña (sprint 15, T2). */
+/**
+ * Pestañas: en horizontal envuelve `SegmentedControl` (estilo Cupertino, sprint 65 T1);
+ * en vertical conserva la navegación lateral de Opciones.
+ */
 export function Tabs({
   items,
   value,
@@ -29,6 +33,17 @@ export function Tabs({
   className,
   orientation = "horizontal",
 }: TabsProps): ReactElement {
+  if (orientation === "horizontal") {
+    return (
+      <SegmentedControl
+        items={items}
+        {...(value === undefined ? {} : { value })}
+        {...(defaultValue === undefined ? {} : { defaultValue })}
+        {...(onValueChange === undefined ? {} : { onValueChange })}
+        className={className}
+      />
+    );
+  }
   return (
     <BaseTabs.Root
       className={[

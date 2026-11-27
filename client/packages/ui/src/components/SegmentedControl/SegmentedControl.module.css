@@ -1,0 +1,68 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.list {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--seg-inset);
+  height: var(--h-seg);
+  padding: var(--seg-inset);
+  background: var(--c-fill-quaternary);
+  border: var(--bw-hair) solid var(--c-separator);
+  border-radius: calc(10 * var(--u));
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  height: calc(var(--h-seg) - 2 * var(--seg-inset) - 2 * var(--bw-hair));
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+  color: var(--c-label-secondary);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--t-fast) var(--ease-out),
+    color var(--t-fast) var(--ease-out),
+    box-shadow var(--t-fast) var(--ease-out);
+}
+
+.tab:hover:not([data-active]):not([data-disabled]) {
+  color: var(--c-label-primary);
+}
+
+.tab[data-active] {
+  background: var(--c-fill-primary);
+  color: var(--c-label-primary);
+  font-weight: var(--fw-semibold);
+  box-shadow: var(--edge-light), var(--shadow-1);
+}
+
+.tinted .tab[data-active] {
+  background: var(--c-tint);
+  color: var(--c-on-tint);
+}
+
+.tab[data-disabled] {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.panel {
+  padding: var(--space-3) 0;
+}
+
+@media (forced-colors: active) {
+  .tab[data-active] {
+    border: var(--bw-1) solid ButtonText;
+  }
+}

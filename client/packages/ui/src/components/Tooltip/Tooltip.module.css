@@ -5,16 +5,16 @@
 .popup {
   max-width: calc(320 * var(--u));
   padding: var(--space-2) var(--space-3);
-  background: var(--mod-window-shine), var(--c-mod-popover);
-  -webkit-backdrop-filter: var(--mod-blur);
-  backdrop-filter: var(--mod-blur);
-  border: var(--bw-1) solid var(--c-mod-border-strong);
+  background: var(--mat-shine), var(--mat-thick);
+  -webkit-backdrop-filter: var(--mat-blur-thick);
+  backdrop-filter: var(--mat-blur-thick);
+  border: var(--bw-hair) solid var(--c-separator);
   border-radius: var(--radius-m);
-  box-shadow: var(--shadow-popover);
-  font-size: var(--fs-s);
+  box-shadow: var(--edge-light), var(--shadow-3);
+  font-size: var(--fs-caption);
   line-height: 1.4;
-  color: var(--c-text);
-  transition: opacity var(--t-fast);
+  color: var(--c-label-primary);
+  transition: opacity var(--t-fast) var(--ease-out);
 }
 
 .popup[data-starting-style],

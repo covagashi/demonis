@@ -396,6 +396,14 @@ const SPECS: readonly Spec[] = [
     whileTyping: false,
     flashId: "MOVABLEBAR",
   },
+  // Sprint 65 (T3): despliega o pliega la isla de objetos rápidos fuera de combate.
+  {
+    id: "toggleQuickItems",
+    category: "quickBar",
+    main: bd("O", "a"),
+    context: "world",
+    whileTyping: false,
+  },
   ...movableSlots(),
   // Menús
   {

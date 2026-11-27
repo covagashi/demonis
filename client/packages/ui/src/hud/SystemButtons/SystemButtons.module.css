@@ -1,8 +1,7 @@
-/* Grupo de sistema (maqueta v17 `.sys`): `right 16, top 12`, botones de cristal de 40 sin píldora. */
+/* Grupo de sistema dentro del raíl superior derecho (Dirección B, sprint 65 T3). */
 .group {
-  position: absolute;
-  right: calc(16 * var(--u));
-  top: calc(12 * var(--u));
   display: flex;
-  gap: calc(8 * var(--u));
+  flex-direction: row;
+  align-items: center;
+  gap: calc(2 * var(--u));
 }

@@ -117,6 +117,10 @@ const FIXED: Readonly<Record<string, Readonly<TouchSubstitute>>> = {
     "Entrada «Barra móvil» del menú",
     "movable-bar",
   ),
+  toggleQuickItems: sub(
+    "button",
+    "Botón de objetos rápidos en la esquina inferior derecha",
+  ),
   openInventory: sub(
     "menu",
     "Botón Inventario arriba a la derecha y entrada del menú",

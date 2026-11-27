@@ -1,0 +1,65 @@
+/* Aviso flotante (Toast) estilo Cupertino (sprint 65 T8): pastilla thick centrada bajo el raíl. */
+.toast {
+  position: fixed;
+  top: calc(64 * var(--u));
+  left: 50%;
+  z-index: var(--z-toast);
+  display: inline-flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+  min-height: var(--h-row);
+  max-width: calc(520 * var(--u));
+  padding: calc(6 * var(--u)) calc(14 * var(--u));
+  font-family: var(--font-ui);
+  font-size: var(--fs-subhead);
+  color: var(--c-label-primary);
+  background: var(--mat-shine), var(--mat-thick);
+  -webkit-backdrop-filter: var(--mat-blur-thick);
+  backdrop-filter: var(--mat-blur-thick);
+  border: var(--bw-hair) solid var(--c-separator);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--edge-light), var(--shadow-3);
+  transform: translateX(-50%);
+  animation: toast-in var(--t-spring) var(--ease-spring);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-12 * var(--u)));
+  }
+}
+
+.icon {
+  flex: none;
+  color: var(--c-accent-soft);
+}
+
+.toast[data-tone="ok"] .icon {
+  color: var(--c-ok);
+}
+
+.toast[data-tone="danger"] .icon {
+  color: var(--c-danger);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.action {
+  flex: none;
+  padding: calc(4 * var(--u)) calc(8 * var(--u));
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  font-size: var(--fs-footnote);
+  font-weight: var(--fw-semibold);
+  color: var(--c-accent-soft);
+  cursor: pointer;
+}
+
+.action:hover {
+  background: var(--c-fill-quaternary);
+}

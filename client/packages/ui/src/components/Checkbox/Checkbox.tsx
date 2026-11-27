@@ -1,6 +1,7 @@
 import { Checkbox as BaseCheckbox } from "@base-ui/react/checkbox";
 import type { ReactElement, ReactNode } from "react";
 
+import { Switch } from "../Switch";
 import styles from "./Checkbox.module.css";
 
 export interface CheckboxProps {
@@ -16,16 +17,34 @@ export interface CheckboxProps {
    * `switch`: interruptor con la etiqueta a la izquierda (filas de «Opciones», sprint 30).
    */
   size?: "m" | "l" | "switch";
+  /** `switch` pinta el componente `Switch` (`role="switch"`, sprint 65 T1). */
+  appearance?: "checkbox" | "switch";
 }
 
-/** Casilla de 16 unidades con la marca en `--c-accent` y la etiqueta clicable (sprint 15, T2). */
+/** Casilla de 16 unidades con la marca en `--c-tint` y la etiqueta clicable (sprint 15/65). */
 export function Checkbox({
   label,
   onCheckedChange,
   className,
   size = "m",
+  appearance = "checkbox",
   ...rest
 }: CheckboxProps): ReactElement {
+  if (appearance === "switch") {
+    return (
+      <Switch
+        label={label}
+        {...(rest.checked === undefined ? {} : { checked: rest.checked })}
+        {...(rest.defaultChecked === undefined
+          ? {}
+          : { defaultChecked: rest.defaultChecked })}
+        {...(onCheckedChange === undefined ? {} : { onCheckedChange })}
+        {...(rest.disabled === undefined ? {} : { disabled: rest.disabled })}
+        {...(rest.name === undefined ? {} : { name: rest.name })}
+        {...(className === undefined ? {} : { className })}
+      />
+    );
+  }
   return (
     // biome-ignore lint/a11y/noLabelWithoutControl: Base UI pinta el control (role="checkbox") dentro de la etiqueta
     <label

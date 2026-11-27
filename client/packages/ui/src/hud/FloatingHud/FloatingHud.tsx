@@ -25,6 +25,7 @@ import { SideMenu, type SideMenuProps } from "../SideMenu";
 import { SpellWheel, spellWheelEntries } from "../SpellWheel";
 import { StatusColumn } from "../StatusColumn";
 import { SystemButtons, type SystemButtonsProps } from "../SystemButtons";
+import { TopRail } from "../TopRail";
 import styles from "./FloatingHud.module.css";
 
 export interface FloatingHudProps {
@@ -452,15 +453,15 @@ export function FloatingHud({
           </RoundButton>
         </nav>
       ) : (
-        <>
-          <SystemButtons {...system} />
-          <SideMenu
-            {...menu}
-            fighting={fighting}
-            {...(chat === undefined ? {} : { chat })}
-            {...(plusMenu === undefined ? {} : { plusMenu })}
-          />
-        </>
+        <TopRail
+          menu={{
+            ...menu,
+            fighting,
+            ...(chat === undefined ? {} : { chat }),
+            ...(plusMenu === undefined ? {} : { plusMenu }),
+          }}
+          system={system}
+        />
       )}
       <MapTitle
         sessionId={sessionId}

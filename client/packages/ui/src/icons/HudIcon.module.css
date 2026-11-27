@@ -1,0 +1,6 @@
+.icon {
+  display: block;
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+  flex: none;
+}

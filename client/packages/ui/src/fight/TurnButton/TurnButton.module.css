@@ -10,15 +10,19 @@
 }
 
 .pill {
-  padding: calc(2 * var(--u)) calc(10 * var(--u));
+  padding: calc(3 * var(--u)) calc(10 * var(--u));
   font-family: var(--font-ui);
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-bold);
-  color: var(--c-white);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: var(--fv-tabular);
+  color: var(--c-label-primary);
   white-space: nowrap;
-  background: var(--c-hud-glass);
-  border: var(--bw-1) solid var(--c-hud-line);
-  border-radius: calc(10 * var(--u));
+  background: var(--mat-shine), var(--mat-thin);
+  -webkit-backdrop-filter: var(--mat-blur-thin);
+  backdrop-filter: var(--mat-blur-thin);
+  border: var(--bw-hair) solid var(--c-separator);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--edge-light), var(--shadow-1);
 }
 
 .big {

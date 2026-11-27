@@ -1,25 +1,26 @@
 .panel {
   position: absolute;
-  bottom: calc(86 * var(--u));
+  bottom: calc(14 * var(--u));
   left: calc(12 * var(--u));
   z-index: var(--z-hud);
   display: flex;
   flex-direction: column;
-  width: calc(400 * var(--u));
+  width: calc(440 * var(--u));
   max-height: calc(330 * var(--u));
   overflow: hidden;
   font-family: var(--font-ui);
-  color: var(--c-ink-light);
-  /* `chat.opacity` (sprint 30, T6a): la fija el contenedor del chat; 70 es el valor por defecto y
-     deja el cristal de la maqueta v16b tal cual. */
+  color: var(--c-label-primary);
+  /* `chat.opacity` (sprint 30, T6a): la fija el contenedor del chat; 70 es el valor por defecto. */
   background: color-mix(
     in srgb,
-    var(--c-hud-glass) min(100%, calc(var(--chat-opacity, 70) / 70 * 100%)),
+    var(--mat-thin) min(100%, calc(var(--chat-opacity, 70) / 70 * 100%)),
     transparent
   );
-  border: var(--bw-1) solid var(--c-hud-line);
-  border-radius: calc(12 * var(--u));
-  box-shadow: var(--shadow-popover);
+  -webkit-backdrop-filter: var(--mat-blur-thin);
+  backdrop-filter: var(--mat-blur-thin);
+  border: var(--bw-hair) solid var(--c-separator);
+  border-radius: var(--radius-l);
+  box-shadow: var(--edge-light), var(--shadow-3);
 }
 
 .panel[data-collapsed="false"] {

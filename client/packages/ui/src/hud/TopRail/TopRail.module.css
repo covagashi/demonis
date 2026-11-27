@@ -1,0 +1,68 @@
+/* Raíl superior derecho (Dirección B, sprint 65 T3): menú y sistema en una sola fila. */
+.rail {
+  position: absolute;
+  top: calc(10 * var(--u));
+  right: calc(12 * var(--u));
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: calc(2 * var(--u));
+  height: var(--rail-h);
+  padding: 0 calc(5 * var(--u));
+  background: var(--mat-shine), var(--mat-thin);
+  -webkit-backdrop-filter: var(--mat-blur-thin);
+  backdrop-filter: var(--mat-blur-thin);
+  border: var(--bw-hair) solid var(--c-separator);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--edge-light), var(--shadow-2);
+}
+
+.sep {
+  flex: none;
+  width: var(--bw-hair);
+  height: calc(20 * var(--u));
+  margin: 0 calc(4 * var(--u));
+  background: var(--c-separator);
+}
+
+/* En el raíl, los botones pierden su borde individual y usan el fondo de la píldora. */
+.rail :global(button[data-size]) {
+  width: var(--rail-btn);
+  height: var(--rail-btn);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.rail :global(button[data-size]:hover:not([aria-disabled="true"])) {
+  background: var(--c-fill-tertiary);
+}
+
+.rail :global(button[data-size][aria-pressed="true"]),
+.rail :global(button[data-size][aria-expanded="true"]) {
+  background: var(--c-tint-fill);
+  color: var(--c-accent-soft);
+}
+
+/* El botón «+» lleva tinte filled para destacar como entrada principal de paneles. */
+.rail :global(button[data-panel="plus"]) {
+  background: var(--c-tint);
+  color: var(--c-on-tint);
+  box-shadow: var(--edge-light), var(--shadow-1);
+}
+
+.rail :global(button[data-panel="plus"]:hover:not([aria-disabled="true"])) {
+  background: var(--c-accent-strong);
+}
+
+/* Tableta: botones táctiles de 44 CSS dentro del raíl. */
+:global(:root[data-device="tablet"]) .rail {
+  height: calc(52 * var(--u));
+}
+
+:global(:root[data-device="tablet"]) .rail :global(button[data-size]) {
+  width: calc(44 * var(--u));
+  height: calc(44 * var(--u));
+}
