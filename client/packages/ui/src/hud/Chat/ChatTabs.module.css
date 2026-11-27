@@ -2,9 +2,9 @@
   position: relative;
   flex: none;
   min-height: calc(28 * var(--u));
-  padding: calc(4 * var(--u)) calc(32 * var(--u)) calc(3 * var(--u))
+  padding: calc(5 * var(--u)) calc(32 * var(--u)) calc(4 * var(--u))
     var(--space-2);
-  border-bottom: var(--bw-1) solid var(--c-hud-line);
+  border-bottom: var(--bw-hair) solid var(--c-separator);
 }
 
 /*
@@ -54,11 +54,12 @@
   background: var(--c-hud-slot);
 }
 
-/* La pestaña activa en naranja Pippop (maqueta v16b `.tabsr span.on`). */
+/* La pestaña activa en texto primario semibold con tinte suave (Cupertino, sprint 65 T4). */
 .tab[aria-selected="true"] {
-  color: var(--c-white);
-  background: var(--c-accent);
-  border-color: var(--c-accent);
+  color: var(--c-label-primary);
+  font-weight: var(--fw-semibold);
+  background: var(--c-tint-fill);
+  border-color: transparent;
 }
 
 .privateTab {

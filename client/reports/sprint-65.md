@@ -39,9 +39,13 @@ Comandos ejecutados en local (`cd client`):
 - `depcruise` y `knip`: ok.
 - `vitest run`: 527 archivos de test (4446 tests) tras corregir `touch.ts` y `Window.test.tsx`.
 - `pnpm build:web`: construcción de producción web en verde con `lucide-react` 1.82.0.
+- Capturas regeneradas y revisadas visualmente (aprobadas por delegación del usuario):
+  - Catálogo Ladle (`@dc/ui`): 121 historias regeneradas y en verde.
+  - Playwright web (`--project=ui`): `preGame`, `visual/hud`, `fightHud` (10/10 tras ajustar casillas de las islas a `40` y posicionar `.grab` en absoluto), `sprint21-character-panels`, `sprint22-dialog`, `sprint23-chat`, `sprint27-plus-menu`, `sprint30-options` y `sprint55-windows` (7/7 en verde).
 
 ## Pendiente
 
-- Sustituir `ChatPanel` por `ChatInputBar` + `ChatMenu` (retirando el contenedor del panel) y migrar los módulos CSS internos restantes de T6/T7 para eliminar los alias `--c-mod-*`, `--c-crystal-*` y `--c-hud-*`.
-- Regenerar y revisar las capturas visuales de Playwright (`pnpm test:ui -u`) y Ladle, medir fps en modo bajo/alto (`perf.mjs`, `first-load.mjs`) y pasar los 26 e2e del bot con Docker.
+- Ajustar los 4 tests restantes de `sprint55-mobile` (iPhone full screen, iPad, combate 2 toques y teclado) y regenerar el resto de specs secundarios de comercio/lugares (`sprint22-bank`, `sprint24-*`, `sprint25-hdv`).
+- Retirar `ChatPanel` en favor de `ChatInputBar` sin caja y limpiar los alias `--c-mod-*`, `--c-crystal-*` y `--c-hud-*` restantes.
+- Medidas de fps en modo bajo/alto (`perf.mjs`, `first-load.mjs`) y pasada de los 26 e2e del bot con Docker.
 - Pasada manual en Safari/macOS y móvil real (deuda arrastrada de los sprints 54 y 55).

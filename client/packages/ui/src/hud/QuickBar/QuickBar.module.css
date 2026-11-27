@@ -37,7 +37,7 @@
 .island {
   display: inline-flex;
   align-items: center;
-  gap: calc(6 * var(--u));
+  gap: calc(4 * var(--u));
   height: var(--island-h);
   padding: 0 calc(5 * var(--u));
   background: var(--mat-shine), var(--mat-thin);
@@ -47,6 +47,20 @@
   border-radius: var(--radius-m);
   box-shadow: var(--edge-light), var(--shadow-2);
   pointer-events: auto;
+}
+
+.bar[data-mode="fight"]:not([data-compact]) .slot,
+.bar[data-mode="fight"]:not([data-compact]) .hidden,
+.bar[data-layout="island"] .slot,
+.bar[data-layout="island"] .hidden {
+  width: var(--island-slot);
+  height: var(--island-slot);
+  border-radius: var(--radius-s);
+}
+
+.bar[data-mode="fight"]:not([data-compact]) .slots,
+.bar[data-layout="island"] .slots {
+  gap: calc(3 * var(--u));
 }
 
 .islandGap {
