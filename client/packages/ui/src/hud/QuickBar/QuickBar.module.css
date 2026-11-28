@@ -79,6 +79,29 @@
   animation: island-in var(--t-spring) var(--ease-spring);
 }
 
+:global(:root[data-device="phone"]) .bar[data-layout="island"] {
+  right: calc(var(--phone-right) + 52 * var(--u));
+  bottom: var(--phone-bottom);
+  max-width: calc(
+    100% - var(--phone-left) - var(--phone-right) - 52 * var(--u)
+  );
+  height: calc(56 * var(--u));
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+
+:global(:root[data-device="phone"]) .bar[data-layout="island"]::-webkit-scrollbar {
+  display: none;
+}
+
+:global(:root[data-device="phone"]) .bar[data-layout="island"] .slot,
+:global(:root[data-device="phone"]) .bar[data-layout="island"] .hidden {
+  width: calc(44 * var(--u));
+  height: calc(44 * var(--u));
+}
+
 @keyframes island-in {
   from {
     opacity: 0;

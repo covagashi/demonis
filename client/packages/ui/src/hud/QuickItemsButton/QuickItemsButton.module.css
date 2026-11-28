@@ -58,7 +58,25 @@
   height: calc(18 * var(--u));
 }
 
-:global(:root:is([data-device="tablet"], [data-device="phone"])) .button {
+:global(:root[data-device="tablet"]) .button {
+  width: calc(48 * var(--u));
+  height: calc(48 * var(--u));
+}
+
+:global(:root[data-device="phone"]) .button {
   width: calc(44 * var(--u));
   height: calc(44 * var(--u));
+}
+
+:global(:root[data-device="phone"]) .wrap {
+  right: var(--phone-right);
+  bottom: var(--phone-bottom);
+}
+
+:global(:root[data-device="phone"]) .label {
+  display: none;
+}
+
+:global(:root[data-keyboard="open"]) .wrap {
+  visibility: hidden;
 }

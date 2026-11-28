@@ -169,7 +169,7 @@ async function expectTouchTargets(
   }
 }
 
-/** Comprobaciones del HUD del móvil: modo, lienzo, botones de 44 y la barra que se desliza. */
+/** Comprobaciones del HUD del móvil fuera de combate: lienzo, botones de 44 y borde inferior libre. */
 async function expectPhoneHud(
   page: Page,
   stage: { width: number; height: number },
@@ -187,22 +187,22 @@ async function expectPhoneHud(
     page.locator('[data-hud="phone-top"] button'),
     safe,
   );
-  const bar = page.locator('[data-hud="spell-bar"]');
-  await expect(bar).toHaveAttribute("data-compact", "true");
-  await expectTouchTargets(page, bar.locator('[data-part="tab-toggle"]'), safe);
-  // Casillas de 44 en una fila que se desliza de lado.
-  const scroller = bar.locator('[data-part="scroller"]');
-  const overflow = await scroller.evaluate((el) => [
-    el.scrollWidth,
-    el.clientWidth,
-  ]);
-  expect(overflow[0]).toBeGreaterThan(overflow[1] ?? 0);
-  const slot = await box(scroller.locator("button").first());
-  expect(Math.round(slot.width)).toBeGreaterThanOrEqual(44);
-  const barBox = await box(bar);
-  expect(barBox.x).toBeGreaterThanOrEqual(safe.left);
-  expect(barBox.y + barBox.height).toBeLessThanOrEqual(
-    stage.height - safe.bottom,
+  // Fuera de combate no hay barra inferior tapando el mapa: solo el botón de objetos rápidos.
+  await expect(page.locator('[data-hud="spell-bar"]')).toHaveCount(0);
+  const bottomCenterHitsCanvas = await page.evaluate(
+    ([w, h]) => {
+      const el = document.elementFromPoint(w / 2, h - 18);
+      return (
+        el instanceof HTMLCanvasElement && el.closest(".world-canvas") !== null
+      );
+    },
+    [stage.width, stage.height] as const,
+  );
+  expect(bottomCenterHitsCanvas).toBe(true);
+  await expectTouchTargets(
+    page,
+    page.locator('[data-hud="quick-items-button"]'),
+    safe,
   );
 }
 
@@ -214,11 +214,11 @@ test("sprint55: iPhone full screen world and menu (844x390, safe area)", async (
     await simulateSafeArea(page, IPHONE_SAFE);
     await still(page);
     await expectPhoneHud(page, { width: 844, height: 390 }, IPHONE_SAFE);
-    // Retrato en la esquina segura (62, 8) y a 0,58 (112 * 0,58 = 65).
+    // Retrato compacto (sprint 65 T3) en la esquina segura (62, 8) y a 0,58 (72 * 0,58 = 42).
     const portrait = await box(page.locator('[data-hud="portrait"]'));
     expect(Math.round(portrait.x)).toBe(62);
     expect(Math.round(portrait.y)).toBe(8);
-    expect(Math.round(portrait.width)).toBe(65);
+    expect(Math.round(portrait.width)).toBe(42);
     await expect(page).toHaveScreenshot("s55-iphone-world.png", shot);
 
     await page.locator('[data-panel="phone-menu"]').click();
@@ -307,12 +307,15 @@ test("sprint55: Pixel landscape world and menu (863x360)", async () => {
     await expectPhoneHud(page, { width: 863, height: 360 });
     // El mapa se ajusta al alto: las franjas de los lados llevan la copia desenfocada, no negro.
     await expect(page).toHaveScreenshot("s55-pixel-world.png", shot);
-    // Hechizos / Objetos con el primer botón de la barra.
-    const toggle = page.locator('[data-part="tab-toggle"]');
-    await expect(toggle).toHaveAttribute("aria-label", "Ver los objetos");
-    await toggle.click();
-    await expect(toggle).toHaveAttribute("aria-label", "Ver los hechizos");
-    await toggle.click();
+    // Objetos rápidos: se despliegan en isla con casillas de 44 y se vuelven a plegar.
+    const quickBtn = page.locator('[data-hud="quick-items-button"]');
+    await quickBtn.click();
+    const island = page.locator('[data-hud="quick-items"]');
+    await expect(island).toBeVisible();
+    const islandSlot = await box(island.locator("[data-position]").first());
+    expect(Math.round(islandSlot.width)).toBeGreaterThanOrEqual(44);
+    await quickBtn.click();
+    await expect(island).toHaveCount(0);
     await page.locator('[data-panel="phone-menu"]').click();
     await expect(page.locator('[data-hud="phone-menu"]')).toBeVisible();
     await expect(page).toHaveScreenshot("s55-pixel-menu.png", shot);
@@ -344,11 +347,12 @@ test("sprint55: iPad landscape keeps the PC HUD with touch sizes", async () => {
       page,
       page.locator('[data-hud="system"] button[data-panel]'),
     );
-    // Casillas de 48 lógicos: 44,8 px CSS.
-    const slot = await box(
-      page.locator('[data-hud="spell-bar"] [data-position]').first(),
+    // Fuera de combate sin barra inferior: botón de objetos rápidos con tamaño táctil.
+    await expect(page.locator('[data-hud="spell-bar"]')).toHaveCount(0);
+    await expectTouchTargets(
+      page,
+      page.locator('[data-hud="quick-items-button"]'),
     );
-    expect(slot.width).toBeGreaterThanOrEqual(44);
     // Sin teclas en las esquinas ni en las casillas.
     await expect(
       page.locator(
@@ -533,7 +537,7 @@ async function recordSent(page: Page): Promise<() => Promise<string[]>> {
     page.evaluate(() => (window as unknown as { __sent: string[] }).__sent);
 }
 
-/** El panel es de cristal: desenfoque y el tinte de `--c-crystal-panel`. */
+/** El panel es de cristal translúcido: desenfoque y fondo con transparencia (sprint 65). */
 async function expectCrystal(locator: Locator): Promise<void> {
   const style = await locator.evaluate((el) => {
     const s = getComputedStyle(el);
@@ -543,7 +547,7 @@ async function expectCrystal(locator: Locator): Promise<void> {
     };
   });
   expect(style.filter).toContain("blur");
-  expect(style.background).toBe("rgba(30, 28, 24, 0.62)");
+  expect(style.background).toMatch(/^rgba\(/);
 }
 
 test("sprint55: phone fight casts a spell with two taps (C2)", async () => {

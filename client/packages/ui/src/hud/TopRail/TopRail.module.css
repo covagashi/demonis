@@ -57,12 +57,12 @@
   background: var(--c-accent-strong);
 }
 
-/* Tableta: botones táctiles de 44 CSS dentro del raíl. */
+/* Tableta (1194/1280 ≈ 0,933): botones de 48 lógicos = 44,8 px CSS (objetivo táctil ≥ 44). */
 :global(:root[data-device="tablet"]) .rail {
-  height: calc(52 * var(--u));
+  height: calc(56 * var(--u));
 }
 
 :global(:root[data-device="tablet"]) .rail :global(button[data-size]) {
-  width: calc(44 * var(--u));
-  height: calc(44 * var(--u));
+  width: calc(48 * var(--u));
+  height: calc(48 * var(--u));
 }

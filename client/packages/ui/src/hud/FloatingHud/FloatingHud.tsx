@@ -12,6 +12,7 @@ import {
   useState,
 } from "react";
 
+import { usePick } from "../../components/ItemSlot";
 import { useDeviceMode } from "../../device";
 import { t } from "../../i18n";
 import { setSetting, useSetting } from "../../settings/useSettings";
@@ -411,7 +412,10 @@ export function FloatingHud({
   const [quickHover, setQuickHover] = useState(false);
   const quickCloseRef = useRef(quickItems?.onClose);
   quickCloseRef.current = quickItems?.onClose;
-  const quickOpen = !phone && !fighting && quickItems?.open === true;
+  // Al elegir casilla desde Inventario o Hechizos («A la barra») se muestra temporalmente la barra
+  // para tocar el destino; fuera de combate normal, el borde inferior queda libre también en móvil.
+  const pickingForBar = usePick()?.peek === true;
+  const quickOpen = !fighting && !pickingForBar && quickItems?.open === true;
 
   // Sprint 65 (T3): la isla de objetos rápidos se pliega a los 6 s (en pausa con el puntero encima) o con Esc.
   useEffect(() => {
@@ -430,7 +434,7 @@ export function FloatingHud({
     };
   }, [quickOpen, quickHover]);
 
-  const showQuickItems = !phone && !fighting && quickItems !== undefined;
+  const showQuickItems = !fighting && !pickingForBar && quickItems !== undefined;
   return (
     <section
       className={styles.root}
