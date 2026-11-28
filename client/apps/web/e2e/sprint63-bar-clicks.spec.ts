@@ -42,7 +42,8 @@ async function open(scenario: string): Promise<Launched> {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expectMapDrawn(page);
   await page.waitForFunction(() => window.__dcTest !== undefined);
-  await expect(page.locator('[data-hud="spell-bar"]')).toBeVisible();
+  await expect(page.locator('[data-hud="spell-bar"]')).toHaveCount(0);
+  await expect(page.locator('[data-hud="quick-items-button"]')).toBeVisible();
   return launched;
 }
 
@@ -65,45 +66,36 @@ async function recordSent(page: Page): Promise<() => Promise<string[]>> {
 type Point = { cell: number; x: number; y: number };
 
 /**
- * Celdas cuyo centro cae dentro de la barra pero fuera de lo que se pulsa en ella (casillas llenas,
- * pestañas, páginas, arma): la franja vacía y las casillas vacías.
+ * Celdas de `cells` cuyo centro cae sobre el lienzo libre (fuera del botón o la isla de objetos
+ * rápidos cuando está desplegada).
  */
-async function cellsUnderBar(
+async function freeBottomCells(
   page: Page,
   cells: readonly number[],
 ): Promise<Point[]> {
   return page.evaluate((list) => {
-    const bar = document.querySelector<HTMLElement>('[data-hud="spell-bar"]');
-    if (bar === null) return [];
-    const box = bar.getBoundingClientRect();
-    const solid = Array.from(
-      bar.querySelectorAll<HTMLElement>(
-        'button:not([data-empty]), [role="group"] [role="group"], [class*="pages"]',
-      ),
-    ).map((el) => el.getBoundingClientRect());
-    const inside = (
-      r: { left: number; right: number; top: number; bottom: number },
-      x: number,
-      y: number,
-    ) => x > r.left && x < r.right && y > r.top && y < r.bottom;
     const out: { cell: number; x: number; y: number }[] = [];
     for (const cell of list) {
       const p = window.__dcTest?.cellToPage(cell);
-      if (p == null || !inside(box, p.x, p.y)) continue;
-      if (solid.some((r) => inside(r, p.x, p.y))) continue;
-      out.push({ cell, x: p.x, y: p.y });
+      if (p == null) continue;
+      const el = document.elementFromPoint(p.x, p.y);
+      if (
+        el instanceof HTMLCanvasElement &&
+        el.closest(".world-canvas") !== null
+      ) {
+        out.push({ cell, x: p.x, y: p.y });
+      }
     }
     return out;
   }, cells);
 }
 
-test("sprint63: a click on the last row under the quick bar walks (T5)", async () => {
+test("sprint63: a click on the last row walks with quick items folded and unfolded (T5)", async () => {
   let launched: Launched | undefined;
   try {
     launched = await open("hud-world.jsonl");
     const { page } = launched;
-    const targets = await cellsUnderBar(page, LAST_ROW);
-    // La barra tapa la última fila: hay celdas suyas bajo la franja vacía o las casillas vacías.
+    const targets = await freeBottomCells(page, LAST_ROW);
     expect(targets.length).toBeGreaterThan(3);
     const sent = await recordSent(page);
     let walked = false;
@@ -122,12 +114,18 @@ test("sprint63: a click on the last row under the quick bar walks (T5)", async (
       }
     }
     expect(walked).toBe(true);
+
+    // Con la isla de objetos rápidos desplegada, el resto de la última fila también queda libre.
+    await page.locator('[data-hud="quick-items-button"]').click();
+    await expect(page.locator('[data-hud="quick-items"]')).toBeVisible();
+    const unfoldedTargets = await freeBottomCells(page, LAST_ROW);
+    expect(unfoldedTargets.length).toBeGreaterThan(0);
   } finally {
     await closeApp(launched);
   }
 });
 
-test("sprint63: the bottom edge sun under the quick bar changes map (T5)", async () => {
+test("sprint63: the bottom edge sun changes map with quick items folded and unfolded (T5)", async () => {
   let launched: Launched | undefined;
   try {
     launched = await open("sprint29-edges-7411.jsonl");
@@ -139,8 +137,8 @@ test("sprint63: the bottom edge sun under the quick bar changes map (T5)", async
         ),
       )
       .toContain("bottom");
-    // El sol de abajo es la celda 456 (`YEM|7411|bas:456,...`).
-    const [sun] = await cellsUnderBar(page, [456]);
+    // El sol de abajo es la celda 456 (`YEM|7411|bas:456,...`), libre al no haber barra.
+    const [sun] = await freeBottomCells(page, [456]);
     expect(sun).toBeDefined();
     const sent = await recordSent(page);
     await page.mouse.click(sun?.x ?? 0, sun?.y ?? 0);

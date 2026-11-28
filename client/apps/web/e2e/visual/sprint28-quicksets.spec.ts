@@ -104,10 +104,10 @@ test("sprint28: quick sets strip", async () => {
     await expect(set).toHaveAttribute("data-in-use", "true");
     // Las demás piezas del conjunto no existen en el escenario: solo el hueco 2 está ocupado.
     await expect(strip.locator("[data-empty]")).toHaveCount(9);
-    // La barra de objetos enseña el acceso al conjunto con su icono y «QS».
-    await page.getByRole("button", { name: "Objetos" }).click();
+    // La isla de objetos rápidos (sprint 65) enseña el acceso al conjunto con su icono y «QS».
+    await page.locator('[data-hud="quick-items-button"]').click();
     await expect(
-      page.getByRole("group", { name: "Accesos rápidos" }).getByRole("button", {
+      page.locator('[data-hud="quick-items"]').getByRole("button", {
         name: "Conjunto 2: Otro",
       }),
     ).toBeVisible();

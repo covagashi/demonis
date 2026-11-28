@@ -77,29 +77,38 @@ describe("ActiveBanner", () => {
     expect(hp()).toBe(18);
   });
 
-  it("ActiveBanner: tab and page are kept per session", async () => {
-    const source = fakeSource(world());
+  it("ActiveBanner: page is kept per session in fight", async () => {
+    const fight = {
+      phase: "active",
+      spectator: false,
+      fighters: new Map(),
+      turnOrder: [],
+      challenges: [],
+      options: {},
+      turn: null,
+      controlledId: null,
+    } as never;
+    const source = fakeSource(world({ fight }));
     await renderShell(source, fakeServices(), <div />, {
       hudBottom: <ActiveBanner lang={{}} />,
     });
-    const buttons = () =>
-      within(
-        screen.getByRole("group", { name: "Tipo de accesos" }),
-      ).getAllByRole("button");
-    const tabs = () => buttons().map((b) => b.getAttribute("aria-pressed"));
-    expect(tabs()).toEqual(["true", "false"]);
+    const prevDisabled = () =>
+      screen
+        .getByRole("button", { name: "Página anterior" })
+        .getAttribute("aria-disabled");
+    expect(prevDisabled()).toBe("true");
     await act(async () => {
-      fireEvent.click(buttons()[1] as HTMLElement);
+      fireEvent.click(screen.getByRole("button", { name: "Página siguiente" }));
     });
-    expect(tabs()).toEqual(["false", "true"]);
+    expect(prevDisabled()).toBeNull();
     await act(async () => {
-      source.set({ ...world(), sessionId: "h2" });
+      source.set({ ...world({ fight }), sessionId: "h2" });
     });
-    expect(tabs()).toEqual(["true", "false"]);
+    expect(prevDisabled()).toBe("true");
     await act(async () => {
-      source.set(world());
+      source.set(world({ fight }));
     });
-    expect(tabs()).toEqual(["false", "true"]);
+    expect(prevDisabled()).toBeNull();
   });
 
   it("ActiveBanner: the IC compass sets the minimap flag and IC| clears it", async () => {

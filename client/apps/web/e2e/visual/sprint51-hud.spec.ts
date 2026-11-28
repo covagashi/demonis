@@ -107,12 +107,11 @@ test("sprint51: banner, movable bar and chat", async () => {
   try {
     launched = await open(world());
     const { page } = launched;
-    // Sprint 54: «Montura» vive en el menú «+»; se espera a la barra de accesos.
-    await expect(
-      page.getByRole("group", { name: "Accesos rápidos" }),
-    ).toBeVisible({ timeout: 20000 });
-    await page.getByRole("button", { name: "Objetos" }).click();
-    const bar = page.getByRole("group", { name: "Accesos rápidos" });
+    // Sprint 65 (HUD B): fuera de combate los objetos rápidos se despliegan con su botón.
+    const quickBtn = page.locator('[data-hud="quick-items-button"]');
+    await expect(quickBtn).toBeVisible({ timeout: 20000 });
+    await quickBtn.click();
+    const bar = page.locator('[data-hud="quick-items"]');
     await expect(bar.locator('[data-kind="item"] img')).toHaveCount(2);
     await page.mouse.move(640, 300);
     await still(page);

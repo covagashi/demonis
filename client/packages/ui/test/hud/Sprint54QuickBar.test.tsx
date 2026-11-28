@@ -98,7 +98,7 @@ describe("QuickBar de una fila (sprint 54, T3)", () => {
       weapon: { active: false, myTurn: true, onActivate },
     });
     const first = container.querySelector<HTMLElement>(
-      '[data-hud="spell-bar"] > *:first-child',
+      '[data-hud="spell-bar"] [data-island="left"] > *:first-child',
     );
     expect(first?.getAttribute("data-weapon")).toBe("true");
     fireEvent.click(screen.getByRole("button", { name: "Arma" }));

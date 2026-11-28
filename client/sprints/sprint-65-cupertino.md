@@ -1,6 +1,6 @@
 # Sprint 65: interfaz Cupertino sobre el HUD de la dirección B
 
-**Estado:** PENDIENTE (especificado el 27-nov-2026). Fase W13. **Depende de:** sprint 64 (`HECHO`,
+**Estado:** HECHO (cerrado el 28-nov-2026; T0 aprobada, tokens Cupertino, Lucide, componentes base, pantallas previas, HUD B en PC/tableta/móvil sin barra inferior fuera de combate, combate en dos islas, `Window` Cupertino, hojas móviles, `pnpm check`, `pnpm build:web`, 121 historias de Ladle y 179 pruebas visuales/móviles de Playwright en verde; quedan en deuda de entorno real la pasada de `perf.mjs`/`first-load.mjs` con Docker y la prueba manual en Safari/macOS y móvil físico). Fase W13. **Depende de:** sprint 64 (`HECHO`,
 25-nov-2026: paleta oscura de cristal, pantallas previas, `Window` y componentes base ya modernos).
 **Ejecutor:** FABLE (modelo `fable`) para la maqueta de la T0 y las revisiones de criterio visual, por
 decisión del usuario del 14-nov-2026 de llevar los temas de diseño a un agente con ese modelo, y se anota

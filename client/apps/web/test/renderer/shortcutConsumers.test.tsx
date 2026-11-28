@@ -237,13 +237,12 @@ describe("quick bar shortcuts", () => {
       hudBottom: <ActiveBanner lang={{}} />,
     });
     // La pestaña se guarda por sesión fuera del banner (sprint 51): se mira el cambio, no el inicio.
-    const tabs = () =>
-      within(screen.getByRole("group", { name: "Tipo de accesos" }))
-        .getAllByRole("button")
-        .map((b) => b.getAttribute("aria-pressed"));
-    const before = tabs();
-    press("quickBarSwap");
-    expect(tabs()).toEqual([...before].reverse());
+    // En HUD B (sprint 65), fuera de combate la barra de hechizos no se pinta: Alt+O abre la isla de objetos.
+    expect(document.querySelector('[data-hud="quick-items"]')).toBeNull();
+    press("toggleQuickItems");
+    expect(document.querySelector('[data-hud="quick-items"]')).not.toBeNull();
+    press("toggleQuickItems");
+    expect(document.querySelector('[data-hud="quick-items"]')).toBeNull();
   });
 
   it("quickSlot key ignores placement phase", async () => {

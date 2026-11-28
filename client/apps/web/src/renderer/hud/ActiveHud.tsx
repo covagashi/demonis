@@ -845,7 +845,12 @@ function ActiveBannerBody({
       }}
       quickItems={{
         open: quickItemsOpen,
-        onToggle: () => setQuickItemsOpen((open) => !open),
+        onToggle: () => {
+          setQuickItemsOpen((open) => {
+            if (!open) patchBar({ tab: "items" });
+            return !open;
+          });
+        },
         onClose: () => setQuickItemsOpen(false),
         shortcutLabel: "Alt+O",
         slots: selectQuickBar(state, "items", page),

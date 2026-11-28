@@ -83,7 +83,11 @@
   right: calc(var(--phone-right) + 52 * var(--u));
   bottom: var(--phone-bottom);
   max-width: calc(
-    100% - var(--phone-left) - var(--phone-right) - 52 * var(--u)
+    100% -
+    var(--phone-left) -
+    var(--phone-right) -
+    52 *
+    var(--u)
   );
   height: calc(56 * var(--u));
   overflow-x: auto;
@@ -92,7 +96,8 @@
   touch-action: pan-x;
 }
 
-:global(:root[data-device="phone"]) .bar[data-layout="island"]::-webkit-scrollbar {
+:global(:root[data-device="phone"])
+  .bar[data-layout="island"]::-webkit-scrollbar {
   display: none;
 }
 

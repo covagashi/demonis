@@ -434,7 +434,8 @@ export function FloatingHud({
     };
   }, [quickOpen, quickHover]);
 
-  const showQuickItems = !fighting && !pickingForBar && quickItems !== undefined;
+  const showQuickItems =
+    !fighting && !pickingForBar && quickItems !== undefined;
   return (
     <section
       className={styles.root}

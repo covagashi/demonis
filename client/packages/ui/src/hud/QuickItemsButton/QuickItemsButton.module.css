@@ -24,6 +24,10 @@
   opacity: 1;
 }
 
+.wrap:has([data-state="open"]) .label {
+  opacity: 0;
+}
+
 .button {
   display: grid;
   place-items: center;
