@@ -2,7 +2,7 @@
 # Algunos SWF traen el escenario (550x400) con fondo opaco: se quita por relleno desde las esquinas y se recorta.
 import json, subprocess, sys, pathlib
 from PIL import Image, ImageDraw
-FF = "Demonis/00-kit/outils/JPEXS Free Flash Decompiler 26.2.1/ffdec.jar"
+FF = str(pathlib.Path(__file__).resolve().parent / "../../../../tools/pipeline/vendor/ffdec/ffdec.jar")
 CL = "Demonis/03-retro/resources/app/retroclient/clips/items"
 it = json.load(open('win/items.json'))['items']
 for i in sys.argv[1:]:
