@@ -1,6 +1,6 @@
 # Sprints del cliente
 
-El 3-nov-2026 el usuario decide que Pippop se queda como está (Dofus Retro tal cual) y pasa a
+El 3-nov-2026 el usuario decide que kotlin-demonis se queda como está (Dofus Retro tal cual) y pasa a
 jugarse solo en el navegador; el 4-nov añade sin agresiones, telemetría, donaciones y el Kolizeum
 con fantasmas. El plan está en `../../docs/hoja-de-ruta.md`. Los sprints 00 a 34 siguen en el
 historial de git, en el commit `5a57c617` y anteriores; los 35 a 53 del plan del 2-nov (juego

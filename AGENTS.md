@@ -1,4 +1,4 @@
-# Monorepo Demonis: instrucciones para agentes
+# kotlin-demonis: instrucciones para agentes
 
 Tres partes, cada una con sus propias reglas. Lee la de la parte que toques:
 
@@ -11,7 +11,7 @@ Tres partes, cada una con sus propias reglas. Lee la de la parte que toques:
 
 ## Reglas comunes
 
-- Desde el 3-nov-2026 Pippop se queda como está (Dofus Retro tal cual, `v1.0.0`) y pasa
+- Desde el 3-nov-2026 kotlin-demonis se queda como está (Dofus Retro tal cual, `v1.0.0`) y pasa
   a jugarse solo en el navegador. El plan está en `docs/hoja-de-ruta.md`; los sprints, en
   `client/sprints/` (y en `server/sprints/` cuando toquen solo el servidor).
 

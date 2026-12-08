@@ -1,8 +1,8 @@
-# Hoja de ruta de Pippop tras la v1.0.0
+# Hoja de ruta de kotlin-demonis tras la v1.0.0
 
 ## Decisión del usuario (3-nov-2026)
 
-Pippop se queda como está: Dofus Retro tal cual, con los assets, el contenido y las mecánicas de
+kotlin-demonis se queda como está: Dofus Retro tal cual, con los assets, el contenido y las mecánicas de
 la `v1.0.0`. El único cambio es que pasa a jugarse **solo en el navegador**, para que entrar
 cueste un enlace y que funcione en equipos modestos. El exe de Electron se retira al final.
 

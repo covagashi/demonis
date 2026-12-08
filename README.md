@@ -1,4 +1,4 @@
-# Demonis: monorepo
+# kotlin-demonis
 
 > **Aviso.** Proyecto de aficionados, sin relación con Ankama.
 > Dofus y Dofus Retro son marcas de Ankama Games. Este repositorio no incluye
@@ -82,7 +82,7 @@ Los dos repos antiguos tenían un único commit cada uno.
 ## Hoja de ruta
 
 La `v1.0.0` (1-nov-2026) cierra la reproducción de Demonis. Desde el 3-nov-2026
-Pippop se queda tal cual y pasa a jugarse solo en el navegador: pasarela WebSocket,
+kotlin-demonis se queda tal cual y pasa a jugarse solo en el navegador: pasarela WebSocket,
 cliente web, assets por HTTP, equipos modestos y retirada de Electron (hecha en el sprint 43). El plan está en `docs/hoja-de-ruta.md`. Los sprints 00
 a 34 siguen en el historial de git, en el commit `5a57c617` y anteriores.
 
