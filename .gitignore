@@ -12,38 +12,20 @@ Thumbs.db
 
 # ---------------------------------------------------------------------------
 # Demonis/ : distribución original Java + Flash + PHP (1.14.8, 2026-10-23).
-# Pesa 27 GB (cliente Electron con SWF, dumps SQL, instaladores). Solo se
-# versiona la parte de código fuente que sirve de referencia al port:
-#   - Java del login y del game (fuente de verdad del protocolo, citado por
-#     archivo:línea desde client/)
-#   - SQL de migraciones
-#   - PHP del panel y scripts PowerShell (origen de server/management-web)
-# El resto se ignora y debe copiarse a mano (ver README.md).
+# No es nuestra ni tiene licencia: no se versiona nada. Se copia a mano en la
+# raíz del clon (ver README.md).
 # ---------------------------------------------------------------------------
-/Demonis/*
-!/Demonis/README.md
-!/Demonis/LISEZ-MOI-DISTRIBUTION.txt
-!/Demonis/CHANGEMENTS-*.md
-!/Demonis/VERIFICATIONS-DISTRIBUTION.md
-!/Demonis/01-login/
-/Demonis/01-login/*
-!/Demonis/01-login/src/
-!/Demonis/01-login/sql/
-!/Demonis/01-login/README.md
-!/Demonis/01-login/config.properties.example
-!/Demonis/02-game/
-/Demonis/02-game/*
-!/Demonis/02-game/src/
-!/Demonis/02-game/sql/
-!/Demonis/02-game/README.md
-!/Demonis/02-game/config.properties.example
-!/Demonis/04-Management/
-/Demonis/04-Management/*
-!/Demonis/04-Management/*.ps1
-!/Demonis/04-Management/*.bat
-!/Demonis/04-Management/*.md
-!/Demonis/04-Management/Web/
-/Demonis/04-Management/Web/*
-!/Demonis/04-Management/Web/public/
-/Demonis/04-Management/Web/public/*
-!/Demonis/04-Management/Web/public/*.php
+/Demonis/
+
+# ---------------------------------------------------------------------------
+# Imágenes: casi todas reproducen arte de Ankama (capturas del Flash, fixtures
+# visuales, snapshots de Playwright y Ladle, informes de sprint). Se quedan en
+# local; solo se versionan los iconos propios de la web.
+# ---------------------------------------------------------------------------
+*.[pP][nN][gG]
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[wW][eE][bB][pP]
+*.[gG][iI][fF]
+*.[bB][mM][pP]
+!/client/apps/web/public/icons/*.png

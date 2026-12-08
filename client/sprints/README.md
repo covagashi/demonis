@@ -3,8 +3,8 @@
 El 3-nov-2026 el usuario decide que Pippop se queda como está (Dofus Retro tal cual) y pasa a
 jugarse solo en el navegador; el 4-nov añade sin agresiones, telemetría, donaciones y el Kolizeum
 con fantasmas. El plan está en `../../docs/hoja-de-ruta.md`. Los sprints 00 a 34 siguen en el
-historial de git, en el commit `88e2ac72` y anteriores; los 35 a 53 del plan del 2-nov (juego
-propio) se borraron sin empezar y están en el commit `dc819261`. Los documentos de `docs/` que
+historial de git, en el commit `5a57c617` y anteriores; los 35 a 53 del plan del 2-nov (juego
+propio) se borraron sin empezar y están en el commit `0dfb6453`. Los documentos de `docs/` que
 citan `sprints/...` se refieren a esas versiones.
 
 | Sprint | Fase | Estado |

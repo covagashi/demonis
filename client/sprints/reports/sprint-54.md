@@ -10,16 +10,16 @@ Decisiones firmadas y de ejecutor en `docs/decisions.md` (sprint 54); contrato e
 
 | Tarea | Estado | Commit | Qué |
 |---|---|---|---|
-| T0. Maqueta v16 | Hecha | `6529f461`, `ccb7cf17` | Maqueta v16b del mundo y del combate aprobada; capturas y fuente en `docs/maquetas/` |
-| T1. Mundo a pantalla completa | Hecha | `ab0c5479` | 1280x800, franjas rellenas por una copia desenfocada del mapa (`Backdrop`), e2e `sprint54-world` |
-| T2 y T4. Retrato, menú y sistema | Hechas | `ed10f410` | `FloatingHud` con `Portrait` (anillo de vida, medallas, ficha rápida), `SideMenu` con «+», `SystemButtons`; sustituyen a `Banner`, `HeartGauge`, `MenuButtons` |
-| T3. Barra de hechizos | Hecha | `091ed85a` | Una fila de 20 casillas de 48, teclas, coste, recarga, arma en pelea, `SpellWheel` y ajuste `display.spellWheel` |
-| T5 y T6. Chat, avisos, mapa | Hechas | `aa401c5d` | Chat plegado con `ChatFeed` y panel de cristal, `ContextHint`, `MapTitle`, minimapa plegado, chips de Autopilot, peleas y Fouiller; atajos `toggleMinimap` y `focusChat` |
-| T7. Combate | Hecha | `9323257f` | Línea de turnos con «Ronda N», retratos con anillo de vida, botón de turno redondo con el tiempo como anillo, fila de «Abandonar», ficha del luchador |
-| T8. Ventanas más ligeras | Hecha | `16bd693c` | Marco fino (borde de 1, radio 12, `--shadow-window-soft`), cabecera plana de 32, cerrar redondo, pergamino al 97 % |
+| T0. Maqueta v16 | Hecha | `e4f2b589`, `22cf714a` | Maqueta v16b del mundo y del combate aprobada; capturas y fuente en `docs/maquetas/` |
+| T1. Mundo a pantalla completa | Hecha | `dd372b3a` | 1280x800, franjas rellenas por una copia desenfocada del mapa (`Backdrop`), e2e `sprint54-world` |
+| T2 y T4. Retrato, menú y sistema | Hechas | `12831542` | `FloatingHud` con `Portrait` (anillo de vida, medallas, ficha rápida), `SideMenu` con «+», `SystemButtons`; sustituyen a `Banner`, `HeartGauge`, `MenuButtons` |
+| T3. Barra de hechizos | Hecha | `19c2d6c0` | Una fila de 20 casillas de 48, teclas, coste, recarga, arma en pelea, `SpellWheel` y ajuste `display.spellWheel` |
+| T5 y T6. Chat, avisos, mapa | Hechas | `93efea20` | Chat plegado con `ChatFeed` y panel de cristal, `ContextHint`, `MapTitle`, minimapa plegado, chips de Autopilot, peleas y Fouiller; atajos `toggleMinimap` y `focusChat` |
+| T7. Combate | Hecha | `fed1935d` | Línea de turnos con «Ronda N», retratos con anillo de vida, botón de turno redondo con el tiempo como anillo, fila de «Abandonar», ficha del luchador |
+| T8. Ventanas más ligeras | Hecha | `9ae72dd1` | Marco fino (borde de 1, radio 12, `--shadow-window-soft`), cabecera plana de 32, cerrar redondo, pergamino al 97 % |
 | T9. Capturas | Hecha | (este commit) | Tests adaptados, 4 solapes del HUD arreglados, capturas regeneradas y revisadas |
 
-Contrato previo: `09fade5d` (`docs/hud-v16.md`).
+Contrato previo: `beec37ae` (`docs/hud-v16.md`).
 
 ## T9. Capturas y tests
 
@@ -173,7 +173,7 @@ y con el tiempo por defecto fallaron por el límite de 5 s pruebas de rendimient
   y revisadas.
 - **`MapTitle` con `fight`**: el componente conserva la pastilla «En combate» (y su historia de Ladle) aunque la app ya no la usa desde la T7.
   Se puede borrar en el sprint 55.
-- **Franjas del `Backdrop` con mapas pequeños**: arreglado en `906d9a47`. La copia se toma del rectángulo del mapa (`camera.maskRect()`),
+- **Franjas del `Backdrop` con mapas pequeños**: arreglado en `6ab0cf91`. La copia se toma del rectángulo del mapa (`camera.maskRect()`),
   se estira hasta cubrir el lienzo y lleva un desenfoque horneado (antes, a 24 aumentos, se veía la rejilla de texeles). Capturas de
   Frigost, misiones, opciones, casa de gremio y vista previa moderna regeneradas y revisadas.
 - **Entorno lento**: con la máquina cargada por otros procesos, `toHaveScreenshot` tardaba más de 5 s en la enciclopedia y la artesanía

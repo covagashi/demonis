@@ -16,9 +16,9 @@ from pathlib import Path
 
 SERVER = Path(__file__).resolve().parents[2]
 REPO = SERVER.parent
-# El port Kotlin salió de Demonis 1.8.60 (commit 39c3fe6). Desde el sprint S07 (17-oct-2026) está
-# sincronizado con la 1.8.102, que es lo que hay en `Demonis/`: la auditoría compara con esa copia.
-# Con DEMONIS_JAVA_REF=/ruta/Demonis se usa otra (por ejemplo la 1.8.60 extraída del commit).
+# El port Kotlin salió de Demonis 1.8.60. Desde el sprint S07 (17-oct-2026) está sincronizado con
+# la 1.8.102: la auditoría compara con la copia local de `Demonis/`, que no está en git (ver README.md).
+# Con DEMONIS_JAVA_REF=/ruta/Demonis se usa otra (por ejemplo la 1.8.60).
 def _java_ref() -> Path:
     env = os.environ.get("DEMONIS_JAVA_REF")
     return Path(env) if env else REPO / "Demonis"

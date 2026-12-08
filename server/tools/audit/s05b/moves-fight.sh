@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Traslados del sprint S05c (Fight), en orden. Partiendo de ff01a38 reproduce el reparto:
-#   git checkout ff01a38 -- game/src game/test && rm -f game/src/fight/Fight[A-Z]*.kt && tools/audit/s05b/moves-fight.sh
+# Traslados del sprint S05c (Fight), en orden. Partiendo de 1a341ac reproduce el reparto:
+#   git checkout 1a341ac -- game/src game/test && rm -f game/src/fight/Fight[A-Z]*.kt && tools/audit/s05b/moves-fight.sh
 set -eu
 cd "$(dirname "$0")/../../.."
 M="python3 tools/audit/s05b/to-extension.py --class Fight"

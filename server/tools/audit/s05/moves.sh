@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Traslados del sprint S05, en orden. Partiendo de GameClient.kt en c256f66 y sin game/handler/,
-# reproduce el reparto: git checkout c256f66 -- game/src/game/GameClient.kt && rm -rf game/src/game/handler
+# Traslados del sprint S05, en orden. Partiendo de GameClient.kt en 7f74fde y sin game/handler/,
+# reproduce el reparto: git checkout 7f74fde -- game/src/game/GameClient.kt && rm -rf game/src/game/handler
 set -eu
 cd "$(dirname "$0")/../../.."
 M="python3 tools/audit/s05/move-methods.py"

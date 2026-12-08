@@ -23,8 +23,11 @@ Tres partes, cada una con sus propias reglas. Lee la de la parte que toques:
   `127.0.0.1:3307`, login en `:1135`, game en `:15555`. Ver `server/README.md`.
 - Las rutas `../Demonis/...` que aparecen en `client/` se resuelven desde
   `client/` y siguen funcionando: `Demonis/` está en la raíz del monorepo.
-- `Demonis/` está casi todo fuera de git (ver `README.md`). Si falta
-  `Demonis/03-retro` o los dumps, pídeselos al usuario; no los busques en GitHub.
+- `Demonis/` está entera fuera de git, igual que todas las imágenes salvo los
+  iconos de la web (ver `README.md`): el repo es público y no puede llevar
+  código de Demonis ni arte de Ankama. Si falta algo de `Demonis/`, pídeselo
+  al usuario; no lo busques en GitHub. Nunca fuerces con `git add -f` una
+  imagen o un fichero de `Demonis/`.
 - Finales de línea LF en todo el repo (`.gitattributes`), salvo `.bat`/`.cmd`.
 - Commits con prefijo de la parte: `server:`, `client:`, `management-web:`,
   `repo:`. El cliente además sigue su convención `sprint-XX:`.

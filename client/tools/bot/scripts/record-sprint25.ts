@@ -564,7 +564,7 @@ async function stepMarket(): Promise<void> {
       return hit;
     };
     // Ventas propias (H): todo, con búsqueda codificada, por tipo y por periodo.
-    // Con la búsqueda vacía (primera línea) el servidor responde desde 91cc0460.
+    // Con la búsqueda vacía (primera línea) el servidor responde desde 232f2b76.
     await ask("YHM|#|H|0|30|0|", "^YHM\\|#\\|");
     await ask("YHM|#|H|0|1|0|Bl%C3%A9", "^YHM\\|#\\|");
     await ask("YHM|#|H|0|7|34|Bl", "^YHM\\|#\\|");

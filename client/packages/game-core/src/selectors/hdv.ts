@@ -251,7 +251,7 @@ export function selectHdvBuyView(
 /**
  * Vista del modo venta: ofertas propias del `EL` del servidor. Solo si todavía no ha llegado ningún `EL`
  * (`listed` falso) y no hay ofertas, cae a las puestas en esta sesión por `EmK+` (respaldo heredado del
- * Kotlin anterior a 91cc0460, que mandaba `EL` vacío siempre).
+ * Kotlin anterior a 232f2b76, que mandaba `EL` vacío siempre).
  */
 export function selectHdvSellView(
   state: SessionState,

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Comprueba que partir `Player` (sprint S05b) no cambia ningún método.
 
-Toma `Player.kt` del commit de partida (`f6f0b43`) y lo compara con el `Player.kt` actual más las
+Toma `Player.kt` del commit de partida (`e517ef3`) y lo compara con el `Player.kt` actual más las
 extensiones de `game/src/client/Player?*.kt`:
 
 - cada función del original está exactamente una vez (por nombre y parámetros) entre los dos;
@@ -26,8 +26,8 @@ import kt_members as km  # noqa: E402
 
 ac = km.ac
 SERVER = ac.SERVER
-# Clase comprobada: Player (S05b, por defecto, desde f6f0b43) o Fight (S05c, --class Fight, desde ff01a38).
-CLASSES = {"Player": ("client", "f6f0b43"), "Fight": ("fight", "ff01a38")}
+# Clase comprobada: Player (S05b, por defecto, desde e517ef3) o Fight (S05c, --class Fight, desde 1a341ac).
+CLASSES = {"Player": ("client", "e517ef3"), "Fight": ("fight", "1a341ac")}
 CLS = "Player"
 if len(sys.argv) > 2 and sys.argv[1] == "--class":
     CLS = sys.argv[2]

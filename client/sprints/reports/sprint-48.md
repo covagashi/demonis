@@ -78,7 +78,7 @@ cliente (ingredientes y pago), ficha de objeto, fabricación con bolsa y banco y
 
 ## Arreglado de paso
 
-- `test:ui`: la ventana de subida de nivel del sprint 47 (`87babdac`) tapaba las ventanas de las specs
+- `test:ui`: la ventana de subida de nivel del sprint 47 (`3d913ced`) tapaba las ventanas de las specs
   que reproducen una subida (sprint21 inventario y oficios, sprint22 banco, tienda y diálogo). El arnés
   (`apps/web/e2e/harness.ts`) empieza ahora sin ajustes guardados con `combat.hideLevelPopup`;
   `DC_UI_LEVEL_POPUP=1` la deja como en el juego.

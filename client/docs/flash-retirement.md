@@ -18,8 +18,8 @@ Fuentes: `docs/parity/protocol.md` y `exclusions.json` (T1 y T3), `docs/parity/r
 ## 1. Criterios de salida
 
 Cada criterio se comprueba con un comando o un documento. «Estado» es lo medido el 28-oct-2026 en la ROG Ally
-(Linux). T7 midió sobre `main` en `49096fbb` (T1 a T6 y T8 fusionados; T4.3 en su worktree); la revisión final
-(ronda 1) repitió C1, C6, C8 y C9 sobre `5551b30e` (con T4.3) más sus arreglos y pasó a C5 la ejecución final de T4.3.
+(Linux). T7 midió sobre `main` en `75dea1cd` (T1 a T6 y T8 fusionados; T4.3 en su worktree); la revisión final
+(ronda 1) repitió C1, C6, C8 y C9 sobre `9238ac04` (con T4.3) más sus arreglos y pasó a C5 la ejecución final de T4.3.
 
 | # | Criterio | Cómo se comprueba | Estado medido | ¿Cumple? |
 |---|---|---|---|---|
@@ -28,7 +28,7 @@ Cada criterio se comprueba con un comando o un documento. «Estado» es lo medid
 | C3 | Sin P0 abiertos | `docs/parity/review.md`, tabla «Huecos» | Los 11 P0 (H01 a H03, H05 a H10, H13, H14) cerrados por T4.1 y T4.2 con test en verde; `protocol.md` con 0 `desconocido` | Sí |
 | C4 | Rendimiento | `pnpm perf -- --compare` | Código 0 (T6, xvfb a 1920x1080): fotograma p95 de 8,4 ms en los cuatro escenarios, cambio de héroe 7,3 ms (tope 150), 1.148 MB con 8 sesiones (tope 1.536), arranque 787 ms (tope 3.000). Cambio de mapa p95 256,1 ms frente a 250: pasa solo por la firma provisional de `waivers` | Sí con la firma del grupo C (firmada). Falta medir en el PC de referencia del usuario (Windows) |
 | C5 | Resistencia | `pnpm soak -- --heroes 8 --minutes 30` da `0 unknown, 0 malformed, 0 disconnects` | T4.3, ejecución 6 (con `OC\|`, `Gf` y el segmento vacío de `parseItemEffects`): `0 unknown, 0 malformed, 0 disconnects`; 153.887 paquetes, 132 de 132 mapas, 13 peleas, 59 cambios de héroe, 0 errores del `main` y del renderer; memoria del renderer +6,1 % (tope +10 %); `1 passed (31.0m)`. T6, ejecución 4, había dado `11 unknown` (`OC\|` 8 y `Gf` 3) | Sí |
-| C6 | Paquete sin Flash | `pnpm --filter @dc/release start scan-package --dir apps/desktop/dist/linux-unpacked` | Revisión final, construcción nueva (`pnpm release:build`, 28-oct 12:58, `5551b30e` con los arreglos de la revisión; AppImage, `deb` y `linux-unpacked`): `scan-package --all` da `OK 290 ficheros, 303827155 bytes`, código 0 | Sí en Linux. Windows y macOS pendientes (sprint 31, T9) |
+| C6 | Paquete sin Flash | `pnpm --filter @dc/release start scan-package --dir apps/desktop/dist/linux-unpacked` | Revisión final, construcción nueva (`pnpm release:build`, 28-oct 12:58, `9238ac04` con los arreglos de la revisión; AppImage, `deb` y `linux-unpacked`): `scan-package --all` da `OK 290 ficheros, 303827155 bytes`, código 0 | Sí en Linux. Windows y macOS pendientes (sprint 31, T9) |
 | C7 | Importador probado con datos reales | Importar la carpeta real del Héroes Flash del usuario desde el panel Héroes («Importar desde el Héroes anterior») y revisar el informe | No hay datos reales en esta máquina (T5: el Héroes Flash guarda junto a su código, `app-main.cjs:36,38,151`); tests con ficheros sintéticos en verde | No aplica: el servidor no tiene jugadores, así que no hay carpetas del Héroes Flash que importar (firma D). Tests con ficheros sintéticos en verde |
 | C8 | Calidad del repo | `pnpm check` | Revisión final: código 0; 459 ficheros de test, 3.710 tests; Biome con 42 avisos (los mismos que antes), knip y dependency-cruiser limpios | Sí |
 | C9 | e2e del bot y de la app | `pnpm test:e2e` y `pnpm test:ui` | Revisión final: `pnpm test:e2e` completo, 23 ficheros y 56 tests en verde (18,3 min; antes hubo que quitar del inventario de Dcuno tres pilas que habían dejado ejecuciones interrumpidas). `pnpm test:ui`: proyecto `ui` completo, ver `sprints/reports/sprint-32-final.md` (UI2: 142 passed, 6 skipped) | Sí |

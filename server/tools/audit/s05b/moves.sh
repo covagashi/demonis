@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Traslados del sprint S05b, en orden. Partiendo de f6f0b43 reproduce el reparto de Player:
-#   git checkout f6f0b43 -- game/src game/test && rm -f game/src/client/Player?*.kt && tools/audit/s05b/moves.sh
+# Traslados del sprint S05b, en orden. Partiendo de e517ef3 reproduce el reparto de Player:
+#   git checkout e517ef3 -- game/src game/test && rm -f game/src/client/Player?*.kt && tools/audit/s05b/moves.sh
 set -eu
 cd "$(dirname "$0")/../../.."
 M="python3 tools/audit/s05b/to-extension.py"

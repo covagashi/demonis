@@ -32,7 +32,7 @@ en un worktree propio). Ningún agente escribió en el árbol salvo `s46_t4` en 
     `fillMissing`: Koliseo, ornamentos, mimibiote, `INFOS_206`, descripciones con «Adaptation Demonis»,
     misiones y diálogos de Osavana, sets, y el «à» que quedó en 11 plantillas de efecto
     («Roba #1{~1~2 a }#2 PM»).
-- **T4. Servidor** (rama `worktree-agent-a69480ab37b945cfc`, commit `2ea020d5`, más un repaso del
+- **T4. Servidor** (rama `worktree-agent-a69480ab37b945cfc`, commit `320828b2`, más un repaso del
   orquestador). Unos 350 literales de 41 ficheros, sin tocar el protocolo: respuestas de MJ
   (`CommandAdmin.kt`), Héroes (`YHT`/`YHQ`), Frigost (`.exploration` y sus 44 zonas), craft, Bouclier
   Runique (mensajes, rarezas y etiquetas de `game/config/rune-shield-policy.json`), Gladiatrool (errores

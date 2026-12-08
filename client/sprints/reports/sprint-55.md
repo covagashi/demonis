@@ -12,17 +12,17 @@ móviles para eso: pregunta 3).
 
 | Tarea | Estado | Commits | Qué |
 |---|---|---|---|
-| T0. Maqueta v17 y v17b | Hecha | `b40d5382`, `fd766944` | Móvil, tableta y gestos en el artifact de la v16b; v17b con los modales táctiles de cristal. Fuente en `docs/maquetas/fuente/hud-v17.html` |
-| Botones de cristal | Hecha | `b40d5382` | Los botones redondos del HUD pasan a cristal en todas las plataformas (decisión del usuario) |
-| T1. Disposición adaptable | Hecha | `499be04b`, `8d384109`, `f95dbdc3` | `desktop`, `tablet` y `phone` por `pointer: coarse` y tamaño; lienzo por modo; HUD del móvil, `PhoneMenu`, `RotateNotice`, márgenes seguros |
-| T2. Entrada táctil del mundo | Hecha | `52ce4e12` | Toque como clic; mantener pulsado (0,5 s, con aro) como clic derecho y para ver nombres y fichas; dos dedos para mover y pellizcar; doble toque sin zoom del navegador |
-| T3. Apuntar en combate | Hecha | `52ce4e12` | Primer toque: camino o zona y tarjeta de cristal con el coste; segundo toque en la misma casilla: confirma; fuera o ✕: cancela |
-| T4. Ventanas | Hecha | `035e349a`, `2e237cdb`, `53654838` | Hojas a pantalla completa con ✕ de 44; tocar para elegir y tocar el destino en inventario, barra rápida, intercambio, taller y libro de hechizos («Elegir casilla») |
-| T5. Chat y teclado | Hecha | `e52b0a3f` | El panel sube con `visualViewport`; botones Privado, Objeto, ↑, ↓ y Enviar; el retrato se oculta con el teclado abierto |
-| T6. Atajos sin teclado | Hecha | `e52b0a3f` | `game-core/src/shortcuts/touch.ts` declara el sustituto táctil de cada atajo (un test falla si falta); interruptores de vista y «Consola» de MJ en el menú del móvil; fila `display.device` en Opciones |
-| T7. Aplicación instalable | Hecha | `563016ef` | `manifest.webmanifest`, iconos, pantalla completa al entrar al mundo, audio con el primer toque |
-| T8. Rendimiento | Parcial | `92ac4229` | Medido con emulación (abajo); falta el móvil real |
-| Modales de cristal (v17b) | Hecha | `52ce4e12`, `035e349a`, `e52b0a3f`, `2e237cdb` | Menú de mantener pulsado, tarjetas, fichas, chat y hojas con `--c-crystal-panel*`; respaldo opaco sin `backdrop-filter` y en el modo bajo |
+| T0. Maqueta v17 y v17b | Hecha | `d3e0cf20`, `acae9ccd` | Móvil, tableta y gestos en el artifact de la v16b; v17b con los modales táctiles de cristal. Fuente en `docs/maquetas/fuente/hud-v17.html` |
+| Botones de cristal | Hecha | `d3e0cf20` | Los botones redondos del HUD pasan a cristal en todas las plataformas (decisión del usuario) |
+| T1. Disposición adaptable | Hecha | `8c3eebf9`, `e37f7843`, `a67536fd` | `desktop`, `tablet` y `phone` por `pointer: coarse` y tamaño; lienzo por modo; HUD del móvil, `PhoneMenu`, `RotateNotice`, márgenes seguros |
+| T2. Entrada táctil del mundo | Hecha | `1bfa72d2` | Toque como clic; mantener pulsado (0,5 s, con aro) como clic derecho y para ver nombres y fichas; dos dedos para mover y pellizcar; doble toque sin zoom del navegador |
+| T3. Apuntar en combate | Hecha | `1bfa72d2` | Primer toque: camino o zona y tarjeta de cristal con el coste; segundo toque en la misma casilla: confirma; fuera o ✕: cancela |
+| T4. Ventanas | Hecha | `61ac036b`, `c77cbf15`, `8e35f469` | Hojas a pantalla completa con ✕ de 44; tocar para elegir y tocar el destino en inventario, barra rápida, intercambio, taller y libro de hechizos («Elegir casilla») |
+| T5. Chat y teclado | Hecha | `31fffec5` | El panel sube con `visualViewport`; botones Privado, Objeto, ↑, ↓ y Enviar; el retrato se oculta con el teclado abierto |
+| T6. Atajos sin teclado | Hecha | `31fffec5` | `game-core/src/shortcuts/touch.ts` declara el sustituto táctil de cada atajo (un test falla si falta); interruptores de vista y «Consola» de MJ en el menú del móvil; fila `display.device` en Opciones |
+| T7. Aplicación instalable | Hecha | `0b7c4130` | `manifest.webmanifest`, iconos, pantalla completa al entrar al mundo, audio con el primer toque |
+| T8. Rendimiento | Parcial | `87c7de29` | Medido con emulación (abajo); falta el móvil real |
+| Modales de cristal (v17b) | Hecha | `1bfa72d2`, `61ac036b`, `31fffec5`, `c77cbf15` | Menú de mantener pulsado, tarjetas, fichas, chat y hojas con `--c-crystal-panel*`; respaldo opaco sin `backdrop-filter` y en el modo bajo |
 
 Las T2 a T6 las empezaron tres agentes en paralelo (árbol principal y dos worktrees) y se cortaron con la
 sesión del 13-nov por la mañana sin commit. El mini sprint `sprint-55b-continuacion.md` (C1 a C5) las
@@ -32,8 +32,8 @@ recogió.
 
 - `git diff --stat main...<rama>` de las dos ramas: sin `assets-out`, `Demonis`, enlaces ni `server/`.
 - Unión con `git merge` sin conflictos; `tokens.css` quedó con el bloque de tokens de cristal tres veces
-  (cada rama lo añadía en un sitio distinto) y se dejó uno (`62d32e75`).
-- Los tres worktrees borrados (el de la T7 ya estaba en `main` como `563016ef`).
+  (cada rama lo añadía en un sitio distinto) y se dejó uno (`954241e5`).
+- Los tres worktrees borrados (el de la T7 ya estaba en `main` como `0b7c4130`).
 - `pnpm check` tras unir: 4389 de 4390; el que falló (`JobsPanel`, tiempo agotado de 5 s) pasa solo.
 
 ## C2. Lo que quedaba corto
@@ -45,7 +45,7 @@ recogió.
 - e2e nuevos: hechizo con dos toques en combate (envía `GA300…`), chat con el teclado emulado
   (`visualViewport` de 170 de alto: el campo y «Enviar» quedan a la vista) y «Elegir casilla».
 
-### Specs del 55 en rojo tras la unión (`53654838`)
+### Specs del 55 en rojo tras la unión (`8e35f469`)
 
 Siete tests de `sprint55-*.spec.ts` fallaban porque cada rama se probó sobre la base de la T1 sin las
 otras. Ninguno era un fallo del juego:
@@ -65,7 +65,7 @@ proporción y el panel lateral tiene 210 de ancho (`WorldMapWindow.module.css`).
 Primera pasada sin actualizar: 36 del catálogo de Ladle y 93 de Playwright distintas, revisadas en hojas
 de miniaturas con los `-diff.png`:
 
-- Casi todas, entre el 1 y el 2 % de los píxeles: los botones redondos de cristal (`b40d5382`).
+- Casi todas, entre el 1 y el 2 % de los píxeles: los botones redondos de cristal (`d3e0cf20`).
 - El retrato del catálogo sin la medalla lila ni la cifra de PV: decisión del sprint 54 que el catálogo
   aún no tenía.
 - `fight-hud-placement`: el centro coincide (0 píxeles distintos en 1000×500); el resto es una captura que

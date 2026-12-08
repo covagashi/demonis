@@ -70,7 +70,7 @@ celdas y «Peleas del mapa» al pulsarlas.
 
 ## Arreglado de paso
 
-- La instantánea de `guild/collector-defense.jsonl` no se regeneró al regrabarla tras el sprint 49 (`89798297`); se
+- La instantánea de `guild/collector-defense.jsonl` no se regeneró al regrabarla tras el sprint 49 (`ded90a9d`); se
   regenera tras mirar el diff (solo cambian los datos de la nueva grabación).
 
 ## Desviaciones

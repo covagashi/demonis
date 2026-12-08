@@ -1,4 +1,4 @@
-# Diferencias aceptadas frente a c256f66: función, parámetros (sin espacios), motivo.
+# Diferencias aceptadas frente a 7f74fde: función, parámetros (sin espacios), motivo.
 VerifToSet	itemtoEquip:MutableMap<Int,Long>,itemsEquipe:MutableList<GameObject>,pos:Int	S07: delta 1.8.102 (casilla de piedra de alma, SoulStoneSlot)
 applyHeroQuickSet	number:Int,expectedFingerprint:String	S07: delta 1.8.102 (casilla de piedra de alma, SoulStoneSlot)
 setSets	packet:String	S07: delta 1.8.102 (casilla de piedra de alma, SoulStoneSlot)

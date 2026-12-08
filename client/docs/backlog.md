@@ -519,7 +519,7 @@ Primera pasada (`pnpm pipeline all --jobs 2`) en la Ally sobre el retrocliente d
 - Logros (sprint 27, revisión final): los iconos de categoría a 24 px (`category-icons/<slug>.webp`, cuadros naranjas de 128) son distintos por fila pero se distinguen mal entre sí; valorar las siluetas planas `categories/<n>-icon.webp` o un tamaño mayor cuando el usuario revise las capturas.
 - Logros (sprint 27, revisión final): «Recuperar todo» con más ids de los que caben en un comando manda varios `lot` y el cofre solo enseña el resumen del último `ZHA|R`; sumar los resúmenes de la tanda.
 - Logros (sprint 27, revisión final): sin test de integración de `createSession` con la cola de comandos (del efecto `command` a la línea `BM*|`); hoy hay unitarios de la cola y de las intenciones, más el e2e.
-- Capturas Playwright (sprint 27, revisión final): fallan igual en `4b51d2b0` (antes del sprint) `hud.spec` (3: banner y chat, barra rápida vacía, menú contextual), `fightHud.spec` (3), `heroes.spec` «compositions section» y `world-host.spec` (4, tamaño de ventana bajo Xvfb). Revisar por qué cambió el chat y regenerarlas.
+- Capturas Playwright (sprint 27, revisión final): fallan igual en `ea625dfe` (antes del sprint) `hud.spec` (3: banner y chat, barra rápida vacía, menú contextual), `fightHud.spec` (3), `heroes.spec` «compositions section» y `world-host.spec` (4, tamaño de ventana bajo Xvfb). Revisar por qué cambió el chat y regenerarlas.
 - Conjuntos rápidos (sprint 28, revisión final): un acceso de conjunto en la barra queda pendiente 3 s con el temporizador propio de `QuickBar` aunque el `cs` «ha sido equipado» llegue antes; liberarlo con `inventory.quickSetPending` del núcleo.
 - Doble clase (sprint 28, revisión final): `DualClassHost` pasa `fighting` también durante un intercambio y la ventana dice «No disponible en combate»; dar un texto propio para el intercambio.
 - Grimorio (sprint 28, revisión final): `upgradeSpellIntent` no rechaza en local un hechizo moderno (sube solo, `ModernSpellProgressionPolicy.canSpendSpellPoints`); el grimorio ya no ofrece el botón y el servidor lo rechaza igual.
@@ -734,7 +734,7 @@ Además `give` acepta que el servidor amplíe una pila existente (`OQ`) en vez d
   no se sabe quién lo creó. Decidir si se borra o si `bot setup` debe apartarlo.
 - **`sprint21-character`** (los 2 tests): `LEVEL 100` contesta «Has fijado el nivel de Dcuno e 100» pero
   `As` y `ZPR` siguen en nivel 200 y la espera de `character.level === 100` vence (Dcuno está en
-  nivel 200; probablemente cambio de la 1.14.8, 8a2c5331).
+  nivel 200; probablemente cambio de la 1.14.8, b7fe8ce2).
 - **`sprint24-world`**: la espera del zaapi vence (`zaap=null map=4179`).
 - **`sprint23-social`**: `CREATEGUILD Dcuno` contesta «ya tiene un gremio»; `restoreWorld` no quita el
   gremio de Dcuno.
@@ -747,7 +747,7 @@ Además `give` acepta que el servidor amplíe una pila existente (`OQ`) en vez d
   funciona igual que Chromium. Comprobarlo a mano en un Firefox normal (segunda visita sin
   peticiones a `/assets/_o/`).
 - **`pnpm test:pipeline` con 32 fallos que no son del sprint:** recuentos fijados antes de que
-  `Demonis/` pasara a la 1.14.8 (8a2c5331): suelos (947 frente a 835), mapas (1.750 frente a
+  `Demonis/` pasara a la 1.14.8 (b7fe8ce2): suelos (947 frente a 835), mapas (1.750 frente a
   1.685), iconos de objetos (6.904 frente a 6.899), logros (238 frente a 233), bestiario, censos de
   AVM1 y el lang de referencia en Python. Actualizar las cifras con la 1.14.8 o fijar la versión.
 - **Bundle de 2,5 MB** (816 kB en gzip) en un solo `index-*.js`: el sprint 38 no lo trató (no era

@@ -28,11 +28,11 @@ primera versión de la sonda contaba de más por eso.
 
 | Tarea | Commit | Qué |
 |---|---|---|
-| T1 | `37d176ee` | `perf.mjs --profile <fichero>` (perfil de CPU del combate) y `--react` (commits y componentes por commit) |
-| T2 | `37d176ee` | `spellNameOf` en `game-core`: el nombre sin formatear efectos. Test en rojo antes (4 lecturas de `lang.effects`, ver abajo) |
-| T3 | `37d176ee` | `spellInfo` en caché por `lang` y catálogo (inmutables; nadie modifica un `lang` ya creado) |
-| T4 | `37d176ee` | `Tooltip` memoizado por la forma del hijo y del contenido, con proxies estables para las funciones del disparador; `Dialog` sin `Root` de Base UI hasta la primera apertura. `TooltipBody` baja de 1336 a 311 renders en 10 s |
-| T5 | `37d176ee`, `9da75ec8` | Estado diferido (`withDeferredSession`, `useDeferredValue`) en el HUD flotante, la barra móvil, el HUD de la izquierda, el de combate, los hosts de combate, el del grupo y los de ventanas: su render pasa a segundo plano, troceado, y Pixi pinta entre medias. El mundo sigue síncrono |
+| T1 | `951e38ff` | `perf.mjs --profile <fichero>` (perfil de CPU del combate) y `--react` (commits y componentes por commit) |
+| T2 | `951e38ff` | `spellNameOf` en `game-core`: el nombre sin formatear efectos. Test en rojo antes (4 lecturas de `lang.effects`, ver abajo) |
+| T3 | `951e38ff` | `spellInfo` en caché por `lang` y catálogo (inmutables; nadie modifica un `lang` ya creado) |
+| T4 | `951e38ff` | `Tooltip` memoizado por la forma del hijo y del contenido, con proxies estables para las funciones del disparador; `Dialog` sin `Root` de Base UI hasta la primera apertura. `TooltipBody` baja de 1336 a 311 renders en 10 s |
+| T5 | `951e38ff`, `bd9e37ac` | Estado diferido (`withDeferredSession`, `useDeferredValue`) en el HUD flotante, la barra móvil, el HUD de la izquierda, el de combate, los hosts de combate, el del grupo y los de ventanas: su render pasa a segundo plano, troceado, y Pixi pinta entre medias. El mundo sigue síncrono |
 
 Descartados: el React Compiler (congelaría las cuentas atrás que llaman a `now()` en el render) y
 montar el `Tooltip` de forma perezosa (el disparador se volvía a montar al armarse; 17 tests de `ui`
@@ -47,7 +47,7 @@ Test en rojo de la T2, antes del cambio:
 
 ## Medidas
 
-A/B alternando el build de `main` (`31f96658`) y el de la rama, porque el servidor de juego (TRACE de
+A/B alternando el build de `main` (`e702bd3c`) y el de la rama, porque el servidor de juego (TRACE de
 cada paquete) carga la máquina y una pasada suelta varía de 7 a 25 fps. Mediana de 4 pares,
 `--quality low --cpu 4`, escritorio:
 

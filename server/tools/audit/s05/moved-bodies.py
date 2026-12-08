@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Comprueba que partir `GameClient` (sprint S05) no cambia ningún método.
 
-Toma `GameClient.kt` del commit de partida (`c256f66`) y lo compara con el `GameClient.kt` actual
+Toma `GameClient.kt` del commit de partida (`7f74fde`) y lo compara con el `GameClient.kt` actual
 más `game/src/game/handler/*.kt`:
 
 - cada función del original está exactamente una vez (por nombre y parámetros) entre los dos;
@@ -27,7 +27,7 @@ import kt_members as km  # noqa: E402
 
 ac = km.ac
 SERVER = ac.SERVER
-BASE = "c256f66"
+BASE = "7f74fde"
 GC = SERVER / "game/src/game/GameClient.kt"
 HDIR = SERVER / "game/src/game/handler"
 ALLOW = Path(__file__).resolve().parent / "moved-allow.tsv"

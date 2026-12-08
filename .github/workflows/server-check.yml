@@ -24,9 +24,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          # tools/audit saca el Java 1.8.60 de referencia del commit 39c3fe6
-          fetch-depth: 0
 
       - name: JDK 21
         uses: actions/setup-java@v5
@@ -50,6 +47,8 @@ jobs:
         run: tools/logging-ratchet.sh
 
       - name: auditorías S02, S05, S05b y S05c (literales, trampas, cuerpos trasladados)
+        # Comparan con el Java de Demonis/, que no está en git: sin esa copia se omiten.
+        if: hashFiles('Demonis/02-game/src/**/*.java') != ''
         run: |
           python3 tools/audit/literal-diff.py --report build/s02-literales.md
           python3 tools/audit/traps.py --report build/s02-trampas.md

@@ -6,15 +6,15 @@ como en el 55.
 
 ## Dónde estamos
 
-- Hecho y empujado a `origin/main` (último `563016ef`):
+- Hecho y empujado a `origin/main` (último `0b7c4130`):
   - T0: maqueta v17 en el artifact de la v16b (https://claude.ai/artifact/R79wPiPEbeCVPzM7zEGS87), fuente en
     `../docs/maquetas/fuente/hud-v17.html`. Preguntas del sprint sin respuesta: opción propuesta en
     `../docs/decisions.md` (solo horizontal, móvil y tableta, PWA, pasada a mano pendiente).
-  - Botones redondos de cristal en todas las plataformas (`b40d5382`, decisión del usuario).
+  - Botones redondos de cristal en todas las plataformas (`d3e0cf20`, decisión del usuario).
   - T1: detección `desktop | tablet | phone` (`packages/ui/src/device.ts`), lienzo por modo, HUD del móvil y de
-    la tableta, `PhoneMenu`, `RotateNotice`, spec `apps/web/e2e/sprint55-mobile.spec.ts` (`499be04b`,
-    `8d384109`, `f95dbdc3`). Regla de escala en `../docs/decisions.md`.
-  - T7: manifest, iconos, pantalla completa al entrar y audio con el primer toque (`563016ef`).
+    la tableta, `PhoneMenu`, `RotateNotice`, spec `apps/web/e2e/sprint55-mobile.spec.ts` (`8c3eebf9`,
+    `e37f7843`, `a67536fd`). Regla de escala en `../docs/decisions.md`.
+  - T7: manifest, iconos, pantalla completa al entrar y audio con el primer toque (`0b7c4130`).
 - **v17b sin pasar al repo:** el usuario pidió (13-nov) que en táctil los modales sean de cristal: menú de
   mantener pulsado, tarjetas de moverse y de hechizo, fichas, chat y hojas de ventanas. Publicada en el
   artifact (versión 5). La fuente nueva está fuera del repo en `~/pippop-maquetas/hud16/template-v17.html`:
@@ -39,7 +39,7 @@ como en el 55.
   `git merge` o `cherry-pick`; resolver `tokens.css` e `i18n` si chocan. Lo que no esté terminado se rehace
   según la tarea del sprint 55 y el mensaje de cristal de arriba.
 - **C2. Cristal de los modales táctiles** donde falte tras C1 (lista de arriba), contra la v17b.
-- **C3. Capturas del PC por el cristal de los botones.** `b40d5382` cambia un 2 % de las capturas del HUD:
+- **C3. Capturas del PC por el cristal de los botones.** `d3e0cf20` cambia un 2 % de las capturas del HUD:
   regenerar `pnpm test:ui` entero (catálogo de Ladle y Playwright) y revisar en hojas de miniaturas, no una
   a una a pantalla completa. Comprobar que T1 no cambió el PC (su informe midió 0 píxeles en 7 capturas).
 - **C4. T8 rendimiento emulado.** `apps/web/scripts/first-load.mjs` con la emulación del iPhone y del Pixel
