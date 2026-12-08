@@ -1,113 +1,122 @@
 # kotlin-demonis
 
-> **Aviso.** Proyecto de aficionados, sin relación con Ankama.
-> Dofus y Dofus Retro son marcas de Ankama Games. Este repositorio no incluye
-> el cliente del juego ni sus gráficos, sonidos o SWF, ni la distribución de
-> Demonis: hay que tener una copia propia de ambos (ver «`Demonis/`» más abajo).
+Servidor y cliente web para **Dofus Retro 1.43.7**, basados en
+[Demonis](#origen) y reescritos con una pila moderna: el servidor Java pasa a
+Kotlin y el cliente Flash pasa a TypeScript con PixiJS, jugable desde el
+navegador sin plugins.
 
-Port de **Demonis** (servidor privado de Dofus Retro 1.43.7) a una pila moderna.
-El port de `server/` parte de la versión 1.8.60; la referencia de `Demonis/` es
-ya la 1.8.102 y el delta Java entre ambas aún no está portado:
+> **Aviso.** Proyecto de aficionados, sin relación con Ankama. Dofus y Dofus
+> Retro son marcas de Ankama Games. Este repositorio no incluye el cliente del
+> juego ni sus gráficos, sonidos o SWF, ni la distribución de Demonis: para
+> jugar o desarrollar hace falta una copia propia (ver
+> [Qué no está en el repositorio](#qué-no-está-en-el-repositorio)).
 
-| Original (`Demonis/`)                      | Nuevo                        | Estado                                   |
-| ------------------------------------------ | ---------------------------- | ---------------------------------------- |
-| Servidor Java (`01-login`, `02-game`)      | `server/` (Kotlin, Gradle)   | Conversión mecánica terminada (0 `.java`) |
-| Panel web PHP en francés (`04-Management`) | Se usa el PHP de upstream      | Adaptarlo a Docker es el sprint S06; el port TS de `server/management-web/` está congelado |
-| Cliente Flash/Electron (`03-retro`)        | `client/` (TS, Pixi, navegador desde el sprint 43) | `v1.0.0` (1-nov-2026); reabierto el 2-nov |
+## Qué hay
 
-## Carpetas
+- **Servidor** (`server/`): login y game de Demonis portados de Java a Kotlin
+  (JVM 21, Gradle), con el contenido de Demonis 1.14.8: modo Héroes, clases
+  modernas, doble clase, Frigost, dimensiones, mercadillo y forjamagia
+  ampliados, compañeros, logros y Gladiatrool.
+- **Pasarela WebSocket** (`server/gateway/`): permite que el navegador hable el
+  protocolo de Dofus Retro.
+- **Cliente web** (`client/`): reproducción del cliente Flash en TypeScript y
+  PixiJS, con interfaz en español, versión para móvil y modo de bajo consumo
+  para equipos modestos.
+- **Extras**: registro web con bcrypt y protección contra fuerza bruta, sin
+  agresiones, Kolizeum contra fantasmas y liga mensual, telemetría con
+  Prometheus y Grafana, copias de seguridad de MariaDB.
+- **Panel de administración**: el panel PHP de Demonis, servido desde Docker y
+  traducido al español (`server/panel/`).
 
-```
-server/           Servidor Kotlin (game + login), panel de administración y smoke tests.
-                  Lee server/README.md y server/MIGRATION.md.
-client/           Cliente web sin Flash (Electron se retiró en el sprint 43). pnpm workspace propio.
-                  Lee client/AGENTS.md.
-Demonis/          Distribución original 1.14.8 (Java, Flash, PHP, dumps, Demonis
-                  Studio). Fuera de git; ver abajo.
-.github/          CI: client-check.yml (pnpm check) y server-check.yml (Gradle).
-```
+## Qué no está en el repositorio
 
-### `Demonis/`: fuera de git
+Lo que no es código propio se queda fuera de git y hay que copiarlo a mano en
+la raíz del clon, en `Demonis/`. Sale de la distribución
+`Demonis-Client-Serveur-Studio-1.14.8-2026-10-23.zip`:
 
-`Demonis/` es la distribución original de Demonis (servidor Java, cliente Flash
-dentro de Electron, panel PHP, dumps de MariaDB y Demonis Studio). No es de este
-proyecto ni trae licencia, así que no se versiona nada de ella. Para trabajar
-hay que copiarla en la raíz del clon:
+| Ruta local | Para qué |
+| --- | --- |
+| `Demonis/00-kit/db-1.43.7/` | Dumps de MariaDB que importa el Docker del servidor la primera vez |
+| `Demonis/03-retro/` | Cliente Flash con los SWF: el pipeline extrae de ahí gráficos, sonidos y textos |
+| `Demonis/01-login/src`, `Demonis/02-game/src` | Java original, citado por `archivo:línea` en la documentación y usado por las auditorías del port |
+| `Demonis/04-Management/` | Panel PHP que monta el Docker del servidor |
 
-- `Demonis/01-login/src` y `Demonis/02-game/src`: Java de referencia. El
-  cliente y los documentos lo citan por `archivo:línea` y las auditorías de
-  `server/tools/audit` comparan con él (en CI se omiten si no está).
-- `Demonis/03-retro/` (14 GB): cliente Electron con los SWF. Lo necesita
-  `client/tools/pipeline` como entrada (ruta por defecto
-  `../Demonis/03-retro/resources/app/retroclient`, relativa a `client/`).
-- `Demonis/00-kit/db-1.43.7/` (279 MB): dumps de referencia de MariaDB.
-- `Demonis/04-Management/`: panel PHP que monta el Docker de `server/`.
+El editor de mapas (Demonis Studio) y las herramientas de Windows de la
+distribución no hacen falta.
 
-Origen: ZIP `Demonis-Client-Serveur-Studio-1.14.8-2026-10-23.zip` (3-nov-2026).
-La 1.8.102 venía de `Demonis-Client-Serveur-Studio-1.8.102-2026-10-15.zip` y la
-1.8.60, de `Demonis-Sources-Client-1.8.60-2026-10-06.zip`.
+Tampoco se versionan las imágenes (capturas, snapshots de los tests visuales,
+fixtures del Flash), porque reproducen arte de Ankama. Los tests visuales se
+regeneran en local con `--update-snapshots` una vez generados los assets.
 
-### Imágenes fuera de git
+## Puesta en marcha
 
-Las capturas del Flash, los fixtures visuales, los snapshots de Playwright y
-Ladle y las imágenes de los informes de sprint reproducen arte de Ankama, así
-que tampoco se versionan (`.gitignore` ignora todas las imágenes salvo los
-iconos de `client/apps/web/public/icons`). Los tests visuales se ejecutan en
-local, con los assets generados por el pipeline a partir de los SWF; en un clon
-nuevo hay que regenerar sus referencias con `--update-snapshots`.
-
-## Arranque rápido
+Requisitos: Docker con Compose v2, Java 21, Node 24 y pnpm 10.
 
 ```bash
-# Servidor (MariaDB con los dumps + login :1135 + game :15555), ver server/README.md
+# 1. Servidor: MariaDB, login (:1135), game (:15555), pasarela, panel y telemetría
 cd server
 printf 'DEMONIS_UID=%s\nDEMONIS_GID=%s\n' "$(id -u)" "$(id -g)" > .env
 docker compose up -d --build
-tools/smoke/run_all_demonis.sh
+tools/smoke/run_all_demonis.sh          # smoke tests contra el servidor
 
-# Panel de administración
-cd server/management-web && npm install && npm run dev   # :8080
+# 2. Assets del cliente, a partir de los SWF de Demonis/03-retro
+cd ../client
+pnpm install
+pnpm pipeline all                        # genera client/assets-out/
 
-# Cliente
-cd client && pnpm install && pnpm check && pnpm dev   # cliente web en http://127.0.0.1:5174
+# 3. Cliente web
+pnpm dev                                 # http://127.0.0.1:5174
 ```
 
-## Historia
+Más detalles en [`server/README.md`](server/README.md) y
+[`client/docs/`](client/docs/).
 
-Este repo nace el 14-oct-2026 de la unión de tres carpetas separadas:
-`demonis-kotlin` (GitHub `covagashi/demonis-kotlin`), `demonis-cliente`
-(GitHub `covagashi/demonis-cliente`) y la distribución original descomprimida.
-Los dos repos antiguos tenían un único commit cada uno.
+## Estructura
 
-## Hoja de ruta
+```
+server/
+  game/, login/   Servidor Demonis en Kotlin
+  gateway/        Pasarela WebSocket para el navegador
+  telemetry/      Métricas Prometheus y logs JSON
+  panel/          Docker y traducción del panel PHP de administración
+  management-web/ Port del panel a TypeScript (congelado)
+  starloco/       StarLoco 1.39 en Kotlin, solo como referencia (fuera del build)
+  tools/          Smoke tests, auditorías del port y copias de seguridad
+client/
+  apps/web/       Aplicación web
+  packages/       Protocolo, lógica del juego, mundo, interfaz y efectos
+  tools/          Pipeline de assets, bot de pruebas y herramientas de captura
+docs/             Hoja de ruta, telemetría, liga y notas de Demonis 1.14.8
+```
 
-La `v1.0.0` (1-nov-2026) cierra la reproducción de Demonis. Desde el 3-nov-2026
-kotlin-demonis se queda tal cual y pasa a jugarse solo en el navegador: pasarela WebSocket,
-cliente web, assets por HTTP, equipos modestos y retirada de Electron (hecha en el sprint 43). El plan está en `docs/hoja-de-ruta.md`. Los sprints 00
-a 34 siguen en el historial de git, en el commit `5a57c617` y anteriores.
+## Comprobaciones
 
-## Cabos sueltos detectados al unir
+```bash
+cd server && ./gradlew build detekt     # build, tests y análisis estático del servidor
+cd client && pnpm check                 # lint, tipos y tests del cliente
+```
 
-- Decidido en el sprint S00: el cliente se prueba contra el Kotlin de `server/`
-  en Docker. El Java de `Demonis/` queda solo como referencia para citar.
-- `client/docs/server-issues.md` apunta a líneas del Java original de la
-  1.14.8; hace falta la copia local de `Demonis/` para seguirlas.
-- `server/management-web` usa `npm` con rangos `^`; `client/` usa `pnpm` con
-  versiones exactas. No se ha unificado.
-- Puertos: en Docker el game va en :15555 (lo que espera el cliente). El
-  `config.properties.example` del game sigue diciendo :5555 y
-  `server/README.demonis.md` habla de :5557 en dev; valen para arranques sin Docker.
+Las dos pasan en un clon limpio, sin `Demonis/` ni assets: los tests que
+necesitan esos ficheros se saltan solos.
+
+## Origen
+
+Demonis es un servidor privado de Dofus Retro 1.43.7 escrito en Java, con su
+cliente Flash adaptado y un panel web en PHP. Este proyecto parte de su versión
+1.8.60 y se ha ido sincronizando hasta la 1.14.8. La `v1.0.0` (1-nov-2026)
+cerró la reproducción completa; desde entonces el trabajo se centra en jugar
+desde el navegador. El plan está en [`docs/hoja-de-ruta.md`](docs/hoja-de-ruta.md).
 
 ## Licencia
 
-El código propio de este repositorio (`server/`, `client/`, `docs/` y la raíz)
-se publica con la [GNU Affero General Public License v3.0](LICENSE): quien
-monte un servidor público con una versión modificada debe ofrecer su código.
+El código propio de este repositorio se publica con la
+[GNU Affero General Public License v3.0](LICENSE): quien monte un servidor
+público con una versión modificada debe ofrecer su código.
 
-Dos salvedades:
+Salvedades:
 
-- `server/` es un port a Kotlin del servidor Java de Demonis y
-  `server/starloco/` es una reescritura en Kotlin de
+- `server/` es un port del servidor Java de Demonis y `server/starloco/` es una
+  reescritura en Kotlin de
   [StarLoco-Game](https://github.com/StarLoco/StarLoco-Game). Los derechos de
   esas partes de origen siguen siendo de sus autores y la AGPL solo cubre lo
   añadido aquí.
