@@ -17,7 +17,6 @@ server/           Servidor Kotlin (game + login), panel de administración y smo
                   Lee server/README.md y server/MIGRATION.md.
 client/           Cliente web sin Flash (Electron se retiró en el sprint 43). pnpm workspace propio.
                   Lee client/AGENTS.md.
-ferinia/          Notas para Ferinia, el juego vendible; lo único pendiente.
 Demonis/          Distribución original 1.14.8 tal cual (Java, Flash, PHP, dumps,
                   Demonis Studio). Casi todo está fuera de git (27 GB); ver abajo.
 .github/          CI: client-check.yml (pnpm check del cliente).
@@ -40,11 +39,9 @@ que copiarlo a mano en un clon nuevo:
 - `Demonis/04-Management/Web/public/assets/` (693 MB): vídeos e imágenes del panel.
 - `Demonis/04-Management/Tools/` (11 GB): Demonis Studio y sus dependencias.
 
-Origen: ZIP `Demonis-Client-Serveur-Studio-1.14.8-2026-10-23.zip` (3-nov-2026),
-guardado en `~/Descargas/demonis-1.14.8/` de la Ally. La 1.8.102 está apartada en
-`~/Descargas/Demonis-1.8.102-backup/` y venía de
-`Demonis-Client-Serveur-Studio-1.8.102-2026-10-15.zip`. La 1.8.60 venía de `Demonis-Sources-Client-1.8.60-2026-10-06.zip` en
-`una carpeta compartida de la LAN`.
+Origen: ZIP `Demonis-Client-Serveur-Studio-1.14.8-2026-10-23.zip` (3-nov-2026).
+La 1.8.102 venía de `Demonis-Client-Serveur-Studio-1.8.102-2026-10-15.zip` y la
+1.8.60, de `Demonis-Sources-Client-1.8.60-2026-10-06.zip`.
 
 ## Arranque rápido
 
@@ -67,9 +64,7 @@ cd client && pnpm install && pnpm check && pnpm dev   # cliente web en http://12
 Este repo nace el 14-oct-2026 de la unión de tres carpetas separadas:
 `demonis-kotlin` (GitHub `covagashi/demonis-kotlin`), `demonis-cliente`
 (GitHub `covagashi/demonis-cliente`) y la distribución original descomprimida.
-Los dos repos antiguos tenían un único commit cada uno; sus `.git` están
-guardados como bundles en `~/codigo/_backup-git-demonis-2026-10-14/` y
-siguen en GitHub.
+Los dos repos antiguos tenían un único commit cada uno.
 
 ## Hoja de ruta
 

@@ -7,7 +7,7 @@ Convenciones de este informe:
 - **VERIFICADO (leido en X:linea)**: dato leido directamente en un fichero o salida de herramienta propia sobre los SWF reales.
 - **INFERIDO**: deduccion razonable no comprobada byte a byte. Antes de implementarla en un sprint hay que confirmarla con el test indicado.
 - `LOADER_AS/` = descompilado AS2 de `RC/loader.swf` hecho con JPEXS FFDec 26.2.1 (`scratchpad/out/loader_as/scripts/__Packages/...`). Las referencias `Fichero.as:linea` apuntan a ese descompilado (no es codigo del servidor, es la especificacion de comportamiento del cliente Flash).
-- `TOOLS/` = `C:/Users/usuario/AppData/Local/Temp/claude/sesion/475ab62a-159f-4a55-9a47-9a6e34d74a25/scratchpad/tools`. Scripts Python propios sin dependencias (`swflib.py` = parser SWF + desensamblador AVM1). Se ejecutan con `uv run python -I TOOLS/<script>.py ...`. OJO en Git Bash: dentro de `-c "..."` usar rutas `C:/...`, no `/c/...`.
+- `TOOLS/` = `<scratchpad>/tools`. Scripts Python propios sin dependencias (`swflib.py` = parser SWF + desensamblador AVM1). Se ejecutan con `uv run python -I TOOLS/<script>.py ...`. OJO en Git Bash: dentro de `-c "..."` usar rutas `C:/...`, no `/c/...`.
 - Codigo de Hetwan (`ext/dofuspixiclient`) SIN LICENCIA: solo se describen ideas, no se copia nada.
 
 ### Resumen ejecutivo

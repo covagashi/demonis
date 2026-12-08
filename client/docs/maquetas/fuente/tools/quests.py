@@ -1,7 +1,7 @@
 # Misiones con datos completos: dump quest_data (etapas -> Q.o, objetivo -> Q.s) + lang quests es (todos los DoAction_N).
 import json, re, sys, pathlib
 R = pathlib.Path(__file__).resolve().parent.parent
-SQL = "Demonis/00-kit/db-1.43.7/demonis_game.sql"
+SQL = str(pathlib.Path(__file__).resolve().parents[5] / "Demonis/00-kit/db-1.43.7/demonis_game.sql")
 L = (R / 'win/quests-all.as').read_text(encoding='utf8', errors='replace')
 QQ = {int(a): b for a, b in re.findall(r'^Q\.q\[(\d+)\] = "((?:[^"\\]|\\.)*)"', L, re.M)}
 QT = {int(a): b for a, b in re.findall(r'^Q\.t\[(\d+)\] = "((?:[^"\\]|\\.)*)"', L, re.M)}

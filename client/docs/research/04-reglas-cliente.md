@@ -18,7 +18,7 @@ Rutas abreviadas:
 |---|---|
 | `G/` | `Demonis/02-game/src/` (servidor game) |
 | `L/` | `Demonis/01-login/src/` (servidor login) |
-| `AS/` | AS2 decompilado del cliente: `scratchpad/out/loader_as/scripts/__Packages/` (scratchpad de la sesion de investigacion, `C:/Users/usuario/AppData/Local/Temp/claude/sesion/475ab62a-159f-4a55-9a47-9a6e34d74a25/scratchpad/`) |
+| `AS/` | AS2 decompilado del cliente: `scratchpad/out/loader_as/scripts/__Packages/` (scratchpad de la sesion de investigacion, `<scratchpad>/`) |
 | `H/` | `Demonis/03-retro/heroes/` (wrapper Electron de heroes, JS legible) |
 
 Nota de licencia: el cliente decompilado y el repo de Hetwan solo se usan para **describir comportamiento**; las formulas se reescriben en TS propio.

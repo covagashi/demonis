@@ -6,8 +6,8 @@ SONNET por tarea (pantallas React con referencia clara y checks por comando) y O
 
 ## Por qué
 
-El 21-nov-2026 el usuario jugó por primera vez el cliente web de punta a punta, a través del Worker
-`pippop-test.ejemplo.workers.dev` (primero contra oracle-1 y después contra el Docker de la Ally), y
+El 21-nov-2026 el usuario jugó por primera vez el cliente web de punta a punta, a través de un Worker
+de pruebas de Cloudflare, ya retirado (primero contra oracle-1 y después contra el Docker de la Ally), y
 fue anotando lo que falla o sobra. Son dieciséis puntos, casi todos de interfaz. Este sprint los arregla todos
 antes de seguir con otra cosa. La lista original está en `docs/backlog.md`, «Informes del usuario
 (21-nov-2026)»; las capturas que mandó no están en el repo, así que cada tarea describe lo que se ve.

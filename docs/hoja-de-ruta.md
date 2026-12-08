@@ -15,7 +15,7 @@ queda.**
 Sustituye al plan del 2-nov (juego propio: limpieza de assets, compañeros con IA, continuidad
 visual, combate sobre el terreno, sustitución de assets, PvP fantasma). Se descartó tras probar
 la continuidad en Incarnam: con los mapas de Dofus las costuras se notan demasiado. Ese plan
-sigue en el historial de git (commit `dc819261`). Ferinia sigue en paralelo y no cambia.
+sigue en el historial de git (commit `dc819261`).
 
 ## Fases
 

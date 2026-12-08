@@ -10,7 +10,7 @@ Convenciones del documento:
   `Demonis/02-game/src/` (game) o `Demonis/01-login/src/org/starloco/locos/` (login) salvo que se diga otra cosa.
   Rutas AS2 (cliente Flash original, usado como especificacion de lo que el cliente espera) relativas a
   `scratchpad/out/loader_as/scripts/__Packages/` y marcadas como `AS2 dofus/aks/X.as`. El scratchpad es
-  `C:/Users/usuario/AppData/Local/Temp/claude/sesion/475ab62a-159f-4a55-9a47-9a6e34d74a25/scratchpad`
+  `<scratchpad>`
   (temporal); para regenerar los AS2: exportar scripts de `Demonis/03-retro/resources/app/retroclient/loader.swf` con JPEXS
   (`scratchpad/ext/ffdec/ffdec-cli.exe -export script <dir> loader.swf`). Las lineas AS2 citadas son del fichero exportado.
 - **INFERIDO**: deducido (por ejemplo, de convenciones Dofus 1.29 o de leer solo un lado del protocolo). Hay que

@@ -1,6 +1,6 @@
 # PNJ de un mapa: npcs + npc_template + lang npc/dialog (es); imprime nombre, acciones, pregunta inicial y respuestas.
-import re, sys, json
-SQL = "Demonis/00-kit/db-1.43.7/demonis_game.sql"
+import re, sys, json, pathlib
+SQL = str(pathlib.Path(__file__).resolve().parents[5] / "Demonis/00-kit/db-1.43.7/demonis_game.sql")
 maps = set(int(x) for x in sys.argv[1:])
 def rows(table):
     on = False

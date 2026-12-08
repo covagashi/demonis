@@ -1,6 +1,6 @@
 # Indexa item_template del dump y el lang de objetos (es): id -> tipo, nivel, stats, panoplia, nombre es, gfx.
 import re, json, sys, pathlib
-SQL = "Demonis/00-kit/db-1.43.7/demonis_game.sql"
+SQL = str(pathlib.Path(__file__).resolve().parents[5] / "Demonis/00-kit/db-1.43.7/demonis_game.sql")
 LANG = "hud/lang-items/scripts/frame_1/DoAction.as"
 row = re.compile(r"^\((\d+),(-?\d+),'((?:[^'\\]|\\.)*)',(\d+),'((?:[^'\\]|\\.)*)',(\d+),(-?\d+),")
 items = {}

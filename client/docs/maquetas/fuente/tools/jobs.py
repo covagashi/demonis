@@ -3,7 +3,7 @@
 # Imprime los ids de objeto que necesitan icono (para tools/icons.py).
 import json, re, pathlib
 R = pathlib.Path(__file__).resolve().parent.parent
-SQL = "Demonis/00-kit/db-1.43.7/demonis_game.sql"
+SQL = str(pathlib.Path(__file__).resolve().parents[5] / "Demonis/00-kit/db-1.43.7/demonis_game.sql")
 rd = lambda n: (R / f'win/lang-{n}/scripts/frame_1/DoAction.as').read_text(encoding='utf8', errors='replace')
 J = {int(i): dict(n=n, s=int(s), g=int(g)) for i, n, s, g in re.findall(r'^J\[(\d+)\] = \{n:"([^"]*)",s:(\d+),g:(\d+)\}', rd('jobs'), re.M)}
 SK = {}

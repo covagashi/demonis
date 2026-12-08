@@ -3,7 +3,7 @@
 # Las ofertas x1/x10/x100 son de ejemplo, alrededor del precio medio. Imprime los ids que necesitan icono.
 import json, re, random, pathlib
 R = pathlib.Path(__file__).resolve().parent.parent
-SQL = "Demonis/00-kit/db-1.43.7/demonis_game.sql"
+SQL = str(pathlib.Path(__file__).resolve().parents[5] / "Demonis/00-kit/db-1.43.7/demonis_game.sql")
 LANG = (R / 'hud/lang-items/scripts/frame_1/DoAction.as').read_text(encoding='utf8', errors='replace')
 NAME = {int(i): n for i, n in re.findall(r'^I\.u\[(\d+)\] = \{n:"((?:[^"\\]|\\.)*)"', LANG, re.M)}
 TYPES = {int(a): b for a, b in re.findall(r'^I\.t\[(\d+)\] = \{n:"([^"]*)"', LANG, re.M)}

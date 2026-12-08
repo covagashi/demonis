@@ -1,6 +1,6 @@
 """Verifica el descifrado de mapData: clave de la BD (tabla maps) + mapData del SWF data/maps."""
 import sys, re, collections
-sys.path.insert(0, r"C:/Users/usuario/AppData/Local/Temp/claude/sesion/475ab62a-159f-4a55-9a47-9a6e34d74a25/scratchpad/tools")
+sys.path.insert(0, r"<scratchpad>/tools")
 import swfstrings as S, protoexamples as P
 dump, mapid, swf = sys.argv[1], sys.argv[2], sys.argv[3]
 pat = re.compile(r"\(" + mapid + r",'([^']*)',(-?\d+),(-?\d+),'([^']*)','([^']*)','([^']*)'")

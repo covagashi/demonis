@@ -3,7 +3,7 @@
 import json, subprocess, sys, pathlib
 from PIL import Image, ImageDraw
 FF = str(pathlib.Path(__file__).resolve().parent / "../../../../tools/pipeline/vendor/ffdec/ffdec.jar")
-CL = "Demonis/03-retro/resources/app/retroclient/clips/items"
+CL = str(pathlib.Path(__file__).resolve().parents[5] / "Demonis/03-retro/resources/app/retroclient/clips/items")
 it = json.load(open('win/items.json'))['items']
 for i in sys.argv[1:]:
     v = it[i]; out = pathlib.Path(f'win/raw/{i}')
