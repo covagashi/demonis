@@ -108,32 +108,32 @@ describe("selectWorldMap", () => {
 
 const REAL = resolve(import.meta.dirname, "../../../../assets-out/lang/es");
 
-describe.skipIf(!existsSync(resolve(REAL, "maps.json")))(
-  "selectWorldMap with the real es lang",
-  () => {
-    const lang = JSON.parse(
-      readFileSync(resolve(REAL, "maps.json"), "utf8"),
-    ) as Record<string, unknown>;
-    const model = selectWorldMap({ maps: lang });
+const HAS_REAL = existsSync(resolve(REAL, "maps.json"));
 
-    it("contains Astrub at 4,-19 and the known zones", () => {
-      const cell = worldMapCellAt(model, 4, -19);
-      expect(cell).toBeDefined();
-      const sub = model.subareas.get(cell?.subarea ?? -1);
-      expect(sub?.name).toBe("Ciudad de Astrub");
-      expect(model.zones.get(cell?.area ?? -1)?.name).toBe("Astrub");
-      const names = [...model.zones.values()].map((z) => z.name);
-      expect(names).toEqual(
-        expect.arrayContaining(["Amakna", "Llanura de Cania", "Pandala Agua"]),
-      );
-      expect(names.some((n) => /Mazmorra|Cueva/u.test(n))).toBe(false);
-    });
+// Vitest ejecuta el cuerpo de un describe saltado: sin el fichero no se lee.
+describe.skipIf(!HAS_REAL)("selectWorldMap with the real es lang", () => {
+  const lang = (
+    HAS_REAL ? JSON.parse(readFileSync(resolve(REAL, "maps.json"), "utf8")) : {}
+  ) as Record<string, unknown>;
+  const model = selectWorldMap({ maps: lang });
 
-    it("has a few thousand cells inside the bounds", () => {
-      expect(model.cells.length).toBeGreaterThan(1500);
-      expect(model.cells.length).toBeLessThan(9000);
-      expect(model.minX).toBeGreaterThanOrEqual(-40);
-      expect(model.maxY).toBeLessThanOrEqual(50);
-    });
-  },
-);
+  it("contains Astrub at 4,-19 and the known zones", () => {
+    const cell = worldMapCellAt(model, 4, -19);
+    expect(cell).toBeDefined();
+    const sub = model.subareas.get(cell?.subarea ?? -1);
+    expect(sub?.name).toBe("Ciudad de Astrub");
+    expect(model.zones.get(cell?.area ?? -1)?.name).toBe("Astrub");
+    const names = [...model.zones.values()].map((z) => z.name);
+    expect(names).toEqual(
+      expect.arrayContaining(["Amakna", "Llanura de Cania", "Pandala Agua"]),
+    );
+    expect(names.some((n) => /Mazmorra|Cueva/u.test(n))).toBe(false);
+  });
+
+  it("has a few thousand cells inside the bounds", () => {
+    expect(model.cells.length).toBeGreaterThan(1500);
+    expect(model.cells.length).toBeLessThan(9000);
+    expect(model.minX).toBeGreaterThanOrEqual(-40);
+    expect(model.maxY).toBeLessThanOrEqual(50);
+  });
+});

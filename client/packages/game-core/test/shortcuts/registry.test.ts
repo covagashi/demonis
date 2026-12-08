@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -16,14 +16,14 @@ interface SskEntry {
   o: boolean;
 }
 
-const LANG = JSON.parse(
-  readFileSync(
-    resolve(
-      import.meta.dirname,
-      "../../../../assets-out/lang/es/shortcuts.json",
-    ),
-    "utf8",
-  ),
+const SSK_FILE = resolve(
+  import.meta.dirname,
+  "../../../../assets-out/lang/es/shortcuts.json",
+);
+// `assets-out/` no está versionado: sin él (CI, clon nuevo) se salta la comparación con el lang.
+const HAS_LANG = existsSync(SSK_FILE);
+const LANG = (
+  HAS_LANG ? JSON.parse(readFileSync(SSK_FILE, "utf8")) : { SSK: {} }
 ) as { SSK: Record<string, SskEntry> };
 
 /** KeyCode de Flash a tecla canónica. */
@@ -62,7 +62,7 @@ function flashBinding(c: number | undefined, k: number): Binding {
   };
 }
 
-describe("registry", () => {
+describe.skipIf(!HAS_LANG)("registry", () => {
   it("registry defaults match lang SSK layout 3", () => {
     let compared = 0;
     for (const action of SHORTCUT_ACTIONS) {
